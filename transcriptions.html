@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Transcription Comparator &amp; Glyph Picker · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="transcriptions"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>Multi-Transcription Comparator &amp; Visual Glyph Picker</h1>
+            <p>
+                Compose Voynichese tokens directly from Beinecke MS 408 manuscript stroke shapes, inspect deterministic longest-match equivalents across EVA, Currier (1976), FSG (First Study Group), and v101 (Claston), and compare line-by-line folio transcriptions against the 8,498-type corpus lexicon and Yale Beinecke IIIF plates.
+            </p>
+            <div class="trans-hero-badges">
+                <span class="trans-pill trans-pill-rubric">23 Visual MS 408 Glyphs &amp; Ligatures</span>
+                <span class="trans-pill trans-pill-azurite">EVA &middot; Currier &middot; FSG &middot; v101</span>
+                <span class="trans-pill trans-pill-verdigris" id="transCorpusBadge">Loading transcription &amp; lexicon datasets...</span>
+            </div>
+        </div>
+
+        <section class="trans-section" aria-label="Interactive MS 408 Visual Glyph Keyboard and Lexicon Lookup">
+            <div class="trans-card">
+                <div class="trans-card-head">
+                    <div>
+                        <h2 class="trans-card-title">I. Interactive MS 408 Visual Glyph Keyboard &amp; Lexicon Lookup</h2>
+                        <p class="trans-card-sub">
+                            Tap manuscript stroke shapes below or type EVA characters directly. Every input updates the visual glyph strip, multi-alphabet conversions, and exact matches in <code>lexicon_data.json</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trans-keyboard-layout">
+                    <div class="trans-kbd-panel">
+                        <div class="trans-kbd-group">
+                            <div class="trans-kbd-group-label">Minim &amp; Loop Strokes (13)</div>
+                            <div class="trans-kbd-grid" id="transKbdMinims"></div>
+                        </div>
+                        <div class="trans-kbd-group">
+                            <div class="trans-kbd-group-label">Gallows Characters (4)</div>
+                            <div class="trans-kbd-grid" id="transKbdGallows"></div>
+                        </div>
+                        <div class="trans-kbd-group">
+                            <div class="trans-kbd-group-label">Bench &amp; Bench-Gallows Ligatures (6)</div>
+                            <div class="trans-kbd-grid" id="transKbdLigatures"></div>
+                        </div>
+                        <div class="trans-kbd-controls">
+                            <button type="button" class="trans-ctrl-btn" id="transBtnSpace">Space</button>
+                            <button type="button" class="trans-ctrl-btn" id="transBtnBackspace">Backspace</button>
+                            <button type="button" class="trans-ctrl-btn" id="transBtnClear">Clear</button>
+                            <a href="search.html?q=daiin" class="trans-ctrl-link trans-ctrl-primary" id="transKwicLink">Open in KWIC Search &#8599;</a>
+                        </div>
+                    </div>
+
+                    <div class="trans-inspector-panel">
+                        <div class="trans-input-row">
+                            <label for="transEvaInput" class="trans-input-label">Active EVA Query / Token</label>
+                            <input type="text" id="transEvaInput" class="trans-eva-input" value="daiin" placeholder="Type EVA (e.g. daiin, qokeedy, cthol)..." autocomplete="off" spellcheck="false">
+                        </div>
+
+                        <div>
+                            <div class="trans-input-label">Rendered Manuscript Glyph Strip</div>
+                            <div class="trans-glyph-strip" id="transGlyphStrip" aria-live="polite"></div>
+                        </div>
+
+                        <div class="trans-scheme-readouts">
+                            <div class="trans-scheme-box">
+                                <div class="trans-scheme-k">EVA (Takahashi / Zandbergen)</div>
+                                <div class="trans-scheme-v" id="transReadoutEva">daiin</div>
+                            </div>
+                            <div class="trans-scheme-box">
+                                <div class="trans-scheme-k">Currier (1976)</div>
+                                <div class="trans-scheme-v" id="transReadoutCurrier">8AUN</div>
+                            </div>
+                            <div class="trans-scheme-box">
+                                <div class="trans-scheme-k">FSG (First Study Group)</div>
+                                <div class="trans-scheme-v" id="transReadoutFsg">8AIIN</div>
+                            </div>
+                            <div class="trans-scheme-box">
+                                <div class="trans-scheme-k">v101 (Glen Claston)</div>
+                                <div class="trans-scheme-v" id="transReadoutV101">8aun</div>
+                            </div>
+                        </div>
+
+                        <div class="trans-lex-summary" id="transLexSummary">
+                            Loading corpus frequency index...
+                        </div>
+
+                        <div>
+                            <div class="trans-input-label" style="margin-bottom:0.35rem;">Exact &amp; Prefix Matches (Click a Folio Pill to Inspect)</div>
+                            <div class="trans-lex-matches" id="transLexMatches"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trans-section" aria-label="Deterministic Multi-Alphabet Conversion Key">
+            <div class="trans-card trans-accent-azurite">
+                <div class="trans-card-head">
+                    <div>
+                        <h2 class="trans-card-title">II. Deterministic Multi-Alphabet Transliteration Key</h2>
+                        <p class="trans-card-sub">
+                            Longest-match tokenization resolves <code>ckh</code>, <code>cth</code>, <code>cph</code>, <code>cfh</code>, <code>ch</code>, <code>sh</code>, and <code>ii</code> before single strokes. EVA splits bench-gallows and pedestals into separate ASCII letters, while Currier (1976), FSG, and v101 preserve each ligature as one glyph code.
+                        </p>
+                    </div>
+                </div>
+                <details class="trans-key-details" open>
+                    <summary class="trans-key-summary">Show / Collapse 24-Token Alphabet Conversion Table</summary>
+                    <div class="trans-key-table-wrap">
+                        <table class="trans-key-table">
+                            <thead>
+                                <tr>
+                                    <th>MS 408 Glyph</th>
+                                    <th>Class</th>
+                                    <th>EVA</th>
+                                    <th>Currier (1976)</th>
+                                    <th>FSG</th>
+                                    <th>v101 (Claston)</th>
+                                    <th>Structural / Ligature Note</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transKeyTableBody"></tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="trans-section" aria-label="Line-by-Line Folio Comparator and Facsimile Preview">
+            <div class="trans-card trans-accent-verdigris">
+                <div class="trans-card-head">
+                    <div>
+                        <h2 class="trans-card-title">III. Line-by-Line Folio Comparator &amp; Beinecke MS 408 Plate</h2>
+                        <p class="trans-card-sub">
+                            Select any folio from <code>transcription_data.json</code>, toggle transcription systems per line, and click any word token to load its glyph anatomy and corpus distribution above.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trans-toolbar">
+                    <div class="trans-toolbar-group">
+                        <button type="button" class="trans-ctrl-btn" id="transBtnPrevFolio">&#8592; Prev</button>
+                        <label for="transFolioSelect" class="trans-input-label" style="margin:0;">Folio:</label>
+                        <select id="transFolioSelect" class="trans-folio-select"></select>
+                        <button type="button" class="trans-ctrl-btn" id="transBtnNextFolio">Next &#8594;</button>
+                    </div>
+                    <div class="trans-scheme-toggles" role="group" aria-label="Active transcription alphabets">
+                        <label class="trans-toggle-label">
+                            <input type="checkbox" id="transToggleEva" checked> EVA
+                        </label>
+                        <label class="trans-toggle-label">
+                            <input type="checkbox" id="transToggleCurrier" checked> Currier
+                        </label>
+                        <label class="trans-toggle-label">
+                            <input type="checkbox" id="transToggleFsg"> FSG
+                        </label>
+                        <label class="trans-toggle-label">
+                            <input type="checkbox" id="transToggleV101"> v101
+                        </label>
+                    </div>
+                </div>
+
+                <div class="trans-quick-bar" id="transQuickBar">
+                    <span class="trans-input-label" style="margin-right:0.25rem;">Quick Select:</span>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="1r">f1r</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="25v">f25v</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="67r">f67r</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="73r">f73r</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="78r">f78r</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="85r1">f85r1</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="103r">f103r</button>
+                    <button type="button" class="trans-quick-btn" data-quick-folio="116v">f116v</button>
+                </div>
+
+                <div class="trans-comparator-split">
+                    <div class="trans-lines-wrap" id="transLinesContainer">
+                        <div class="trans-preview-fallback">Loading folio lines...</div>
+                    </div>
+
+                    <aside class="trans-preview-panel" aria-label="Selected Folio Facsimile Preview">
+                        <div class="trans-preview-meta">
+                            <h3 class="trans-preview-title" id="transPreviewTitle">Folio f1r</h3>
+                            <span class="trans-pill trans-pill-ochre" id="transPreviewCount">0 lines</span>
+                        </div>
+                        <div class="trans-preview-frame" id="transPreviewFrame">
+                            <img id="transPreviewImg" class="trans-preview-img" src="" alt="Beinecke MS 408 Folio Facsimile">
+                            <div id="transPreviewFallback" class="trans-preview-fallback" hidden>
+                                Facsimile image unavailable for this folio key in offline mode. Inspect the Beinecke catalog record below.
+                            </div>
+                        </div>
+                        <div class="trans-preview-actions">
+                            <button type="button" class="trans-ctrl-btn" id="transBtnCopyFolio">Copy Folio Transcription (EVA + Active Schemes)</button>
+                            <div class="trans-copy-status" id="transCopyStatus" aria-live="polite"></div>
+                        </div>
+                        <div class="trans-ref-row">
+                            <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener" class="trans-ctrl-link">Yale Beinecke MS 408 &#8599;</a>
+                            <a href="https://www.voynich.nu/" target="_blank" rel="noopener" class="trans-ctrl-link">voynich.nu Transliteration Docs &#8599;</a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/transcriptions.js"></script>
+</body>
+</html>

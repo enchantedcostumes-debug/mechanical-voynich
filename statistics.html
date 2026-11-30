@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistical &amp; Cryptanalytic Lab · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="statistics"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>XI. Statistical &amp; Cryptanalytic Lab</h1>
+            <p>
+                Live browser-side quantitative workbench reading the complete EVA corpus in
+                <code>data/transcription_data.json</code> and <code>data/lexicon_data.json</code>.
+                Switch codicological sections below to recompute token entropy (<span class="stats-mono">H1</span>,
+                <span class="stats-mono">h2</span>), Zipf rank-frequency curves, EVA glyph-length distributions,
+                adjacent-token repetition rates, cross-section Jaccard overlap, and null-model falsification benchmarks.
+            </p>
+            <div class="stats-hero-meta">
+                <span class="badge">Beinecke MS 408 · Live Quantitative Engine</span>
+                <span id="statsLoadStatus" class="stats-status-pill stats-is-loading">Loading corpus JSON datasets...</span>
+            </div>
+        </div>
+
+        <section class="stats-workbench-bar" aria-label="Section scope selector and data export">
+            <div class="stats-scope-group" id="statsScopeGroup" role="group" aria-label="Corpus scope filter">
+                <span class="stats-scope-label">Scope:</span>
+                <button type="button" class="stats-scope-btn stats-active" data-scope="Full Corpus" aria-pressed="true">Full Corpus</button>
+                <button type="button" class="stats-scope-btn" data-scope="Herbal" aria-pressed="false">Herbal</button>
+                <button type="button" class="stats-scope-btn" data-scope="Balneological" aria-pressed="false">Balneological</button>
+                <button type="button" class="stats-scope-btn" data-scope="Zodiac_Astronomical" aria-pressed="false">Zodiac / Astro</button>
+                <button type="button" class="stats-scope-btn" data-scope="Pharmaceutical" aria-pressed="false">Pharmaceutical</button>
+                <button type="button" class="stats-scope-btn" data-scope="Recipe_Stars" aria-pressed="false">Recipe Stars</button>
+                <button type="button" class="stats-scope-btn" data-scope="Rosettes_Cosmological" aria-pressed="false">Rosettes</button>
+            </div>
+            <div class="stats-export-group">
+                <button type="button" id="statsExportCsvBtn" class="stats-export-btn" disabled>Download Live Metrics CSV</button>
+                <button type="button" id="statsExportJsonBtn" class="stats-export-btn stats-secondary" disabled>Download Live Summary JSON</button>
+            </div>
+        </section>
+
+        <section class="stats-kpi-grid" aria-label="Live cryptanalytic KPI dashboard">
+            <article class="stats-kpi-card">
+                <div class="stats-kpi-title">Running Tokens (N)</div>
+                <div class="stats-kpi-value" id="kpiTokens">--</div>
+                <div class="stats-kpi-sub" id="kpiTokensSub">Folios and lines in active scope</div>
+            </article>
+            <article class="stats-kpi-card stats-accent-azurite">
+                <div class="stats-kpi-title">Unique Word Types (V)</div>
+                <div class="stats-kpi-value" id="kpiTypes">--</div>
+                <div class="stats-kpi-sub" id="kpiTypesSub">Distinct EVA word forms</div>
+            </article>
+            <article class="stats-kpi-card stats-accent-verdigris">
+                <div class="stats-kpi-title">TTR (V/N) &amp; Hapax (f = 1)</div>
+                <div class="stats-kpi-value" id="kpiTtr">--</div>
+                <div class="stats-kpi-sub" id="kpiHapaxSub">Singleton vocabulary ratio</div>
+            </article>
+            <article class="stats-kpi-card stats-accent-ochre">
+                <div class="stats-kpi-title">Mean Word Length</div>
+                <div class="stats-kpi-value" id="kpiMeanLen">--</div>
+                <div class="stats-kpi-sub" id="kpiMeanLenSub">EVA glyphs per running token</div>
+            </article>
+            <article class="stats-kpi-card stats-accent-azurite">
+                <div class="stats-kpi-title">First-Order Entropy (H1)</div>
+                <div class="stats-kpi-value" id="kpiH1">--</div>
+                <div class="stats-kpi-sub" id="kpiH1Sub">Unigram glyph Shannon entropy</div>
+            </article>
+            <article class="stats-kpi-card">
+                <div class="stats-kpi-title">Conditional Entropy (h2)</div>
+                <div class="stats-kpi-value" id="kpiH2">--</div>
+                <div class="stats-kpi-sub" id="kpiH2Sub">MS 408 ~2.0–2.3 vs 3.5–4.2 natural prose</div>
+            </article>
+            <article class="stats-kpi-card stats-accent-cochineal">
+                <div class="stats-kpi-title">Adjacent Token Repetition</div>
+                <div class="stats-kpi-value" id="kpiAdjRep">--</div>
+                <div class="stats-kpi-sub" id="kpiAdjRepSub">Exact w[i] === w[i+1] pairs within lines</div>
+            </article>
+            <article class="stats-kpi-card stats-accent-verdigris">
+                <div class="stats-kpi-title">Triad &amp; Anchor Coverage</div>
+                <div class="stats-kpi-value" id="kpiAnchors">--</div>
+                <div class="stats-kpi-sub" id="kpiAnchorsSub">Cross-section concordance tokens active</div>
+            </article>
+        </section>
+
+        <section class="stats-viz-grid" aria-label="Interactive statistical visualizations">
+            <article class="stats-card stats-accent-azurite">
+                <div class="stats-card-head">
+                    <h2>Zipf Log-Log Rank-Frequency Distribution</h2>
+                    <span class="stats-pill stats-pill-azurite" id="statsZipfSlopePill">OLS alpha = --</span>
+                </div>
+                <p class="stats-card-lead">
+                    Empirical <span class="stats-mono">log10(rank)</span> vs. <span class="stats-mono">log10(freq)</span>
+                    plotted against the canonical Zipf slope <span class="stats-mono">-1.00</span> reference line. Click any plotted node or top-rank chip to inspect its lexicon coordinates.
+                </p>
+                <div class="stats-svg-wrap">
+                    <svg id="statsZipfSvg" class="stats-svg-canvas" viewBox="0 0 640 360" role="img" aria-label="Zipf log-log rank-frequency plot"></svg>
+                </div>
+                <div class="stats-inspector" id="statsTokenInspector">
+                    <div class="stats-inspector-row">
+                        <span class="stats-inspector-token" id="inspTokenWord">--</span>
+                        <span class="stats-pill" id="inspTokenBadge">Select a token</span>
+                    </div>
+                    <div class="stats-inspector-meta" id="inspTokenMeta">
+                        Click a plotted point on the curve or a rank chip below to inspect frequency, folio spread, and triad status.
+                    </div>
+                </div>
+                <div class="stats-chip-rail" id="statsTopChips" aria-label="Top ranked tokens in scope"></div>
+            </article>
+
+            <article class="stats-card stats-accent-verdigris">
+                <div class="stats-card-head">
+                    <h2>Word-Length Distribution (1 to 12+ EVA Glyphs)</h2>
+                    <span class="stats-pill stats-pill-verdigris" id="statsLenBandPill">4–6 glyph share: --</span>
+                </div>
+                <p class="stats-card-lead">
+                    Token length distribution across the active scope. Shaded band marks the dense 4–6 glyph modal core characteristic of Voynichese positional slot grammar.
+                </p>
+                <div class="stats-svg-wrap">
+                    <svg id="statsLenSvg" class="stats-svg-canvas" viewBox="0 0 640 360" role="img" aria-label="Word-length distribution histogram"></svg>
+                </div>
+                <div class="stats-inspector" id="statsLenInspector">
+                    <div class="stats-inspector-row">
+                        <span class="stats-inspector-token" id="inspLenLabel">Length Bin Inspector</span>
+                        <span class="stats-pill stats-pill-verdigris" id="inspLenBadge">4–6 EVA Glyphs</span>
+                    </div>
+                    <div class="stats-inspector-meta" id="inspLenMeta">
+                        Hover or click any histogram bar to read exact token count and percentage of N.
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="stats-section">
+            <article class="stats-card stats-accent-cochineal">
+                <div class="stats-card-head">
+                    <h2>Live Adjacent Exact-Token Repetitions (Within-Line Bigrams)</h2>
+                    <span class="stats-pill stats-pill-rubric" id="statsRepBadge">0 pairs</span>
+                </div>
+                <p class="stats-card-lead">
+                    Immediate verbatim reduplication (<span class="stats-mono">w[i] === w[i+1]</span>) extracted directly from
+                    <code>transcription_data.json</code>. Natural Latin/Italian prose exhibits near-zero verbatim doubling, whereas MS 408 maintains repeated operational markers across quires.
+                </p>
+                <div class="stats-rep-grid" id="statsRepGrid"></div>
+            </article>
+        </section>
+
+        <section class="stats-section">
+            <article class="stats-card stats-accent-ochre">
+                <div class="stats-card-head">
+                    <h2>Section Vocabulary Overlap (Live Jaccard Matrix)</h2>
+                    <span class="stats-pill stats-pill-ochre" id="statsJaccardMeta">6 Sections · Lexicon Corpus</span>
+                </div>
+                <p class="stats-card-lead">
+                    Computed directly from <code>lexicon_data.json</code> section membership arrays (<span class="stats-mono">item.s</span>).
+                    Each off-diagonal cell reports <span class="stats-mono">Jaccard % = 100 * |A ∩ B| / |A ∪ B|</span> alongside the exact shared type count.
+                </p>
+                <div class="stats-table-wrap">
+                    <table class="stats-table" id="statsJaccardTable">
+                        <thead>
+                            <tr id="statsJaccardHead"></tr>
+                        </thead>
+                        <tbody id="statsJaccardBody"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="stats-section">
+            <article class="stats-card">
+                <div class="stats-card-head">
+                    <h2>Null-Model Falsification Benchmark Comparison</h2>
+                    <span class="stats-pill stats-pill-verdigris" id="statsBenchScopeBadge">Scope: Full Corpus</span>
+                </div>
+                <p class="stats-card-lead">
+                    Row 1 updates dynamically from the active MS 408 scope calculation. Reference rows report published cryptanalytic and prose measurements for falsification against natural prose, grille tables, and verbose homophonic substitution.
+                </p>
+                <div class="stats-table-wrap">
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Corpus / Null Model</th>
+                                <th>H1 (bits/char)</th>
+                                <th>h2 (bits/char)</th>
+                                <th>Mean Length</th>
+                                <th>Hapax Share</th>
+                                <th>Adj. Repetition &amp; Boundary Coupling</th>
+                                <th>Structural Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statsBenchmarkBody"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="stats-section">
+            <article class="stats-card stats-accent-azurite">
+                <div class="stats-card-head">
+                    <h2>Verified Literature &amp; Archival References</h2>
+                    <span class="stats-pill stats-pill-azurite">5 Primary Citations</span>
+                </div>
+                <ol class="stats-ref-list">
+                    <li>
+                        <strong>Yale Beinecke Rare Book &amp; Manuscript Library</strong>. Beinecke MS 408 Digital Facsimile &amp; Catalog Record.
+                        <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener">https://collections.library.yale.edu/catalog/2002046</a>
+                    </li>
+                    <li>
+                        <strong>Greshko, M. A. (2025)</strong>. The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext. <em>Cryptologia</em>.
+                        <a href="https://doi.org/10.1080/01611194.2025.2566408" target="_blank" rel="noopener">https://doi.org/10.1080/01611194.2025.2566408</a>
+                    </li>
+                    <li>
+                        <strong>Bowern, C. L., &amp; Lindemann, L. (2021)</strong>. The Linguistics of the Voynich Manuscript. <em>Annual Review of Linguistics</em>, 7, 285–308.
+                        <a href="https://doi.org/10.1146/annurev-linguistics-011619-030613" target="_blank" rel="noopener">https://doi.org/10.1146/annurev-linguistics-011619-030613</a>
+                    </li>
+                    <li>
+                        <strong>Montemurro, M. A., &amp; Zanette, D. H. (2013)</strong>. Keywords and Co-Occurrence Patterns in the Voynich Manuscript: An Information-Theoretic Analysis. <em>PLoS ONE</em>, 8(6), e66344.
+                        <a href="https://doi.org/10.1371/journal.pone.0066344" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0066344</a>
+                    </li>
+                    <li>
+                        <strong>Reddy, S., &amp; Knight, K. (2011)</strong>. What We Know About The Voynich Manuscript. <em>Proceedings of the 5th ACL-HLT Workshop on Language Technology for Cultural Heritage, Social Sciences, and Humanities (LaTeCH 2011)</em>, 78–86.
+                        <a href="https://aclanthology.org/W11-1511/" target="_blank" rel="noopener">https://aclanthology.org/W11-1511/</a>
+                    </li>
+                </ol>
+            </article>
+        </section>
+    </main>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/statistics.js"></script>
+</body>
+</html>

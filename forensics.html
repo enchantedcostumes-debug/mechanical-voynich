@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multispectral &amp; RTI Forensic Imaging Lab · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="forensics"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>XVI. Multispectral, NASA D-Stretch &amp; RTI Forensic Imaging Lab</h1>
+            <p>
+                Real-time browser-based optical paleography workbench running non-destructive channel decorrelation (3x3 Jacobi PCA D-Stretch), 2.5-D virtual raking light (Sobel Reflectance Transformation Imaging), 8x8 Adaptive CLAHE, Sauvola local-variance thresholding, Beer-Lambert optical density paint peeling, verso bleed attenuation, interactive split-wipe curtains, and a 3.5x reticle loupe directly on Yale Beinecke MS 408 IIIF plates or locally uploaded scans.
+            </p>
+            <div style="margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <span class="badge">NASA D-Stretch · RTI Grazing Light · Beer-Lambert Spectral Unmixing</span>
+                <a href="codicology.html#sec-forensics" class="forlab-btn" style="text-decoration:none;">Open XII. Physical &amp; UV Anomaly Ledger</a>
+            </div>
+        </div>
+
+        <section class="forlab-section" aria-label="Multispectral optical console">
+            <div class="forlab-card">
+                <div class="forlab-toolbar-row">
+                    <div class="forlab-group">
+                        <span class="forlab-label">Target Folio</span>
+                        <button type="button" id="forlabPrevBtn" class="forlab-btn">Prev Folio</button>
+                        <select id="forlabFolioSelect" class="forlab-select" aria-label="Select MS 408 folio"></select>
+                        <button type="button" id="forlabNextBtn" class="forlab-btn">Next Folio</button>
+                        <label for="forlabFileInput" class="forlab-upload-label" title="Load any local parchment scan directly in your browser (zero server upload)">
+                            Load Local Scan
+                            <input type="file" id="forlabFileInput" class="forlab-hidden-input" accept="image/*">
+                        </label>
+                    </div>
+                    <div class="forlab-group">
+                        <span class="forlab-label">Forensic Targets</span>
+                        <button type="button" class="forlab-btn" data-preset-folio="1r">f1r Tepenece UV</button>
+                        <button type="button" class="forlab-btn" data-preset-folio="1v">f1v Overpaint</button>
+                        <button type="button" class="forlab-btn" data-preset-folio="17r">f17r Top Note</button>
+                        <button type="button" class="forlab-btn" data-preset-folio="25v">f25v Dragon</button>
+                        <button type="button" class="forlab-btn" data-preset-folio="78r">f78r Bathers</button>
+                        <button type="button" class="forlab-btn" data-preset-folio="85v and 86r (foldout)">f85v-86r Rosettes</button>
+                        <button type="button" class="forlab-btn" data-preset-folio="116v">f116v Goat</button>
+                    </div>
+                </div>
+
+                <div class="forlab-toolbar-row">
+                    <div class="forlab-group" role="group" aria-label="Spectral and illumination algorithms">
+                        <span class="forlab-label">Enhancement Filter</span>
+                        <button type="button" class="forlab-btn" data-fmode="raw">Original Raw</button>
+                        <button type="button" class="forlab-btn" data-fmode="d_stretch">NASA D-Stretch</button>
+                        <button type="button" class="forlab-btn" data-fmode="raking_light">3D Raking Light (RTI)</button>
+                        <button type="button" class="forlab-btn active" data-fmode="clahe">Adaptive CLAHE</button>
+                        <button type="button" class="forlab-btn" data-fmode="sauvola">Sauvola Ink</button>
+                        <button type="button" class="forlab-btn" data-fmode="ink_peel">Peel Paint Wash</button>
+                        <button type="button" class="forlab-btn" data-fmode="ink_heatmap">Ink Heatmap</button>
+                        <button type="button" class="forlab-btn" data-fmode="bleed_cancel">Cancel Verso Bleed</button>
+                    </div>
+                    <div class="forlab-group">
+                        <button type="button" id="forlabLoupeBtn" class="forlab-btn">3.5x Reticle Loupe</button>
+                        <button type="button" id="forlabSplitBtn" class="forlab-btn tool-active">Split Wipe Curtain</button>
+                        <button type="button" id="forlabExportBtn" class="forlab-btn">Export PNG</button>
+                    </div>
+                </div>
+
+                <div class="forlab-status-bar">
+                    <div id="forlabAlgoDesc">Adaptive CLAHE (8x8 grid contrast equalization): balances uneven parchment lighting and pulls faded iron-gall nib strokes out of stained vellum.</div>
+                    <div id="forlabStatusText" class="forlab-status-mono">Initializing Beinecke IIIF optical buffer...</div>
+                </div>
+
+                <div class="forlab-stage-shell">
+                    <div id="image-container" class="forlab-stage-inner">
+                        <img id="manuscript-image" crossorigin="anonymous" alt="Beinecke MS 408 Multispectral Folio">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="forlab-section" aria-label="Algorithm reference">
+            <div class="forlab-card accent-verdigris">
+                <h2 style="margin:0 0 0.35rem; color:var(--verdigris); font-size:1.12rem;">Optical &amp; Spectral Recovery Methods</h2>
+                <p style="margin:0; color:var(--ink-muted);">All eight operators compute pixel-by-pixel inside your browser canvas on the loaded Beinecke IIIF frame or local image file.</p>
+                <div class="forlab-algo-grid">
+                    <div class="forlab-algo-item">
+                        <h3>NASA / USGS D-Stretch</h3>
+                        <p>Computes the 3x3 RGB covariance matrix of the folio and rotates colors onto orthogonal Jacobi eigenvectors so faded ochre, azurite, and erased marginalia separate cleanly.</p>
+                    </div>
+                    <div class="forlab-algo-item">
+                        <h3>Virtual Raking Light (RTI)</h3>
+                        <p>Constructs a 2.5-D surface normal field via Sobel gradients; move the pointer across the folio to cast low-angle grazing illumination across dry-point furrows and vellum ripples.</p>
+                    </div>
+                    <div class="forlab-algo-item">
+                        <h3>Beer-Lambert Wash Peeling</h3>
+                        <p>Transforms RGB intensity into optical density channels and subtracts copper-resinate green and calfskin vectors to expose iron-gall underdrawings beneath heavy retouching.</p>
+                    </div>
+                    <div class="forlab-algo-item">
+                        <h3>Sauvola &amp; Verso Bleed Cancellation</h3>
+                        <p>Uses local integral-image mean and standard deviation windows to isolate crisp iron-gall ink nib traces from blotches or diffuse bleed-through from the reverse folio face.</p>
+                    </div>
+                </div>
+                <p style="margin:0.85rem 0 0; font-size:0.88rem; color:var(--ink-muted);">
+                    Source scans streamed via Yale University Beinecke Rare Book &amp; Manuscript Library Digital Catalog: <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener">https://collections.library.yale.edu/catalog/2002046</a>.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/forensic_imaging_engine.js"></script>
+    <script src="js/forensics.js"></script>
+</body>
+</html>

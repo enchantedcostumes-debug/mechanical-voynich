@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparative 15th-C. Herbals &amp; Bath Codices · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="comparanda"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>Comparative 15th-Century Herbals, Apothecary Vessels &amp; Bath Codices</h1>
+            <p>
+                University of Arizona AMS radiocarbon dating places Beinecke MS 408 calfskin vellum between 1404 and 1438 CE (95% confidence). Side-by-side codicological comparison against Northern Italian, Venetian, Lombard, and Campanian manuscripts from 1390–1460 anchors its botanical layouts, <em>albarelli</em> drug jars, hydraulic bath pools, Ghibelline swallowtail merlons, and Sagittarius dress directly inside Quattrocento workshop conventions.
+            </p>
+            <div class="comp-badge-row">
+                <span class="comp-badge comp-badge-rubric">AMS Window: 1404–1438 CE</span>
+                <span class="comp-badge" id="compCountBadge">7 of 7 Comparative Plates</span>
+                <span class="comp-badge">Beinecke MS 408 · Section XIII</span>
+            </div>
+        </div>
+
+        <nav class="comp-section-nav" aria-label="Comparanda section index">
+            <a href="#comp-plates-section" class="comp-jump-link">I. Side-by-Side Manuscript Plates (7)</a>
+            <a href="#comp-matrix-section" class="comp-jump-link">II. Sortable Synoptic Matrix</a>
+            <a href="#comp-bibliography-section" class="comp-jump-link">III. Primary Shelfmarks &amp; Literature</a>
+        </nav>
+
+        <section class="comp-toolbar" aria-label="Comparanda category filters and search">
+            <div class="comp-filter-group" role="group" aria-label="Comparanda categories">
+                <button type="button" class="comp-filter-btn active" data-comp-cat="all">All Comparanda (7)</button>
+                <button type="button" class="comp-filter-btn" data-comp-cat="herbal">Herbal &amp; Root Tradition</button>
+                <button type="button" class="comp-filter-btn" data-comp-cat="apothecary">Apothecary Albarelli</button>
+                <button type="button" class="comp-filter-btn" data-comp-cat="balneo">Balneological Bath Codices</button>
+                <button type="button" class="comp-filter-btn" data-comp-cat="astro">Astronomical &amp; Zodiac Wheels</button>
+                <button type="button" class="comp-filter-btn" data-comp-cat="arch">Architecture &amp; Dress</button>
+            </div>
+            <div class="comp-search-wrap">
+                <input type="search" id="compSearchInput" class="comp-search-input" placeholder="Search shelfmark, city, date, folio (e.g. Egerton, Rinio, f78r)..." aria-label="Search comparative manuscripts">
+            </div>
+        </section>
+
+        <section id="comp-plates-section" class="comp-section" aria-label="Side-by-side comparative manuscript plates">
+            <div id="compGrid" class="comp-grid"></div>
+        </section>
+
+        <section id="comp-matrix-section" class="comp-section" aria-label="Synoptic comparanda matrix">
+            <div class="comp-panel-card">
+                <h2 class="comp-panel-title">II. Synoptic Comparanda Matrix (Click Column Headers to Sort)</h2>
+                <p class="comp-panel-lead">
+                    Click any column header to sort manuscripts chronologically, geographically, or by shelfmark. Select any row to jump to and highlight its paired plate above.
+                </p>
+                <div class="comp-matrix-wrap">
+                    <table class="comp-matrix-table">
+                        <thead>
+                            <tr>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="title">Manuscript &amp; Shelfmark <span aria-hidden="true">&#8597;</span></button></th>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="region">Production Region <span aria-hidden="true">&#8597;</span></button></th>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="dateSort">Approx. Date <span aria-hidden="true">&#8597;</span></button></th>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="ms408Display">MS 408 Folio Pair <span aria-hidden="true">&#8597;</span></button></th>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="sharedMotif">Shared Motif with MS 408 <span aria-hidden="true">&#8597;</span></button></th>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="divergence">Divergence from MS 408 <span aria-hidden="true">&#8597;</span></button></th>
+                                <th><button type="button" class="comp-sort-btn" data-sort-col="source">Archival Literature <span aria-hidden="true">&#8597;</span></button></th>
+                            </tr>
+                        </thead>
+                        <tbody id="compMatrixBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="comp-bibliography-section" class="comp-section" aria-label="Verified archival catalogs and bibliography">
+            <div class="comp-panel-card is-cochineal">
+                <h2 class="comp-panel-title">III. Primary Shelfmarks &amp; Verified Archival References</h2>
+                <p class="comp-panel-lead">
+                    Primary repository shelfmarks cited across Section XIII: British Library Egerton MS 2020 (Carrara Herbal), Biblioteca Nazionale Marciana MS Lat. VI, 59 [= 2548] (Codice Rinio), Biblioteca Estense Universitaria MS Lat. 993 / &#945;.L.9.28 (Erbario Estense), British Library Sloane MS 4016 (Tractatus de Herbis), &#214;sterreichische Nationalbibliothek Cod. Ser. n. 2644 &amp; BnF NAL 1673 (Tacuinum Sanitatis), and Biblioteca Angelica MS 1474 / Vat. Ross. 379 (De Balneis Puteolanis).
+                </p>
+                <div class="comp-ref-grid">
+                    <div class="comp-ref-card">
+                        <div class="comp-ref-k">Primary MS 408 Catalog</div>
+                        <div>Yale University, Beinecke Rare Book &amp; Manuscript Library, MS 408 full IIIF facsimile record.</div>
+                        <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener noreferrer" class="comp-ref-link">https://collections.library.yale.edu/catalog/2002046</a>
+                    </div>
+                    <div class="comp-ref-card">
+                        <div class="comp-ref-k">Beinecke Curatorial Dossier</div>
+                        <div>Beinecke Library curatorial overview covering provenance, 1404–1438 AMS radiocarbon testing, and pigment microscopy.</div>
+                        <a href="https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript" target="_blank" rel="noopener noreferrer" class="comp-ref-link">https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript</a>
+                    </div>
+                    <div class="comp-ref-card">
+                        <div class="comp-ref-k">Northern Italian Herbal Context</div>
+                        <div>Richard Palmer (1985), &ldquo;Medical botany in northern Italy in the Renaissance,&rdquo; <em>Journal of the Royal Society of Medicine</em> 78(2): 149–157 (Carrara, Rinio, Venetian simples).</div>
+                        <a href="https://doi.org/10.1177/014107688507800216" target="_blank" rel="noopener noreferrer" class="comp-ref-link">https://doi.org/10.1177/014107688507800216</a>
+                    </div>
+                    <div class="comp-ref-card">
+                        <div class="comp-ref-k">Linguistic &amp; Statistical Synthesis</div>
+                        <div>Claire Bowern &amp; Luke Lindemann (2021), &ldquo;The Linguistics of the Voynich Manuscript,&rdquo; <em>Annual Review of Linguistics</em> 7: 285–308.</div>
+                        <a href="https://doi.org/10.1146/annurev-linguistics-011619-030613" target="_blank" rel="noopener noreferrer" class="comp-ref-link">https://doi.org/10.1146/annurev-linguistics-011619-030613</a>
+                    </div>
+                    <div class="comp-ref-card">
+                        <div class="comp-ref-k">Codicology &amp; Comparanda Survey</div>
+                        <div>Ren&#233; Zandbergen, Voynich Manuscript codicology, quire collation, and historical comparanda reference archive.</div>
+                        <a href="https://www.voynich.nu/" target="_blank" rel="noopener noreferrer" class="comp-ref-link">https://www.voynich.nu/</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="compModal" class="comp-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="compModalTitle">
+        <div class="comp-modal-card">
+            <div class="comp-modal-header">
+                <h3 id="compModalTitle" class="comp-modal-title">Beinecke MS 408 Folio Inspection</h3>
+                <div class="comp-modal-controls">
+                    <button type="button" id="compZoomOutBtn" class="comp-btn-sm" aria-label="Zoom out">-</button>
+                    <button type="button" id="compZoomResetBtn" class="comp-btn-sm" aria-label="Reset zoom">100%</button>
+                    <button type="button" id="compZoomInBtn" class="comp-btn-sm" aria-label="Zoom in">+</button>
+                    <button type="button" id="compModalSourceBtn" class="comp-btn-sm">Switch to Vector SVG</button>
+                    <button type="button" id="compModalCloseBtn" class="comp-modal-close" aria-label="Close modal">&times;</button>
+                </div>
+            </div>
+            <div class="comp-modal-stage" id="compModalStage">
+                <img id="compModalImg" class="comp-modal-img" src="" alt="Beinecke MS 408 folio plate">
+            </div>
+            <div class="comp-modal-footer">
+                <div class="comp-modal-meta">
+                    <div id="compModalProvenance" class="comp-modal-provenance"></div>
+                    <div id="compModalCaption"></div>
+                </div>
+                <a id="compModalTranscriptLink" href="transcriptions.html?folio=25v" class="comp-btn-sm comp-btn-primary">Inspect in Transcriptions &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/comparanda.js"></script>
+</body>
+</html>

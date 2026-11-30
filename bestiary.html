@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestiary, Marginalia &amp; Extra Characters · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="bestiary"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>Non-Botanical Bestiary, Marginalia &amp; Extra Characters</h1>
+            <p>
+                A complete Beinecke MS 408 census of the 21 extra-botanical figurative plates: the leaf-chewing dragon on f25v, the final-folio goat and Latin marginalia on f116v, all ten surviving Zodiac beasts and crossbowman, solar and lunar faces, role-bearing bathers, and the Ghibelline swallowtail castles of the nine-rosette foldout. Static archival view by default; toggle animation per plate or across the gallery.
+            </p>
+            <div style="margin-top:0.85rem;">
+                <span class="badge" id="bestiaryCountBadge">21 Non-Botanical Plates Catalogued</span>
+            </div>
+        </div>
+
+        <section id="mvDragonStudioCard" aria-label="Traditional 2-D Painted Cel &amp; 3-D Manuscript Animation Studio">
+            <div class="mv-studio-canvas-wrap">
+                <canvas id="mvDragonCelCanvas" width="440" height="270" aria-label="Hand-Painted 2-D Watercolor Cel f25v Little Dragon"></canvas>
+                <canvas id="mvDragonStudioCanvas" class="mv-studio-canvas-hidden" width="440" height="270" aria-label="Interactive 3D Full-Round f25v Little Dragon"></canvas>
+                <div class="mv-studio-controls">
+                    <button type="button" class="mv-studio-btn active" data-studio-engine="2d">2-D Painted Cel</button>
+                    <button type="button" class="mv-studio-btn" data-studio-engine="3d">3-D Turnaround Rig</button>
+                </div>
+                <div id="mvStudioControls2D" class="mv-studio-controls" style="flex-direction:column;">
+                    <div class="mv-studio-controls">
+                        <button type="button" class="mv-studio-btn active" data-cel-char="f25v">f25v Dragon</button>
+                        <button type="button" class="mv-studio-btn" data-cel-char="f73r">f73r Lizard</button>
+                        <button type="button" class="mv-studio-btn" data-cel-char="f116v">f116v Goat</button>
+                        <button type="button" class="mv-studio-btn" data-cel-char="f73v">f73v Archer</button>
+                    </div>
+                    <div class="mv-studio-controls">
+                        <button type="button" class="mv-studio-btn active" data-cel-action="walk">Walk Cycle (8 fps)</button>
+                        <button type="button" class="mv-studio-btn" data-cel-action="chomp">Pause / Pose</button>
+                        <button type="button" class="mv-studio-btn" data-cel-action="step">Step Frame (+1)</button>
+                    </div>
+                </div>
+                <div id="mvStudioControls3D" class="mv-studio-controls mv-studio-canvas-hidden" style="flex-direction:column;">
+                    <div class="mv-studio-controls">
+                        <button type="button" class="mv-studio-btn active" data-studio-action="walk">Walk</button>
+                        <button type="button" class="mv-studio-btn" data-studio-action="chomp">Chomp Leaf</button>
+                        <button type="button" class="mv-studio-btn" data-studio-action="hop">Hop &amp; Flap</button>
+                        <button type="button" class="mv-studio-btn" data-studio-action="spin">Auto-Spin</button>
+                    </div>
+                    <div class="mv-studio-controls">
+                        <button type="button" class="mv-studio-btn active" data-studio-mode="0">Animated Sketch</button>
+                        <button type="button" class="mv-studio-btn" data-studio-mode="1">Quill Ink Only</button>
+                        <button type="button" class="mv-studio-btn" data-studio-mode="2">Mesh Wireframe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mv-studio-meta">
+                <h2 style="margin:0; font-size:1.15rem; color:var(--verdigris);">Traditional 2-D Watercolor Cel &amp; Iron-Gall Ink Cast</h2>
+                <p style="margin:0; font-size:0.98rem; color:var(--ink-muted);">
+                    Hand-painted storybook cel cycles (iron-gall quill ink, calfskin wash, and matte copper-resinate pigments) stepping at classic 8-fps cutout timing, paired with an optional 12-joint 3-D turnaround mesh via <code>pro_studio_engine</code>.
+                </p>
+                <div class="mv-studio-ref">
+                    <img src="assets/sprites/f25v_dragon.png" alt="Beinecke MS 408 f25v Leaf-Chewing Dragon Cutout">
+                    <div>
+                        <div style="font-family:'Cinzel', serif; font-size:0.78rem; font-weight:700; color:var(--ink);">Manuscript Reference: f25v</div>
+                        <div style="font-size:0.88rem; color:var(--ink-muted); margin:0.15rem 0 0.45rem;">Isolated Beinecke MS 408 silhouette paired with the full-round 3-D manuscript rig.</div>
+                        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                            <button type="button" id="mvStudioInspectF25v" class="bestiary-btn-sm">Inspect Full Folio</button>
+                            <a href="assets/models/f25v_dragon.obj" download="Voynich_f25v_Dragon.obj" class="bestiary-btn-sm" style="text-decoration:none;">Download 3D .OBJ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bestiary-toolbar" aria-label="Bestiary filters and animation controls">
+            <div class="bestiary-filter-group">
+                <button type="button" class="btn-filter active" data-bestiary-cat="all">All Plates (21)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="creatures">Creatures &amp; Marginalia (5)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="zodiac">Zodiac Medallions (6)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="celestial">Sun &amp; Moon Faces (4)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="balneo">Bathers &amp; Role Figures (5)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="architecture">Architecture (1)</button>
+            </div>
+            <div class="bestiary-controls-right">
+                <input type="text" id="bestiarySearchInput" class="bestiary-search-input" placeholder="Search folio, dragon, archer, sun, castle...">
+                <button type="button" id="bestiaryAnimateAllBtn" class="bestiary-animate-all-btn">Animate All Plates</button>
+            </div>
+        </section>
+
+        <section class="bestiary-grid" id="bestiaryGrid" aria-label="Voynich extra character plates"></section>
+    </main>
+
+    <div class="bestiary-modal-overlay" id="bestiaryModal" role="dialog" aria-modal="true" aria-labelledby="bestiaryModalTitle">
+        <div class="bestiary-modal-card">
+            <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem;">
+                <h3 id="bestiaryModalTitle" style="margin:0; font-size:1rem;">Full Beinecke Folio Plate</h3>
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <button type="button" id="bestiaryModalSourceBtn" class="bestiary-btn-sm">Switch to Vector SVG</button>
+                    <button type="button" id="bestiaryModalCloseBtn" class="modal-close" aria-label="Close">&times;</button>
+                </div>
+            </div>
+            <div class="bestiary-modal-stage">
+                <img id="bestiaryModalImg" src="" alt="Full Folio Facsimile">
+            </div>
+            <div style="padding:0.75rem 1rem; border-top:1px solid var(--vellum-border); background:var(--vellum-inset);">
+                <p id="bestiaryModalCaption" style="margin:0; color:var(--ink-muted); font-size:0.95rem;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/folio_images.js"></script>
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/bestiary.js"></script>
+</body>
+</html>

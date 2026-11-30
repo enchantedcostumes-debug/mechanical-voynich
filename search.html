@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KWIC Concordance Search &amp; Bibliography · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="search"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>XIV. KWIC Concordance Search &amp; Scholarly Bibliography</h1>
+            <p>
+                Client-side Key-Word-In-Context search engine over the complete Beinecke MS 408 EVA transcription corpus and master lexicon. Query exact tokens, wildcard patterns (<code>qok*</code>, <code>*edy</code>, <code>*ch*</code>), or adjacent bigrams (<code>daiin *</code>, <code>ol shedy</code>), filter by manuscript section, Currier dialect, and line slot, inspect dynamic collocate distributions, and export verified CSV concordance lines or formatted academic citations.
+            </p>
+            <div class="kwic-hero-meta">
+                <span class="kwic-badge kwic-badge-rubric" id="kwicCorpusBadge">Loading MS 408 Corpus...</span>
+                <span class="kwic-badge kwic-badge-verdigris" id="kwicLexiconBadge">Loading EVA Lexicon...</span>
+                <span class="kwic-badge kwic-badge-azurite">10 Verified Citations · BibTeX / Chicago / MLA</span>
+            </div>
+        </div>
+
+        <section class="kwic-section" aria-label="KWIC Concordance Engine">
+            <div class="kwic-card">
+                <div class="kwic-card-header">
+                    <div>
+                        <h2 class="kwic-card-title">Key-Word-In-Context (KWIC) Concordance Engine</h2>
+                        <p class="kwic-card-sub">
+                            Supports exact tokens, <code>*</code> wildcards anywhere in a word, and two-token bigrams separated by a space.
+                        </p>
+                    </div>
+                    <button type="button" id="kwicDownloadCsvBtn" class="kwic-btn kwic-btn-azurite" disabled>Download KWIC CSV</button>
+                </div>
+
+                <div class="kwic-search-row">
+                    <div class="kwic-input-wrap">
+                        <label for="kwicQueryInput" class="kwic-filter-label" style="display:none;">Search Query</label>
+                        <input type="text" id="kwicQueryInput" class="kwic-input" placeholder="Search token, wildcard, or bigram (e.g. daiin, qok*, *edy, ol shedy)..." autocomplete="off">
+                    </div>
+                    <button type="button" id="kwicSearchBtn" class="kwic-btn kwic-btn-primary">Search Corpus</button>
+                    <button type="button" id="kwicResetBtn" class="kwic-btn">Reset</button>
+                </div>
+
+                <div class="kwic-pills-row" id="kwicExamplePills" aria-label="Example queries">
+                    <span class="kwic-pills-label">Examples:</span>
+                    <button type="button" class="kwic-pill-btn" data-kwic-query="daiin">daiin</button>
+                    <button type="button" class="kwic-pill-btn" data-kwic-query="qok*">qok*</button>
+                    <button type="button" class="kwic-pill-btn" data-kwic-query="*edy">*edy</button>
+                    <button type="button" class="kwic-pill-btn" data-kwic-query="chor">chor</button>
+                    <button type="button" class="kwic-pill-btn" data-kwic-query="otar">otar</button>
+                    <button type="button" class="kwic-pill-btn" data-kwic-query="shedy">shedy</button>
+                </div>
+
+                <div class="kwic-filters-grid">
+                    <div class="kwic-filter-field">
+                        <label for="kwicSectionSelect" class="kwic-filter-label">Manuscript Section</label>
+                        <select id="kwicSectionSelect" class="kwic-select">
+                            <option value="all">All Sections</option>
+                            <option value="Herbal">Herbal</option>
+                            <option value="Zodiac_Astronomical">Zodiac / Astronomical</option>
+                            <option value="Balneological">Balneological</option>
+                            <option value="Rosettes_Cosmological">Cosmological</option>
+                            <option value="Pharmaceutical">Pharmaceutical</option>
+                            <option value="Recipe_Stars">Stars / Recipes</option>
+                        </select>
+                    </div>
+                    <div class="kwic-filter-field">
+                        <label for="kwicDialectSelect" class="kwic-filter-label">Currier Dialect</label>
+                        <select id="kwicDialectSelect" class="kwic-select">
+                            <option value="all">All Dialects</option>
+                            <option value="A">Currier A</option>
+                            <option value="B">Currier B</option>
+                        </select>
+                    </div>
+                    <div class="kwic-filter-field">
+                        <label for="kwicSlotSelect" class="kwic-filter-label">Line Position Slot</label>
+                        <select id="kwicSlotSelect" class="kwic-select">
+                            <option value="all">Any Position</option>
+                            <option value="initial">Line-Initial (Word 1)</option>
+                            <option value="final">Line-Final (Last Word)</option>
+                            <option value="medial">Line-Medial</option>
+                        </select>
+                    </div>
+                    <div class="kwic-filter-field">
+                        <label for="kwicLimitSelect" class="kwic-filter-label">Page Limit</label>
+                        <select id="kwicLimitSelect" class="kwic-select">
+                            <option value="50" selected>50 results</option>
+                            <option value="150">150 results</option>
+                            <option value="500">500 results</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="kwicStatusBar" class="kwic-status-bar">
+                    <span id="kwicStatusText">Initializing corpus index...</span>
+                    <span id="kwicTimingText"></span>
+                </div>
+
+                <div class="kwic-stats-grid" aria-label="Concordance summary metrics">
+                    <div class="kwic-stat-box">
+                        <div class="kwic-stat-k">Matching Occurrences</div>
+                        <div class="kwic-stat-v" id="kwicStatTotal">0</div>
+                    </div>
+                    <div class="kwic-stat-box">
+                        <div class="kwic-stat-k">Distinct Folios Hit</div>
+                        <div class="kwic-stat-v" id="kwicStatFolios">0</div>
+                    </div>
+                    <div class="kwic-stat-box">
+                        <div class="kwic-stat-k">Line-Initial %</div>
+                        <div class="kwic-stat-v" id="kwicStatInitial">0.0%</div>
+                    </div>
+                    <div class="kwic-stat-box">
+                        <div class="kwic-stat-k">Line-Final %</div>
+                        <div class="kwic-stat-v" id="kwicStatFinal">0.0%</div>
+                    </div>
+                </div>
+
+                <div class="kwic-lexicon-strip" id="kwicLexiconStrip">
+                    <span>Lexicon census metadata appears here after search execution.</span>
+                </div>
+
+                <div class="kwic-collocates-grid" aria-label="Collocation distribution">
+                    <div class="kwic-collocate-card">
+                        <h3 class="kwic-collocate-title">Top 8 Left Neighbors (W-1)</h3>
+                        <div class="kwic-collocate-list" id="kwicLeftCollocates"></div>
+                    </div>
+                    <div class="kwic-collocate-card">
+                        <h3 class="kwic-collocate-title">Top 8 Right Neighbors (W+1)</h3>
+                        <div class="kwic-collocate-list" id="kwicRightCollocates"></div>
+                    </div>
+                </div>
+
+                <div class="kwic-table-actions">
+                    <div class="kwic-page-info" id="kwicRangeInfo">Showing 0 results</div>
+                    <div class="kwic-pagination">
+                        <button type="button" id="kwicPrevBtn" class="kwic-btn" disabled>Prev</button>
+                        <span class="kwic-page-info" id="kwicPageInfo">Page 1 of 1</span>
+                        <button type="button" id="kwicNextBtn" class="kwic-btn" disabled>Next</button>
+                    </div>
+                </div>
+
+                <div class="kwic-table-wrap">
+                    <table class="kwic-table">
+                        <thead>
+                            <tr>
+                                <th class="kwic-th-left">Left Context</th>
+                                <th class="kwic-th-match">Matched Token</th>
+                                <th class="kwic-th-right">Right Context</th>
+                                <th>Folio &amp; Line</th>
+                                <th>Section &amp; Dialect</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kwicResultsBody">
+                            <tr>
+                                <td colspan="5" class="kwic-empty-state">Loading transcription_data.json and lexicon_data.json...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="kwic-section" aria-label="Exportable Scholarly Bibliography">
+            <div class="kwic-card kwic-accent-azurite">
+                <div class="kwic-card-header">
+                    <div>
+                        <h2 class="kwic-card-title kwic-title-azurite">Beinecke MS 408 Scholarly Bibliography</h2>
+                        <p class="kwic-card-sub">
+                            Ten primary archival catalogs, radiocarbon assays, paleographic studies, statistical analyses, and medical-botanical references. Switch citation styles or export the complete <code>.bib</code> ledger.
+                        </p>
+                    </div>
+                    <button type="button" id="kwicDownloadBibBtn" class="kwic-btn kwic-btn-azurite">Download Complete .bib</button>
+                </div>
+
+                <div class="kwic-bib-toolbar">
+                    <div class="kwic-bib-group" id="kwicBibFormatGroup" aria-label="Citation format">
+                        <span class="kwic-pills-label">Format:</span>
+                        <button type="button" class="kwic-btn active" data-bib-format="bibtex">BibTeX</button>
+                        <button type="button" class="kwic-btn" data-bib-format="chicago">Chicago</button>
+                        <button type="button" class="kwic-btn" data-bib-format="mla">MLA</button>
+                    </div>
+                    <div class="kwic-bib-group" id="kwicBibTopicGroup" aria-label="Bibliography topic filter">
+                        <span class="kwic-pills-label">Topic:</span>
+                        <button type="button" class="kwic-btn active" data-bib-topic="all">All Sources</button>
+                        <button type="button" class="kwic-btn" data-bib-topic="facsimile">Primary Facsimile &amp; Dating</button>
+                        <button type="button" class="kwic-btn" data-bib-topic="linguistics">Linguistics &amp; Paleography</button>
+                        <button type="button" class="kwic-btn" data-bib-topic="cipher">Cipher &amp; Statistics</button>
+                        <button type="button" class="kwic-btn" data-bib-topic="botany">Medical Botany</button>
+                    </div>
+                </div>
+
+                <div id="kwicBibList" class="kwic-bib-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

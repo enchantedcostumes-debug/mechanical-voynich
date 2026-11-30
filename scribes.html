@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paleography &amp; 5-Scribe Workbench · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="scribes"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>Paleography &amp; 5-Scribe Folio Workbench</h1>
+            <p>
+                Live paleographic and statistical apparatus for Yale Beinecke MS 408. Cross-references Lisa Fagin Davis's five-scribe bifolio attributions (2020) and Prescott Currier's A/B orthographic classification (1976) against token distributions, positional slot grammar, and EVA gallows/bench morphology computed directly from the manuscript transcription corpus.
+            </p>
+            <div class="scribes-hero-meta">
+                <span class="badge">Beinecke MS 408 · Section X</span>
+                <span class="badge">Davis 5-Scribe Model (2020)</span>
+                <span class="badge">Currier A / B Live Index</span>
+            </div>
+        </div>
+
+        <nav class="scribes-section-nav" aria-label="Paleography workbench sections">
+            <a href="#sec-scribes-workbench" class="scribes-jump-link">I. 5-Scribe &amp; Currier Attribution</a>
+            <a href="#sec-slot-grammar" class="scribes-jump-link">II. Positional Slot Grammar</a>
+            <a href="#sec-gallows-plate" class="scribes-jump-link">III. EVA Gallows &amp; Bench Plate</a>
+            <a href="#sec-citations" class="scribes-jump-link">IV. Scholarly Citations</a>
+        </nav>
+
+        <section id="sec-scribes-workbench" class="scribes-section">
+            <div class="scribes-card">
+                <h2 class="scribes-section-title">I. Currier A/B &amp; Lisa Fagin Davis 5-Scribe Folio Attribution Workbench</h2>
+                <p class="scribes-section-lead">
+                    Filter by Davis's five scribal hands, Currier's statistical dialects, or unassigned/cosmological leaves. All folio counts, line counts, token lengths, <code>qo-</code> rates, <code>-edy/-dy</code> rates, and <code>-in/-iin</code> rates are computed live in the browser from <code>data/transcription_data.json</code>.
+                </p>
+
+                <div class="scribes-filter-bar" id="scribesFilterBar" role="group" aria-label="Folio attribution filters">
+                    <button type="button" class="btn-filter active" data-scribe-filter="all">All Folios</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="scribe1">Scribe 1</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="scribe2">Scribe 2</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="scribe3">Scribe 3</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="scribe4">Scribe 4</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="scribe5">Scribe 5</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="currier_a">Currier A</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="currier_b">Currier B</button>
+                    <button type="button" class="btn-filter" data-scribe-filter="unassigned_cosmo">Hand Unassigned / Cosmological</button>
+                </div>
+
+                <div id="scribesStatusBanner" class="scribes-status-banner" role="status" aria-live="polite">
+                    Loading transcription corpus from <code>data/transcription_data.json</code>...
+                </div>
+
+                <div id="scribesKpiGrid" class="scribes-kpi-grid" aria-label="Per-scribe corpus summary cards"></div>
+
+                <div class="scribes-controls-row">
+                    <div class="scribes-search-group">
+                        <input type="search" id="scribesSearchInput" class="scribes-input" placeholder="Search folio (e.g. f25v, Q5, Zodiac, qokedy)..." aria-label="Search folios, quires, sections, or top words">
+                        <select id="scribesSortSelect" class="scribes-select" aria-label="Sort folio table">
+                            <option value="codex">Sort: Codex Order</option>
+                            <option value="tokens_desc">Sort: Token Count (High to Low)</option>
+                            <option value="qo_desc">Sort: qo- Prefix Rate (High to Low)</option>
+                            <option value="edy_desc">Sort: -edy/-dy Suffix Rate (High to Low)</option>
+                            <option value="iin_desc">Sort: -in/-iin Suffix Rate (High to Low)</option>
+                        </select>
+                    </div>
+                    <div id="scribesTableCount" class="scribes-count-readout">Awaiting corpus load...</div>
+                </div>
+
+                <div class="scribes-table-wrap">
+                    <table class="scribes-table">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Section</th>
+                                <th>Quire</th>
+                                <th>Davis Hand</th>
+                                <th>Currier A/B (Live Index)</th>
+                                <th>Lines</th>
+                                <th>Tokens</th>
+                                <th>Top 3 Words</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scribesFolioTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="scribesPreviewDrawer" class="scribes-preview-drawer scribes-hidden" aria-live="polite">
+                    <div class="scribes-preview-head">
+                        <div>
+                            <strong id="scribesPreviewTitle" class="scribes-mono">Folio Preview</strong>
+                            <span id="scribesPreviewMeta" class="scribes-top-words"></span>
+                        </div>
+                        <button type="button" id="scribesPreviewClose" class="btn-filter">Close Preview</button>
+                    </div>
+                    <div class="scribes-preview-grid">
+                        <div class="scribes-preview-img-wrap">
+                            <img id="scribesPreviewImg" class="scribes-preview-img" src="" alt="Folio facsimile preview">
+                            <div id="scribesPreviewImgNote" class="scribes-top-words"></div>
+                        </div>
+                        <div id="scribesPreviewLines" class="scribes-preview-lines"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-slot-grammar" class="scribes-section">
+            <div class="scribes-card scribes-accent-verdigris">
+                <h2 class="scribes-section-title">II. Live Positional Slot Grammar &amp; Line-Initial / Line-Final Table</h2>
+                <p class="scribes-section-lead">
+                    Voynichese glyphs obey strict line-level positional constraints across the active filter scope. Paragraph- and line-initial gallows (<code>k, t, p, f</code>) plus prefix <code>q</code> cluster at line start, while terminal glyphs (<code>y, m, n</code>) dominate line-final positions.
+                </p>
+
+                <div class="scribes-filter-bar" id="scribesSlotScopeBar" role="group" aria-label="Slot grammar scope">
+                    <button type="button" class="btn-filter active" data-slot-scope="active">Match Active Workbench Filter</button>
+                    <button type="button" class="btn-filter" data-slot-scope="all">Entire Corpus (All Folios)</button>
+                </div>
+
+                <div id="scribesSlotSummaryGrid" class="scribes-slot-summary-grid"></div>
+
+                <div class="scribes-table-wrap">
+                    <table class="scribes-table">
+                        <thead>
+                            <tr>
+                                <th>EVA Char</th>
+                                <th>Class</th>
+                                <th>Line-Initial Start % (word 0)</th>
+                                <th>Line-Medial Start %</th>
+                                <th>Line-Final End % (last word)</th>
+                                <th>Start / End Bias</th>
+                                <th>Line-Initial vs Medial Ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scribesSlotTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-gallows-plate" class="scribes-section">
+            <div class="scribes-card scribes-accent-ochre">
+                <h2 class="scribes-section-title">III. Interactive EVA Gallows, Bench &amp; Allograph Plate (Vector Specimens)</h2>
+                <p class="scribes-section-lead">
+                    Diagnostic paleographic glyphs rendered as crisp inline vector specimens. Select a category or specimen card to inspect Lisa Fagin Davis's stroke-level markers (loop attachment, crossbar flare, bench baseline hook) and five-scribe terminal habits.
+                </p>
+
+                <div class="scribes-filter-bar" id="scribesGlyphFilterBar" role="group" aria-label="EVA specimen categories">
+                    <button type="button" class="btn-filter active" data-glyph-filter="all">All Specimens (13)</button>
+                    <button type="button" class="btn-filter" data-glyph-filter="gallows">Simple Gallows (k, t, p, f)</button>
+                    <button type="button" class="btn-filter" data-glyph-filter="bench_gallows">Bench-Gallows (ckh, cth, cph, cfh)</button>
+                    <button type="button" class="btn-filter" data-glyph-filter="bench">Benches (ch, sh)</button>
+                    <button type="button" class="btn-filter" data-glyph-filter="rare">Rare &amp; Marginal (g, x, z)</button>
+                </div>
+
+                <div id="scribesSpecimenGrid" class="scribes-specimen-grid"></div>
+                <div id="scribesSpecimenDetail" class="scribes-specimen-detail"></div>
+
+                <div class="scribes-hand-habits-grid" id="scribesHandHabitsGrid"></div>
+            </div>
+        </section>
+
+        <section id="sec-citations" class="scribes-section">
+            <div class="scribes-card scribes-accent-cochineal">
+                <h2 class="scribes-section-title">IV. Verified Paleographic &amp; Codicological Citations</h2>
+                <p class="scribes-section-lead">
+                    Primary digital paleography, archival facsimile catalog, statistical linguistics, and Currier transcription reference sources.
+                </p>
+                <div class="scribes-citations-grid">
+                    <div class="scribes-citation-card">
+                        <div>
+                            <div class="scribes-kpi-title">Lisa Fagin Davis (2020)</div>
+                            <p class="scribes-section-lead">
+                                "How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript." <em>Manuscript Studies</em> 5(1), 164–180. Establishes the five-scribe paleographic attribution across MS 408 quires.
+                            </p>
+                        </div>
+                        <a href="https://escholarship.org/uc/item/3007f571" target="_blank" rel="noopener noreferrer" class="scribes-citation-link">Open Davis (2020) Record</a>
+                    </div>
+                    <div class="scribes-citation-card">
+                        <div>
+                            <div class="scribes-kpi-title">Yale Beinecke MS 408 Catalog</div>
+                            <p class="scribes-section-lead">
+                                Official Beinecke Rare Book &amp; Manuscript Library catalog entry and full IIIF high-resolution facsimile plates for every surviving bifolio.
+                            </p>
+                        </div>
+                        <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener noreferrer" class="scribes-citation-link">Open Beinecke MS 408</a>
+                    </div>
+                    <div class="scribes-citation-card">
+                        <div>
+                            <div class="scribes-kpi-title">Bowern &amp; Lindemann (2021)</div>
+                            <p class="scribes-section-lead">
+                                "The Linguistics of the Voynich Manuscript." <em>Annual Review of Linguistics</em> 7, 285–308. Quantitative review of conditional entropy, slot constraints, and Currier A/B shifts.
+                            </p>
+                        </div>
+                        <a href="https://doi.org/10.1146/annurev-linguistics-011619-030613" target="_blank" rel="noopener noreferrer" class="scribes-citation-link">Open Annual Review DOI</a>
+                    </div>
+                    <div class="scribes-citation-card">
+                        <div>
+                            <div class="scribes-kpi-title">Ren&eacute; Zandbergen — Voynich.nu</div>
+                            <p class="scribes-section-lead">
+                                Comprehensive archival index of Prescott Currier's 1976 language/hand tables, quire collation maps, and EVA paleographic reference notes.
+                            </p>
+                        </div>
+                        <a href="https://www.voynich.nu/" target="_blank" rel="noopener noreferrer" class="scribes-citation-link">Open Voynich.nu Reference</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/scribes.js"></script>
+</body>
+</html>

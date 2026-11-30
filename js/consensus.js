@@ -1,120 +1,12 @@
 /**
- * THE MECHANICAL VOYNICH · CROWDSOURCED PALEOBOTANY CONSENSUS ENGINE
- * Rule P40 Strict Real Data · Daily Rate-Limit (1 submission / day)
+ * THE MECHANICAL VOYNICH · PALEOBOTANY MATCH VOTING & HYPOTHESIS ENGINE
+ * Rule P40 Strict Real Data · Daily Rate-Limit (1 vote / day, 1 alternative guess / day)
  * Author: Tammy Lou Casey · Independent Codicological Research
  */
 var LAST_GUESS_KEY = 'voynich_paleobotany_last_guess_timestamp';
-var CUSTOM_GUESSES_KEY = 'voynich_paleobotany_custom_guesses_v2';
-var USER_VOTES_KEY = 'voynich_paleobotany_user_votes_v2';
-
-var SEED_HYPOTHESES = {
-    'f23r': [
-        {
-            genus: 'Bryonia',
-            species: 'dioica Jacq.',
-            vernacular: 'White Bryony / Wild Hop',
-            votes: 14,
-            traits: ['Swollen Tuberous Root', 'Palmate 5-Lobed Leaves'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291932-1',
-            rationale: 'Massive bifurcated tuberous rootstock and palmate leaf lobes match medieval Circa Instans depictions of Bryonia.'
-        },
-        {
-            genus: 'Aristolochia',
-            species: 'rotunda L.',
-            vernacular: 'Round Birthwort',
-            votes: 6,
-            traits: ['Globular Root Tuber', 'Cordate Leaves'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:93237-1',
-            rationale: 'Sub-spherical root tuber and alternate clasping leaves characteristic of Mediterranean Aristolochiaceae.'
-        }
-    ],
-    'f23v': [
-        {
-            genus: 'Asarum',
-            species: 'europaeum L.',
-            vernacular: 'Asarabacca / Wild Ginger',
-            votes: 11,
-            traits: ['Creeping Rhizome', 'Reniform Kidney Leaves'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:93282-1',
-            rationale: 'Prostrate creeping rootstock with paired reniform dark glossy leaves used as a Galenic cephalic errhine.'
-        }
-    ],
-    'f24r': [
-        {
-            genus: 'Chelidonium',
-            species: 'majus L.',
-            vernacular: 'Greater Celandine / Swallowwort',
-            votes: 17,
-            traits: ['Pinnatifid Crenate Leaves', 'Swollen Stem Nodes'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:672152-1',
-            rationale: 'Deeply lobed crenate margins and branching root stock aligning with classical ophthalmic simples.'
-        }
-    ],
-    'f24v': [
-        {
-            genus: 'Alchemilla',
-            species: 'vulgaris L.',
-            vernacular: "Lady's Mantle / Lion's Foot",
-            votes: 13,
-            traits: ['Orbicular Plicate Leaves', 'Dentate Margins'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:720760-1',
-            rationale: 'Circular pleated foliage with fine marginal dentition, famous for collecting morning dew in Salernitan alchemy.'
-        }
-    ],
-    'f25r': [
-        {
-            genus: 'Polygonatum',
-            species: 'multiflorum (L.) All.',
-            vernacular: "Solomon's Seal",
-            votes: 15,
-            traits: ['Arching Stem', 'Knotted Rhizome Scars'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:539268-1',
-            rationale: 'Distinctive circular seal scars along the creeping rhizome and unilateral drooping axillary foliage.'
-        }
-    ],
-    'f25v': [
-        {
-            genus: 'Polygonum',
-            species: 'bistorta L.',
-            vernacular: 'Snakeweed / Dragon-Root Bistort',
-            votes: 24,
-            traits: ['Twice-Twisted Serpentine Root', 'Dragon-Headed Rhizome'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60430030-2',
-            rationale: 'The famous "Voynich Dragon" folio: the anthropomorphic reptilian beast root corresponds to medieval depictions of Bistorta (Dragon Arum/Snakeweed).'
-        },
-        {
-            genus: 'Symphytum',
-            species: 'officinale L.',
-            vernacular: 'Common Comfrey / Knitbone',
-            votes: 9,
-            traits: ['Fusiform Blackish Taproot', 'Decurrent Alternate Leaves'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:120857-1',
-            rationale: 'Deep mucilaginous spindle root and coarse decurrent foliage winged along the upper stem.'
-        }
-    ],
-    'f26r': [
-        {
-            genus: 'Mandragora',
-            species: 'officinarum L.',
-            vernacular: 'Mediterranean Mandrake',
-            votes: 21,
-            traits: ['Bifurcated Humanoid Taproot', 'Basal Rosette'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:797042-1',
-            rationale: 'Forked anthropomorphic root system and crinkled rugose basal rosette leaves matching Italian Herbals.'
-        }
-    ],
-    'f26v': [
-        {
-            genus: 'Cyclamen',
-            species: 'purpurascens Mill.',
-            vernacular: 'Sowbread / Alpine Cyclamen',
-            votes: 10,
-            traits: ['Flattened Discoid Tuber', 'Cordate Variegated Leaves'],
-            source: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:701763-1',
-            rationale: 'Large subterranean round corm with slender basal leaf petioles and cordate foliage.'
-        }
-    ]
-};
+var CUSTOM_GUESSES_KEY = 'voynich_paleobotany_custom_guesses_v3';
+var MATCH_VOTES_KEY = 'mv_botanical_match_votes_v1';
+var DAILY_VOTE_LOCK_KEY = 'mv_botanical_daily_vote_v1';
 
 var CURATED_PALEOMEDICAL_GENERA = [
     "Aconitum (Monkshood)", "Alchemilla (Lady's Mantle)", "Allium (Garlic/Leek)", "Anemone (Windflower)",
@@ -131,33 +23,63 @@ var CURATED_PALEOMEDICAL_GENERA = [
     "Veratrum (White Hellebore)", "Viola (Violet)"
 ];
 
+function _normalizeFolioKey(fKey) {
+    const clean = String(fKey || '').toLowerCase().replace(/^f/, '').trim();
+    return 'f' + clean;
+}
+
+function getTodayDateKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+function getDailyVoteStatus() {
+    let rec = null;
+    try {
+        rec = JSON.parse(localStorage.getItem(DAILY_VOTE_LOCK_KEY) || 'null');
+    } catch (e) {
+        rec = null;
+    }
+    const today = getTodayDateKey();
+    const now = Date.now();
+    const oneDayMs = 24 * 60 * 60 * 1000;
+    if (rec && rec.timestamp && (rec.date === today || (now - rec.timestamp) < oneDayMs)) {
+        const untilTomorrow = Math.max(60000, oneDayMs - Math.max(0, now - rec.timestamp));
+        const hours = Math.floor(untilTomorrow / (60 * 60 * 1000));
+        const mins = Math.floor((untilTomorrow % (60 * 60 * 1000)) / (60 * 1000));
+        return { allowed: false, usedToday: true, record: rec, hours, mins };
+    }
+    return { allowed: true, usedToday: false, record: null, hours: 0, mins: 0 };
+}
+
+function getFolioVoteTallies(fKey) {
+    const key = _normalizeFolioKey(fKey);
+    let votesMap = {};
+    try {
+        votesMap = JSON.parse(localStorage.getItem(MATCH_VOTES_KEY) || '{}');
+    } catch (e) {
+        votesMap = {};
+    }
+    const rec = votesMap[key] || { up: 0, down: 0 };
+    const up = Math.max(0, parseInt(rec.up || 0, 10) || 0);
+    const down = Math.max(0, parseInt(rec.down || 0, 10) || 0);
+    const daily = getDailyVoteStatus();
+    const userVoteToday = (daily.usedToday && daily.record && daily.record.folio === key) ? daily.record.direction : null;
+    return { up, down, net: up - down, userVoteToday };
+}
+
 function getFolioGuesses(fKey) {
-    const clean = String(fKey).toLowerCase().replace('f', '').trim();
-    const key = 'f' + clean;
-
+    const key = _normalizeFolioKey(fKey);
     let customMap = {};
-    try { customMap = JSON.parse(localStorage.getItem(CUSTOM_GUESSES_KEY) || '{}'); } catch(e) {}
-
-    const customList = customMap[key] || [];
-    const seedList = SEED_HYPOTHESES[key] || [
-        {
-            genus: 'Medicinal Taxon',
-            species: 'sp. (Pending)',
-            vernacular: 'Unresolved Archival Simplex',
-            votes: 3,
-            traits: ['15th-Century Morphological Profile'],
-            source: 'https://powo.science.kew.org',
-            rationale: 'Awaiting comparative morphological matching against North Italian herbals.'
-        }
-    ];
-
-    const combined = [...customList];
-    seedList.forEach(seed => {
-        if (!combined.some(c => (c.genus || '').toLowerCase() === seed.genus.toLowerCase() && (c.species || '').toLowerCase() === seed.species.toLowerCase())) {
-            combined.push(seed);
-        }
-    });
-
+    try {
+        customMap = JSON.parse(localStorage.getItem(CUSTOM_GUESSES_KEY) || '{}');
+    } catch (e) {
+        customMap = {};
+    }
+    const combined = Array.isArray(customMap[key]) ? [...customMap[key]] : [];
     combined.sort((a, b) => (b.votes || 0) - (a.votes || 0));
     return combined;
 }
@@ -180,78 +102,161 @@ function checkCanSubmitGuess() {
     return { allowed: true, hours: 0, mins: 0 };
 }
 
-function upvoteBestGuess(fKey, event) {
+function castBotanicalVote(fKey, direction, event) {
     if (event) event.stopPropagation();
-    const clean = String(fKey).toLowerCase().replace('f', '').trim();
-    const key = 'f' + clean;
+    const key = _normalizeFolioKey(fKey);
+    const clean = key.replace(/^f/, '');
+    const dir = direction === 'down' ? 'down' : 'up';
 
-    let userVotes = {};
-    try { userVotes = JSON.parse(localStorage.getItem(USER_VOTES_KEY) || '{}'); } catch(e) {}
-    if (userVotes[key]) {
-        alert(`You have already cast your consensus vote for Folio ${key} today.`);
-        return;
+    const botanicalData = window.BOTANICAL_DATA || {};
+    const entry = botanicalData[key] || botanicalData[clean] || null;
+    if (entry && entry.status === 'IDENTIFIED') {
+        return false;
     }
 
-    userVotes[key] = true;
-    localStorage.setItem(USER_VOTES_KEY, JSON.stringify(userVotes));
-
-    let customMap = {};
-    try { customMap = JSON.parse(localStorage.getItem(CUSTOM_GUESSES_KEY) || '{}'); } catch(e) {}
-
-    const currentGuesses = getFolioGuesses(key);
-    if (currentGuesses.length > 0) {
-        currentGuesses[0].votes = (currentGuesses[0].votes || 0) + 1;
-        customMap[key] = currentGuesses;
-        localStorage.setItem(CUSTOM_GUESSES_KEY, JSON.stringify(customMap));
+    const daily = getDailyVoteStatus();
+    if (!daily.allowed && daily.record) {
+        const msg = `Daily vote limit reached (1 vote/day). You voted ${daily.record.direction === 'down' ? 'DOWN' : 'UP'} on Folio ${daily.record.folio} today. Next vote unlocks in ${daily.hours}h ${daily.mins}m.`;
+        const banner = document.getElementById('dailyVoteStatusBanner');
+        if (banner) {
+            banner.setAttribute('data-notice', msg);
+            if (typeof renderBotanicalGallery === 'function') renderBotanicalGallery();
+        } else {
+            alert(msg);
+        }
+        return false;
     }
+
+    let votesMap = {};
+    try {
+        votesMap = JSON.parse(localStorage.getItem(MATCH_VOTES_KEY) || '{}');
+    } catch (e) {
+        votesMap = {};
+    }
+    if (!votesMap[key] || typeof votesMap[key] !== 'object') {
+        votesMap[key] = { up: 0, down: 0 };
+    }
+    if (dir === 'down') {
+        votesMap[key].down = (parseInt(votesMap[key].down || 0, 10) || 0) + 1;
+    } else {
+        votesMap[key].up = (parseInt(votesMap[key].up || 0, 10) || 0) + 1;
+    }
+    localStorage.setItem(MATCH_VOTES_KEY, JSON.stringify(votesMap));
+
+    localStorage.setItem(DAILY_VOTE_LOCK_KEY, JSON.stringify({
+        date: getTodayDateKey(),
+        timestamp: Date.now(),
+        folio: key,
+        direction: dir
+    }));
+
+    const banner = document.getElementById('dailyVoteStatusBanner');
+    if (banner) banner.removeAttribute('data-notice');
 
     if (typeof renderBotanicalGallery === 'function') {
         renderBotanicalGallery();
     }
+    const guessModal = document.getElementById('bestGuessModal');
+    if (guessModal && guessModal.classList.contains('active')) {
+        openBestGuessModal(key);
+    }
+    const dossierModal = document.getElementById('botanicalDossierModal');
+    if (dossierModal && dossierModal.classList.contains('active') && typeof openBotanicalDossier === 'function') {
+        openBotanicalDossier(key);
+    }
+    return true;
+}
+
+function upvoteBestGuess(fKey, event) {
+    return castBotanicalVote(fKey, 'up', event);
+}
+
+function downvoteBestGuess(fKey, event) {
+    return castBotanicalVote(fKey, 'down', event);
 }
 
 function openBestGuessModal(fKey) {
-    const clean = String(fKey).toLowerCase().replace('f', '').trim();
-    const key = 'f' + clean;
+    const key = _normalizeFolioKey(fKey);
+    const clean = key.replace(/^f/, '');
     const botanicalData = window.BOTANICAL_DATA || {};
     const folioImages = window.FOLIO_IMAGES_DATA || {};
-    const entry = botanicalData[key] || botanicalData[clean] || { common_name: 'Simplex ' + key };
+    const entry = botanicalData[key] || botanicalData[clean] || { common_name: 'Simplex ' + key, binomial: 'Unresolved Taxon' };
     const facsImg = folioImages[key] || folioImages[clean] || 'https://collections.library.yale.edu/iiif/2/1006076/full/1024,/0/default.jpg';
 
     const modalTitle = document.getElementById('bestGuessModalTitle');
     if (modalTitle) {
-        modalTitle.innerHTML = `<span>💡</span> What Is Your Best Guess? · Folio ${key} (${entry.common_name})`;
+        modalTitle.innerHTML = `<span>🗳️</span> Vote on Proposed Plant Match · Folio ${key}`;
     }
 
+    const voteStatus = getDailyVoteStatus();
+    const tallies = getFolioVoteTallies(key);
     const limitCheck = checkCanSubmitGuess();
     const hypotheses = getFolioGuesses(key);
+    const isVerified = entry.status === 'IDENTIFIED';
+
+    let voteBanner = '';
+    if (isVerified) {
+        voteBanner = `
+            <div style="background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.45); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.1rem; font-size:0.84rem; color:#a7f3d0;">
+                <strong>✓ VERIFIED · Uncontested:</strong> This taxon is established in the master corpus and closed to unverified match voting.
+            </div>
+        `;
+    } else if (!voteStatus.allowed && voteStatus.record) {
+        voteBanner = `
+            <div class="rate-limit-banner">
+                <span style="font-size:1.3rem;">🔒</span>
+                <div>
+                    <strong>Daily Vote Limit Reached (1 Vote / Day)</strong><br>
+                    You voted <strong>${voteStatus.record.direction === 'down' ? '▼ Downvote' : '▲ Upvote'}</strong> on Folio <strong>${voteStatus.record.folio}</strong> today. Next vote unlocks in <strong style="color:var(--gold-light);">${voteStatus.hours}h ${voteStatus.mins}m</strong>.
+                </div>
+            </div>
+        `;
+    } else {
+        voteBanner = `
+            <div style="background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.1rem; font-size:0.8rem; color:#a7f3d0; display:flex; align-items:center; gap:0.6rem;">
+                <span style="font-size:1.2rem;">🗳️</span>
+                <div>
+                    <strong>Daily Match Vote Open:</strong> Cast <strong>1 vote per day</strong> (▲ Upvote or ▼ Downvote) on our proposed botanical match below.
+                </div>
+            </div>
+        `;
+    }
+
+    const matchVoteBox = isVerified ? '' : `
+        <div style="background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.35); border-radius:8px; padding:0.9rem; margin-bottom:1rem;">
+            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); font-weight:700; margin-bottom:0.35rem;">
+                UNVERIFIED · Proposed Comparative Match
+            </div>
+            <div style="font-family:'Cinzel', serif; font-weight:700; color:#fff; font-size:1rem;">${entry.common_name || key}</div>
+            <div style="font-size:0.82rem; color:var(--cyan-astro); font-style:italic; margin-bottom:0.5rem;">${entry.binomial || ''}</div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                <button class="btn-agree" onclick="castBotanicalVote('${key}', 'up', event)" ${!voteStatus.allowed ? 'disabled style="opacity:0.45; cursor:not-allowed; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.35); color:#34d399; padding:0.45rem 0.85rem; border-radius:6px; font-weight:700;"' : 'style="background:rgba(52,211,153,0.18); border:1px solid rgba(52,211,153,0.55); color:#34d399; padding:0.45rem 0.85rem; border-radius:6px; cursor:pointer; font-weight:700;"'}>
+                    ▲ Upvote Match (${tallies.up})
+                </button>
+                <button class="btn-disagree" onclick="castBotanicalVote('${key}', 'down', event)" ${!voteStatus.allowed ? 'disabled style="opacity:0.45; cursor:not-allowed; background:rgba(248,113,113,0.12); border:1px solid rgba(248,113,113,0.35); color:#fca5a5; padding:0.45rem 0.85rem; border-radius:6px; font-weight:700;"' : 'style="background:rgba(248,113,113,0.18); border:1px solid rgba(248,113,113,0.55); color:#fca5a5; padding:0.45rem 0.85rem; border-radius:6px; cursor:pointer; font-weight:700;"'}>
+                    ▼ Downvote Match (${tallies.down})
+                </button>
+                <span style="font-size:0.75rem; color:var(--text-muted); margin-left:auto;">Net Score: ${tallies.net >= 0 ? '+' + tallies.net : tallies.net}</span>
+            </div>
+        </div>
+    `;
 
     let rateLimitBanner = '';
     if (!limitCheck.allowed) {
         rateLimitBanner = `
             <div class="rate-limit-banner">
-                <span style="font-size:1.4rem;">🔒</span>
+                <span style="font-size:1.2rem;">⏳</span>
                 <div>
-                    <strong>Daily Contribution Window Closed</strong><br>
-                    To prevent automated spam and preserve rigorous paleobotanical quality without human moderators, contributions are strictly limited to <strong>1 guess per day</strong>.<br>
-                    <span style="color:var(--gold-light); font-weight:700;">Your next submission unlocks in ${limitCheck.hours}h ${limitCheck.mins}m.</span> In the meantime, you can vote on community hypotheses below!
-                </div>
-            </div>
-        `;
-    } else {
-        rateLimitBanner = `
-            <div style="background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.25rem; font-size:0.8rem; color:#a7f3d0; display:flex; align-items:center; gap:0.6rem;">
-                <span style="font-size:1.2rem;">✓</span>
-                <div>
-                    <strong>Daily Submission Window Open:</strong> You may submit 1 verified paleobotanical hypothesis today. Submissions are anchored to Linnaean genera and observable diagnostic morphology.
+                    <strong>Alternative Species Submission Locked (1/day):</strong> Next alternative species proposal unlocks in <span style="color:var(--gold-light); font-weight:700;">${limitCheck.hours}h ${limitCheck.mins}m</span>.
                 </div>
             </div>
         `;
     }
 
-    let hypothesesListHtml = hypotheses.map((h, idx) => `
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:0.85rem; margin-bottom:0.65rem; display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
-            <div style="flex:1;">
+    let hypothesesListHtml = hypotheses.length === 0
+        ? `<div style="font-size:0.8rem; color:var(--text-muted); padding:0.5rem 0;">No alternative species proposals recorded in this browser yet.</div>`
+        : hypotheses.map((h, idx) => `
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:0.85rem; margin-bottom:0.65rem;">
                 <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
                     <span style="font-size:0.8rem; color:var(--gold); font-weight:bold;">#${idx + 1}</span>
                     <span style="font-family:'Cinzel', serif; font-weight:700; color:#fff; font-size:0.95rem;">${h.genus} ${h.species}</span>
@@ -265,19 +270,16 @@ function openBestGuessModal(fKey) {
                     ${h.source ? `<a href="${h.source}" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:underline;">Archival Citation ↗</a>` : ''}
                 </div>
             </div>
-            <button class="btn-agree" onclick="upvoteBestGuess('${key}', event)" style="background:rgba(52,211,153,0.15); border:1px solid rgba(52,211,153,0.4); color:#34d399; font-size:0.75rem; padding:0.4rem 0.75rem; border-radius:6px; cursor:pointer; font-weight:700; display:flex; align-items:center; gap:0.3rem;">
-                <span>▲</span> ${h.votes || 0}
-            </button>
-        </div>
-    `).join('');
+        `).join('');
 
     const modalBody = document.getElementById('bestGuessModalBody');
     if (modalBody) {
         modalBody.innerHTML = `
+            ${voteBanner}
+            ${matchVoteBox}
             ${rateLimitBanner}
 
             <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; margin-bottom:1.5rem;">
-                <!-- Left: Folio Drawing Facsimile -->
                 <div style="background:#000; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.5rem; display:flex; flex-direction:column; align-items:center;">
                     <div style="font-size:0.75rem; color:var(--gold); margin-bottom:0.4rem; font-family:'JetBrains Mono';">Folio ${key} Vellum Plate</div>
                     <img src="${facsImg}" alt="${key} plate" style="max-height:280px; max-width:100%; object-fit:contain; border-radius:4px;">
@@ -286,10 +288,9 @@ function openBestGuessModal(fKey) {
                     </button>
                 </div>
 
-                <!-- Right: Structured Submission Form -->
                 <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:1.25rem;">
                     <h4 style="font-family:'Cinzel', serif; color:var(--gold-light); margin-top:0; margin-bottom:0.75rem;">
-                        Submit Your Identification Hypothesis
+                        Propose an Alternative Identification
                     </h4>
 
                     <form id="bestGuessForm" onsubmit="submitBestGuess('${key}', event)">
@@ -334,11 +335,11 @@ function openBestGuessModal(fKey) {
 
                         <div style="margin-bottom:1rem;">
                             <label style="display:block; font-size:0.75rem; color:var(--text-muted); margin-bottom:0.25rem;">6. Codicological Rationale (Max 180 chars) *</label>
-                            <input type="text" id="guessRationale" maxlength="180" placeholder="e.g. Bifurcated tuber and palmate leaves precisely match Circa Instans drawings of Bryonia." required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff; font-size:0.8rem;">
+                            <input type="text" id="guessRationale" maxlength="180" placeholder="e.g. Bifurcated tuber and palmate leaves match Circa Instans drawings of Bryonia." required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff; font-size:0.8rem;">
                         </div>
 
                         <button type="submit" class="btn-action btn-highlight" ${!limitCheck.allowed ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} style="width:100%; justify-content:center; padding:0.65rem; font-size:0.88rem; font-weight:700;">
-                            <span>💡</span> Submit Hypothesis to Community Consensus (1/day)
+                            <span>💡</span> Submit Alternative Taxon Proposal (1/day)
                         </button>
                     </form>
                 </div>
@@ -346,7 +347,7 @@ function openBestGuessModal(fKey) {
 
             <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:1.25rem;">
                 <h4 style="font-family:'Cinzel', serif; color:var(--gold); margin-bottom:0.75rem;">
-                    Active Community Hypotheses for Folio ${key} (${hypotheses.length})
+                    Recorded Alternative Proposals for Folio ${key} (${hypotheses.length})
                 </h4>
                 ${hypothesesListHtml}
             </div>
@@ -359,12 +360,11 @@ function openBestGuessModal(fKey) {
 
 function submitBestGuess(fKey, event) {
     if (event) event.preventDefault();
-    const clean = String(fKey).toLowerCase().replace('f', '').trim();
-    const key = 'f' + clean;
+    const key = _normalizeFolioKey(fKey);
 
     const limitCheck = checkCanSubmitGuess();
     if (!limitCheck.allowed) {
-        alert(`Daily limit reached: You can submit 1 botanical hypothesis per day. Next submission opens in ${limitCheck.hours}h ${limitCheck.mins}m.`);
+        alert(`Daily limit reached: You can submit 1 alternative botanical proposal per day. Next submission opens in ${limitCheck.hours}h ${limitCheck.mins}m.`);
         return;
     }
 
@@ -392,33 +392,31 @@ function submitBestGuess(fKey, event) {
     };
 
     let customMap = {};
-    try { customMap = JSON.parse(localStorage.getItem(CUSTOM_GUESSES_KEY) || '{}'); } catch(e) {}
+    try {
+        customMap = JSON.parse(localStorage.getItem(CUSTOM_GUESSES_KEY) || '{}');
+    } catch (e) {
+        customMap = {};
+    }
     if (!customMap[key]) {
         customMap[key] = [];
     }
     customMap[key].unshift(newGuess);
     localStorage.setItem(CUSTOM_GUESSES_KEY, JSON.stringify(customMap));
-
-    // Record 1-per-day rate-limit timestamp
     localStorage.setItem(LAST_GUESS_KEY, Date.now().toString());
 
-    // Mark user vote for this folio
-    let userVotes = {};
-    try { userVotes = JSON.parse(localStorage.getItem(USER_VOTES_KEY) || '{}'); } catch(e) {}
-    userVotes[key] = true;
-    localStorage.setItem(USER_VOTES_KEY, JSON.stringify(userVotes));
-
-    alert(`🌿 Hypothesis recorded! Thank you for contributing to open-access Voynich paleobotany. Your hypothesis for Folio ${key} is now live.`);
     closeModal('bestGuessModal');
     if (typeof renderBotanicalGallery === 'function') {
         renderBotanicalGallery();
     }
 }
 
-// Window Exports
 window.openBestGuessModal = openBestGuessModal;
 window.submitBestGuess = submitBestGuess;
+window.castBotanicalVote = castBotanicalVote;
 window.upvoteBestGuess = upvoteBestGuess;
+window.downvoteBestGuess = downvoteBestGuess;
+window.getFolioVoteTallies = getFolioVoteTallies;
+window.getDailyVoteStatus = getDailyVoteStatus;
 window.checkCanSubmitGuess = checkCanSubmitGuess;
 window.getFolioGuesses = getFolioGuesses;
 window.getTopGuessForFolio = getTopGuessForFolio;

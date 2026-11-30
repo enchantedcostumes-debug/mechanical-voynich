@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quire Structure &amp; Bifolio Reconstruction · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="codicology"></div>
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>XII. Quire Structure, Bifolio Collation &amp; Physical Forensics</h1>
+            <p>
+                Structural collation of Yale Beinecke MS 408 across all 20 surviving quires (Q1–Q20): conjugate bifolio sheet geometry, 14 documented missing leaves against 102 surviving vellum leaves, the six-panel f85v–f86r nine-rosette foldout topology, and physical apparatus covering multispectral UV signatures, secondary overpainting, dry-point underdrawing, and oak-board wormhole tracks.
+            </p>
+            <div style="margin-top:0.85rem;">
+                <span class="badge" id="codicCorpusBadge">Loading Corpus Metrics (folio_images.json &amp; transcription_data.json)...</span>
+            </div>
+
+            <div class="codic-telemetry-strip">
+                <div class="codic-stat-box">
+                    <div class="codic-stat-k">Original vs. Surviving Leaves</div>
+                    <div class="codic-stat-v">102 / 116 Leaves</div>
+                    <div class="codic-stat-note">20 numbered quires; 14 documented lost leaves (f12, f59–f64, f74, f91–f92, f97–f98, f109–f110).</div>
+                </div>
+                <div class="codic-stat-box">
+                    <div class="codic-stat-k">Radiocarbon Window (UA AMS)</div>
+                    <div class="codic-stat-v">1404 – 1438 CE</div>
+                    <div class="codic-stat-note">95% CI on four calfskin bifolio strips (2011 Arizona accelerator mass spectrometry assay).</div>
+                </div>
+                <div class="codic-stat-box">
+                    <div class="codic-stat-k">Dialects &amp; Scribal Hands</div>
+                    <div class="codic-stat-v">Currier A/B · 5 Hands</div>
+                    <div class="codic-stat-note">Currier statistical split combined with Lisa Fagin Davis (2020) five-scribe paleography.</div>
+                </div>
+                <div class="codic-stat-box">
+                    <div class="codic-stat-k">Cosmological Foldout</div>
+                    <div class="codic-stat-v">f85v–f86r (3×2)</div>
+                    <div class="codic-stat-note">Single large calfskin sheet folded into 6 panels bearing 9 interconnected rosettes.</div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="codic-section-nav" aria-label="Codicology section index">
+            <a href="#sec-quires" class="codic-jump-link">I. 20-Quire Bifolio Diagrammer</a>
+            <a href="#sec-rosettes" class="codic-jump-link">II. f85v–f86r Rosettes Foldout Map</a>
+            <a href="#sec-forensics" class="codic-jump-link">III. UV, Overpainting &amp; Wormholes</a>
+            <a href="#sec-references" class="codic-jump-link">IV. Verified Archival Citations</a>
+        </nav>
+
+        <section id="sec-quires" class="codic-section">
+            <div class="codic-card">
+                <h2 class="codic-card-title">I. Interactive 20-Quire Conjugate-Bifolio Folding Diagrammer</h2>
+                <p class="codic-card-lead">
+                    Select any quire from Q1 to Q20 to inspect its nested physical parchment sheets from outermost bifolio to central sewing fold, conjugate folio pairings, missing leaf stubs, quire signatures, and live transcription line counts.
+                </p>
+
+                <div class="codic-filter-bar" role="group" aria-label="Quire category filters">
+                    <button type="button" class="codic-filter-btn codic-active" data-quire-filter="all">All 20 Quires</button>
+                    <button type="button" class="codic-filter-btn" data-quire-filter="missing">Quires with Missing Leaves (6)</button>
+                    <button type="button" class="codic-filter-btn" data-quire-filter="foldout">Foldout Quires (7)</button>
+                    <button type="button" class="codic-filter-btn" data-quire-filter="currier">Currier Dialect Shifts (9)</button>
+                </div>
+
+                <div id="codicQuireSelector" class="codic-quire-selector" aria-label="Select quire Q1 through Q20"></div>
+
+                <div id="codicQuireDetailHead" class="codic-quire-detail-head"></div>
+
+                <div class="codic-diagram-layout">
+                    <div class="codic-svg-panel">
+                        <div class="codic-svg-caption">
+                            <span id="codicSvgTitle">Nested Bifolio Cross-Section</span>
+                            <span id="codicSvgSub">Outer Sheet &rarr; Central Fold Spine</span>
+                        </div>
+                        <div id="codicSvgHost" class="codic-svg-host" aria-live="polite"></div>
+                        <div class="codic-svg-legend">
+                            <span class="codic-legend-item"><span class="codic-legend-swatch"></span>Surviving Sheet</span>
+                            <span class="codic-legend-item"><span class="codic-legend-swatch codic-swatch-missing"></span>Missing Leaf / Lost Bifolio</span>
+                            <span class="codic-legend-item"><span class="codic-legend-swatch codic-swatch-foldout"></span>Multi-Panel Foldout Sheet</span>
+                        </div>
+                    </div>
+
+                    <div class="codic-table-wrap">
+                        <table class="codic-pair-table">
+                            <thead>
+                                <tr>
+                                    <th>Sheet #</th>
+                                    <th>Outer Left Folio</th>
+                                    <th>Conjugate Right Folio</th>
+                                    <th>Status</th>
+                                    <th>Lines in Corpus</th>
+                                </tr>
+                            </thead>
+                            <tbody id="codicPairTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="codicFolioInspector" class="codic-folio-inspector">
+                    <div class="codic-inspector-thumb">
+                        <img id="codicInspectorImg" src="assets/images/17r.svg" alt="Selected Folio Plate Preview">
+                        <div style="margin-top:0.45rem; display:flex; justify-content:center; gap:0.4rem;">
+                            <button type="button" id="codicInspectorSourceBtn" class="codic-filter-btn">Switch to Vector SVG</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.35rem;">
+                            <strong id="codicInspectorTitle" style="font-family:'Cinzel', serif; font-size:0.96rem;">Folio f1r — Live Plate &amp; Corpus Lines</strong>
+                            <span id="codicInspectorCounts" class="codic-tag">Loading...</span>
+                        </div>
+                        <p id="codicInspectorMeta" style="margin:0 0 0.45rem; font-size:0.88rem; color:var(--ink-muted);">Click any folio in the pairing table above to load its Yale IIIF facsimile (or local SVG fallback) and opening EVA transcription lines.</p>
+                        <div id="codicInspectorLines" class="codic-inspector-lines">Waiting for transcription_data.json...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-rosettes" class="codic-section">
+            <div class="codic-card codic-accent-azurite">
+                <h2 class="codic-card-title">II. Interactive Six-Panel f85v–f86r Rosettes Foldout Topology Map</h2>
+                <p class="codic-card-lead">
+                    Quire 14 comprises a single monumental vellum sheet folded into a 3&times;2 six-panel spread (f85v–f86r interior) uniting nine cosmological rosettes via causeways, Ghibelline swallowtail battlements, towers, vents, and water conduits, with continuous prose blocks on the verso/recto outer folds (85r1, 85r2, 86v3–86v6).
+                </p>
+
+                <div class="codic-rosette-toolbar">
+                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+                        <button type="button" id="codicRosetteToggleMode" class="codic-mode-btn">Toggle Facsimile / Diagram</button>
+                        <button type="button" id="codicRosetteSvgSwitch" class="codic-filter-btn codic-hidden">Switch to Vector SVG</button>
+                    </div>
+                    <div id="codicRosetteViewBadge" class="codic-tag codic-tag-currier-b">Mode: Interactive 3&times;2 Topology Diagram</div>
+                </div>
+
+                <div class="codic-rosette-layout">
+                    <div>
+                        <div id="codicRosetteMap" class="codic-rosette-map" aria-label="3 by 2 Rosettes foldout panels"></div>
+                        <div id="codicRosetteFacsimile" class="codic-rosette-facsimile codic-hidden">
+                            <img id="codicRosetteImg" src="assets/images/85v_and_86r_(foldout).svg" alt="Beinecke MS 408 f85v and f86r Nine-Rosette Foldout">
+                            <div id="codicRosetteScanBar" class="codic-filter-bar" style="margin:0.65rem 0 0;"></div>
+                        </div>
+                    </div>
+
+                    <div id="codicRosetteDetail" class="codic-rosette-detail"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-forensics" class="codic-section">
+            <div class="codic-card codic-accent-verdigris">
+                <h2 class="codic-card-title">III. Multispectral UV, Overpainting, Underdrawing &amp; Wormhole Ledger</h2>
+                <p class="codic-card-lead">
+                    Physical and optical inspection records documenting ownership palimpsests, secondary pigment layers, preliminary drafting grooves, and binding-board insect tracks across Beinecke MS 408.
+                </p>
+                <div style="margin:0.55rem 0 0.75rem;">
+                    <a href="forensics.html?folio=1r" class="codic-filter-btn codic-active" style="text-decoration:none; display:inline-block;">Open XVI. Multispectral &amp; RTI Lab (f1r UV, D-Stretch &amp; Wash Peel)</a>
+                </div>
+
+                <div class="codic-filter-bar" role="group" aria-label="Physical anomaly category filters">
+                    <button type="button" class="codic-filter-btn codic-active" data-anomaly-filter="all">All Findings (8)</button>
+                    <button type="button" class="codic-filter-btn" data-anomaly-filter="uv">Multispectral UV (2)</button>
+                    <button type="button" class="codic-filter-btn" data-anomaly-filter="overpaint">Overpainting / Retouching (2)</button>
+                    <button type="button" class="codic-filter-btn" data-anomaly-filter="underdrawing">Underdrawing / Dry-Point (2)</button>
+                    <button type="button" class="codic-filter-btn" data-anomaly-filter="binding">Wormhole &amp; Binding Evidence (2)</button>
+                </div>
+
+                <div id="codicAnomalyGrid" class="codic-anomaly-grid"></div>
+            </div>
+        </section>
+
+        <section id="sec-references" class="codic-section">
+            <div class="codic-card codic-accent-ochre">
+                <h2 class="codic-card-title">IV. Verified Archival &amp; Codicological References</h2>
+                <p class="codic-card-lead">
+                    Primary digital facsimiles, radiocarbon assays, and peer-reviewed paleographic collations grounding every metric on this page.
+                </p>
+                <ol class="codic-ref-list">
+                    <li>Yale University Beinecke Rare Book &amp; Manuscript Library Digital Catalog (MS 408): <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener">https://collections.library.yale.edu/catalog/2002046</a></li>
+                    <li>Beinecke Library Collection Highlights — Voynich Manuscript Physical Description: <a href="https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript" target="_blank" rel="noopener">https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript</a></li>
+                    <li>Zandbergen, René — Quire Collation, Folio Sequencing, and Codicology Archive: <a href="https://www.voynich.nu/" target="_blank" rel="noopener">https://www.voynich.nu/</a></li>
+                    <li>Davis, Lisa Fagin (2020) — <em>How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript</em>, Manuscript Studies 5(1): <a href="https://escholarship.org/uc/item/3007f571" target="_blank" rel="noopener">https://escholarship.org/uc/item/3007f571</a></li>
+                    <li>Hodgins, Gregory / University of Arizona AMS Laboratory (2011) — Radiocarbon Dating of MS 408 Calfskin Parchment (1404–1438 CE, 95% CI, archived in Beinecke Highlights): <a href="https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript" target="_blank" rel="noopener">https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript</a></li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+    <script src="js/codicology.js"></script>
+</body>
+</html>

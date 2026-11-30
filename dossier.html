@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spagyric Botanical Dossiers · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/codex_theme.css">
+</head>
+<body>
+        <div id="mvHeaderMount" data-active-nav="dossier"></div>
+
+
+    <main class="standalone-page-container">
+        <div class="standalone-hero">
+            <h1>Molecular Alchemy &amp; Voynich Spagyric Dossiers</h1>
+            <p>
+                Full 10-section botanical monographs served dynamically from PostgreSQL with automatic static snapshot fallback across all 136 Voynich taxa and regional Ozark apothecary allies.
+            </p>
+            <div style="margin-top:0.85rem;">
+                <span class="badge" id="voyDossierSourceBadge">Initializing Hybrid PostgreSQL Feed...</span>
+            </div>
+        </div>
+
+        <div id="voyDossierToolbar" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+            <select id="voyDossierScope" style="background:rgba(0,0,0,0.6); border:1px solid var(--border-glow); color:#fff; border-radius:8px; padding:0.5rem 0.85rem;">
+                <option value="all">All Dossiers</option>
+                <option value="voynich">Voynich MS 408 Taxa</option>
+                <option value="ozarks">Grows in Arkansas / Ozarks</option>
+            </select>
+            <select id="voyDossierSafety" style="background:rgba(0,0,0,0.6); border:1px solid var(--border-glow); color:#fff; border-radius:8px; padding:0.5rem 0.85rem;">
+                <option value="">All Safety Tiers</option>
+                <option value="STANDARD_MEDICINAL">Standard Medicinal</option>
+                <option value="RESTRICTED_TOXIC_OR_PA">Restricted / Toxic Compartment</option>
+                <option value="LETHAL_OR_CONTROLLED">Lethal / Controlled</option>
+            </select>
+            <input type="text" id="voyDossierSearch" placeholder="Search plant, binomial, folio, or compound..." style="flex:1; min-width:240px; background:rgba(0,0,0,0.6); border:1px solid var(--border-glow); color:#fff; border-radius:8px; padding:0.5rem 0.85rem;">
+        </div>
+
+        <div id="voyDossierContent">
+            <div style="padding:2rem; color:#94a3b8;">Loading spagyric dossiers...</div>
+        </div>
+    </main>
+
+    
+    <!-- MODAL: About Me -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-card" style="max-width:750px;">
+            <div class="modal-header">
+                <h3><span>ℹ️</span> About Researcher Tammy Lou Casey</h3>
+                <button class="modal-close" onclick="closeModal('aboutModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="font-family:'Cinzel', serif; font-size:1.3rem; color:var(--gold-light); margin-bottom:0.4rem;">
+                    Tammy Lou Casey
+                </div>
+                <div style="font-size:0.85rem; color:var(--cyan-astro); font-style:italic; margin-bottom:1.2rem;">
+                    Independent Codicological Researcher & Biophysical Linguist
+                </div>
+                <p style="color:#cbd5e1; line-height:1.6; font-size:0.92rem; margin-bottom:1rem;">
+                    Conducted completely independently over multiple years without institutional grant gatekeeping, this project deciphers the architectural mechanics of Beinecke MS 408 through morphological botany, astronomical coordinates, and verified Venetian trade networks.
+                </p>
+                <div style="display:flex; gap:0.75rem; margin-top:1.5rem; flex-wrap:wrap;">
+                    <a href="https://tammylcasey.substack.com" target="_blank" rel="noopener" class="btn-action btn-highlight" style="padding:0.6rem 1rem;">
+                        📖 Tammy Lou Casey Substack Series ↗
+                    </a>
+                    <a href="https://www.patreon.com/c/rightinghistory" target="_blank" rel="noopener" class="btn-action" style="padding:0.6rem 1rem; border-color:#FF424D; color:#fff;">
+                        🔴 Support Research on Patreon ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Contact -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-card" style="max-width:650px;">
+            <div class="modal-header">
+                <h3><span>✉️</span> Academic & Codicological Inquiries</h3>
+                <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="handleContactSubmit(event)">
+                    <div style="margin-bottom:0.8rem;">
+                        <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Your Name *</label>
+                        <input type="text" id="inquiryName" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff;">
+                    </div>
+                    <div style="margin-bottom:0.8rem;">
+                        <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Academic / Research Affiliation</label>
+                        <input type="text" id="inquiryAffiliation" style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff;">
+                    </div>
+                    <div style="margin-bottom:0.8rem;">
+                        <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Email Address *</label>
+                        <input type="email" id="inquiryEmail" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff;">
+                    </div>
+                    <div style="margin-bottom:0.8rem;">
+                        <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Inquiry Topic *</label>
+                        <input type="text" id="inquiryTopic" value="Paleobotany / Codicology" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff;">
+                    </div>
+                    <div style="margin-bottom:1rem;">
+                        <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">Message *</label>
+                        <textarea id="inquiryMessage" rows="4" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff; font-family:inherit;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-action btn-highlight" style="width:100%; justify-content:center; padding:0.65rem;">
+                        <span>✉️</span> Transmit Inquiry to the Researcher
+                    </button>
+                    <div id="contactStatusText" style="margin-top:0.75rem; font-size:0.8rem; text-align:center; color:var(--emerald-herbal);"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Newsletter -->
+    <div class="modal-overlay" id="newsletterModal">
+        <div class="modal-card" style="max-width:650px;">
+            <div class="modal-header">
+                <h3><span>📰</span> The Voynich Research Dispatch</h3>
+                <button class="modal-close" onclick="closeModal('newsletterModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:1rem;">
+                    Subscribe to receive high-resolution folio breakdowns, botanical photograph comparisons, and peer-reviewed chapters by Tammy Lou Casey.
+                </p>
+                <form onsubmit="handleNewsletterSubmit(event)">
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="email" id="newsletterEmail" placeholder="scholar@institution.org" required style="flex:1; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff;">
+                        <button type="submit" class="btn-action btn-highlight" style="white-space:nowrap; padding:0.5rem 1rem;">
+                            <span>📬</span> Subscribe Free
+                        </button>
+                    </div>
+                    <div id="newsletterStatusText" style="margin-top:0.5rem; font-size:0.8rem; color:var(--emerald-herbal);"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Support & Research Patronage (CashApp & Substack) -->
+    <div class="modal-overlay" id="donateModal">
+        <div class="modal-card" style="max-width:850px;">
+            <div class="modal-header">
+                <h3><span>☕</span> Support The Oracle & Independent Research</h3>
+                <button class="modal-close" onclick="closeModal('donateModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align:center; padding:0.5rem 0 1rem;">
+                    <div style="font-size:2.2rem; margin-bottom:0.4rem; color:var(--gold);">🌿 ⚖️ 📜</div>
+                    <h2 style="font-family:'Cinzel', serif; color:var(--gold-light); margin:0 0 0.5rem 0;">Support The Oracle & Codicological Research</h2>
+                    <p style="color:#cbd5e1; font-size:0.95rem; max-width:620px; margin:0 auto; line-height:1.6;">
+                        Your patronage directly supports independent scholarship by Tammy Lou Casey, archival reproduction rights, high-resolution IIIF hosting, and open-access research.
+                    </p>
+                </div>
+
+                <!-- CashApp Box -->
+                <div style="background:rgba(0, 214, 79, 0.08); border:2px solid #00D632; border-radius:12px; padding:1.4rem; text-align:center; margin:1.2rem 0; box-shadow:0 0 20px rgba(0, 214, 79, 0.15);">
+                    <div style="font-size:0.8rem; text-transform:uppercase; color:#86efac; font-weight:700; letter-spacing:0.05em; margin-bottom:0.25rem;">Direct CashApp Support</div>
+                    <div style="font-size:2rem; font-weight:800; color:#00D632; font-family:'JetBrains Mono', monospace; letter-spacing:0.05em;">$enchantedcostumes</div>
+                    <div style="color:#e2e8f0; font-size:0.88rem; margin-top:0.4rem;">
+                        Open CashApp and send any amount (open-access research patronage)
+                    </div>
+                </div>
+
+                <h4 style="font-family:'Cinzel', serif; color:var(--gold); font-size:1.05rem; margin:1.5rem 0 0.75rem 0; text-align:center;">Subscribe & Support via Sovereign Substack & Patreon</h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.2rem; margin-top:0.75rem;">
+                    <!-- Publication 1: Substack Series -->
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,55,0.3); border-radius:12px; padding:1.3rem; display:flex; flex-direction:column; gap:0.75rem;">
+                        <div style="font-size:1.5rem;">📖</div>
+                        <h4 style="font-family:'Cinzel', serif; font-size:1.1rem; color:#fff; margin:0;">Tammy Lou Casey Substack</h4>
+                        <div style="font-size:0.84rem; color:#94a3b8; line-height:1.5;">
+                            The complete Voynich Manuscript investigation series, codicological monographs, pharmacopeia analysis, and research dispatches.
+                        </div>
+                        <a href="https://tammylcasey.substack.com" target="_blank" rel="noopener" style="margin-top:auto; background:linear-gradient(135deg, rgba(212,175,55,0.3) 0%, rgba(56,189,248,0.2) 100%); border:1px solid var(--gold); color:var(--gold-light); padding:0.65rem 1rem; border-radius:8px; font-weight:700; text-decoration:none; text-align:center; font-size:0.88rem;">
+                            🌟 Visit Substack Series ↗
+                        </a>
+                    </div>
+
+                    <!-- Publication 2: Hebrew Language Patreon -->
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,66,77,0.35); border-radius:12px; padding:1.3rem; display:flex; flex-direction:column; gap:0.75rem;">
+                        <div style="font-size:1.5rem;">📜</div>
+                        <h4 style="font-family:'Cinzel', serif; font-size:1.1rem; color:#fff; margin:0;">Support Research on Patreon</h4>
+                        <div style="font-size:0.84rem; color:#94a3b8; line-height:1.5;">
+                            Independent manuscript exegesis, semitic codicology, and paleographic decoding by Tammy Lou Casey.
+                        </div>
+                        <a href="https://www.patreon.com/c/rightinghistory" target="_blank" rel="noopener" style="margin-top:auto; background:linear-gradient(135deg, rgba(255,66,77,0.25) 0%, rgba(212,175,55,0.2) 100%); border:1px solid #FF424D; color:#fff; padding:0.65rem 1rem; border-radius:8px; font-weight:700; text-decoration:none; text-align:center; font-size:0.88rem;">
+                            🔴 Visit Patreon (rightinghistory) ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div style="margin-top:1.5rem; padding:1rem; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; text-align:center; font-size:0.84rem; color:#94a3b8;">
+                    For institutional grants or archival collaboration: <a href="mailto:research@ozark-oracle.com" style="color:var(--gold-light); text-decoration:none; font-weight:600;">research@ozark-oracle.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Best Guess (1/day Crowdsourced Consensus) -->
+    <div class="modal-overlay" id="bestGuessModal">
+        <div class="modal-card" style="max-width:920px;">
+            <div class="modal-header">
+                <h3 id="bestGuessModalTitle"><span>💡</span> What Is Your Best Guess? · Paleobotanical Identification</h3>
+                <button class="modal-close" onclick="closeModal('bestGuessModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="bestGuessModalBody">
+                <!-- Rendered dynamically by consensus.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Botanical Forensic Dossier -->
+    <div class="modal-overlay" id="botanicalDossierModal">
+        <div class="modal-card" style="max-width:1150px;">
+            <div class="modal-header">
+                <h3 id="botanicalDossierTitle"><span>🌿</span> Forensic Botanical Identification Dossier</h3>
+                <button class="modal-close" onclick="closeModal('botanicalDossierModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="botanicalDossierBody">
+                <!-- Rendered dynamically by botanical.js -->
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/app.js"></script>
+    <script src="js/dossier_hybrid.js"></script>
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
+</body>
+</html>

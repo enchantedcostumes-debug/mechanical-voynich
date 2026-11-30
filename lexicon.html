@@ -8,9 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/codex_theme.css">
 </head>
 <body>
-
+    
     <header>
         <div class="header-inner">
             <div class="header-brand-group">
@@ -22,7 +24,7 @@
                         </a>
                     </h1>
                     <div class="authorship">
-                        Lead Researcher: <span>Tammy Lou Casey</span> · Independent Codicological Research
+                        Researcher: <span>Tammy Lou Casey</span> · Independent Codicological Research
                     </div>
                 </div>
             </div>
@@ -89,12 +91,12 @@
         </div>
     </main>
 
-
+    
     <!-- MODAL: About Me -->
     <div class="modal-overlay" id="aboutModal">
         <div class="modal-card" style="max-width:750px;">
             <div class="modal-header">
-                <h3><span>ℹ️</span> About Lead Researcher Tammy Lou Casey</h3>
+                <h3><span>ℹ️</span> About Researcher Tammy Lou Casey</h3>
                 <button class="modal-close" onclick="closeModal('aboutModal')">&times;</button>
             </div>
             <div class="modal-body">
@@ -149,7 +151,7 @@
                         <textarea id="inquiryMessage" rows="4" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.5rem; color:#fff; font-family:inherit;"></textarea>
                     </div>
                     <button type="submit" class="btn-action btn-highlight" style="width:100%; justify-content:center; padding:0.65rem;">
-                        <span>✉️</span> Transmit Inquiry to Lead Researcher
+                        <span>✉️</span> Transmit Inquiry to the Researcher
                     </button>
                     <div id="contactStatusText" style="margin-top:0.75rem; font-size:0.8rem; text-align:center; color:var(--emerald-herbal);"></div>
                 </form>
@@ -166,7 +168,7 @@
             </div>
             <div class="modal-body">
                 <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:1rem;">
-                    Subscribe to receive high-resolution folio breakdowns, botanical photograph comparisons, and peer-reviewed chapters by lead researcher Tammy Lou Casey.
+                    Subscribe to receive high-resolution folio breakdowns, botanical photograph comparisons, and peer-reviewed chapters by Tammy Lou Casey.
                 </p>
                 <form onsubmit="handleNewsletterSubmit(event)">
                     <div style="display:flex; gap:0.5rem;">
@@ -202,7 +204,7 @@
                     <div style="font-size:0.8rem; text-transform:uppercase; color:#86efac; font-weight:700; letter-spacing:0.05em; margin-bottom:0.25rem;">Direct CashApp Support</div>
                     <div style="font-size:2rem; font-weight:800; color:#00D632; font-family:'JetBrains Mono', monospace; letter-spacing:0.05em;">$enchantedcostumes</div>
                     <div style="color:#e2e8f0; font-size:0.88rem; margin-top:0.4rem;">
-                        Open CashApp and send any amount ($5 single folio patronage)
+                        Open CashApp and send any amount (open-access research patronage)
                     </div>
                 </div>
 
@@ -314,5 +316,7 @@
             renderLexiconGrid();
         });
     </script>
+    <script src="js/voynich_header.js?v=20261130"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130"></script>
 </body>
 </html>
