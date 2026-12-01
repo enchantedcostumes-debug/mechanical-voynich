@@ -1,6 +1,6 @@
 /**
  * THE MECHANICAL VOYNICH · MASTER BOTANICAL INDEX & DOSSIER ENGINE
- * Author: Tammy Lou Casey · Independent Codicological Research
+ * Independent Researcher: Tammy Lou Casey
  */
 let currentBotanicalFilter = 'all';
 

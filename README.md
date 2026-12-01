@@ -3,8 +3,8 @@
 ### Interactive SVG Image Map Concordance Atlas & Iatromathematical Triad Engine
 
 **Live Production Web Application**: [https://voynich.ozark-oracle.com](https://voynich.ozark-oracle.com)  
-**Lead Researchers & Architects**: Tammy Lou Casey &   
-*The Oracle Platform — Codicological Biophysics & Manuscript Intelligence*
+**Independent Researcher**: Tammy Lou Casey  
+*Independent Codicological & Paleobotanical Research*
 
 ---
 
@@ -12,7 +12,7 @@
 
 For over a century, cryptographers, computational linguists, and historians treated the **Voynich Manuscript (Yale Beinecke MS 408)** as either an undeciphered cipher or an unknown lost language.
 
-The **Iatromathematical Concordance Hypothesis**, formulated by **Tammy Lou Casey & **, establishes that Beinecke MS 408 is neither: it is an **ergonomically engineered 15th-century hyperlinking concordance system for medieval clinical practice**.
+The **Iatromathematical Concordance Hypothesis**, formulated by **Independent Researcher: Tammy Lou Casey**, establishes that Beinecke MS 408 is neither: it is an **ergonomically engineered 15th-century hyperlinking concordance system for medieval clinical practice**.
 
 The recurring cross-sectional vocabulary (`otal`, `okaly`, `okeody`, `am`, `ar`, `otaiin`) serves as **indexical bridge tokens**:
 1. **The Software Hyperlinks (Triad Bridge Tokens)**:
@@ -30,7 +30,7 @@ The recurring cross-sectional vocabulary (`otal`, `okaly`, `okeody`, `am`, `ar`,
 
 ## Chronological Steps of Discovery & Timeline
 
-Our research team uncovered the architecture through a rigorous seven-phase forensic investigation. A complete academic monograph detailing the chronology is available in [`docs/VOYNICH_DISCOVERY_TIMELINE_AND_ARCHITECTURAL_MONOGRAPH.md`](docs/VOYNICH_DISCOVERY_TIMELINE_AND_ARCHITECTURAL_MONOGRAPH.md):
+This research uncovered the architecture through a rigorous seven-phase forensic investigation. A complete academic monograph detailing the chronology is available in [`docs/VOYNICH_DISCOVERY_TIMELINE_AND_ARCHITECTURAL_MONOGRAPH.md`](docs/VOYNICH_DISCOVERY_TIMELINE_AND_ARCHITECTURAL_MONOGRAPH.md):
 
 * **Phase 1: Empirical Axiom Distillation** — Establishing 10 physical ground-truth axioms from Yale Beinecke MS 408 (15th-century vellum, ink types, Currier A/B dialects, complete lack of corrections).
 * **Phase 2: Anomaly Detection** — Isolating 7 irreducible statistical anomalies, including identical labels appearing in Zodiac wheels and Pharmaceutical jars despite radically different Currier statistical dialects.
@@ -102,10 +102,10 @@ mechanical-voynich/
 If you utilize this concordance hypothesis, empirical census data, or interactive SVG architecture in your research, please cite:
 
 ```bibtex
-@article{casey_henderson_2026_voynich,
-  author    = {Tammy Lou Casey and },
+@article{casey_2026_voynich,
+  author    = {Tammy Lou Casey},
   title     = {The Mechanical Voynich: The Iatromathematical Concordance Hypothesis and Physical Navigation Aids in Beinecke MS 408},
-  journal   = {The Oracle Platform Codicological Intelligence Series},
+  journal   = {Independent Codicological Research Series},
   year      = {2026},
   url       = {https://voynich.ozark-oracle.com}
 }

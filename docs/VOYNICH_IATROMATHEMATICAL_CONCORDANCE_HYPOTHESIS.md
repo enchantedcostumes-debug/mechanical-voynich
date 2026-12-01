@@ -1,9 +1,7 @@
 ﻿# THE IATROMATHEMATICAL CONCORDANCE HYPOTHESIS
 ## An Empirical Evaluation of Cross-Sectional Token Relational Indexing in Beinecke MS 408
 
-**Author & Lead Investigator**: Tammy Lou Casey
-
-*Affiliation*: Independent Researcher
+**Independent Researcher**: Tammy Lou Casey
 **Core Hypothesis**: The Casey Concordance & Hyperlink Model
 **Mathematical Object**: Tripartite Bipartite Graph $G = (V_{Zodiac}, V_{Herbal}, V_{Pharma}, E)$
 
@@ -152,3 +150,17 @@ The **Casey Concordance Hypothesis** provides a coherent, non-cryptographic, cod
 3. **Thorndike, L.** (1923). *A History of Magic and Experimental Science*. Columbia University Press.
 4. **Siraisi, N. G.** (1990). *Medieval and Early Renaissance Medicine: An Introduction to Knowledge and Practice*. University of Chicago Press.
 
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

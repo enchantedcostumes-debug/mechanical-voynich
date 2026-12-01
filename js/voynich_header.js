@@ -138,7 +138,7 @@
         '  <div class="mv-hdr-brand">',
         '    <div class="mv-hdr-eyebrow">Beinecke MS 408 &middot; Digital Critical Edition</div>',
         '    <h1 class="mv-hdr-title"><a href="index.html">The Mechanical Voynich</a></h1>',
-        '    <div class="mv-hdr-sub">Researcher: <b>Tammy Lou Casey</b> &middot; Independent Codicological Research</div>',
+        '    <div class="mv-hdr-sub">Independent Researcher: <b>Tammy Lou Casey</b></div>',
         '  </div>',
         '</div>',
         '<div class="mv-hdr-nav-row">',
@@ -155,7 +155,7 @@
         '      <div id="mvHeaderDropdownMenu" role="menu">',
         '        <a href="https://tammylcasey.substack.com" target="_blank" rel="noopener" class="mv-hdr-drop-item" role="menuitem">Substack Series &#8599;</a>',
         '        <a href="https://www.patreon.com/c/rightinghistory" target="_blank" rel="noopener" class="mv-hdr-drop-item" role="menuitem">Support on Patreon &#8599;</a>',
-        '        <button type="button" id="mvOpenAboutBtn" class="mv-hdr-drop-item" role="menuitem">About the Researcher</button>',
+        '        <button type="button" id="mvOpenAboutBtn" class="mv-hdr-drop-item" role="menuitem">About Independent Researcher</button>',
         '      </div>',
         '    </div>',
         '  </div>',
@@ -170,10 +170,10 @@
     modalEl.innerHTML = [
         '<div class="mv-about-card">',
         '  <div class="mv-about-top">',
-        '    <h2 id="mvAboutHeading">About the Researcher</h2>',
+        '    <h2 id="mvAboutHeading">About Independent Researcher</h2>',
         '    <button type="button" class="mv-about-close" id="mvCloseAboutBtn" aria-label="Close">&times;</button>',
         '  </div>',
-        '  <p style="margin:0 0 0.75rem; line-height:1.6;"><strong>Tammy Lou Casey</strong> directs independent codicological, paleobotanical, and astronomical research on Beinecke MS 408 (The Mechanical Voynich Project).</p>',
+        '  <p style="margin:0 0 0.75rem; line-height:1.6;"><strong>Independent Researcher: Tammy Lou Casey</strong> &mdash; independent codicological, paleobotanical, and astronomical investigation of Beinecke MS 408 (The Mechanical Voynich Project).</p>',
         '  <p style="margin:0 0 0.4rem; line-height:1.6; color:#584C3E;">Edition archives at <strong>voynich.ozark-oracle.com</strong>. Published research appears on <a href="https://tammylcasey.substack.com" target="_blank" rel="noopener" style="color:#8B261D;">Substack</a> and patron dispatches on <a href="https://www.patreon.com/c/rightinghistory" target="_blank" rel="noopener" style="color:#24476B;">Patreon</a>.</p>',
         '</div>'
     ].join('');

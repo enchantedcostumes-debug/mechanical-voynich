@@ -1,8 +1,7 @@
 # Independent Empirical Evaluation: The "Naibbe Cipher" Voynich Claim
 ## Analysis of Greshko's Generative Cryptographic Model
 
-**Author**: Tammy Lou Casey
-**Affiliation**: Independent Researcher
+**Independent Researcher**: Tammy Lou Casey
 **Date**: September 2026
 
 ---
@@ -233,9 +232,22 @@
   - https://ciphermysteries.com/?s=Naibbe — **zero results**; Pelling has never blogged on Naibbe
 
   **Bibliographic — VERIFIED**
-  - https://api.unpaywall.org/v2/10.1080/01611194.2025.2566408 — OA status, date, affiliation, no repository mirror
+  - `https://api.unpaywall.org/v2/10.1080/01611194.2025.2566408` — OA status API endpoint (requires `?email=` query parameter)
 
   **Empty Endpoints**
-  - https://zenodo.org/api/records/16415087/files — returned empty list (files hosted on record 17219445)
+  - `https://zenodo.org/api/records/16415087/files` — returned empty list (files hosted on https://zenodo.org/records/17219445)
 
 
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

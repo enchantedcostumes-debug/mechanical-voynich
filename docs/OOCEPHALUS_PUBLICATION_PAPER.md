@@ -2,9 +2,7 @@
 
 # The Oocephalus Invariant: Key-Free Empirical Evaluation of the Botanical-Crib Decipherment Hypothesis in the Voynich Manuscript
 
-**Author**: Tammy Lou Casey
-
-**Affiliation**: Advanced Structural Cryptanalysis
+**Independent Researcher**: Tammy Lou Casey
 **Date**: September 2026
 **Classification**: Historical Cryptanalysis / Quantitative Codicology / Computational Philology
 
@@ -14,9 +12,9 @@
 
 For nearly a century, proposed decipherments of the Voynich Manuscript (Yale University, Beinecke MS 408) have predominantly relied upon the **Botanical-Crib Hypothesis**: the premise that identifying illustrated plant specimens will yield historical plant names, which in turn furnish phonetic cribs to decode the unidentified script. Drawing an explicit analogy to Michael Ventris’s decipherment of Linear B via Cretan toponyms, decipherment proposals from Theodore Petersen (1930s) and Stephen Bax (2014) to Arthur Tucker (2018) have attempted to establish phonetic grids using botanical anchors.
 
-In this study, we report the complete formal execution of **The Oocephalus Invariant**—a key-free, language-agnostic empirical test requiring no linguistic assumptions, no phonetic values, and no contested botanical identifications. Leveraging the Petersen-Stolfi-Knowles catalog of duplicate drawings, in which miniature illustrations in the Pharmaceutical section (folios f87r–f102v) represent direct copies of large full-page illustrations in the Herbal section (folios f1r–f66v), we evaluate whether pharmaceutical labels denote the botanical names of the depicted flora. Under any consistent lexical nomenclature model, a label token designating a plant specimen must reliably recur in the continuous herbal monograph dedicated to that same plant.
+In this study, Independent Researcher Tammy Lou Casey reports the formal execution of **The Oocephalus Invariant**—a key-free, language-agnostic empirical test requiring no linguistic assumptions, no phonetic values, and no contested botanical identifications. Leveraging the Petersen-Stolfi-Knowles catalog of duplicate drawings, in which miniature illustrations in the Pharmaceutical section (folios f87r–f102v) represent direct copies of large full-page illustrations in the Herbal section (folios f1r–f66v), the study evaluates whether pharmaceutical labels denote the botanical names of the depicted flora. Under any consistent lexical nomenclature model, a label token designating a plant specimen must reliably recur in the continuous herbal monograph dedicated to that same plant.
 
-Evaluating *n* = 32 unambiguous duplicate illustration pairs against the canonical European Voynich Alphabet (EVA) transcriptions, we observe only 7 recurrences (21.88%). An exact binomial test against a conservative name-recurrence baseline (*p*₀ = 0.80) decisively rejects the botanical-crib hypothesis (*p* = 2.54 × 10⁻¹²; against *p*₀ = 0.50, *p* = 1.05 × 10⁻³). A 10,000-trial Monte Carlo permutation null control indicates that the observed 7 matches are statistically indistinguishable from random page pairings (null mean *μ* = 5.862, *σ* = 1.803, *Z* = +0.631, empirical one-tailed *p* = 0.3517, normal two-tailed *p* = 0.528). Furthermore, a morphological sensitivity analysis allowing inflectional variation (Levenshtein edit distance ≤ 1) yields 17 matches (53.12%), which precisely mirrors the permuted random null expectation (*μ* = 17.94, *Z* = −0.41, *p* = 0.7380). Coupled with the observation that identical label tokens (such as `okoe89`) concurrently designate disparate botanical taxa, distillation glassware, and architectural masonry, our findings demonstrate that pharmaceutical labels do not function as lexical plant names.
+Evaluating *n* = 32 unambiguous duplicate illustration pairs against the canonical European Voynich Alphabet (EVA) transcriptions observes only 7 recurrences (21.88%). An exact binomial test against a conservative name-recurrence baseline (*p*₀ = 0.80) decisively rejects the botanical-crib hypothesis (*p* = 2.54 × 10⁻¹²; against *p*₀ = 0.50, *p* = 1.05 × 10⁻³). A 10,000-trial Monte Carlo permutation null control indicates that the observed 7 matches are statistically indistinguishable from random page pairings (null mean *μ* = 5.862, *σ* = 1.803, *Z* = +0.631, empirical one-tailed *p* = 0.3517, normal two-tailed *p* = 0.528). Furthermore, a morphological sensitivity analysis allowing inflectional variation (Levenshtein edit distance ≤ 1) yields 17 matches (53.12%), which precisely mirrors the permuted random null expectation (*μ* = 17.94, *Z* = −0.41, *p* = 0.7380). Coupled with the observation that identical label tokens (such as `okoe89`) concurrently designate disparate botanical taxa, distillation glassware, and architectural masonry, these findings demonstrate that pharmaceutical labels do not function as lexical plant names.
 
 ---
 
@@ -32,7 +30,7 @@ In the absence of bilingual parallel texts, researchers have repeatedly looked t
 
 This methodological template was modeled explicitly after Michael Ventris’s 1952 decipherment of Linear B, wherein the identification of Cretan place names (*Knossos*, *Amnisos*, *Tulissos*) anchored the syllabic grid. Arthur Tucker and Jules Janick reflected this objective in their 2018 volume, *The Rosetta Stone of the Voynich Codex: Phytomorphs of the Pharmaceutical Section*.
 
-Despite numerous published monographs proposing readings under this model, no proposed botanical decipherment has replicated or gained broad scholarly consensus. In this paper, we examine whether the foundational premise—that text labels adjacent to plant drawings denote the names of those plants—is supported by internal codicological and textual evidence.
+Despite numerous published monographs proposing readings under this model, no proposed botanical decipherment has replicated or gained broad scholarly consensus. This paper examines whether the foundational premise—that text labels adjacent to plant drawings denote the names of those plants—is supported by internal codicological and textual evidence.
 
 ---
 
@@ -229,10 +227,9 @@ All statistical analyses replicate with 100% determinism.
 
 ---
 
-## Author & Acknowledgments
+## Author
 
-- **Tammy Lou Casey**: Author; conceptualization, formal mathematical modeling, statistical analysis, computational experimental design, writing, and manuscript synthesis.
-- **Acknowledgments**: Special thanks to  for the morphological observation that root systems serve as primary diagnostic keys in botanical identification.
+- **Independent Researcher: Tammy Lou Casey** — conceptualization, formal mathematical modeling, statistical analysis, computational experimental design, writing, and manuscript synthesis.
 
 ---
 
@@ -256,3 +253,17 @@ All statistical analyses replicate with 100% determinism.
 16. **Tucker, A. O., & Janick, J.** (2018). *Flora of the Voynich Codex: An Exploration of Aztec Herbal Medicine*. Springer Nature.
 17. **Ventris, M., & Chadwick, J.** (1953). *Evidence for Greek Dialect in the Mycenaean Archives*. The Journal of Hellenic Studies, 73, 84–103.
 
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

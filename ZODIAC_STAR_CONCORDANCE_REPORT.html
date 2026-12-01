@@ -3,221 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE VOYNICH ZODIAC STAR CONCORDANCE & ASTRONOMICAL GROUND-TRUTH · The Mechanical Voynich</title>
+    <title>THE VOYNICH ZODIAC STAR CONCORDANCE &amp; ASTRONOMICAL GROUND-TRUTH · The Mechanical Voynich</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #090d16;
-            --bg-card: #111827;
-            --border-color: #1f2937;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --gold: #d4af37;
-            --cyan: #38bdf8;
-        }
-        body {
-            background: var(--bg-primary);
-            color: var(--text-main);
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 19px;
-            line-height: 1.75;
-            margin: 0;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 50px 60px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-        h1, h2, h3, h4 {
-            font-family: 'Cinzel', serif;
-            color: var(--gold);
-            margin-top: 1.5em;
-        }
-        h1.paper-title {
-            font-size: 2.2em;
-            text-align: center;
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-        p { margin-bottom: 1.2em; }
-        code {
-            font-family: 'JetBrains Mono', monospace;
-            background: rgba(0,0,0,0.3);
-            color: var(--cyan);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.88em;
-        }
-        table.academic-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 25px 0;
-            font-family: 'Inter', sans-serif;
-            font-size: 15px;
-        }
-        table.academic-table th {
-            background: #1e293b;
-            color: var(--gold);
-            text-align: left;
-            padding: 12px 16px;
-            border: 1px solid #334155;
-        }
-        table.academic-table td {
-            padding: 10px 16px;
-            border: 1px solid #334155;
-        }
-        a { color: var(--cyan); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-    </style>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130d">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261130e">
 </head>
 <body>
-    <div class="container">
-        <h1>THE VOYNICH ZODIAC STAR CONCORDANCE &amp; ASTRONOMICAL GROUND-TRUTH</h1>
-<p><strong>Author:</strong> Tammy Lou Casey<br />
-<em>Affiliation</em>: Independent Researcher</p>
+    <div id="mvHeaderMount" data-active-nav="monograph"></div>
+    <main class="standalone-page-container">
+        <article class="paper-container" style="padding:2rem 2.4rem; border-radius:12px; border:1px solid var(--vellum-border-strong);">
+<h1>THE VOYNICH ZODIAC STAR CONCORDANCE &amp; ASTRONOMICAL GROUND-TRUTH</h1>
+<p><strong>Independent Researcher</strong>: Tammy Lou Casey</p>
 <hr />
 <h2>1. Executive Summary</h2>
-<p>Across the 12 Zodiac medallions (folios <code>f70v1</code> through <code>f73v</code>), the Voynich Manuscript contains <strong>359 discrete labeled star positions</strong> tethered to female nymphs standing in concentric rings.<br />
-Unlike botanical illustrations (where plant morphology can be interpreted subjectively or composite-stylized), the <strong>Ptolemaic and Alfonsine astronomical canon of the 15th century is mathematically and coordinate-fixed</strong>.</p>
+<p>Across the 12 Zodiac medallions (folios <code>f70v1</code> through <code>f73v</code>), the Voynich Manuscript contains <strong>359 discrete labeled star positions</strong> tethered to female nymphs standing in concentric rings. Unlike botanical illustrations (where plant morphology can be interpreted subjectively or composite-stylized), the <strong>Ptolemaic and Alfonsine astronomical canon of the 15th century is mathematically and coordinate-fixed</strong>.</p>
 <p>This benchmark evaluates the decisive question of Voynich decipherment:</p>
-<blockquote>
-<p><strong>Are the Zodiac star labels proper nouns identifying specific stars (e.g. <em>Aldebaran, Regulus, Spica, Antares</em>), constellation names, or degrees of the ecliptic? Or are they standard grammatical particles belonging to the general Voynichese syntax?</strong></p>
-</blockquote>
+<blockquote><p><strong>Are the Zodiac star labels proper nouns identifying specific stars (e.g. <em>Aldebaran, Regulus, Spica, Antares</em>), constellation names, or degrees of the ecliptic? Or are they standard grammatical particles belonging to the general Voynichese syntax?</strong></p></blockquote>
 <hr />
 <h2>2. Exhaustive Zodiac Folio Census</h2>
-<table>
-<thead>
-<tr>
-<th>Folio</th>
-<th>Zodiac Sign</th>
-<th>Element</th>
-<th>Month Annotation</th>
-<th>Total Words</th>
-<th>Star Labels</th>
-<th>Classical Stars (Ptolemy)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>f70v2</strong></td>
-<td>Pisces (Dark)</td>
-<td>Water</td>
-<td><em>marz</em></td>
-<td>140</td>
-<td>37</td>
-<td>38</td>
-</tr>
-<tr>
-<td><strong>f70v1</strong></td>
-<td>Pisces (Light)</td>
-<td>Water</td>
-<td><em>marz</em></td>
-<td>86</td>
-<td>18</td>
-<td>38</td>
-</tr>
-<tr>
-<td><strong>f71r</strong></td>
-<td>Aries (Dark)</td>
-<td>Fire</td>
-<td><em>abril</em></td>
-<td>90</td>
-<td>19</td>
-<td>18</td>
-</tr>
-<tr>
-<td><strong>f71v</strong></td>
-<td>Aries (Light)</td>
-<td>Fire</td>
-<td><em>abril</em></td>
-<td>100</td>
-<td>22</td>
-<td>18</td>
-</tr>
-<tr>
-<td><strong>f72r1</strong></td>
-<td>Taurus (Dark)</td>
-<td>Earth</td>
-<td><em>mayo</em></td>
-<td>104</td>
-<td>24</td>
-<td>44</td>
-</tr>
-<tr>
-<td><strong>f72r2</strong></td>
-<td>Taurus (Light)</td>
-<td>Earth</td>
-<td><em>mayo</em></td>
-<td>110</td>
-<td>32</td>
-<td>44</td>
-</tr>
-<tr>
-<td><strong>f72r3</strong></td>
-<td>Gemini</td>
-<td>Air</td>
-<td><em>jon</em></td>
-<td>167</td>
-<td>47</td>
-<td>25</td>
-</tr>
-<tr>
-<td><strong>f72v3</strong></td>
-<td>Cancer</td>
-<td>Water</td>
-<td><em>julliet</em></td>
-<td>121</td>
-<td>36</td>
-<td>23</td>
-</tr>
-<tr>
-<td><strong>f72v2</strong></td>
-<td>Leo</td>
-<td>Fire</td>
-<td><em>agost</em></td>
-<td>110</td>
-<td>33</td>
-<td>35</td>
-</tr>
-<tr>
-<td><strong>f72v1</strong></td>
-<td>Virgo</td>
-<td>Earth</td>
-<td><em>septenbre</em></td>
-<td>101</td>
-<td>30</td>
-<td>32</td>
-</tr>
-<tr>
-<td><strong>f73r</strong></td>
-<td>Libra</td>
-<td>Air</td>
-<td><em>octobre</em></td>
-<td>96</td>
-<td>30</td>
-<td>17</td>
-</tr>
-<tr>
-<td><strong>f73v</strong></td>
-<td>Scorpio</td>
-<td>Water</td>
-<td><em>novenbre</em></td>
-<td>97</td>
-<td>31</td>
-<td>24</td>
-</tr>
-</tbody>
-</table>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Folio</th><th>Zodiac Sign</th><th>Element</th><th>Month Annotation</th><th>Total Words</th><th>Star Labels</th><th>Classical Stars (Ptolemy)</th></tr></thead><tbody><tr><td><strong>f70v2</strong></td><td>Pisces (Dark)</td><td>Water</td><td><em>marz</em></td><td>140</td><td>37</td><td>38</td></tr><tr><td><strong>f70v1</strong></td><td>Pisces (Light)</td><td>Water</td><td><em>marz</em></td><td>86</td><td>18</td><td>38</td></tr><tr><td><strong>f71r</strong></td><td>Aries (Dark)</td><td>Fire</td><td><em>abril</em></td><td>90</td><td>19</td><td>18</td></tr><tr><td><strong>f71v</strong></td><td>Aries (Light)</td><td>Fire</td><td><em>abril</em></td><td>100</td><td>22</td><td>18</td></tr><tr><td><strong>f72r1</strong></td><td>Taurus (Dark)</td><td>Earth</td><td><em>mayo</em></td><td>104</td><td>24</td><td>44</td></tr><tr><td><strong>f72r2</strong></td><td>Taurus (Light)</td><td>Earth</td><td><em>mayo</em></td><td>110</td><td>32</td><td>44</td></tr><tr><td><strong>f72r3</strong></td><td>Gemini</td><td>Air</td><td><em>jon</em></td><td>167</td><td>47</td><td>25</td></tr><tr><td><strong>f72v3</strong></td><td>Cancer</td><td>Water</td><td><em>julliet</em></td><td>121</td><td>36</td><td>23</td></tr><tr><td><strong>f72v2</strong></td><td>Leo</td><td>Fire</td><td><em>agost</em></td><td>110</td><td>33</td><td>35</td></tr><tr><td><strong>f72v1</strong></td><td>Virgo</td><td>Earth</td><td><em>septenbre</em></td><td>101</td><td>30</td><td>32</td></tr><tr><td><strong>f73r</strong></td><td>Libra</td><td>Air</td><td><em>octobre</em></td><td>96</td><td>30</td><td>17</td></tr><tr><td><strong>f73v</strong></td><td>Scorpio</td><td>Water</td><td><em>novenbre</em></td><td>97</td><td>31</td><td>24</td></tr></tbody></table></div>
 <hr />
 <h2>3. Key Findings: Disproof of the Proper Noun Star-Name Crib</h2>
 <h3>Finding A: Extreme Lexical Sharing Across Disparate Constellations</h3>
@@ -244,9 +49,7 @@ Unlike botanical illustrations (where plant morphology can be interpreted subjec
 <li><code>otoly</code>: occurs <strong>3 times</strong> as a star label across distinct constellations</li>
 <li><code>okeos</code>: occurs <strong>3 times</strong> as a star label across distinct constellations</li>
 </ul>
-<blockquote>
-<p><strong>The Astronomical Impossibility</strong>: If <code>otal</code> were the proper name of an individual star (e.g. <em>Aldebaran</em> or <em>Regulus</em>), it could physically only appear in ONE constellation (Taurus or Leo). In the Voynich manuscript, <code>otal</code> appears <strong>6 times</strong>, labeling stars across multiple unrelated constellations. Proper celestial nouns cannot move between signs.</p>
-</blockquote>
+<blockquote><p><strong>The Astronomical Impossibility</strong>: If <code>otal</code> were the proper name of an individual star (e.g. <em>Aldebaran</em> or <em>Regulus</em>), it could physically only appear in ONE constellation (Taurus or Leo). In the Voynich manuscript, <code>otal</code> appears <strong>6 times</strong>, labeling stars across multiple unrelated constellations. Proper celestial nouns cannot move between signs.</p></blockquote>
 <h3>Finding B: Total Lexical Integration with the Codex-Wide Manuscript</h3>
 <ul>
 <li><strong>122 of 294</strong> unique Zodiac star labels (<strong>41.5%</strong>) appear in the Herbal section.</li>
@@ -302,8 +105,9 @@ Unlike botanical illustrations (where plant morphology can be interpreted subjec
 <li><strong>Segre, A.</strong> (1998). <em>Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993</em>. Franco Maria Ricci.</li>
 <li><strong>Zandbergen, R.</strong> (2017). <em>Analysis of Currier Hand A and B Segregation in MS 408</em>. Voynich Information Portal.</li>
 </ul>
-    </div>
-    <script src="js/voynich_header.js?v=20261130b"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130b"></script>
+        </article>
+    </main>
+    <script src="js/voynich_header.js?v=20261130e"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261130e"></script>
 </body>
 </html>

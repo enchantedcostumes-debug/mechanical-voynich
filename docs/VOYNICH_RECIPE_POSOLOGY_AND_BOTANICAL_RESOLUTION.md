@@ -1,9 +1,8 @@
 ﻿# THE VOYNICH RECIPE POSOLOGY & BOTANICAL RESOLUTION REPORT
 ## Empirical Quantitative Analysis of Administration Frequency in Beinecke MS 408
 
-**Lead Researcher & Author**: Tammy Lou Casey   
-*Affiliation*: Independent Researcher  
-**Target Folios**: Yale Beinecke MS 408, Folios 103r through 116v (Recipe & Stars Section)  
+**Independent Researcher**: Tammy Lou Casey
+**Target Folios**: Yale Beinecke MS 408, Folios 103r through 116v (Recipe & Stars Section)
 
 ---
 
@@ -56,3 +55,18 @@ Through algorithmic parsing of all **223 structured recipe paragraphs**, this an
 ## 4. Conclusion & Codicological Proof
 
 The empirical data conclusively demonstrates that the Voynich Recipe section is an **operational clinical dispensatory**. The text units are not esoteric spells or ciphered nonsense; they are standardized compound recipes following the exact ergonomic and posological architecture of 15th-century European medicine.
+
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

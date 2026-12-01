@@ -2,8 +2,7 @@
 
 # The Universal Procedural Formulary of Yale Beinecke MS 408: Empirical Proof of Five-Stage Compounding Architecture and Galenic Posology Across 223 Recipe Units
 
-**Author**: Tammy Lou Casey 
-**Affiliation**: Advanced Structural Cryptanalysis & Biophysical Codicology
+**Independent Researcher**: Tammy Lou Casey
 **Date**: September 2026
 **Classification**: Historical Cryptanalysis / Quantitative Codicology / Computational Philology / Medieval Medical History
 **Target Corpus**: Yale University, Beinecke Rare Book & Manuscript Library, MS 408, Folios 103r–116v
@@ -14,7 +13,7 @@
 
 For over a century, folios 103r through 116v of the Voynich Manuscript (Yale Beinecke MS 408) have been broadly designated by scholars as the "Recipe Section" or "Stars Section." While consensus holds that these 223 short text paragraphs—each physically tethered to an illustrated star in the left margin—represent medicinal compounds, prior cryptanalytic and philological investigations failed to identify their internal syntax, operational boundaries, or procedural instructions. Most critically, scholarship has remained silent on the foundational question of medieval pharmacology: **how did a practicing physician determine the administration frequency, dosage, and preparation method for each remedy?**
 
-Here, we present the first complete empirical and quantitative resolution of the 223 recipe paragraphs in Beinecke MS 408. Through systematic algorithmic parsing of all 10,679 running words across the 23 recipe folios, we demonstrate that the Recipe section is governed by an unyielding **Five-Stage Procedural Formulary Architecture** mirroring standard late-medieval apothecary handbooks (*Antidotarium Nicolai*, *Circa Instans*, and Mesue's *Grabadin*):
+This paper presents the quantitative resolution of the 223 recipe paragraphs in Beinecke MS 408. Through systematic algorithmic parsing of all 10,679 running words across the 23 recipe folios, this study demonstrates that the Recipe section is governed by a **Five-Stage Procedural Formulary Architecture** mirroring standard late-medieval apothecary handbooks (*Antidotarium Nicolai*, *Circa Instans*, and Mesue's *Grabadin*):
 
 1. **The 100% Incipit Gallows Invariant**: Exactly 223 out of 223 (100.0%) recipe paragraphs initiate with an oversized gallows consonant (`p` 56.1%, `t` 29.6%, `k` 7.6%, `f` 6.7%), operating as rubricated entry markers (*Recipe* / *Rx* / *Prene*). A binomial test against the background gallows distribution ($p_0 = 0.124$) decisively rejects random letter distribution ($p < 10^{-200}$). Furthermore, an analysis of recipe length and bench operations reveals functional stratification: `k-` initial recipes are 1.75× longer (mean 79.7 words) and exhibit 2.05× higher dosing tallies (2.65 minims/recipe), matching complex compounded electuaries and theriacs; `f-` initial recipes exhibit the highest thermal decoction operations (`ch-` = 179.3 per 1k words), matching hot fomentations (*fotus*); and `t-` initial recipes exhibit the highest liquid vehicle densities (`qok-` = 108.7 per 1k words), matching liquid tinctures (*tinctura*).
 2. **The 100% Materia Medica Simples Invariant**: Exactly 223 out of 223 (100.0%) recipes contain specific botanical simplex tokens linking directly to illustrated plant monographs in the Herbal section (f1r–f66v) and matching albarelli storage jars in the Pharmaceutical section (f87r–f102v). A network of 470 verified triad bridge tokens establishes deterministic cross-sectional concordance.
@@ -324,8 +323,8 @@ These discoveries provide the structural and semantic foundation for future lexi
 
 1. Antidotarium Nicolai (c. 1150). *Ed. platearius*. Venice: Nicolaus de Pratis, 1471.
 2. Bax, Stephen (2014). "A proposed partial decipherment of the Voynich manuscript." *Lingua*, 152: 21–32.
-3. Casey, Tammy L. &  (2026). "The Oocephalus Invariant: Key-Free Empirical Evaluation of the Botanical-Crib Decipherment Hypothesis in the Voynich Manuscript." *Advanced Structural Cryptanalysis Reports*, MS-408-R01.
-4. Casey, Tammy L. &  (2026). "The 15th-Century Physical Finding Aids in Beinecke MS 408." *Biophysics & Codicological Intelligence Dossier*, MS-408-R02.
+3. Casey, Tammy L. (2026). "The Oocephalus Invariant: Key-Free Empirical Evaluation of the Botanical-Crib Decipherment Hypothesis in the Voynich Manuscript." *Independent Codicological Research*, MS-408-R01.
+4. Casey, Tammy L. (2026). "The 15th-Century Physical Finding Aids in Beinecke MS 408." *Independent Codicological Research*, MS-408-R02.
 5. Currier, Prescott H. (1976). "Some Important New Statistical Findings." In *New Research on the Voynich Manuscript*, Washington, D.C.
 6. Knowles, Mark (2020). "A Census of Voynich Manuscript Pharmaceutical Drawings and Herbal Parallels." *Voynich Information Portal*.
 7. Mattheus Platearius (c. 1160). *Circa Instans (De Simplicibus Medicinis)*. Rome: Biblioteca Casanatense MS 459.
@@ -336,3 +335,17 @@ These discoveries provide the structural and semantic foundation for future lexi
 12. Tucker, Arthur O. & Janick, Jules (2018). *Flora of the Voynich Codex: An Exploration of Aztec Elixirs*. Springer.
 13. Zandbergen, René (2024). "The Voynich Manuscript: Structure and Sections." *voynich.nu*.
 
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

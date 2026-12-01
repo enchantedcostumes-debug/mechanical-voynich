@@ -1,7 +1,6 @@
-﻿# THE VOYNICH EPISTEMOLOGICAL AXIOMS & HYPOTHESES MATRIX
+# THE VOYNICH EPISTEMOLOGICAL AXIOMS & HYPOTHESES MATRIX
 
-**Author:** Tammy Lou Casey   
-*Affiliation*: Independent Researcher  
+**Independent Researcher:** Tammy Lou Casey  
 
 ---
 
@@ -26,9 +25,9 @@ This document establishes the **Sovereign Epistemological Matrix**, bifurcating 
 | **AX-05** | Palaeography & Scribes | The Manuscript Features at Least Two Distinct Dialects / Hands (Currier A and Currier B) | **99%** | `UNCONTESTED_STATISTICAL_GROUND_TRUTH` |
 | **AX-06** | Linguistics & Information Theory | Character Entropy is Abnormally Low (h2 ≈ 2.0–2.4 bits/char) While Strictly Obeying Zipf's Law | **100%** | `UNCONTESTED_MATHEMATICAL_GROUND_TRUTH` |
 | **AX-07** | Structural Invariant | Line-as-a-Functional-Unit Invariant (Strong Line-End and Line-Start Constraints) | **98%** | `UNCONTESTED_STRUCTURAL_GROUND_TRUTH` |
-| **AX-08** | Empirical Falsification (Computational Sentinels) | The Oocephalus Invariant: Pharmaceutical Jar Labels Do NOT Match Herbal Plant Names | **100%** | `FALSIFIED_HYPOTHESIS_AXIOM` |
-| **AX-09** | Empirical Falsification (Computational Sentinels) | The Organ Label Invariant: Labels Are NOT Fixed Anatomical Words (Radix, Folium, Flos) | **100%** | `FALSIFIED_HYPOTHESIS_AXIOM` |
-| **AX-10** | Empirical Falsification (Computational Sentinels) | The Zodiac Star Invariant: Star Labels Are NOT Proper Astronomical Star Names | **100%** | `FALSIFIED_HYPOTHESIS_AXIOM` |
+| **AX-08** | Empirical Falsification | The Oocephalus Invariant: Pharmaceutical Jar Labels Do NOT Match Herbal Plant Names | **100%** | `FALSIFIED_HYPOTHESIS_AXIOM` |
+| **AX-09** | Empirical Falsification | The Organ Label Invariant: Labels Are NOT Fixed Anatomical Words (Radix, Folium, Flos) | **100%** | `FALSIFIED_HYPOTHESIS_AXIOM` |
+| **AX-10** | Empirical Falsification | The Zodiac Star Invariant: Star Labels Are NOT Proper Astronomical Star Names | **100%** | `FALSIFIED_HYPOTHESIS_AXIOM` |
 
 ### Detailed Axiom Verifications
 
@@ -96,9 +95,9 @@ This document establishes the **Sovereign Epistemological Matrix**, bifurcating 
 - **Falsification Margin**: Virtually zero.
 
 #### [AX-08] The Oocephalus Invariant: Pharmaceutical Jar Labels Do NOT Match Herbal Plant Names (Confidence: 100%)
-- **Domain**: Empirical Falsification (Oracle Sentinels)
+- **Domain**: Empirical Falsification
 - **Physical/Mathematical Evidence**:
-  - The Oocephalus Test (Casey & Henderson 2026).
+  - The Oocephalus Test (Casey 2026).
   - Direct binomial test against the 80% crib rate expectation yields p = 2.54e-12.
   - Monte Carlo permutation yields Z = +0.631 (p = 0.528, identical to random chance).
   - Morphological tolerance (edit distance <= 1) yields Z = -0.41 (p = 0.738).
@@ -106,18 +105,18 @@ This document establishes the **Sovereign Epistemological Matrix**, bifurcating 
 - **Falsification Margin**: Zero (Reproducible on canonical dataset).
 
 #### [AX-09] The Organ Label Invariant: Labels Are NOT Fixed Anatomical Words (Radix, Folium, Flos) (Confidence: 100%)
-- **Domain**: Empirical Falsification (Oracle Sentinels)
+- **Domain**: Empirical Falsification
 - **Physical/Mathematical Evidence**:
-  - Organ Label Benchmark (Casey & Henderson 2026).
+  - Organ Label Benchmark (Casey 2026).
   - 93.3% of pharmaceutical labels (139/149) are completely unique words.
   - Chi-squared test of prefix vs. drawn organ yields chi2 = 8.42, p = 0.751 (identical to random noise).
   - Disproves that labels represent generic plant organs or processing instructions.
 - **Falsification Margin**: Zero.
 
 #### [AX-10] The Zodiac Star Invariant: Star Labels Are NOT Proper Astronomical Star Names (Confidence: 100%)
-- **Domain**: Empirical Falsification (Oracle Sentinels)
+- **Domain**: Empirical Falsification
 - **Physical/Mathematical Evidence**:
-  - Zodiac Star Concordance (Casey & Henderson 2026).
+  - Zodiac Star Concordance (Casey 2026).
   - 359 star labels across 12 medallions share tokens across completely distinct signs (e.g. 'otal' appears 6 times in Pisces, Aries, Taurus, Scorpio).
   - Proper star names (Aldebaran, Regulus, Spica) cannot physically wander across constellations.
   - 41.5% of star labels recur in the Herbal body text; 37.4% recur in Recipe Stars.
@@ -227,4 +226,3 @@ Any future decipherment, translation, or structural claim must clear the **Axiom
 ```
 
 By enforcing this invariant matrix, this study eliminates subjective speculation and locks reasoning strictly to physical reality.
-

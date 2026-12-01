@@ -1,11 +1,8 @@
-﻿{
+{
   "metadata": {
     "title": "Voynich Epistemological Axioms & Hypotheses Matrix",
     "authors": [
       "Tammy Lou Casey"
-    ],
-    "special_mention": [
-      ""
     ],
     "version": "1.0.0",
     "methodology": "Bayesian Epistemological Decomposition & Empirical Falsification"
@@ -118,13 +115,13 @@
     },
     {
       "id": "AX-08",
-      "category": "Empirical Falsification (Oracle Sentinels)",
+      "category": "Empirical Falsification",
       "assertion": "The Oocephalus Invariant: Pharmaceutical Jar Labels Do NOT Match Herbal Plant Names",
       "confidence_score": 1.0,
       "confidence_percentage": "100%",
       "status": "FALSIFIED_HYPOTHESIS_AXIOM",
       "evidence": [
-        "The Oocephalus Test (Casey & Henderson 2026).",
+        "The Oocephalus Test (Casey 2026).",
         "Direct binomial test against the 80% crib rate expectation yields p = 2.54e-12.",
         "Monte Carlo permutation yields Z = +0.631 (p = 0.528, identical to random chance).",
         "Morphological tolerance (edit distance <= 1) yields Z = -0.41 (p = 0.738).",
@@ -134,13 +131,13 @@
     },
     {
       "id": "AX-09",
-      "category": "Empirical Falsification (Oracle Sentinels)",
+      "category": "Empirical Falsification",
       "assertion": "The Organ Label Invariant: Labels Are NOT Fixed Anatomical Words (Radix, Folium, Flos)",
       "confidence_score": 1.0,
       "confidence_percentage": "100%",
       "status": "FALSIFIED_HYPOTHESIS_AXIOM",
       "evidence": [
-        "Organ Label Benchmark (Casey & Henderson 2026).",
+        "Organ Label Benchmark (Casey 2026).",
         "93.3% of pharmaceutical labels (139/149) are completely unique words.",
         "Chi-squared test of prefix vs. drawn organ yields chi2 = 8.42, p = 0.751 (identical to random noise).",
         "Disproves that labels represent generic plant organs or processing instructions."
@@ -149,13 +146,13 @@
     },
     {
       "id": "AX-10",
-      "category": "Empirical Falsification (Oracle Sentinels)",
+      "category": "Empirical Falsification",
       "assertion": "The Zodiac Star Invariant: Star Labels Are NOT Proper Astronomical Star Names",
       "confidence_score": 1.0,
       "confidence_percentage": "100%",
       "status": "FALSIFIED_HYPOTHESIS_AXIOM",
       "evidence": [
-        "Zodiac Star Concordance (Casey & Henderson 2026).",
+        "Zodiac Star Concordance (Casey 2026).",
         "359 star labels across 12 medallions share tokens across completely distinct signs (e.g. 'otal' appears 6 times in Pisces, Aries, Taurus, Scorpio).",
         "Proper star names (Aldebaran, Regulus, Spica) cannot physically wander across constellations.",
         "41.5% of star labels recur in the Herbal body text; 37.4% recur in Recipe Stars.",

@@ -1,6 +1,6 @@
 /**
  * Advanced Scientific Paleographical & Multispectral Imaging Engine for Voynich MS 408
- * Author & Architect: Tammy Lou Casey · Independent Codicological Research
+ * Independent Researcher: Tammy Lou Casey
  * 
  * Implements State-of-the-Art Forensic Document Recovery:
  * 1. NASA / USGS D-Stretch (Principal Component Decorrelation Stretch via 3x3 Jacobi Eigendecomposition)

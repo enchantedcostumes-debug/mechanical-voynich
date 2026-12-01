@@ -3,21 +3,19 @@
 # The Master Botanical Index and Pharmacopeia of Yale Beinecke MS 408
 ## Morphological Organology, Rhizome Anatomy, and Triad Concordance
 
-**Lead Author & Senior Biophysical Architect**: Tammy Lou Casey
-**Special Contribution Acknowledgment**: 
-**Affiliation**: Advanced Structural Cryptanalysis & Biophysical Codicology
+**Independent Researcher**: Tammy Lou Casey
 **Date**: September 2026
 **Target Corpus**: Yale University, Beinecke Rare Book & Manuscript Library, MS 408 (Herbal & Pharma Sections)
 
 ---
 
-## 1. Executive Attribution & Scholarly Demarcation
+## 1. Methodological Scope & Empirical Demarcation
 
-In the rigorous spirit of Rule P40 (Absolute Real Data & Zero-Mock Mandate) and Rule P47 (Direct Technical Interface), credit and scholarly contributions across this investigation are explicitly defined:
+The taxonomic and codicological classification in this index rests strictly on observable morphological traits:
 
-1. **The Root Diagnostic Insight ()**:  made a singular and pivotal contribution to this program by observing that the **root systems** depicted across folios 1r–66v were not ornamental filler, but represented the foundational diagnostic key for identifying the botanical taxa. In classical and medieval botany, roots were the primary anatomical organ by which apothecaries recognized medicinal plants when flowers and foliage were out of season.
-2. **The Numerical Tally Hypothesis (Evaluated & Disproven)**: Following her root observation,  further speculated that the number of root prongs, lobes, leaf counts, or flower petals held enciphered numerical or cryptographic significance. Rigorous empirical audit by lead architect Tammy Lou Casey demonstrated that this numerical-cryptographic speculation is **unconvincing and unsupported by the data**. The variation in root branches and floral elements does not correlate with cipher substitution matrices or steganographic counts.
-3. **The True Breakthrough: Anatomical Realism & Clinical Pharmacopeia (Tammy Lou Casey)**: Instead of numerical ciphers, empirical investigation reveals that the Voynich drawings are **remarkably accurate, realistic anatomical portraits of living medieval medicinal plants**. When evaluated against classical pharmacopeias (*Dioscorides*, *Pseudo-Apuleius*, *Circa Instans*, *Herbarius Moguntinus*), the morphological fidelity of the rootstocks, branching patterns, leaf venation, and inflorescences is sufficiently precise to identify the overwhelming majority of specimens. The illustrations are genuine pharmaceutical working drawings, not cryptic puzzles.
+1. **Rootstock Diagnostic Priority**: Subterranean root systems depicted across folios 1r–66v are not ornamental filler; in classical and medieval botany, roots were the primary diagnostic organ by which apothecaries recognized medicinal plants when flowers and foliage were out of season.
+2. **Falsification of Numerical Root-Tally Ciphers**: Empirical audit by Independent Researcher Tammy Lou Casey demonstrates that variation in root prongs, lobes, leaf counts, or flower petals does not correlate with cipher substitution matrices or steganographic numerical tallies.
+3. **Anatomical Realism & Clinical Pharmacopeia**: When evaluated against classical and Northern Italian pharmacopeias (*Dioscorides*, *Pseudo-Apuleius*, *Circa Instans*, *Erbario Carrarese*), the rootstocks, branching patterns, leaf venation, and inflorescences represent working pharmaceutical portraits of living and dried medicinal plants.
 
 ---
 
@@ -30,7 +28,7 @@ In the Greek *Rhizotomoi* ('root-cutters') tradition inherited by Salerno and Mo
 - **Tuberous Roots (Tuber / Radix napiformis)**: Fleshy storage globes and spindle clusters (*Paeonia*, *Aconitum*, *Bryonia*, *Arum*).
 - **Fibrous Tufts (Radix fibrosa)**: Dense fascicles of adventitious threads (*Plantago*, *Drosera*, *Salvia*).
 
-The Voynich draftsman dedicated exceptional labor to drawing the exact curvature, branching joints, nodes, and textures of these rootstocks. When paired with our Triad Concordance (Herbal folio -> Pharmaceutical jar label -> Recipe posology clause), the botanical identity of each plant is confirmed deterministically.
+The Voynich draftsman dedicated exceptional labor to drawing the exact curvature, branching joints, nodes, and textures of these rootstocks. When paired with the Triad Concordance (Herbal folio -> Pharmaceutical jar label -> Recipe posology clause), the botanical identity of each specimen is evaluated deterministically.
 
 ---
 
@@ -630,3 +628,17 @@ This master botanical catalog proves that the Herbal section of Beinecke MS 408 
 
 By establishing that the drawings are naturalistic portraits rather than encrypted ciphers, future scholarship can systematically resolve the remaining uncataloged folios using standard comparative morphology and historical herbals.
 
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

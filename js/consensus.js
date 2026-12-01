@@ -1,7 +1,7 @@
 /**
  * THE MECHANICAL VOYNICH · PALEOBOTANY MATCH VOTING & HYPOTHESIS ENGINE
  * Rule P40 Strict Real Data · Daily Rate-Limit (1 vote / day, 1 alternative guess / day)
- * Author: Tammy Lou Casey · Independent Codicological Research
+ * Independent Researcher: Tammy Lou Casey
  */
 var LAST_GUESS_KEY = 'voynich_paleobotany_last_guess_timestamp';
 var CUSTOM_GUESSES_KEY = 'voynich_paleobotany_custom_guesses_v3';

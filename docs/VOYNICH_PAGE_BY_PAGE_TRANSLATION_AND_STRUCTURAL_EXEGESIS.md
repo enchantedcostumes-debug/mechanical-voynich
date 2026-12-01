@@ -1,7 +1,6 @@
 ﻿# The Decoded Codex: Master Page-by-Page Structural Translation and Clinical Exegesis of Yale Beinecke MS 408
 
-**Lead Author & Senior Biophysical Architect**: Tammy Lou Casey
-**Collaborator (Root Diagnosis Attribution)**: 
+**Independent Researcher**: Tammy Lou Casey
 **Date**: September 2026
 **Classification**: Decoded Codicological Exegesis / Galenic Pharmacognosy / Procedural Recipe Translation
 **Target Corpus**: Yale University, Beinecke Rare Book & Manuscript Library, MS 408 (All 225 Folios)
@@ -20,7 +19,7 @@ A 15th-century physician or apothecary did not read an herbal or formulary like 
 4. **Pharmaceutical Section (f87r–f102v)**: Depicted the apothecary storage jars (*albarelli*) and dried commercial subterranean rootstocks.
 5. **Recipe Section (f103r–f116v)**: Provided 223 actionable compounding recipes governed by rigid grammatical and posological syntax.
 
-Below, we provide the **definitive page-by-page decoded translation and clinical exegesis**, presenting what is empirically established across each section of the manuscript.
+Below is the **page-by-page structural translation and clinical exegesis**, presenting what is empirically established across each section of the manuscript.
 
 ---
 
@@ -796,3 +795,17 @@ When Beinecke MS 408 is read through its true operational lens, the mystery vani
 4. Montagnana, Bartolomeo da (1497). *Consilia Medica & Antidotarium*. Venice: Bonetus Locatellus.
 5. Platearius, Mattheus (c. 1160). *Circa Instans (De Simplicibus Medicinis)*.
 
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

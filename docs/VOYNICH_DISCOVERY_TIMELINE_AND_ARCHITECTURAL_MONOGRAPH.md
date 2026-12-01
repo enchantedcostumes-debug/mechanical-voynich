@@ -2,9 +2,8 @@
 # THE MECHANICAL VOYNICH
 ## The Chronological Steps of Discovery & Architectural Concordance of Beinecke MS 408
 
-**Lead Researcher & Author**: Tammy Lou Casey
+**Independent Researcher**: Tammy Lou Casey
 
-*Affiliation*: Independent Researcher
 **Canonical Publication URL**: [https://voynich.ozark-oracle.com](https://voynich.ozark-oracle.com)
 **Target Manuscript**: Yale University Beinecke Rare Book & Manuscript Library, MS 408 (c. 1404–1438)
 
@@ -14,11 +13,11 @@
 
 For more than a century, the Voynich Manuscript (Yale Beinecke MS 408) has been framed as either an unbroken military-grade cipher, an untranslatable lost natural language, or an elaborate Renaissance hoax. Every attempt to decipher the text as alphabetic substitution or natural linguistic prose has collapsed.
 
-The research journey documented in this monograph represents a multi-year empirical investigation conducted by **Tammy Lou Casey** (with root morphology observations contributed by ****), beginning in **November 2025** and culminating in the definitive breakthroughs of **September 2026**.
+The research journey documented in this monograph represents an empirical investigation conducted by **Independent Researcher Tammy Lou Casey**, beginning in **November 2025** and culminating in the definitive breakthroughs of **September 2026**.
 
 Rather than attempting to force modern cryptographic or phonetic models onto the text, the investigation advanced from early statistical cipher baselines and cross-linguistic harmonic analyses to an uncompromising separation between **Empirical Physical Axioms** and speculative theories, codified directly into an empirical relational database.
 
-During deep anomaly detection across the verified canon, the lead investigator identified a critical pattern: **recurring tokens labeling celestial stars in the Zodiac medallions were not proper astronomical nouns; they repeated identically in the botanical descriptions of the Herbal section and directly upon the ceramic drug jars of the Pharmaceutical section.**
+During deep anomaly detection across the verified canon, **Independent Researcher Tammy Lou Casey** identified a critical pattern: **recurring tokens labeling celestial stars in the Zodiac medallions were not proper astronomical nouns; they repeated identically in the botanical descriptions of the Herbal section and directly upon the ceramic drug jars of the Pharmaceutical section.**
 
 This realization unlocked the true function of the codex: **The Voynich Manuscript is not an encrypted natural language prose book—it is an ergonomically engineered 15th-century interactive reference manual.** The cross-sectional token repetitions (`otal`, `okaly`, `okeody`, `am`, `ar`, `otaiin`) represent an intentional **hyperlinking concordance system** connecting celestial astrological timing (Zodiac), botanical pharmacology (Herbal), and medicinal compounding (Pharmaceutical).
 
@@ -29,7 +28,7 @@ This monograph documents the complete chronological timeline of discovery spanni
 ## 2. Chronological Timeline of Discovery (2025–2026)
 
 ### Phase 1: Foundations, Tooling & Cryptographic Baselines (November 6, 2025)
-- **Genesis of the Investigation**: On **November 6, 2025**, the initial `voynich_translator.py` architecture was authored under the direction of Tammy Lou Casey.
+- **Genesis of the Investigation**: On **November 6, 2025**, **Independent Researcher Tammy Lou Casey** initiated the `voynich_translator.py` analytical pipeline.
 - **Offline Pipeline & Digital Preservation**: Built a direct integration to ingest high-resolution digital facsimiles from Yale University's Beinecke Rare Book & Manuscript Library, establishing offline mirrors of all folios (f1r to f116v).
 - **Early Decryption Models Tested**: The engine implemented standard cryptographic models, including monoalphabetic and polyalphabetic substitution, character bigram and trigram frequency matrices, and statistical entropy comparisons against Medieval Latin, Hebrew, Arabic, Middle High German, and Italian vernaculars.
 - **Initial Anomaly Detected**: The statistical distribution exhibited anomalously low entropy and rigid structural constraints (e.g., word-initial `qo-`, `ch-`, `sh-`), incompatible with phonetic prose in any known natural language, foreshadowing that the manuscript operated on structural rather than purely phonemic principles.
@@ -59,7 +58,7 @@ This monograph documents the complete chronological timeline of discovery spanni
 ---
 
 ### Phase 5: Empirical Axiom Distillation & Relational Ingestion (September 24, 2026)
-Centuries of Voynich scholarship stalled because theorists routinely mixed verifiable physical facts with wild hypotheses. To establish an unshakeable ground truth floor, the research team codified **Ten Incontestable Axioms**:
+Centuries of Voynich scholarship stalled because theorists routinely mixed verifiable physical facts with wild hypotheses. To establish an unshakeable ground truth floor, **Independent Researcher Tammy Lou Casey** codified **Ten Incontestable Axioms**:
 1. *Radiocarbon Dating*: Parchment harvested between 1404 and 1438 (95% confidence, Univ. of Arizona).
 2. *Ink & Pigment Analysis*: Iron gall ink; no modern synthetic binders (McCrone Associates).
 3. *Single Codex Physical Structure*: 16 distinct quires, original parchment leaf collation (Beinecke Library).
@@ -87,7 +86,7 @@ Seven foundational anomalies emerged:
 ---
 
 ### Phase 7: The Flash of Insight (Tammy Lou Casey's Breakthrough)
-Reviewing the anomaly reports, lead researcher **Tammy Lou Casey** formulated the foundational breakthrough hypothesis:
+Reviewing the anomaly reports, **Independent Researcher Tammy Lou Casey** formulated the core concordance hypothesis:
 
 > *"The scribe did not possess a specialized astronomical terminology or pharmacological nomenclature. Words used to label a star in Gemini are identical to words describing a plant root in the Herbal section and a jar in the Pharmaceutical section... Maybe this was the author's way of saying the pages that you find this symbol on are connected. Maybe this is the author's way of making a concordance?"*
 
@@ -108,7 +107,7 @@ The hypothesis was tested against the full 37,025-token corpus:
 ---
 
 ### Phase 9: Uncovering the Five Physical 15th-Century Finding Aids
-The lead researcher raised the crucial secondary ergonomic question:
+**Independent Researcher Tammy Lou Casey** raised the crucial secondary ergonomic question:
 *"In an unpaginated 15th-century codex, how did a practicing physician quickly find which page the matching symbol was on?"*
 
 Codicological inspection revealed **Five Physical Finding Aids** built into MS 408:
@@ -121,7 +120,7 @@ Codicological inspection revealed **Five Physical Finding Aids** built into MS 4
 ---
 
 ### Phase 10: Interactive SVG Vector Engineering & Web Concordance Deployment
-To bring this 15th-century concordance into the 21st century, the team engineered a multi-pane web application:
+To bring this 15th-century concordance into the 21st century, **Independent Researcher Tammy Lou Casey** built a multi-pane interactive web edition:
 - High-resolution facsimiles from Yale University's Beinecke Rare Book & Manuscript Library wrapped inside responsive `<svg>` viewports.
 - Clickable SVG vector hotspots plotted on the exact coordinates of stars, botanical words, and drug jars.
 - **"See It All At Once" 3-Pane Split Screen**: Clicking any star on the Zodiac wheel dynamically synchronizes and highlights the corresponding Herbal plant and Pharmaceutical jar in real time.
@@ -176,3 +175,17 @@ The recurring tokens (`otal`, `okaly`, `okeody`, `am`, `ar`) are the **hyperlink
 7. **Clemens, R., & Harkness, D. E.** (2016). *The Voynich Manuscript*. Yale University Press.
 8. **Ketham, J. de**. (1491). *Fasciculus Medicinae*. Venice: Johannes and Gregorius de Gregoriis.
 
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

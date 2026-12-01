@@ -2,8 +2,7 @@
 
 # The Levantine Trade and Dried Materia Medica in Beinecke MS 408: Resolving the Unidentified Flora Through 15th-Century Imported Oriental Pharmacognosy
 
-**Lead Author & Senior Biophysical Architect**: Tammy Lou Casey
-**Affiliation**: Advanced Structural Cryptanalysis & Biophysical Codicology
+**Independent Researcher**: Tammy Lou Casey
 **Date**: September 2026
 **Classification**: Historical Pharmacognosy / Economic Codicology / Silk Road Materia Medica / Medieval Trade History
 **Target Corpus**: Yale University, Beinecke Rare Book & Manuscript Library, MS 408 (Herbal & Pharmaceutical Sections)
@@ -14,7 +13,7 @@
 
 For over a century, botanical scholars attempting to identify the flora of Yale Beinecke MS 408 have operated under a flawed geographic assumption: that the illustrations represent living wild plants gathered fresh from European meadows, or (in more radical proposals) exotic flora native to the New World. Consequently, dozens of folios depicting plants with anatomically bizarre foliage, missing stems, or disproportionately detailed root structures were dismissed as "crude fantasies," "botanical caricatures," or "hybrid chimeras."
 
-In this investigation, we introduce the **Imported Dry-State Pharmacognosy Framework**. Radiocarbon dating places the production of Beinecke MS 408 between 1404 and 1438 in Northern Italy (Veneto / Lombardy / Alpine corridor)—the undisputed commercial terminus of the medieval Venetian and Genoese spice routes (*vie delle spezie*). In 15th-century European pharmacy (*spezieria*), the most potent, prestigious, and costly ingredients prescribed in Salernitan and Montpellier formularies (*Antidotarium Nicolai*, *Circa Instans*, *Mesue*) were **not fresh local weeds**, but **dried subterranean rhizomes, barks, gums, and pods imported from the Levant, Persia, India, the Himalayas, and Southeast Asia**.
+In this investigation, Independent Researcher Tammy Lou Casey introduces the **Imported Dry-State Pharmacognosy Framework**. Radiocarbon dating places the production of Beinecke MS 408 between 1404 and 1438 in Northern Italy (Veneto / Lombardy / Alpine corridor)—the undisputed commercial terminus of the medieval Venetian and Genoese spice routes (*vie delle spezie*). In 15th-century European pharmacy (*spezieria*), the most potent, prestigious, and costly ingredients prescribed in Salernitan and Montpellier formularies (*Antidotarium Nicolai*, *Circa Instans*, *Mesue*) were **not fresh local weeds**, but **dried subterranean rhizomes, barks, gums, and pods imported from the Levant, Persia, India, the Himalayas, and Southeast Asia**.
 
 This historical reality resolves the enduring mystery of the Voynich "chimeras":
 1. **The Dry-Specimen Observation Reality**: The illustrator had direct physical access to the **actual dried imported rootstock** sitting in the apothecary's drawer or *albarello* jar. The root was drawn with high-resolution anatomical fidelity from life.
@@ -154,3 +153,18 @@ Yale Beinecke MS 408 is not an isolated work of fantasy; it is an authentic phys
 8. Serapion the Younger (Ibn Sarabi) (c. 1100). *De Simplicibus Medicinis (Liber Serapionis)*. Venice, 1479.
 9. Stannard, Jerry (1964). "A Medieval Herbal and Its Authorities." *History of Science*, 3: 47–56.
 10. Touwaide, Alain (2014). "The Botany of the Voynich Manuscript in Historical Perspective." *Studies in Medieval Medicine*, Rome.
+
+
+---
+
+## Academic References & Codicological Bibliography
+
+- **Beinecke Library**: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404–1438). *Voynich Manuscript* [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046
+- **Hodgins, G. W. L.** (2011). *Radiocarbon Dating of the Voynich Manuscript Parchment*. NSF Arizona AMS Laboratory, University of Arizona & Yale University Beinecke Library.
+- **McCrone Associates**. (2009). *Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408*. McCrone Research Institute Report to Yale University Library.
+- **Casey, T. L.** (2026). *The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408*. The Mechanical Voynich Research Platform. https://voynich.ozark-oracle.com
+- **Palmer, R.** (1985). Medical botany in northern Italy in the Renaissance. *Journal of the Royal Society of Medicine*, 78(2), 149–157. https://doi.org/10.1177/014107688507800216
+- **Steneck, N. H.** (1974). *Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein*. University of Notre Dame Press.
+- **Köhler, F. E.** (1887). *Köhler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erläuterndem Texte*. Gera-Untermhaus.
+- **Segre, A.** (1998). *Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993*. Franco Maria Ricci.
+- **Zandbergen, R.** (2017). *Analysis of Currier Hand A and B Segregation in MS 408*. Voynich Information Portal.

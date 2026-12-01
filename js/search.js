@@ -224,13 +224,13 @@
                 "@book{casey2026_mechanical_voynich,",
                 "  author       = {Casey, Tammy Lou},",
                 "  title        = {{The Mechanical Voynich: Triadic Concordance Atlas \\& 223 Compound Recipes}},",
-                "  publisher    = {Ozark Oracle Digital Critical Edition},",
+                "  publisher    = {The Mechanical Voynich Digital Critical Edition (Independent Researcher: Tammy Lou Casey)},",
                 "  year         = {2026},",
                 "  url          = {monograph.html}",
                 "}"
             ].join("\n"),
-            chicago: "Casey, Tammy Lou. 2026. <em>The Mechanical Voynich: Triadic Concordance Atlas &amp; 223 Compound Recipes</em>. Ozark Oracle Digital Critical Edition.",
-            mla: "Casey, Tammy Lou. <em>The Mechanical Voynich: Triadic Concordance Atlas &amp; 223 Compound Recipes</em>. Ozark Oracle Digital Critical Edition, 2026."
+            chicago: "Casey, Tammy Lou. 2026. <em>The Mechanical Voynich: Triadic Concordance Atlas &amp; 223 Compound Recipes</em>. The Mechanical Voynich Digital Critical Edition (Independent Researcher: Tammy Lou Casey).",
+            mla: "Casey, Tammy Lou. <em>The Mechanical Voynich: Triadic Concordance Atlas &amp; 223 Compound Recipes</em>. The Mechanical Voynich Digital Critical Edition (Independent Researcher: Tammy Lou Casey), 2026."
         }
     ];
 
