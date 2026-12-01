@@ -279,7 +279,7 @@ function openBestGuessModal(fKey) {
             ${matchVoteBox}
             ${rateLimitBanner}
 
-            <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+            <div class="mv-guess-modal-grid" style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; margin-bottom:1.5rem;">
                 <div style="background:#000; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.5rem; display:flex; flex-direction:column; align-items:center;">
                     <div style="font-size:0.75rem; color:var(--gold); margin-bottom:0.4rem; font-family:'JetBrains Mono';">Folio ${key} Vellum Plate</div>
                     <img src="${facsImg}" alt="${key} plate" style="max-height:280px; max-width:100%; object-fit:contain; border-radius:4px;">

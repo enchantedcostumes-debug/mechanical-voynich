@@ -46,7 +46,7 @@ function updateBotanicalCountsAndBanner(entriesAll) {
             banner.innerHTML = `<div style="background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.45); border-radius:8px; padding:0.7rem 1rem; color:#fde68a; font-size:0.84rem; font-weight:600;">🔒 ${notice}</div>`;
         } else if (daily.usedToday && daily.record) {
             const dirLabel = daily.record.direction === 'down' ? 'downvoted ▼' : 'upvoted ▲';
-            banner.innerHTML = `<div style="background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:0.7rem 1rem; color:#e0f2fe; font-size:0.84rem;">🗳️ <strong>Daily Vote Recorded:</strong> You ${dirLabel} Folio <strong>${daily.record.folio}</strong> today (1/day limit — next vote in <strong>${daily.hours}h ${daily.mins}m</strong>).</div>`;
+            banner.innerHTML = `<div style="background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.35); border-radius:8px; padding:0.7rem 1rem; color:#e0f2fe; font-size:0.84rem;">🗳️ <strong>Daily Vote Recorded:</strong> You ${dirLabel} Folio <strong>${daily.record.folio}</strong> today (1/day limit — next vote unlocks in <strong>${daily.hours}h ${daily.mins}m</strong>).</div>`;
         } else {
             banner.innerHTML = `<div style="background:rgba(52,211,153,0.10); border:1px solid rgba(52,211,153,0.35); border-radius:8px; padding:0.7rem 1rem; color:#d1fae5; font-size:0.84rem;">🗳️ <strong>Daily Match Vote Open:</strong> Verified plants are marked <strong>VERIFIED · Uncontested</strong>. Unverified matches accept <strong>1 Upvote or Downvote per day</strong>.</div>`;
         }
@@ -330,7 +330,6 @@ function openBotanicalDossier(folio, focusZone) {
     if (modal) modal.classList.add('active');
 }
 
-// Window Exports
 window.setBotanicalFilter = setBotanicalFilter;
 window.renderBotanicalGallery = renderBotanicalGallery;
 window.openBotanicalGallery = openBotanicalGallery;

@@ -67,12 +67,16 @@
         updateModeUi();
         if (!window.ForensicEngine) return;
         var img = document.getElementById('manuscript-image');
-        if (!img || !img.complete || !img.naturalWidth) return;
+        if (!img || !img.complete) return;
+        var natW = img.naturalWidth || img.clientWidth;
+        var natH = img.naturalHeight || img.clientHeight;
+        if (!natW || !natH) return;
         setStatus('Computing ' + state.mode.toUpperCase() + ' on ' + state.currentKey + '...');
         window.requestAnimationFrame(function () {
             window.ForensicEngine.setMode(state.mode);
             updateModeUi();
-            setStatus('Active: ' + state.mode.toUpperCase() + ' | Folio: ' + state.currentKey + ' (' + img.naturalWidth + 'x' + img.naturalHeight + ')');
+            var modeLabel = state.mode === 'raw' ? 'ORIGINAL RAW' : state.mode.toUpperCase();
+            setStatus('Active: ' + modeLabel + ' | Folio: ' + state.currentKey + ' (' + natW + 'x' + natH + ')');
         });
     }
 
@@ -99,9 +103,17 @@
         if (!sel) return;
         sel.innerHTML = '';
         state.folioKeys.forEach(function (k) {
+            if (
+                k.indexOf('ront cover') !== -1 ||
+                (k.indexOf('oldout') !== -1 && k.indexOf('foldout') === -1) ||
+                k.indexOf('lylea') !== -1 ||
+                k.indexOf('ore-edge') !== -1
+            ) {
+                return;
+            }
             var opt = document.createElement('option');
             opt.value = k;
-            opt.textContent = 'f' + k;
+            opt.textContent = (k.charAt(0) === '[') ? k : ('f' + k);
             sel.appendChild(opt);
         });
     }
@@ -166,11 +178,17 @@
         }
 
         var loupeBtn = document.getElementById('forlabLoupeBtn');
+        if (window.ForensicEngine) {
+            window.ForensicEngine.onZoomChange = function (z) {
+                if (loupeBtn) loupeBtn.textContent = z.toFixed(1) + 'x Reticle Loupe';
+            };
+        }
         if (loupeBtn) {
             loupeBtn.addEventListener('click', function () {
                 if (!window.ForensicEngine) return;
                 var on = window.ForensicEngine.toggleLoupe();
                 loupeBtn.classList.toggle('tool-active', Boolean(on));
+                loupeBtn.textContent = window.ForensicEngine.loupeZoom.toFixed(1) + 'x Reticle Loupe';
             });
         }
 
@@ -178,9 +196,18 @@
         if (splitBtn) {
             splitBtn.addEventListener('click', function () {
                 if (!window.ForensicEngine) return;
+                if (state.mode === 'raw') {
+                    window.ForensicEngine.splitActive = false;
+                    splitBtn.classList.toggle('tool-active', false);
+                    setStatus('Original Raw has no active filter to split — choose NASA D-Stretch, CLAHE, or another filter to compare Before/After.');
+                    return;
+                }
                 window.ForensicEngine.splitActive = !window.ForensicEngine.splitActive;
                 splitBtn.classList.toggle('tool-active', Boolean(window.ForensicEngine.splitActive));
                 window.ForensicEngine.renderSplit();
+                if (window.ForensicEngine.loupeActive) {
+                    window.ForensicEngine.updateLoupe();
+                }
             });
         }
 

@@ -13,7 +13,7 @@
  * 8. 3.5x Forensic Inspection Loupe with Reticle and Live Crosshair Readouts
  */
 
-(function(global) {
+(function (global) {
     'use strict';
 
     const ForensicEngine = {
@@ -21,7 +21,7 @@
         procCanvas: document.createElement('canvas'),
         normalCanvas: document.createElement('canvas'),
         loupeCanvas: document.createElement('canvas'),
-        
+
         currentImage: null,
         activeMode: 'raw',
         splitPercent: 50,
@@ -29,7 +29,7 @@
         loupeActive: false,
         loupeZoom: 3.5,
         loupeSize: 220,
-        
+
         // Raking light (RTI) parameters
         rakingLightActive: false,
         lightX: 0.5,
@@ -39,16 +39,19 @@
 
         mouseX: 0,
         mouseY: 0,
+        hasPointerPos: false,
+        corsBlocked: false,
+        onZoomChange: null,
         isDraggingSplit: false,
 
-        init: function(imgElement, containerElement) {
+        init: function (imgElement, containerElement) {
             this.imgElement = imgElement;
             this.container = containerElement;
             this.setupDOM();
             this.bindEvents();
         },
 
-        setupDOM: function() {
+        setupDOM: function () {
             let wrapper = document.getElementById('forensic-display-wrapper');
             if (!wrapper) {
                 wrapper = document.createElement('div');
@@ -61,6 +64,7 @@
                 wrapper.style.justifyContent = 'center';
                 wrapper.style.alignItems = 'flex-start';
 
+                this.imgElement.draggable = false;
                 this.imgElement.parentNode.insertBefore(wrapper, this.imgElement);
                 wrapper.appendChild(this.imgElement);
 
@@ -127,10 +131,11 @@
                 reticle.style.left = '0';
                 reticle.style.width = '100%';
                 reticle.style.height = '100%';
+                reticle.style.pointerEvents = 'none';
                 reticle.style.backgroundImage = 'radial-gradient(circle, transparent 45%, rgba(0,0,0,0.4) 100%), linear-gradient(rgba(212,175,55,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.2) 1px, transparent 1px)';
                 reticle.style.backgroundSize = '100% 100%, 20px 20px, 20px 20px';
                 reticle.style.backgroundPosition = 'center center';
-                
+
                 this.loupeCanvas.style.width = '100%';
                 this.loupeCanvas.style.height = '100%';
                 loupe.appendChild(this.loupeCanvas);
@@ -144,7 +149,9 @@
                 coordBadge.style.transform = 'translateX(-50%)';
                 coordBadge.style.background = 'rgba(0,0,0,0.85)';
                 coordBadge.style.color = '#38bdf8';
-                coordBadge.style.fontSize = '9px';
+                coordBadge.style.fontSize = '10px';
+                coordBadge.style.whiteSpace = 'nowrap';
+                coordBadge.style.zIndex = '3';
                 coordBadge.style.fontFamily = 'monospace';
                 coordBadge.style.padding = '2px 6px';
                 coordBadge.style.borderRadius = '3px';
@@ -155,47 +162,94 @@
             }
         },
 
-        bindEvents: function() {
+        bindEvents: function () {
             const self = this;
             const wrapper = document.getElementById('forensic-display-wrapper');
             const splitBar = document.getElementById('forensic-split-bar');
 
             window.addEventListener('resize', () => {
                 self.syncOverlaySize();
+                if (self.splitActive) self.renderSplit();
+                if (self.loupeActive) self.updateLoupe();
             });
+
+            function handlePointer(clientX, clientY) {
+                const wrapperRect = wrapper.getBoundingClientRect();
+                self.mouseX = clientX - wrapperRect.left;
+                self.mouseY = clientY - wrapperRect.top;
+                self.hasPointerPos = true;
+
+                const imgRect = self.imgElement ? self.imgElement.getBoundingClientRect() : null;
+
+                if (self.isDraggingSplit && imgRect && imgRect.width > 0) {
+                    const pct = ((clientX - imgRect.left) / imgRect.width) * 100;
+                    self.splitPercent = Math.max(2, Math.min(98, pct));
+                    self.renderSplit();
+                    if (self.loupeActive) {
+                        self.updateLoupe();
+                    }
+                }
+
+                if (self.rakingLightActive && imgRect && imgRect.width > 0 && imgRect.height > 0) {
+                    const lx = ((clientX - imgRect.left) / imgRect.width) * 2.0 - 1.0;
+                    const ly = ((clientY - imgRect.top) / imgRect.height) * 2.0 - 1.0;
+                    self.lightX = Math.max(-1.2, Math.min(1.2, lx));
+                    self.lightY = Math.max(-1.2, Math.min(1.2, ly));
+                    self.renderRakingLight();
+                }
+
+                if (self.loupeActive) {
+                    self.updateLoupe();
+                }
+            }
 
             wrapper.addEventListener('mousemove', (e) => {
-                const rect = wrapper.getBoundingClientRect();
-                this.mouseX = e.clientX - rect.left;
-                this.mouseY = e.clientY - rect.top;
-
-                if (this.isDraggingSplit) {
-                    this.splitPercent = Math.max(5, Math.min(95, (this.mouseX / rect.width) * 100));
-                    this.renderSplit();
-                }
-
-                if (this.rakingLightActive) {
-                    this.lightX = (this.mouseX / rect.width) * 2.0 - 1.0;
-                    this.lightY = (this.mouseY / rect.height) * 2.0 - 1.0;
-                    this.renderRakingLight();
-                }
-
-                if (this.loupeActive) {
-                    this.updateLoupe();
-                }
+                handlePointer(e.clientX, e.clientY);
             });
+
+            wrapper.addEventListener('touchmove', (e) => {
+                if (!e.touches || !e.touches.length) return;
+                if (self.isDraggingSplit || self.loupeActive) {
+                    e.preventDefault();
+                }
+                handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+
+            wrapper.addEventListener('wheel', (e) => {
+                if (!self.loupeActive) return;
+                e.preventDefault();
+                const step = e.deltaY < 0 ? 0.5 : -0.5;
+                self.loupeZoom = Math.max(2.0, Math.min(8.0, Math.round((self.loupeZoom + step) * 10) / 10));
+                self.updateLoupe();
+                if (typeof self.onZoomChange === 'function') {
+                    self.onZoomChange(self.loupeZoom);
+                }
+            }, { passive: false });
 
             splitBar.addEventListener('mousedown', (e) => {
                 e.preventDefault();
-                this.isDraggingSplit = true;
+                self.isDraggingSplit = true;
             });
 
+            splitBar.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                self.isDraggingSplit = true;
+            }, { passive: false });
+
             window.addEventListener('mouseup', () => {
-                this.isDraggingSplit = false;
+                self.isDraggingSplit = false;
+            });
+
+            window.addEventListener('touchend', () => {
+                self.isDraggingSplit = false;
+            });
+
+            window.addEventListener('touchcancel', () => {
+                self.isDraggingSplit = false;
             });
         },
 
-        syncOverlaySize: function() {
+        syncOverlaySize: function () {
             const img = this.imgElement;
             if (!img || !this.displayCanvas) return;
             if (img.clientWidth > 0 && img.clientHeight > 0) {
@@ -204,13 +258,18 @@
             }
         },
 
-        loadCurrentFolioImage: function(callback) {
+        loadCurrentFolioImage: function (callback) {
             const img = this.imgElement;
-            if (!img || !img.naturalWidth) return false;
+            this.corsBlocked = false;
+            if (!img) return false;
+
+            const natW = img.naturalWidth || img.clientWidth;
+            const natH = img.naturalHeight || img.clientHeight;
+            if (!natW || !natH) return false;
 
             const maxDim = 1400;
-            let w = img.naturalWidth;
-            let h = img.naturalHeight;
+            let w = natW;
+            let h = natH;
             if (w > maxDim || h > maxDim) {
                 const ratio = Math.min(maxDim / w, maxDim / h);
                 w = Math.max(1, Math.round(w * ratio));
@@ -225,7 +284,10 @@
             try {
                 ctx.getImageData(0, 0, 1, 1);
             } catch (corsErr) {
-                if (typeof this.onError === 'function') {
+                this.corsBlocked = true;
+                this.syncOverlaySize();
+                if (this.loupeActive) this.updateLoupe();
+                if (this.activeMode !== 'raw' && typeof this.onError === 'function') {
                     this.onError('CORS pixel read blocked for remote image. Switch to Upload Scan / Local Plate or use a CORS-enabled scan.');
                 }
                 return false;
@@ -233,6 +295,8 @@
 
             this.procCanvas.width = w;
             this.procCanvas.height = h;
+            const pCtx = this.procCanvas.getContext('2d');
+            pCtx.drawImage(this.rawCanvas, 0, 0, w, h);
 
             this.displayCanvas.width = w;
             this.displayCanvas.height = h;
@@ -246,7 +310,7 @@
 
         // === 1. NASA / USGS DECORRELATION STRETCH (D-STRETCH) ===
         // Rotates RGB channels along principal component covariance eigenvectors to separate faint pigments
-        applyDStretch: function() {
+        applyDStretch: function () {
             const ctx = this.rawCanvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, this.rawCanvas.width, this.rawCanvas.height);
             const data = imgData.data;
@@ -256,8 +320,8 @@
             let meanR = 0, meanG = 0, meanB = 0;
             for (let i = 0; i < data.length; i += 4) {
                 meanR += data[i];
-                meanG += data[i+1];
-                meanB += data[i+2];
+                meanG += data[i + 1];
+                meanB += data[i + 2];
             }
             meanR /= N; meanG /= N; meanB /= N;
 
@@ -265,8 +329,8 @@
             let crr = 0, cgg = 0, cbb = 0, crg = 0, crb = 0, cgb = 0;
             for (let i = 0; i < data.length; i += 4) {
                 const dr = data[i] - meanR;
-                const dg = data[i+1] - meanG;
-                const db = data[i+2] - meanB;
+                const dg = data[i + 1] - meanG;
+                const db = data[i + 2] - meanB;
                 crr += dr * dr;
                 cgg += dg * dg;
                 cbb += db * db;
@@ -297,45 +361,45 @@
                 if (Math.abs(B) > 1e-5) {
                     const phi = 0.5 * Math.atan2(2 * B, D - A);
                     const c = Math.cos(phi), s = Math.sin(phi);
-                    const nA = c*c*A - 2*s*c*B + s*s*D;
-                    const nD = s*s*A + 2*s*c*B + c*c*D;
-                    const nC = c*C - s*E;
-                    const nE = s*C + c*E;
+                    const nA = c * c * A - 2 * s * c * B + s * s * D;
+                    const nD = s * s * A + 2 * s * c * B + c * c * D;
+                    const nC = c * C - s * E;
+                    const nE = s * C + c * E;
                     A = nA; D = nD; B = 0; C = nC; E = nE;
                     for (let k = 0; k < 3; k++) {
                         const v0 = V[k][0], v1 = V[k][1];
-                        V[k][0] = c*v0 - s*v1;
-                        V[k][1] = s*v0 + c*v1;
+                        V[k][0] = c * v0 - s * v1;
+                        V[k][1] = s * v0 + c * v1;
                     }
                 }
                 // Eliminate C (r-b)
                 if (Math.abs(C) > 1e-5) {
                     const phi = 0.5 * Math.atan2(2 * C, F - A);
                     const c = Math.cos(phi), s = Math.sin(phi);
-                    const nA = c*c*A - 2*s*c*C + s*s*F;
-                    const nF = s*s*A + 2*s*c*C + c*c*F;
-                    const nB = c*B - s*E;
-                    const nE = s*B + c*E;
+                    const nA = c * c * A - 2 * s * c * C + s * s * F;
+                    const nF = s * s * A + 2 * s * c * C + c * c * F;
+                    const nB = c * B - s * E;
+                    const nE = s * B + c * E;
                     A = nA; F = nF; C = 0; B = nB; E = nE;
                     for (let k = 0; k < 3; k++) {
                         const v0 = V[k][0], v2 = V[k][2];
-                        V[k][0] = c*v0 - s*v2;
-                        V[k][2] = s*v0 + c*v2;
+                        V[k][0] = c * v0 - s * v2;
+                        V[k][2] = s * v0 + c * v2;
                     }
                 }
                 // Eliminate E (g-b)
                 if (Math.abs(E) > 1e-5) {
                     const phi = 0.5 * Math.atan2(2 * E, F - D);
                     const c = Math.cos(phi), s = Math.sin(phi);
-                    const nD = c*c*D - 2*s*c*E + s*s*F;
-                    const nF = s*s*D + 2*s*c*E + c*c*F;
-                    const nB = c*B - s*C;
-                    const nC = s*B + c*C;
+                    const nD = c * c * D - 2 * s * c * E + s * s * F;
+                    const nF = s * s * D + 2 * s * c * E + c * c * F;
+                    const nB = c * B - s * C;
+                    const nC = s * B + c * C;
                     D = nD; F = nF; E = 0; B = nB; C = nC;
                     for (let k = 0; k < 3; k++) {
                         const v1 = V[k][1], v2 = V[k][2];
-                        V[k][1] = c*v1 - s*v2;
-                        V[k][2] = s*v1 + c*v2;
+                        V[k][1] = c * v1 - s * v2;
+                        V[k][2] = s * v1 + c * v2;
                     }
                 }
             }
@@ -357,13 +421,13 @@
             // 4. Project into eigenspace, stretch variances, and rotate back to RGB
             for (let i = 0; i < data.length; i += 4) {
                 const dr = data[i] - meanR;
-                const dg = data[i+1] - meanG;
-                const db = data[i+2] - meanB;
+                const dg = data[i + 1] - meanG;
+                const db = data[i + 2] - meanB;
 
                 // Eigenspace projection: y = V^T * d
-                const y0 = V[0][0]*dr + V[1][0]*dg + V[2][0]*db;
-                const y1 = V[0][1]*dr + V[1][1]*dg + V[2][1]*db;
-                const y2 = V[0][2]*dr + V[1][2]*dg + V[2][2]*db;
+                const y0 = V[0][0] * dr + V[1][0] * dg + V[2][0] * db;
+                const y1 = V[0][1] * dr + V[1][1] * dg + V[2][1] * db;
+                const y2 = V[0][2] * dr + V[1][2] * dg + V[2][2] * db;
 
                 // Stretch
                 const sy0 = y0 * s0;
@@ -371,11 +435,11 @@
                 const sy2 = y2 * s2;
 
                 // Inverse rotation: x = V * sy + 128
-                const rOut = V[0][0]*sy0 + V[0][1]*sy1 + V[0][2]*sy2 + 128;
-                const gOut = V[1][0]*sy0 + V[1][1]*sy1 + V[1][2]*sy2 + 128;
-                const bOut = V[2][0]*sy0 + V[2][1]*sy1 + V[2][2]*sy2 + 128;
+                const rOut = V[0][0] * sy0 + V[0][1] * sy1 + V[0][2] * sy2 + 128;
+                const gOut = V[1][0] * sy0 + V[1][1] * sy1 + V[1][2] * sy2 + 128;
+                const bOut = V[2][0] * sy0 + V[2][1] * sy1 + V[2][2] * sy2 + 128;
 
-                out[i]     = Math.min(255, Math.max(0, Math.round(rOut)));
+                out[i] = Math.min(255, Math.max(0, Math.round(rOut)));
                 out[i + 1] = Math.min(255, Math.max(0, Math.round(gOut)));
                 out[i + 2] = Math.min(255, Math.max(0, Math.round(bOut)));
                 out[i + 3] = 255;
@@ -388,7 +452,7 @@
 
         // === 2. VIRTUAL RAKING LIGHT / REFLECTANCE TRANSFORMATION (RTI) ===
         // Builds 2.5D surface normal vector map from Sobel gradient fields and computes dynamic grazing illumination
-        generateNormalMap: function() {
+        generateNormalMap: function () {
             const w = this.rawCanvas.width;
             const h = this.rawCanvas.height;
             const ctx = this.rawCanvas.getContext('2d');
@@ -398,7 +462,7 @@
             // Grayscale buffer
             const gray = new Float32Array(w * h);
             for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-                gray[j] = 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+                gray[j] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
             }
 
             this.normalData = new Float32Array(w * h * 3);
@@ -408,24 +472,24 @@
             const strength = 1.6;
             for (let y = 1; y < h - 1; y++) {
                 const ym1 = (y - 1) * w;
-                const y0  = y * w;
+                const y0 = y * w;
                 const yp1 = (y + 1) * w;
 
                 for (let x = 1; x < w - 1; x++) {
                     const p00 = gray[ym1 + x - 1], p01 = gray[ym1 + x], p02 = gray[ym1 + x + 1];
-                    const p10 = gray[y0  + x - 1],                      p12 = gray[y0  + x + 1];
+                    const p10 = gray[y0 + x - 1], p12 = gray[y0 + x + 1];
                     const p20 = gray[yp1 + x - 1], p21 = gray[yp1 + x], p22 = gray[yp1 + x + 1];
 
-                    const gx = (p02 + 2*p12 + p22) - (p00 + 2*p10 + p20);
-                    const gy = (p20 + 2*p21 + p22) - (p00 + 2*p01 + p02);
+                    const gx = (p02 + 2 * p12 + p22) - (p00 + 2 * p10 + p20);
+                    const gy = (p20 + 2 * p21 + p22) - (p00 + 2 * p01 + p02);
 
                     const nx = -gx * strength / 255.0;
                     const ny = -gy * strength / 255.0;
                     const nz = 1.0;
-                    const len = Math.sqrt(nx*nx + ny*ny + nz*nz);
+                    const len = Math.sqrt(nx * nx + ny * ny + nz * nz);
 
                     const idx = (y * w + x) * 3;
-                    normals[idx]     = nx / len;
+                    normals[idx] = nx / len;
                     normals[idx + 1] = ny / len;
                     normals[idx + 2] = nz / len;
                 }
@@ -433,7 +497,7 @@
             this.normalMapReady = true;
         },
 
-        renderRakingLight: function() {
+        renderRakingLight: function () {
             if (!this.normalMapReady) {
                 this.generateNormalMap();
             }
@@ -451,7 +515,7 @@
             const lx = this.lightX;
             const ly = this.lightY;
             const lz = 0.55;
-            const lLen = Math.sqrt(lx*lx + ly*ly + lz*lz);
+            const lLen = Math.sqrt(lx * lx + ly * ly + lz * lz);
             const normLx = lx / lLen;
             const normLy = ly / lLen;
             const normLz = lz / lLen;
@@ -473,7 +537,7 @@
                     const dot = Math.max(0, nx * normLx + ny * normLy + nz * normLz);
                     const shade = 0.35 + 0.95 * dot;
 
-                    out[p4]     = Math.min(255, Math.round(src[p4] * shade));
+                    out[p4] = Math.min(255, Math.round(src[p4] * shade));
                     out[p4 + 1] = Math.min(255, Math.round(src[p4 + 1] * shade));
                     out[p4 + 2] = Math.min(255, Math.round(src[p4 + 2] * shade));
                     out[p4 + 3] = 255;
@@ -487,7 +551,7 @@
 
         // === 3. INK DEPOSITION FALSE-COLOR HEATMAP ===
         // Maps Beer-Lambert optical density to Turbo scientific false-color gradient to analyze quill pressure
-        applyInkHeatmap: function() {
+        applyInkHeatmap: function () {
             const ctx = this.rawCanvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, this.rawCanvas.width, this.rawCanvas.height);
             const data = imgData.data;
@@ -497,8 +561,8 @@
 
             for (let i = 0; i < data.length; i += 4) {
                 const r = Math.max(1, data[i]);
-                const g = Math.max(1, data[i+1]);
-                const b = Math.max(1, data[i+2]);
+                const g = Math.max(1, data[i + 1]);
+                const b = Math.max(1, data[i + 2]);
 
                 // Optical density: iron-gall peak absorption in green/blue
                 const od = -Math.log10(g / 255.0);
@@ -529,7 +593,7 @@
                     cB = Math.round(20 + 20 * t);
                 }
 
-                out[i]     = cR;
+                out[i] = cR;
                 out[i + 1] = cG;
                 out[i + 2] = cB;
                 out[i + 3] = 255;
@@ -541,7 +605,7 @@
         },
 
         // === 4. CLAHE ===
-        applyCLAHE: function(tilesX = 8, tilesY = 8, clipLimit = 2.8) {
+        applyCLAHE: function (tilesX = 8, tilesY = 8, clipLimit = 2.8) {
             const ctx = this.rawCanvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, this.rawCanvas.width, this.rawCanvas.height);
             const data = imgData.data;
@@ -550,7 +614,7 @@
 
             const Y = new Float32Array(w * h);
             for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-                Y[j] = 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+                Y[j] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
             }
 
             const tileW = Math.floor(w / tilesX);
@@ -625,7 +689,7 @@
                     const ratio = newY / oldY;
 
                     const p4 = pixIdx * 4;
-                    out[p4]     = Math.min(255, Math.max(0, data[p4] * ratio));
+                    out[p4] = Math.min(255, Math.max(0, data[p4] * ratio));
                     out[p4 + 1] = Math.min(255, Math.max(0, data[p4 + 1] * ratio));
                     out[p4 + 2] = Math.min(255, Math.max(0, data[p4 + 2] * ratio));
                     out[p4 + 3] = 255;
@@ -638,7 +702,7 @@
         },
 
         // === 5. SAUVOLA ADAPTIVE BINARIZATION ===
-        applySauvola: function(windowSize = 25, k = 0.22, R = 128) {
+        applySauvola: function (windowSize = 25, k = 0.22, R = 128) {
             const ctx = this.rawCanvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, this.rawCanvas.width, this.rawCanvas.height);
             const data = imgData.data;
@@ -647,7 +711,7 @@
 
             const gray = new Float32Array(w * h);
             for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-                gray[j] = 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+                gray[j] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
             }
 
             const intImg = new Float64Array((w + 1) * (h + 1));
@@ -696,11 +760,11 @@
                     const p4 = (y * w + x) * 4;
 
                     if (isInk) {
-                        out[p4]     = 20;
+                        out[p4] = 20;
                         out[p4 + 1] = 16;
                         out[p4 + 2] = 12;
                     } else {
-                        out[p4]     = 246;
+                        out[p4] = 246;
                         out[p4 + 1] = 244;
                         out[p4 + 2] = 236;
                     }
@@ -714,7 +778,7 @@
         },
 
         // === 6. SPECTRAL DECONVOLUTION ===
-        applySpectralDeconvolution: function(channel = 'ink_only') {
+        applySpectralDeconvolution: function (channel = 'ink_only') {
             const ctx = this.rawCanvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, this.rawCanvas.width, this.rawCanvas.height);
             const data = imgData.data;
@@ -730,8 +794,8 @@
 
             for (let i = 0; i < data.length; i += 4) {
                 const r = Math.max(1, data[i]);
-                const g = Math.max(1, data[i+1]);
-                const b = Math.max(1, data[i+2]);
+                const g = Math.max(1, data[i + 1]);
+                const b = Math.max(1, data[i + 2]);
 
                 const odR = -Math.log10(r / 255.0);
                 const odG = -Math.log10(g / 255.0);
@@ -744,13 +808,13 @@
                 if (channel === 'ink_only') {
                     const pureInk = Math.max(0, inkOD - 0.45 * greenOD - 0.25 * vellumOD);
                     const val = Math.min(255, Math.max(0, Math.round(255 * Math.pow(10, -pureInk * 2.8))));
-                    out[i]     = val;
+                    out[i] = val;
                     out[i + 1] = Math.round(val * 0.96);
                     out[i + 2] = Math.round(val * 0.90);
                 } else if (channel === 'bleed_cancel') {
                     const density = (inkOD > 0.35) ? inkOD * 1.5 : (inkOD * 0.3);
                     const val = Math.min(255, Math.max(0, Math.round(255 * Math.pow(10, -density))));
-                    out[i]     = val;
+                    out[i] = val;
                     out[i + 1] = Math.round(val * 0.98);
                     out[i + 2] = Math.round(val * 0.92);
                 }
@@ -762,7 +826,7 @@
             this.renderOutput();
         },
 
-        renderSplit: function() {
+        renderSplit: function () {
             if (!this.displayCanvas || !this.procCanvas.width) return;
 
             const w = this.displayCanvas.width;
@@ -796,74 +860,159 @@
             }
         },
 
-        updateLoupe: function() {
+        _drawSourceIntoLoupe: function (lCtx, source, srcTotalW, srcTotalH, imgRect, relX, relY) {
+            if (!source || !srcTotalW || !srcTotalH || !imgRect.width || !imgRect.height) return;
+
+            const winW = (this.loupeSize / this.loupeZoom) * (srcTotalW / imgRect.width);
+            const winH = (this.loupeSize / this.loupeZoom) * (srcTotalH / imgRect.height);
+            const centerX = (relX / imgRect.width) * srcTotalW;
+            const centerY = (relY / imgRect.height) * srcTotalH;
+
+            const wantX = centerX - winW / 2;
+            const wantY = centerY - winH / 2;
+
+            const sx = Math.max(0, wantX);
+            const sy = Math.max(0, wantY);
+            const sx2 = Math.min(srcTotalW, wantX + winW);
+            const sy2 = Math.min(srcTotalH, wantY + winH);
+            const sw = sx2 - sx;
+            const sh = sy2 - sy;
+
+            if (sw <= 0 || sh <= 0) return;
+
+            const dx = ((sx - wantX) / winW) * this.loupeSize;
+            const dy = ((sy - wantY) / winH) * this.loupeSize;
+            const dw = (sw / winW) * this.loupeSize;
+            const dh = (sh / winH) * this.loupeSize;
+
+            lCtx.drawImage(source, sx, sy, sw, sh, dx, dy, dw, dh);
+        },
+
+        updateLoupe: function () {
             const loupe = document.getElementById('forensic-loupe');
-            if (!loupe || !this.loupeActive) {
+            if (!loupe || !this.loupeActive || !this.imgElement) {
                 if (loupe) loupe.style.display = 'none';
                 return;
+            }
+
+            const img = this.imgElement;
+            const wrapper = img.parentNode;
+            if (!wrapper) return;
+
+            const imgRect = img.getBoundingClientRect();
+            const wrapperRect = wrapper.getBoundingClientRect();
+            if (imgRect.width <= 0 || imgRect.height <= 0) return;
+
+            if (!this.hasPointerPos) {
+                this.mouseX = (imgRect.left - wrapperRect.left) + imgRect.width * 0.5;
+                this.mouseY = (imgRect.top - wrapperRect.top) + imgRect.height * 0.5;
             }
 
             loupe.style.display = 'block';
             loupe.style.left = (this.mouseX - this.loupeSize / 2) + 'px';
             loupe.style.top = (this.mouseY - this.loupeSize / 2) + 'px';
 
-            const img = this.imgElement;
-            const imgRect = img.getBoundingClientRect();
-            const wrapperRect = img.parentNode.getBoundingClientRect();
-
             const relX = this.mouseX - (imgRect.left - wrapperRect.left);
             const relY = this.mouseY - (imgRect.top - wrapperRect.top);
 
-            const scaleX = this.rawCanvas.width / imgRect.width;
-            const scaleY = this.rawCanvas.height / imgRect.height;
+            const hasImgReady = Boolean(img.complete && (img.naturalWidth > 0 || img.clientWidth > 0));
+            const rawSource = hasImgReady ? img : (this.rawCanvas.width > 0 ? this.rawCanvas : null);
+            const rawW = img.naturalWidth || this.rawCanvas.width || Math.round(imgRect.width);
+            const rawH = img.naturalHeight || this.rawCanvas.height || Math.round(imgRect.height);
 
-            const origX = Math.round(relX * scaleX);
-            const origY = Math.round(relY * scaleY);
+            const hasProcessed = (this.activeMode !== 'raw') && !this.corsBlocked && this.procCanvas.width > 0 && this.procCanvas.height > 0;
 
-            const coords = document.getElementById('loupe-coords');
-            if (coords) {
-                coords.textContent = `X:${origX} Y:${origY} | ${this.loupeZoom}x MAG`;
+            if (this.loupeCanvas.width !== this.loupeSize || this.loupeCanvas.height !== this.loupeSize) {
+                this.loupeCanvas.width = this.loupeSize;
+                this.loupeCanvas.height = this.loupeSize;
+            }
+            const lCtx = this.loupeCanvas.getContext('2d');
+            lCtx.fillStyle = '#14110e';
+            lCtx.fillRect(0, 0, this.loupeSize, this.loupeSize);
+            lCtx.imageSmoothingEnabled = true;
+            lCtx.imageSmoothingQuality = 'high';
+
+            let modeTag = 'RAW';
+            if (!hasProcessed) {
+                if (rawSource) {
+                    this._drawSourceIntoLoupe(lCtx, rawSource, rawW, rawH, imgRect, relX, relY);
+                }
+            } else if (this.splitActive) {
+                const splitRelX = imgRect.width * (this.splitPercent / 100);
+                const loupeSplitX = (this.loupeSize * 0.5) + (splitRelX - relX) * this.loupeZoom;
+                if (loupeSplitX >= this.loupeSize) {
+                    if (rawSource) {
+                        this._drawSourceIntoLoupe(lCtx, rawSource, rawW, rawH, imgRect, relX, relY);
+                    }
+                    modeTag = 'RAW';
+                } else if (loupeSplitX <= 0) {
+                    this._drawSourceIntoLoupe(lCtx, this.procCanvas, this.procCanvas.width, this.procCanvas.height, imgRect, relX, relY);
+                    modeTag = this.activeMode.toUpperCase();
+                } else {
+                    if (rawSource) {
+                        lCtx.save();
+                        lCtx.beginPath();
+                        lCtx.rect(0, 0, loupeSplitX, this.loupeSize);
+                        lCtx.clip();
+                        this._drawSourceIntoLoupe(lCtx, rawSource, rawW, rawH, imgRect, relX, relY);
+                        lCtx.restore();
+                    }
+                    lCtx.save();
+                    lCtx.beginPath();
+                    lCtx.rect(loupeSplitX, 0, this.loupeSize - loupeSplitX, this.loupeSize);
+                    lCtx.clip();
+                    this._drawSourceIntoLoupe(lCtx, this.procCanvas, this.procCanvas.width, this.procCanvas.height, imgRect, relX, relY);
+                    lCtx.restore();
+
+                    lCtx.strokeStyle = '#d4af37';
+                    lCtx.lineWidth = 1.5;
+                    lCtx.beginPath();
+                    lCtx.moveTo(loupeSplitX, 0);
+                    lCtx.lineTo(loupeSplitX, this.loupeSize);
+                    lCtx.stroke();
+                    modeTag = 'RAW|' + this.activeMode.toUpperCase();
+                }
+            } else {
+                this._drawSourceIntoLoupe(lCtx, this.procCanvas, this.procCanvas.width, this.procCanvas.height, imgRect, relX, relY);
+                modeTag = this.activeMode.toUpperCase();
             }
 
-            const lCtx = this.loupeCanvas.getContext('2d');
-            this.loupeCanvas.width = this.loupeSize;
-            this.loupeCanvas.height = this.loupeSize;
-
-            const srcW = this.loupeSize / this.loupeZoom * scaleX;
-            const srcH = this.loupeSize / this.loupeZoom * scaleY;
-            const srcX = Math.max(0, Math.min(this.rawCanvas.width - srcW, origX - srcW / 2));
-            const srcY = Math.max(0, Math.min(this.rawCanvas.height - srcH, origY - srcH / 2));
-
-            lCtx.imageSmoothingEnabled = false;
-            lCtx.drawImage(
-                this.procCanvas,
-                srcX, srcY, srcW, srcH,
-                0, 0, this.loupeSize, this.loupeSize
-            );
+            const origX = Math.max(0, Math.min(rawW, Math.round((relX / imgRect.width) * rawW)));
+            const origY = Math.max(0, Math.min(rawH, Math.round((relY / imgRect.height) * rawH)));
+            const coords = document.getElementById('loupe-coords');
+            if (coords) {
+                coords.textContent = `X:${origX} Y:${origY} | ${this.loupeZoom.toFixed(1)}x ${modeTag}`;
+            }
         },
 
-        renderOutput: function() {
+        renderOutput: function () {
             this.renderSplit();
             if (this.loupeActive) {
                 this.updateLoupe();
             }
         },
 
-        setMode: function(modeName) {
+        setMode: function (modeName) {
             this.activeMode = modeName;
             this.rakingLightActive = (modeName === 'raking_light');
 
+            if (modeName === 'raw') {
+                this.splitActive = false;
+                if (this.displayCanvas) {
+                    const dCtx = this.displayCanvas.getContext('2d');
+                    dCtx.clearRect(0, 0, this.displayCanvas.width, this.displayCanvas.height);
+                }
+                const sBar = document.getElementById('forensic-split-bar');
+                if (sBar) sBar.style.display = 'none';
+                this.loadCurrentFolioImage();
+                if (this.loupeActive) {
+                    this.updateLoupe();
+                }
+                return;
+            }
+
             this.loadCurrentFolioImage(() => {
-                switch(modeName) {
-                    case 'raw':
-                        this.splitActive = false;
-                        if (this.displayCanvas) {
-                            const dCtx = this.displayCanvas.getContext('2d');
-                            dCtx.clearRect(0, 0, this.displayCanvas.width, this.displayCanvas.height);
-                        }
-                        const sBar = document.getElementById('forensic-split-bar');
-                        if (sBar) sBar.style.display = 'none';
-                        break;
+                switch (modeName) {
                     case 'd_stretch':
                         this.splitActive = true;
                         this.applyDStretch();
@@ -898,8 +1047,12 @@
             });
         },
 
-        toggleLoupe: function() {
+        toggleLoupe: function () {
             this.loupeActive = !this.loupeActive;
+            const wrapper = document.getElementById('forensic-display-wrapper');
+            if (wrapper) {
+                wrapper.style.cursor = this.loupeActive ? 'crosshair' : '';
+            }
             const loupe = document.getElementById('forensic-loupe');
             if (loupe) {
                 loupe.style.display = this.loupeActive ? 'block' : 'none';
@@ -910,10 +1063,12 @@
             return this.loupeActive;
         },
 
-        exportPNG: function() {
+        exportPNG: function () {
+            const srcCanvas = (this.activeMode === 'raw' && this.rawCanvas.width > 0) ? this.rawCanvas : this.procCanvas;
+            if (!srcCanvas || !srcCanvas.width) return;
             const link = document.createElement('a');
-            link.download = `voynich_forensic_restored_${Date.now()}.png`;
-            link.href = this.procCanvas.toDataURL('image/png');
+            link.download = `voynich_forensic_${this.activeMode}_${Date.now()}.png`;
+            link.href = srcCanvas.toDataURL('image/png');
             link.click();
         }
     };

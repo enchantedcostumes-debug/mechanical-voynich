@@ -4,7 +4,8 @@
     if (document.getElementById('mvPersistentHeader')) return;
 
     var NAV_ITEMS = [
-        { key: 'atlas', href: 'index.html', label: 'I. Concordance Atlas' },
+        { key: 'intro', href: 'index.html', label: 'Introduction' },
+        { key: 'atlas', href: 'atlas.html', label: 'I. Concordance Atlas' },
         { key: 'botanical', href: 'botanical.html', label: 'II. Botanical Index' },
         { key: 'pagemap', href: 'page-map.html', label: 'III. 131-Folio Map' },
         { key: 'lexicon', href: 'lexicon.html', label: 'IV. Corpus Lexicon' },
@@ -48,7 +49,10 @@
             return mount.getAttribute('data-active-nav');
         }
         var rawPath = (window.location.pathname || '').split('/').pop().toLowerCase();
-        if (!rawPath || rawPath === 'index.html' || rawPath === 'voynich_hyperlink_concordance_atlas.html') {
+        if (!rawPath || rawPath === 'index.html') {
+            return 'intro';
+        }
+        if (rawPath === 'atlas.html' || rawPath === 'voynich_hyperlink_concordance_atlas.html') {
             return 'atlas';
         }
         for (var i = 0; i < NAV_ITEMS.length; i++) {
