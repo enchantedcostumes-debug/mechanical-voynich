@@ -1,7 +1,7 @@
 /**
  * Advanced Scientific Paleographical & Multispectral Imaging Engine for Voynich MS 408
  * Independent Researcher: Tammy Lou Casey
- * 
+ *
  * Implements State-of-the-Art Forensic Document Recovery:
  * 1. NASA / USGS D-Stretch (Principal Component Decorrelation Stretch via 3x3 Jacobi Eigendecomposition)
  * 2. Virtual Raking Light / Reflectance Transformation Imaging (RTI with dynamic 2.5D normal mapping)

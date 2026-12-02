@@ -1,6 +1,6 @@
 # THE VOYNICH EPISTEMOLOGICAL AXIOMS & HYPOTHESES MATRIX
 
-**Independent Researcher:** Tammy Lou Casey  
+**Independent Researcher:** Tammy Lou Casey
 
 ---
 

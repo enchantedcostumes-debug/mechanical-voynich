@@ -1,8 +1,8 @@
 # THE 15TH-CENTURY PHYSICAL FINDING AIDS IN BEINECKE MS 408
 ## Codicological Forensic Analysis of Reader Navigation Mechanisms
 
-**Independent Researcher**: Tammy Lou Casey   
-*Independent Forensic Codicological Investigation*  
+**Independent Researcher**: Tammy Lou Casey
+*Independent Forensic Codicological Investigation*
 
 ---
 
