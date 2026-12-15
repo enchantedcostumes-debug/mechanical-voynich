@@ -3,7 +3,7 @@
  * Independent Researcher: Tammy Lou Casey
  */
 let currentBotanicalFilter = 'all';
-const BOTANICAL_ASSET_VER = '20261215c';
+const BOTANICAL_ASSET_VER = '20261215d';
 function withBotanicalVer(u) {
     if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || '';
     return u.indexOf('?') === -1 ? (u + '?v=' + BOTANICAL_ASSET_VER) : u;
@@ -184,6 +184,7 @@ function renderBotanicalGallery() {
                     <div style="font-size:0.78rem; color:var(--ink-muted); line-height:1.45; margin-bottom:0.75rem; flex:1;">
                         ${diagShort}
                     </div>
+                    ${(window.MV_CART && window.MV_CART.renderGermplasmPanel) ? window.MV_CART.renderGermplasmPanel({ folioKey: fKey, scientificName: entry.binomial, safetyTier: 'STANDARD_MEDICINAL', compact: true }) : ''}
                     <div style="display:flex; gap:0.35rem;">
                         <button class="btn-action btn-highlight" onclick="openBotanicalDossier('${fKey}')" style="flex:1; justify-content:center; padding:0.35rem; font-size:0.75rem;">
                             Inspect Photos
@@ -230,6 +231,7 @@ function renderBotanicalGallery() {
                     <div style="font-size:0.78rem; color:var(--ink-muted); line-height:1.45; margin-bottom:0.65rem; flex:1;">
                         ${diagShort}
                     </div>
+                    ${(window.MV_CART && window.MV_CART.renderGermplasmPanel) ? window.MV_CART.renderGermplasmPanel({ folioKey: fKey, scientificName: entry.binomial, safetyTier: 'STANDARD_MEDICINAL', compact: true }) : ''}
                     <div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.45rem 0.55rem; margin-bottom:0.6rem;">
                         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; color:var(--ink-muted); margin-bottom:0.35rem;">
                             <span style="font-weight:700; color:var(--ochre);">Our Proposed Match</span>
@@ -404,6 +406,7 @@ function openBotanicalDossier(folio, focusZone) {
                 <div style="background:var(--vellum-inset); border-left:3px solid var(--verdigris); padding:0.75rem 1rem; border-radius:4px; font-size:0.88rem; color:var(--ink);">
                     <strong style="color:var(--verdigris);">Galenic Compounding &amp; Posology:</strong> ${entry.compounding_posology || 'Apothecary Simplex used in classical compounding.'}
                 </div>
+                ${(window.MV_CART && window.MV_CART.renderGermplasmPanel) ? '<div style="margin-top:0.85rem;">' + window.MV_CART.renderGermplasmPanel({ folioKey: fKey, scientificName: entry.binomial, safetyTier: 'STANDARD_MEDICINAL', compact: false }) + '</div>' : ''}
                 ${dossierVoteBlock}
                 ${dossierBtnHtml}
             </div>
@@ -419,3 +422,6 @@ window.renderBotanicalGallery = renderBotanicalGallery;
 window.openBotanicalGallery = openBotanicalGallery;
 window.openBotanicalCatalog = openBotanicalCatalog;
 window.openBotanicalDossier = openBotanicalDossier;
+window.addEventListener('mvCartUpdated', function () {
+    if (document.getElementById('botanicalGalleryGrid')) renderBotanicalGallery();
+});

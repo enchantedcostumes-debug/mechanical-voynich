@@ -5,9 +5,19 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215c';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215d';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215d';
     var catalogPromise = null;
     var catalogCache = null;
+    var germplasmPromise = null;
+    var germplasmCache = (typeof window !== 'undefined' && window.VOYNICH_GERMPLASM_DATA) ? window.VOYNICH_GERMPLASM_DATA : null;
+
+    var GERMPLASM_FORMAT_LABELS = {
+        seed: 'Seeds',
+        plant: 'Live Plant',
+        dried: 'Dried Herb / Root',
+        tincture: 'Liquid Extract'
+    };
 
     var EU_UK_COUNTRIES = {
         GB: 1, UK: 1, IE: 1, FR: 1, DE: 1, IT: 1, ES: 1, NL: 1, BE: 1, PT: 1,
@@ -161,6 +171,128 @@
         return catalogPromise;
     }
 
+    function getGermplasmCatalog() {
+        if (typeof window !== 'undefined' && window.VOYNICH_GERMPLASM_DATA) {
+            germplasmCache = window.VOYNICH_GERMPLASM_DATA;
+            return Promise.resolve(germplasmCache);
+        }
+        if (germplasmCache) return Promise.resolve(germplasmCache);
+        if (!germplasmPromise) {
+            germplasmPromise = fetch(GERMPLASM_URL)
+                .then(function (r) {
+                    if (!r.ok) throw new Error('Failed to load ' + GERMPLASM_URL);
+                    return r.json();
+                })
+                .then(function (data) {
+                    germplasmCache = data;
+                    if (typeof window !== 'undefined') window.VOYNICH_GERMPLASM_DATA = data;
+                    return data;
+                })
+                .catch(function () { return null; });
+        }
+        return germplasmPromise;
+    }
+
+    function getGermplasmSync() {
+        if (typeof window !== 'undefined' && window.VOYNICH_GERMPLASM_DATA) {
+            germplasmCache = window.VOYNICH_GERMPLASM_DATA;
+        }
+        return germplasmCache;
+    }
+
+    function resolveGermplasmTaxonSync(opts) {
+        var cat = getGermplasmSync();
+        if (!cat || !cat.taxa) return null;
+        var taxa = cat.taxa;
+        var aliases = cat.aliases || {};
+        var o = opts || {};
+        var candidates = [];
+        if (o.taxonKey) candidates.push(String(o.taxonKey).toLowerCase().trim());
+        if (o.folioKey) {
+            var fk = String(o.folioKey).toLowerCase().trim();
+            candidates.push(fk);
+            candidates.push('f' + fk.replace(/^f/, ''));
+        }
+        if (o.slug) candidates.push(String(o.slug).toLowerCase().trim());
+        if (o.scientificName) {
+            var bn = String(o.scientificName).toLowerCase().replace(/[^a-z\s]/g, ' ').trim().split(/\s+/).slice(0, 2).join(' ');
+            if (bn) candidates.push(bn);
+        }
+        for (var i = 0; i < candidates.length; i++) {
+            var k = candidates[i];
+            if (!k) continue;
+            var hit = taxa[k] || (aliases[k] ? taxa[aliases[k]] : null);
+            if (hit && hit.safety_tier === 'STANDARD_MEDICINAL') {
+                return hit;
+            }
+        }
+        return null;
+    }
+
+    function wrapAffiliateUrl(destUrl, partnerMeta, cfg, folioRef) {
+        if (!destUrl) return '';
+        if (!partnerMeta || partnerMeta.is_affiliate === false) return destUrl;
+        var c = cfg || {};
+        var pk = String(partnerMeta.key || '');
+        if (partnerMeta.network === 'awin' && c.awin_publisher_id && partnerMeta.awinmid) {
+            return 'https://www.awin1.com/cread.php?awinmid=' + encodeURIComponent(String(partnerMeta.awinmid)) +
+                '&awinaffid=' + encodeURIComponent(String(c.awin_publisher_id)) +
+                '&clickref=' + encodeURIComponent('voynich_' + (folioRef || 'cart')) +
+                '&ued=' + encodeURIComponent(destUrl);
+        }
+        var sep = destUrl.indexOf('?') === -1 ? '?' : '&';
+        if (pk === 'mountain_rose' && c.mrh_referral_code) {
+            return destUrl + sep + 'rfsn=' + encodeURIComponent(String(c.mrh_referral_code));
+        }
+        if (pk === 'grow_organic' && c.grow_organic_pap_id) {
+            return destUrl + sep + 'a_aid=' + encodeURIComponent(String(c.grow_organic_pap_id));
+        }
+        if (pk === 'seeds_now' && c.seeds_now_ref_code) {
+            return destUrl + sep + 'rfsn=' + encodeURIComponent(String(c.seeds_now_ref_code));
+        }
+        if (pk === 'eden_brothers' && c.eden_brothers_partnerize_id) {
+            return destUrl + sep + 'camref=' + encodeURIComponent(String(c.eden_brothers_partnerize_id));
+        }
+        if (pk === 'herb_pharm' && c.herb_pharm_ref_code) {
+            return destUrl + sep + 'rfsn=' + encodeURIComponent(String(c.herb_pharm_ref_code));
+        }
+        return destUrl;
+    }
+
+    function buildPartnerItemUrl(it, gcat) {
+        var partners = (gcat && gcat.partners) || {};
+        var cfg = (gcat && gcat.affiliate_config) || {};
+        var pm = partners[it.partner_key] || { key: it.partner_key, is_affiliate: it.is_affiliate !== false };
+        return wrapAffiliateUrl(String(it.external_url || ''), pm, cfg, it.folio_key || it.taxon_key || 'item');
+    }
+
+    function buildPartnerMultiCartUrl(groupItems, partnerMeta, shipCountry, gcat) {
+        if (!partnerMeta || partnerMeta.platform !== 'shopify' || !partnerMeta.domain) return '';
+        var pairs = [];
+        var refs = [];
+        for (var i = 0; i < groupItems.length; i++) {
+            var it = groupItems[i];
+            var vid = Number(it.shopify_variant_id) || 0;
+            var qty = Math.max(1, Number(it.qty) || 1);
+            if (vid > 0) {
+                pairs.push(String(vid) + ':' + String(qty));
+                refs.push(it.folio_key || it.taxon_key || 'item');
+            }
+        }
+        if (!pairs.length) return '';
+        var cc = String(shipCountry || 'US').trim().toUpperCase() || 'US';
+        var rawCart = 'https://' + partnerMeta.domain + '/cart/' + pairs.join(',') +
+            '?storefront=true&checkout[shipping_address][country]=' + encodeURIComponent(cc);
+        var cfg = (gcat && gcat.affiliate_config) || {};
+        return wrapAffiliateUrl(rawCart, partnerMeta, cfg, refs.slice(0, 4).join('_'));
+    }
+
+    function notifyCartChange() {
+        try {
+            window.dispatchEvent(new CustomEvent('mvCartUpdated'));
+        } catch (e) {}
+    }
+
     function injectStyles() {
         if (document.getElementById('mvCartStyles')) return;
         var st = document.createElement('style');
@@ -218,7 +350,20 @@
             '.mv-cntr-book { width:62%; height:80%; background:linear-gradient(90deg, #5F1A14 0 14%, #8B261D 14% 17%, #DFD2B8 17% 100%); border:2px solid #6E1C15; border-radius:3px 7px 7px 3px; box-shadow:8px 14px 24px rgba(20,16,12,0.32); display:flex; align-items:center; justify-content:center; padding:10% 8% 10% 20%; box-sizing:border-box; position:relative; }',
             '.mv-cntr-pouch { width:76%; height:58%; background:linear-gradient(160deg, #4B1D24, #2E1015); border:2px solid #C69B49; border-radius:8px; box-shadow:0 12px 24px rgba(20,16,12,0.34); display:flex; align-items:center; justify-content:center; padding:8%; box-sizing:border-box; position:relative; }',
             '.mv-cntr-frame { width:78%; height:86%; background:#2C2017; padding:12px; box-sizing:border-box; box-shadow:0 14px 28px rgba(20,16,12,0.36); display:flex; }',
-            '.mv-cntr-mat { flex:1; background:#FAF5EA; border:1px solid #CBB99B; padding:12%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }'
+            '.mv-cntr-mat { flex:1; background:#FAF5EA; border:1px solid #CBB99B; padding:12%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }',
+            '.mv-germplasm-box { background:#EFE6D4; border:1px solid rgba(43,89,66,0.42); border-left:3px solid #2B5942; border-radius:4px; padding:0.55rem 0.65rem; margin-bottom:0.65rem; }',
+            '.mv-germplasm-hdr { display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.38rem; }',
+            '.mv-germplasm-tag { font-family:"JetBrains Mono", monospace; font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#2B5942; }',
+            '.mv-germplasm-sub { font-size:0.71rem; color:#584C3E; }',
+            '.mv-germplasm-btns { display:flex; gap:0.35rem; flex-wrap:wrap; }',
+            '.mv-germplasm-btn { background:#FFFDF9; color:#2B5942; border:1px solid rgba(43,89,66,0.52); border-radius:3px; padding:0.28rem 0.52rem; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; }',
+            '.mv-germplasm-btn:hover { background:rgba(43,89,66,0.12); }',
+            '.mv-germplasm-btn.in-list { background:#2B5942; color:#FFFDF9; border-color:#1F4431; }',
+            '.mv-partner-sec-hdr { font-family:"Cinzel", Georgia, serif; font-size:0.86rem; font-weight:700; color:#2B5942; border-bottom:1px solid rgba(43,89,66,0.3); padding-bottom:0.28rem; margin:0.45rem 0 0.25rem; display:flex; justify-content:space-between; align-items:center; }',
+            '.mv-studio-sec-hdr { font-family:"Cinzel", Georgia, serif; font-size:0.86rem; font-weight:700; color:#8B261D; border-bottom:1px solid rgba(139,38,29,0.28); padding-bottom:0.28rem; margin:0.15rem 0 0.25rem; display:flex; justify-content:space-between; align-items:center; }',
+            '.mv-partner-group { background:#F5EFE2; border:1px solid rgba(43,89,66,0.34); border-radius:4px; padding:0.65rem; display:flex; flex-direction:column; gap:0.45rem; }',
+            '.mv-partner-handoff-btn { display:block; text-align:center; text-decoration:none; background:#2B5942; color:#FFFDF9; border:1px solid #1E4230; border-radius:4px; padding:0.5rem 0.7rem; font-family:"Cinzel", Georgia, serif; font-size:0.76rem; font-weight:700; cursor:pointer; }',
+            '.mv-partner-handoff-btn:hover { background:#214834; }'
         ].join('\n');
         (document.head || document.documentElement).appendChild(st);
     }
@@ -298,12 +443,15 @@
         if (!items.length) {
             body.innerHTML = [
                 '<div style="text-align:center; padding:2rem 0.75rem; color:#584C3E;">',
-                '  <div style="font-family:Cinzel,serif; font-size:1.05rem; color:#8B261D; margin-bottom:0.45rem;">Your Cart Is Empty</div>',
-                '  <p style="font-size:0.94rem; line-height:1.5; margin:0 0 1rem;">Click any of the 84 painted characters, zodiac beasts, bathers, or animated botanicals in the Bestiary to choose Tee, Mug, Sticker, or 300-DPI Digital options.</p>',
-                '  <a href="bestiary.html" class="mv-cart-primary" style="display:inline-block; text-decoration:none; width:auto; padding:0.55rem 1.1rem;">Browse All 84 Editions &rarr;</a>',
+                '  <div style="font-family:Cinzel,serif; font-size:1.05rem; color:#8B261D; margin-bottom:0.45rem;">Your Cart &amp; Specimen List Is Empty</div>',
+                '  <p style="font-size:0.94rem; line-height:1.5; margin:0 0 1rem;">Add Bestiary prints, silk ties, or 2D cels for Stripe checkout — or save verified seeds, live plants &amp; organic herbs from the Botanical Index to hand off to partner nurseries.</p>',
+                '  <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">',
+                '    <a href="bestiary.html" class="mv-cart-primary" style="display:inline-block; text-decoration:none; width:auto; padding:0.55rem 1rem;">Browse 84 Prints &rarr;</a>',
+                '    <a href="dossier.html" class="mv-cart-secondary" style="display:inline-block; text-decoration:none; padding:0.55rem 1rem; border-color:#2B5942; color:#2B5942; font-weight:700;">Browse Herbs &amp; Seeds &rarr;</a>',
+                '  </div>',
                 '</div>'
             ].join('');
-            foot.innerHTML = '<div style="font-size:0.8rem; color:#584C3E; text-align:center;">Estimated pre-launch catalog &middot; Taxes &amp; shipping calculated at checkout</div>';
+            foot.innerHTML = '<div style="font-size:0.8rem; color:#584C3E; text-align:center;">Studio prints ship via Stripe &middot; Botanical specimens route directly to partner nurseries</div>';
             updateBadges();
             return;
         }
@@ -313,11 +461,20 @@
             return '<option value="' + esc(c.code) + '"' + (c.code === shipCountry ? ' selected' : '') + '>' + esc(c.label) + '</option>';
         }).join('');
 
+        var studioItems = [];
+        var partnerItems = [];
+        for (var k = 0; k < items.length; k++) {
+            var rawIt = Object.assign({}, items[k], { _drawerIdx: k });
+            if (rawIt.fulfillment === 'external_partner') partnerItems.push(rawIt);
+            else studioItems.push(rawIt);
+        }
+
         var subtotalCents = 0;
         var hasContrado = false;
         var hasRegionalPod = false;
         var hasDigital = false;
-        var rowsHtml = items.map(function (it, idx) {
+        var studioRowsHtml = studioItems.map(function (it) {
+            var idx = it._drawerIdx;
             var q = Math.max(1, Number(it.qty) || 1);
             var lineCents = (Number(it.unit_price_cents) || 0) * q;
             subtotalCents += lineCents;
@@ -352,12 +509,133 @@
             ].join('');
         }).join('');
 
+        var gcat = getGermplasmSync() || {};
+        var partnersMeta = gcat.partners || {};
+        var cfgAff = gcat.affiliate_config || {};
+        var partnerHtml = '';
+        if (partnerItems.length) {
+            var groupsOrder = [];
+            var groupsMap = {};
+            for (var p = 0; p < partnerItems.length; p++) {
+                var pit = partnerItems[p];
+                var pk = String(pit.partner_key || 'partner');
+                if (!groupsMap[pk]) {
+                    groupsMap[pk] = [];
+                    groupsOrder.push(pk);
+                }
+                groupsMap[pk].push(pit);
+            }
+
+            var groupsHtml = groupsOrder.map(function (pk) {
+                var grp = groupsMap[pk];
+                var pm = partnersMeta[pk] || { key: pk, name: grp[0].partner_name || pk, platform: 'external', is_affiliate: grp[0].is_affiliate !== false, us_only_shipping: true };
+                var isAff = pm.is_affiliate !== false;
+                var relAttr = isAff ? 'sponsored noopener' : 'noopener';
+                var pBadgeText = isAff ? ('Affiliate Partner · ' + (pm.commission_label ? 'External Checkout' : 'External Checkout')) : 'Verified Seed Bank · Direct Link';
+                var pBadgeCol = isAff ? '#7A4B16' : '#2B5942';
+
+                var customsHtml = '';
+                if (shipCountry !== 'US' && pm.us_only_shipping) {
+                    var etsyFallbackUrl = wrapAffiliateUrl(
+                        String(grp[0].etsy_search_url || ('https://www.etsy.com/search?q=' + encodeURIComponent(grp[0].scientific_name || grp[0].title))),
+                        partnersMeta.etsy || { key: 'etsy', is_affiliate: true, network: 'awin', awinmid: '6220' },
+                        cfgAff,
+                        grp[0].folio_key || 'intl'
+                    );
+                    customsHtml = [
+                        '<div style="background:#FFF8E7; border:1px solid #C69B49; border-radius:3px; padding:0.42rem 0.55rem; font-size:0.73rem; color:#584C3E; line-height:1.35;">',
+                        '  <strong>' + esc(shipCountry) + ' Customs Notice:</strong> US seed/live-plant nurseries rarely ship across international borders. ',
+                        '  <a href="' + esc(etsyFallbackUrl) + '" target="_blank" rel="sponsored noopener" style="color:#8B261D; font-weight:700;">Search regional growers on Etsy (' + esc(shipCountry) + ') &#8599;</a>',
+                        '</div>'
+                    ].join('');
+                }
+
+                var itemRows = grp.map(function (it) {
+                    var idx = it._drawerIdx;
+                    var q = Math.max(1, Number(it.qty) || 1);
+                    var pUrl = buildPartnerItemUrl(it, gcat);
+                    var refPrice = (Number(it.unit_price_cents) || 0) > 0
+                        ? (fmtMoney(it.unit_price_cents) + (it.sku_label ? (' / ' + esc(it.sku_label)) : ' ref'))
+                        : 'Choose packet/wt at partner';
+                    var openStatus = it.opened ? '<span style="color:#2B5942; font-weight:700; font-size:0.72rem;">&#10003; Opened</span>' : '';
+                    return [
+                        '<div class="mv-cart-row" style="padding:0.5rem;">',
+                        '  <img class="mv-cart-thumb" style="width:52px; height:52px;" src="' + esc(it.preview_image || 'assets/images/25v.svg') + '" alt="' + esc(it.title) + '" onerror="this.onerror=null; this.src=\'assets/images/25v.svg\';">',
+                        '  <div style="min-width:0;">',
+                        '    <div style="font-family:Cinzel,serif; font-size:0.84rem; font-weight:700; color:#261F18; line-height:1.2;">' + esc(it.title) + '</div>',
+                        '    <div style="font-size:0.74rem; color:#584C3E; font-style:italic;">' + esc(it.scientific_name || '') + '</div>',
+                        '    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.3rem; margin-top:0.2rem; flex-wrap:wrap;">',
+                        '      <span style="font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#2B5942; border:1px solid rgba(43,89,66,0.45); border-radius:3px; padding:0.06rem 0.3rem;">' + esc(it.variant_label || GERMPLASM_FORMAT_LABELS[it.format] || 'Specimen') + '</span>',
+                        '      <span style="font-size:0.74rem; color:#584C3E;">' + refPrice + '</span>',
+                        '    </div>',
+                        '    <div style="display:flex; align-items:center; gap:0.32rem; margin-top:0.32rem; flex-wrap:wrap;">',
+                        '      <button type="button" class="mv-cart-qty-btn" data-mv-qty="-1" data-mv-idx="' + idx + '" aria-label="Decrease quantity">&minus;</button>',
+                        '      <span style="font-family:JetBrains Mono,monospace; font-size:0.78rem; min-width:18px; text-align:center;">' + q + '</span>',
+                        '      <button type="button" class="mv-cart-qty-btn" data-mv-qty="1" data-mv-idx="' + idx + '" aria-label="Increase quantity">+</button>',
+                        '      <a href="' + esc(pUrl) + '" target="_blank" rel="' + relAttr + '" data-mv-mark-open="' + idx + '" style="margin-left:auto; font-size:0.74rem; font-weight:700; color:#24476B; text-decoration:none; border:1px solid rgba(36,71,107,0.4); border-radius:3px; padding:0.12rem 0.42rem;">Open &#8599;</a>',
+                               openStatus,
+                        '      <button type="button" class="mv-cart-secondary" data-mv-remove="' + idx + '" style="padding:0.12rem 0.38rem; font-size:0.7rem;">&times;</button>',
+                        '    </div>',
+                        '  </div>',
+                        '</div>'
+                    ].join('');
+                }).join('');
+
+                var multiUrl = buildPartnerMultiCartUrl(grp, pm, shipCountry, gcat);
+                var multiIdxs = grp.filter(function (x) { return Number(x.shopify_variant_id) > 0; }).map(function (x) { return x._drawerIdx; });
+                var handoffBtnHtml = '';
+                if (multiUrl && multiIdxs.length) {
+                    handoffBtnHtml = '<a href="' + esc(multiUrl) + '" target="_blank" rel="' + relAttr + '" class="mv-partner-handoff-btn" data-mv-mark-group="' + esc(multiIdxs.join(',')) + '">Pass ' + multiIdxs.length + ' Item' + (multiIdxs.length > 1 ? 's' : '') + ' Directly to ' + esc(pm.name) + ' Cart &#8599;</a>';
+                }
+
+                return [
+                    '<div class="mv-partner-group">',
+                    '  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">',
+                    '    <strong style="font-family:Cinzel,serif; font-size:0.84rem; color:#261F18;">' + esc(pm.name) + '</strong>',
+                    '    <span style="font-family:JetBrains Mono,monospace; font-size:0.63rem; color:' + pBadgeCol + '; border:1px solid ' + pBadgeCol + '; border-radius:3px; padding:0.06rem 0.32rem;">' + esc(pBadgeText) + '</span>',
+                    '  </div>',
+                         customsHtml,
+                         itemRows,
+                         handoffBtnHtml,
+                    '</div>'
+                ].join('');
+            }).join('');
+
+            partnerHtml = [
+                '<div class="mv-partner-sec-hdr">',
+                '  <span>Partner Herb &amp; Seed List (' + partnerItems.length + ')</span>',
+                '  <span style="font-family:JetBrains Mono,monospace; font-size:0.65rem; color:#584C3E;">External Checkout</span>',
+                '</div>',
+                '<div style="background:#FAF5EA; border:1px solid rgba(110,92,69,0.28); border-radius:3px; padding:0.45rem 0.6rem; font-size:0.74rem; color:#584C3E; line-height:1.38;">',
+                '  <strong>Affiliate &amp; Nursery Notice:</strong> Fulfilled directly by independent nurseries &amp; apothecaries — not billed or shipped by Voynich Studio. Affiliate links may earn a research commission at no extra cost.',
+                '</div>',
+                groupsHtml,
+                '<div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.2rem;">',
+                '  <button type="button" class="mv-cart-secondary" id="mvCartPrintListBtn" style="flex:1; font-size:0.74rem; border-color:#2B5942; color:#2B5942; font-weight:700;">Print / Save Sheet</button>',
+                '  <button type="button" class="mv-cart-secondary" id="mvCartShareListBtn" style="flex:1; font-size:0.74rem; border-color:#24476B; color:#24476B; font-weight:700;">Copy Share Link</button>',
+                '  <button type="button" class="mv-cart-secondary" id="mvCartClearPartnerBtn" style="font-size:0.74rem;">Clear List</button>',
+                '</div>'
+            ].join('');
+        }
+
+        var studioSectionHtml = '';
+        if (studioItems.length) {
+            studioSectionHtml = [
+                '<div class="mv-studio-sec-hdr">',
+                '  <span>Voynich Studio Order (' + studioItems.length + ')</span>',
+                '  <span style="font-family:JetBrains Mono,monospace; font-size:0.65rem; color:#8B261D;">Direct Stripe</span>',
+                '</div>',
+                studioRowsHtml
+            ].join('');
+        }
+
         body.innerHTML = [
             '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; background:#EFE6D4; border:1px solid rgba(110,92,69,0.28); border-radius:4px; padding:0.45rem 0.65rem;">',
             '  <label for="mvDrawerCountrySel" style="font-size:0.78rem; font-weight:700; color:#584C3E;">Ship To:</label>',
             '  <select id="mvDrawerCountrySel" class="mv-country-sel">' + countryOptsHtml + '</select>',
             '</div>',
-            rowsHtml,
+            studioSectionHtml,
+            partnerHtml,
             '<div id="mvCartCheckoutNotice" style="margin-top:0.4rem;"></div>'
         ].join('');
 
@@ -365,20 +643,31 @@
         if (hasContrado) routeSummaryParts.push('London, UK Specialty Textile Dispatch');
         if (hasRegionalPod) routeSummaryParts.push('Regional Print Fulfillment');
         if (hasDigital) routeSummaryParts.push('Digital Download');
-        var shipNote = 'Dispatch (' + shipCountry + '): ' + routeSummaryParts.join(' + ') + ' (shipping & destination taxes calculated at checkout).';
 
-        foot.innerHTML = [
-            '<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">',
-            '  <span style="font-size:0.95rem;">Subtotal</span>',
-            '  <strong style="font-family:Cinzel,serif; font-size:1.15rem; color:#8B261D;">' + fmtMoney(subtotalCents) + ' USD</strong>',
-            '</div>',
-            '<div style="font-size:0.78rem; color:#584C3E; margin-bottom:0.65rem; line-height:1.35;">' + esc(shipNote) + '</div>',
-            '<button type="button" class="mv-cart-primary" id="mvCartCheckoutBtn">Checkout with Stripe &rarr;</button>',
-            '<div style="display:flex; justify-content:space-between; margin-top:0.5rem;">',
-            '  <a href="bestiary.html" style="font-size:0.82rem; color:#24476B; text-decoration:none; font-weight:600;">Continue Browsing</a>',
-            '  <button type="button" class="mv-cart-secondary" id="mvCartClearBtn">Clear Cart</button>',
-            '</div>'
-        ].join('');
+        if (studioItems.length > 0) {
+            var shipNote = 'Studio Dispatch (' + shipCountry + '): ' + routeSummaryParts.join(' + ') + (partnerItems.length ? ' · External herb/seed items are checked out directly at the partner links above.' : ' (shipping & destination taxes calculated at checkout).');
+            foot.innerHTML = [
+                '<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">',
+                '  <span style="font-size:0.95rem;">Studio Subtotal</span>',
+                '  <strong style="font-family:Cinzel,serif; font-size:1.15rem; color:#8B261D;">' + fmtMoney(subtotalCents) + ' USD</strong>',
+                '</div>',
+                '<div style="font-size:0.78rem; color:#584C3E; margin-bottom:0.65rem; line-height:1.35;">' + esc(shipNote) + '</div>',
+                '<button type="button" class="mv-cart-primary" id="mvCartCheckoutBtn">Checkout Studio Items with Stripe &rarr;</button>',
+                '<div style="display:flex; justify-content:space-between; margin-top:0.5rem;">',
+                '  <a href="bestiary.html" style="font-size:0.82rem; color:#24476B; text-decoration:none; font-weight:600;">Continue Browsing</a>',
+                '  <button type="button" class="mv-cart-secondary" id="mvCartClearBtn">Clear All</button>',
+                '</div>'
+            ].join('');
+        } else {
+            foot.innerHTML = [
+                '<div style="font-size:0.82rem; color:#2B5942; font-weight:700; margin-bottom:0.35rem;">Partner Apothecary List Ready &mdash; Studio Cart: $0.00</div>',
+                '<div style="font-size:0.76rem; color:#584C3E; margin-bottom:0.55rem; line-height:1.35;">Use the green Cart Handoff or Open buttons above to complete your herb/seed order directly on each partner nursery.</div>',
+                '<div style="display:flex; justify-content:space-between; align-items:center;">',
+                '  <a href="dossier.html" style="font-size:0.82rem; color:#2B5942; text-decoration:none; font-weight:700;">+ Add More Herbs/Seeds</a>',
+                '  <a href="bestiary.html" style="font-size:0.82rem; color:#8B261D; text-decoration:none; font-weight:700;">Browse Prints &amp; Ties &rarr;</a>',
+                '</div>'
+            ].join('');
+        }
 
         var drawerCountrySel = document.getElementById('mvDrawerCountrySel');
         if (drawerCountrySel) {
@@ -400,8 +689,42 @@
                 removeItem(Number(this.getAttribute('data-mv-remove')));
             });
         }
-        document.getElementById('mvCartClearBtn').addEventListener('click', clearCart);
-        document.getElementById('mvCartCheckoutBtn').addEventListener('click', runCheckout);
+        var openLinks = body.querySelectorAll('[data-mv-mark-open]');
+        for (var ol = 0; ol < openLinks.length; ol++) {
+            openLinks[ol].addEventListener('click', function () {
+                var oIdx = Number(this.getAttribute('data-mv-mark-open'));
+                var cur = loadCartItems();
+                if (cur[oIdx]) {
+                    cur[oIdx].opened = true;
+                    saveCartItems(cur);
+                    window.setTimeout(renderDrawer, 150);
+                }
+            });
+        }
+        var grpLinks = body.querySelectorAll('[data-mv-mark-group]');
+        for (var gl = 0; gl < grpLinks.length; gl++) {
+            grpLinks[gl].addEventListener('click', function () {
+                var idxs = String(this.getAttribute('data-mv-mark-group') || '').split(',');
+                var cur = loadCartItems();
+                for (var g = 0; g < idxs.length; g++) {
+                    var gi = Number(idxs[g]);
+                    if (!isNaN(gi) && cur[gi]) cur[gi].opened = true;
+                }
+                saveCartItems(cur);
+                window.setTimeout(renderDrawer, 150);
+            });
+        }
+        var printBtn = document.getElementById('mvCartPrintListBtn');
+        if (printBtn) printBtn.addEventListener('click', openPrintablePartnerSheet);
+        var shareBtn = document.getElementById('mvCartShareListBtn');
+        if (shareBtn) shareBtn.addEventListener('click', copyPartnerShareUrl);
+        var clrPartnerBtn = document.getElementById('mvCartClearPartnerBtn');
+        if (clrPartnerBtn) clrPartnerBtn.addEventListener('click', clearPartnerList);
+
+        var clearAllBtn = document.getElementById('mvCartClearBtn');
+        if (clearAllBtn) clearAllBtn.addEventListener('click', clearCart);
+        var checkoutBtn = document.getElementById('mvCartCheckoutBtn');
+        if (checkoutBtn) checkoutBtn.addEventListener('click', runCheckout);
         updateBadges();
     }
 
@@ -437,7 +760,10 @@
                 sku: String(entry.sku),
                 asset_id: String(entry.asset_id || ''),
                 folio_key: String(entry.folio_key || ''),
+                taxon_key: String(entry.taxon_key || ''),
                 title: String(entry.title || entry.sku),
+                scientific_name: String(entry.scientific_name || ''),
+                format: String(entry.format || ''),
                 variant_id: variantId,
                 variant_label: String(entry.variant_label || ''),
                 color_key: colorKey,
@@ -447,6 +773,14 @@
                 qty: Math.max(1, Number(entry.qty) || 1),
                 preview_image: String(entry.preview_image || ''),
                 fulfillment: String(entry.fulfillment || 'digital_r2'),
+                partner_key: String(entry.partner_key || ''),
+                partner_name: String(entry.partner_name || ''),
+                is_affiliate: entry.is_affiliate !== false,
+                external_url: String(entry.external_url || ''),
+                etsy_search_url: String(entry.etsy_search_url || ''),
+                shopify_variant_id: Number(entry.shopify_variant_id) || 0,
+                sku_label: String(entry.sku_label || ''),
+                opened: Boolean(entry.opened),
                 product_uid: String(entry.product_uid || ''),
                 contrado_sku: String(entry.contrado_sku || ''),
                 stripe_payment_link: String(entry.stripe_payment_link || '')
@@ -454,7 +788,10 @@
         }
         saveCartItems(items);
         updateBadges();
-        showToast('Added: ' + entry.title + (entry.color_label ? ' · ' + entry.color_label : '') + (sizeStr ? ' (' + sizeStr + ')' : ''));
+        notifyCartChange();
+        if (!entry.silent) {
+            showToast('Added: ' + entry.title + (entry.variant_label ? ' · ' + entry.variant_label : (entry.color_label ? ' · ' + entry.color_label : '')) + (sizeStr ? ' (' + sizeStr + ')' : ''));
+        }
         var dr = document.getElementById('mvCartDrawer');
         if (dr && dr.classList.contains('open')) renderDrawer();
     }
@@ -466,6 +803,7 @@
         if (next <= 0) items.splice(index, 1);
         else items[index].qty = next;
         saveCartItems(items);
+        notifyCartChange();
         renderDrawer();
     }
 
@@ -474,18 +812,80 @@
         if (index < 0 || index >= items.length) return;
         items.splice(index, 1);
         saveCartItems(items);
+        notifyCartChange();
         renderDrawer();
     }
 
     function clearCart() {
         saveCartItems([]);
+        notifyCartChange();
         renderDrawer();
+    }
+
+    function clearPartnerList() {
+        var kept = loadCartItems().filter(function (it) { return it.fulfillment !== 'external_partner'; });
+        saveCartItems(kept);
+        notifyCartChange();
+        renderDrawer();
+    }
+
+    function copyPartnerShareUrl() {
+        var partnerItems = loadCartItems().filter(function (it) { return it.fulfillment === 'external_partner'; });
+        if (!partnerItems.length) return;
+        var toks = partnerItems.map(function (it) {
+            return encodeURIComponent(it.taxon_key || it.folio_key || 'taxon') + ':' + encodeURIComponent(it.format || 'seed') + ':' + Math.max(1, Number(it.qty) || 1);
+        });
+        var base = window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'dossier.html?list=' + toks.join(',');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(base).then(function () {
+                showToast('Copied shareable herb/seed link (' + partnerItems.length + ' items)');
+            }).catch(function () {
+                window.prompt('Copy shareable Voynich herb/seed list URL:', base);
+            });
+        } else {
+            window.prompt('Copy shareable Voynich herb/seed list URL:', base);
+        }
+    }
+
+    function openPrintablePartnerSheet() {
+        var partnerItems = loadCartItems().filter(function (it) { return it.fulfillment === 'external_partner'; });
+        if (!partnerItems.length) return;
+        var gcat = getGermplasmSync() || {};
+        var partnersMeta = gcat.partners || {};
+        var win = window.open('', '_blank', 'noopener,width=820,height=780');
+        if (!win) {
+            showToast('Pop-up blocked — allow pop-ups or use Copy Share Link.');
+            return;
+        }
+        var rows = partnerItems.map(function (it) {
+            var pm = partnersMeta[it.partner_key] || {};
+            var href = buildPartnerItemUrl(it, gcat);
+            var isAff = pm.is_affiliate !== false;
+            return '<tr>' +
+                '<td style="padding:8px;border-bottom:1px solid #CEBFA4;"><strong>' + esc(it.folio_key || 'Ref') + '</strong></td>' +
+                '<td style="padding:8px;border-bottom:1px solid #CEBFA4;"><strong>' + esc(it.title) + '</strong><br><em style="color:#24476B;">' + esc(it.scientific_name || '') + '</em></td>' +
+                '<td style="padding:8px;border-bottom:1px solid #CEBFA4;">' + esc(it.variant_label || it.format) + ' (&times;' + Math.max(1, Number(it.qty) || 1) + ')</td>' +
+                '<td style="padding:8px;border-bottom:1px solid #CEBFA4;">' + esc(pm.name || it.partner_name || it.partner_key) + '</td>' +
+                '<td style="padding:8px;border-bottom:1px solid #CEBFA4;"><a href="' + esc(href) + '" target="_blank" rel="' + (isAff ? 'sponsored noopener' : 'noopener') + '" style="color:#8B261D;font-weight:700;">Open Partner Page &#8599;</a></td>' +
+            '</tr>';
+        }).join('');
+        var docHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>The Mechanical Voynich · Botanical Specimen List</title></head>' +
+            '<body style="font-family:Georgia,serif;background:#F3ECE0;color:#1E1914;max-width:780px;margin:24px auto;padding:20px;">' +
+            '<h1 style="color:#8B261D;margin-bottom:4px;">The Mechanical Voynich &middot; Apothecary &amp; Seed List</h1>' +
+            '<p style="color:#584C3E;font-size:14px;margin-top:0;">Generated from <strong>voynich.ozark-oracle.com</strong> (Beinecke MS 408 · STANDARD_MEDICINAL taxa only). External partner links below may earn a small affiliate commission at no extra cost.</p>' +
+            '<p><button onclick="window.print()" style="background:#8B261D;color:#fff;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;font-weight:700;">Print / Save as PDF</button></p>' +
+            '<table style="width:100%;border-collapse:collapse;background:#FAF6EE;border:1px solid #A69170;">' +
+            '<thead><tr style="background:#E8DEC9;text-align:left;"><th style="padding:8px;">Folio</th><th style="padding:8px;">Species</th><th style="padding:8px;">Format</th><th style="padding:8px;">Supplier</th><th style="padding:8px;">Order Link</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody></table></body></html>';
+        win.document.open();
+        win.document.write(docHtml);
+        win.document.close();
     }
 
     async function runCheckout() {
         var notice = document.getElementById('mvCartCheckoutNotice');
         var btn = document.getElementById('mvCartCheckoutBtn');
-        var items = loadCartItems();
+        var items = loadCartItems().filter(function (it) { return it.fulfillment !== 'external_partner'; });
         if (!items.length) return;
 
         var subtotalCents = items.reduce(function (acc, it) {
@@ -593,9 +993,170 @@
         } finally {
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = 'Checkout with Stripe &rarr;';
+                btn.innerHTML = 'Checkout Studio Items with Stripe &rarr;';
             }
         }
+    }
+
+    function addPartnerFormat(taxonKey, formatKey, qty, opts) {
+        var o = opts || {};
+        return getGermplasmCatalog().then(function (gcat) {
+            if (!gcat || !gcat.taxa) return false;
+            var t = gcat.taxa[taxonKey] || resolveGermplasmTaxonSync({ taxonKey: taxonKey, folioKey: taxonKey });
+            if (!t || t.safety_tier !== 'STANDARD_MEDICINAL') return false;
+            var offers = t.offers || {};
+            var offer = offers[formatKey] || null;
+            if (!offer) return false;
+            var pm = (gcat.partners && gcat.partners[offer.partner_key]) || {};
+            var fk = String(t.folio_key || '').toLowerCase();
+            var cleanF = fk.replace(/^f/, '');
+            var thumb = fk ? ('assets/botanical/' + fk + '_plant.jpg') : (cleanF ? ('assets/images/' + cleanF + '.svg') : 'assets/images/85v_and_86r_(foldout).svg');
+            var fmtLbl = GERMPLASM_FORMAT_LABELS[formatKey] || formatKey;
+            addItem({
+                sku: 'partner-' + t.key + '-' + formatKey + '-' + offer.partner_key,
+                asset_id: t.key,
+                folio_key: fk,
+                taxon_key: t.key,
+                title: t.common_name,
+                scientific_name: t.scientific_name,
+                format: formatKey,
+                variant_id: 'partner_' + formatKey,
+                variant_label: fmtLbl,
+                unit_price_cents: Number(offer.price_cents) || 0,
+                qty: Math.max(1, Number(qty) || 1),
+                preview_image: thumb,
+                fulfillment: 'external_partner',
+                partner_key: offer.partner_key,
+                partner_name: pm.name || offer.partner_key,
+                is_affiliate: pm.is_affiliate !== false,
+                external_url: offer.external_url,
+                etsy_search_url: t.etsy_search_url || '',
+                shopify_variant_id: Number(offer.shopify_variant_id) || 0,
+                sku_label: String(offer.sku_label || ''),
+                silent: Boolean(o.silent)
+            });
+            return true;
+        });
+    }
+
+    function addCuratedKit(kitKey) {
+        return getGermplasmCatalog().then(function (gcat) {
+            if (!gcat || !gcat.curated_kits) return 0;
+            var kit = null;
+            for (var i = 0; i < gcat.curated_kits.length; i++) {
+                if (gcat.curated_kits[i].key === kitKey) {
+                    kit = gcat.curated_kits[i];
+                    break;
+                }
+            }
+            if (!kit || !kit.items || !kit.items.length) return 0;
+            var chain = Promise.resolve();
+            var added = 0;
+            kit.items.forEach(function (ki) {
+                chain = chain.then(function () {
+                    return addPartnerFormat(ki.taxon_key, ki.format, 1, { silent: true }).then(function (ok) {
+                        if (ok) added += 1;
+                    });
+                });
+            });
+            return chain.then(function () {
+                showToast('Added ' + added + ' specimens from "' + kit.title + '" to Partner List');
+                openDrawer();
+                return added;
+            });
+        });
+    }
+
+    function renderGermplasmPanel(opts) {
+        var o = opts || {};
+        if (o.safetyTier && String(o.safetyTier).trim() !== 'STANDARD_MEDICINAL') {
+            return '';
+        }
+        var t = resolveGermplasmTaxonSync(o);
+        if (!t || !t.offers) return '';
+        var offers = t.offers;
+        var gcat = getGermplasmSync() || {};
+        var partners = gcat.partners || {};
+        var cart = loadCartItems();
+        var inCartSet = {};
+        for (var ci = 0; ci < cart.length; ci++) {
+            inCartSet[cart[ci].sku] = 1;
+        }
+        var fmtOrder = ['seed', 'plant', 'dried', 'tincture'];
+        var btns = [];
+        var hasAffiliate = false;
+        for (var i = 0; i < fmtOrder.length; i++) {
+            var fk = fmtOrder[i];
+            var off = offers[fk];
+            if (!off) continue;
+            var pm = partners[off.partner_key] || {};
+            if (pm.is_affiliate !== false) hasAffiliate = true;
+            var skuKey = 'partner-' + t.key + '-' + fk + '-' + off.partner_key;
+            var already = Boolean(inCartSet[skuKey]);
+            var lbl = (already ? '&#10003; ' : '+ ') + (GERMPLASM_FORMAT_LABELS[fk] || fk);
+            var priceHint = (!o.compact && Number(off.price_cents) > 0) ? (' (' + fmtMoney(off.price_cents) + ')') : '';
+            btns.push(
+                '<button type="button" class="mv-germplasm-btn' + (already ? ' in-list' : '') + '" ' +
+                'data-mv-add-germplasm="' + esc(t.key + '|' + fk) + '" ' +
+                'title="' + esc((pm.name || off.partner_key) + (off.shopify_variant_id ? ' · 1-Click Cart Handoff' : ' · External Partner Link')) + '">' +
+                lbl + esc(priceHint) + '</button>'
+            );
+        }
+        if (!btns.length) return '';
+        var badgeTxt = hasAffiliate
+            ? 'Partner Nurseries &amp; Apothecaries &middot; External Checkout (Affiliate)'
+            : 'Verified Conservation Seed Bank &middot; Direct Link';
+        var subNote = o.compact
+            ? ''
+            : '<div class="mv-germplasm-sub" style="margin-top:0.35rem;">Saves to your Cart Partner List for 1-click multi-item nursery handoff (never billed by Voynich Studio; affiliate links may earn a research commission).</div>';
+        return [
+            '<div class="mv-germplasm-box">',
+            '  <div class="mv-germplasm-hdr">',
+            '    <span class="mv-germplasm-tag">' + badgeTxt + '</span>',
+            '  </div>',
+            '  <div class="mv-germplasm-btns">' + btns.join('') + '</div>',
+               subNote,
+            '</div>'
+        ].join('');
+    }
+
+    function hydratePartnerListFromUrl() {
+        try {
+            var params = new URLSearchParams(window.location.search || '');
+            var rawList = params.get('list');
+            if (!rawList) return;
+            var entries = rawList.split(',').slice(0, 25);
+            if (!entries.length) return;
+            getGermplasmCatalog().then(function (gcat) {
+                if (!gcat || !gcat.taxa) return;
+                var current = loadCartItems();
+                var existingSkus = {};
+                for (var c = 0; c < current.length; c++) existingSkus[current[c].sku] = 1;
+                var chain = Promise.resolve();
+                var addedCount = 0;
+                entries.forEach(function (tok) {
+                    var parts = String(tok || '').trim().split(':');
+                    if (parts.length < 2) return;
+                    var tKey = decodeURIComponent(parts[0]).toLowerCase().trim();
+                    var fKey = decodeURIComponent(parts[1]).toLowerCase().trim();
+                    var qtyVal = Math.max(1, Number(parts[2]) || 1);
+                    var resolved = gcat.taxa[tKey] || (gcat.aliases && gcat.aliases[tKey] ? gcat.taxa[gcat.aliases[tKey]] : null);
+                    if (!resolved || !resolved.offers || !resolved.offers[fKey]) return;
+                    var sku = 'partner-' + resolved.key + '-' + fKey + '-' + resolved.offers[fKey].partner_key;
+                    if (existingSkus[sku]) return;
+                    existingSkus[sku] = 1;
+                    chain = chain.then(function () {
+                        return addPartnerFormat(resolved.key, fKey, qtyVal, { silent: true }).then(function (ok) {
+                            if (ok) addedCount += 1;
+                        });
+                    });
+                });
+                chain.then(function () {
+                    if (addedCount > 0) showToast('Loaded ' + addedCount + ' botanical specimens into Partner List');
+                    openDrawer();
+                });
+            });
+        } catch (e) {}
     }
 
     function findCatalogItem(cat, key) {
@@ -1354,11 +1915,39 @@
             cartBtn._mvBound = true;
             cartBtn.addEventListener('click', openDrawer);
         }
+        if (!document._mvGermplasmDelegated) {
+            document._mvGermplasmDelegated = true;
+            document.addEventListener('click', function (ev) {
+                var gpBtn = ev.target && ev.target.closest ? ev.target.closest('[data-mv-add-germplasm]') : null;
+                if (gpBtn) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    var spec = String(gpBtn.getAttribute('data-mv-add-germplasm') || '');
+                    var pair = spec.split('|');
+                    if (pair.length >= 2 && pair[0] && pair[1]) {
+                        addPartnerFormat(pair[0], pair[1], 1);
+                    }
+                    return;
+                }
+                var kitBtn = ev.target && ev.target.closest ? ev.target.closest('[data-mv-add-kit]') : null;
+                if (kitBtn) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    var kitKey = String(kitBtn.getAttribute('data-mv-add-kit') || '');
+                    if (kitKey) addCuratedKit(kitKey);
+                }
+            });
+        }
+        hydratePartnerListFromUrl();
         mountShopPage();
     }
 
     window.MV_CART = {
         addItem: addItem,
+        addPartnerFormat: addPartnerFormat,
+        addCuratedKit: addCuratedKit,
+        renderGermplasmPanel: renderGermplasmPanel,
+        getGermplasmCatalog: getGermplasmCatalog,
         openDrawer: openDrawer,
         closeDrawer: closeDrawer,
         quickPick: openProductModal,

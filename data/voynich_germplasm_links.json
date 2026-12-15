@@ -1,0 +1,2597 @@
+{
+  "schema_version": "20261215d",
+  "safety_policy": "STANDARD_MEDICINAL_ONLY_ZERO_PII",
+  "affiliate_config": {
+    "disclosure_short": "Links to partner seed banks and organic apothecaries may earn a research commission at no extra cost.",
+    "awin_publisher_id": "",
+    "mrh_referral_code": "",
+    "grow_organic_pap_id": "",
+    "seeds_now_ref_code": "",
+    "eden_brothers_partnerize_id": "",
+    "herb_pharm_ref_code": ""
+  },
+  "partners": {
+    "grow_organic": {
+      "key": "grow_organic",
+      "name": "Grow Organic (Peaceful Valley)",
+      "domain": "www.groworganic.com",
+      "platform": "shopify",
+      "is_affiliate": true,
+      "network": "postaffiliatepro",
+      "commission_label": "15% Affiliate",
+      "us_only_shipping": true,
+      "formats": [
+        "seed",
+        "plant"
+      ]
+    },
+    "seeds_now": {
+      "key": "seeds_now",
+      "name": "Seeds Now",
+      "domain": "www.seedsnow.com",
+      "platform": "shopify",
+      "is_affiliate": true,
+      "network": "refersion",
+      "commission_label": "25% Affiliate",
+      "us_only_shipping": true,
+      "formats": [
+        "seed"
+      ]
+    },
+    "botanical_interests": {
+      "key": "botanical_interests",
+      "name": "Botanical Interests",
+      "domain": "www.botanicalinterests.com",
+      "platform": "shopify",
+      "is_affiliate": true,
+      "network": "awin",
+      "awinmid": "31797",
+      "commission_label": "15% Affiliate",
+      "us_only_shipping": true,
+      "formats": [
+        "seed"
+      ]
+    },
+    "eden_brothers": {
+      "key": "eden_brothers",
+      "name": "Eden Brothers",
+      "domain": "www.edenbrothers.com",
+      "platform": "shopify",
+      "is_affiliate": true,
+      "network": "partnerize",
+      "commission_label": "8%-10% Affiliate",
+      "us_only_shipping": true,
+      "formats": [
+        "seed",
+        "plant"
+      ]
+    },
+    "herb_pharm": {
+      "key": "herb_pharm",
+      "name": "Herb Pharm",
+      "domain": "www.herb-pharm.com",
+      "platform": "shopify",
+      "is_affiliate": true,
+      "network": "direct",
+      "commission_label": "Affiliate Partner",
+      "us_only_shipping": false,
+      "formats": [
+        "tincture"
+      ]
+    },
+    "mountain_rose": {
+      "key": "mountain_rose",
+      "name": "Mountain Rose Herbs",
+      "domain": "mountainroseherbs.com",
+      "platform": "bigcommerce",
+      "is_affiliate": true,
+      "network": "refersion_direct",
+      "commission_label": "10% Affiliate",
+      "us_only_shipping": false,
+      "formats": [
+        "dried"
+      ]
+    },
+    "true_leaf": {
+      "key": "true_leaf",
+      "name": "True Leaf Market",
+      "domain": "trueleafmarket.com",
+      "platform": "custom_web",
+      "is_affiliate": true,
+      "network": "awin",
+      "awinmid": "18218",
+      "commission_label": "10%-20% Affiliate",
+      "us_only_shipping": true,
+      "formats": [
+        "seed"
+      ]
+    },
+    "strictly_medicinal": {
+      "key": "strictly_medicinal",
+      "name": "Strictly Medicinal Seeds",
+      "domain": "strictlymedicinalseeds.com",
+      "platform": "woocommerce",
+      "is_affiliate": false,
+      "network": "direct_conservation",
+      "commission_label": "Verified Conservation Seed Bank",
+      "us_only_shipping": true,
+      "formats": [
+        "seed",
+        "plant"
+      ]
+    },
+    "etsy": {
+      "key": "etsy",
+      "name": "Etsy Botanical Marketplace",
+      "domain": "www.etsy.com",
+      "platform": "etsy",
+      "is_affiliate": true,
+      "network": "awin",
+      "awinmid": "6220",
+      "commission_label": "4% Affiliate",
+      "us_only_shipping": false,
+      "formats": [
+        "seed",
+        "plant",
+        "dried"
+      ]
+    }
+  },
+  "count_taxa": 73,
+  "count_shopify_variants": 54,
+  "curated_kits": [
+    {
+      "key": "quire13_bath_herbs",
+      "title": "Quire 13 Thermal Bath Botanicals",
+      "subtitle": "Aromatic hydrotherapy herbs from f75r-f84v & aligned herbals (Dried + Seeds)",
+      "items": [
+        {
+          "taxon_key": "f18r",
+          "format": "dried"
+        },
+        {
+          "taxon_key": "f18v",
+          "format": "seed"
+        },
+        {
+          "taxon_key": "f38r",
+          "format": "seed"
+        },
+        {
+          "taxon_key": "f10r",
+          "format": "dried"
+        }
+      ]
+    },
+    {
+      "key": "medieval_root_garden",
+      "title": "Forgotten Medieval Root & Pot-Herb Seeds (incl. Skirret)",
+      "subtitle": "Grow MS 408's 15th-century apothecary beds from seed & live rootstock",
+      "items": [
+        {
+          "taxon_key": "skirret",
+          "format": "seed"
+        },
+        {
+          "taxon_key": "f25v",
+          "format": "seed"
+        },
+        {
+          "taxon_key": "f14r",
+          "format": "seed"
+        },
+        {
+          "taxon_key": "f37r",
+          "format": "seed"
+        },
+        {
+          "taxon_key": "f19r",
+          "format": "seed"
+        }
+      ]
+    },
+    {
+      "key": "venetian_resins_spices",
+      "title": "Venetian Galley Resins & Spices (f87r-f102v)",
+      "subtitle": "Levantine & Mediterranean materia medica simples paired with albarelli jars",
+      "items": [
+        {
+          "taxon_key": "f89r",
+          "format": "dried"
+        },
+        {
+          "taxon_key": "f100r",
+          "format": "tincture"
+        },
+        {
+          "taxon_key": "f99r",
+          "format": "dried"
+        }
+      ]
+    }
+  ],
+  "aliases": {
+    "black-cohosh-actaea-racemosa": "black-cohosh-actaea-racemosa",
+    "actaea racemosa": "black-cohosh-actaea-racemosa",
+    "f19r": "f19r",
+    "common-agrimony-agrimonia-eupatoria": "f19r",
+    "agrimonia eupatoria": "f19r",
+    "f47v": "f47v",
+    "common-bugle-ajuga-reptans": "f47v",
+    "ajuga reptans": "f47v",
+    "f24v": "f24v",
+    "alpine-ladys-mantle-alchemilla-alpina": "f24v",
+    "alchemilla alpina": "f24v",
+    "f4r": "f4r",
+    "ladys-mantle-alchemilla-vulgaris": "f4r",
+    "alchemilla vulgaris": "f4r",
+    "onion-allium-cepa": "onion-allium-cepa",
+    "allium cepa": "onion-allium-cepa",
+    "f99r": "f99r",
+    "barbados-aloe-vera": "f99r",
+    "aloe vera": "f99r",
+    "f37r": "f37r",
+    "greater-burdock-arctium-lappa": "f37r",
+    "arctium lappa": "f37r",
+    "f2r": "f2r",
+    "wormwood-artemisia-absinthium": "f2r",
+    "artemisia absinthium": "f2r",
+    "f96v": "f96v",
+    "gum-tragacanth-astragalus-tragacantha": "f96v",
+    "astragalus tragacantha": "f96v",
+    "brahmi-bacopa-monnieri": "brahmi-bacopa-monnieri",
+    "bacopa monnieri": "brahmi-bacopa-monnieri",
+    "f47r": "f47r",
+    "black-horehound-ballota-nigra": "f47r",
+    "ballota nigra": "f47r",
+    "f38r": "f38r",
+    "common-lawn-daisy-bellis-perennis": "f38r",
+    "bellis perennis": "f38r",
+    "beet-beta-vulgaris": "beet-beta-vulgaris",
+    "beta vulgaris": "beet-beta-vulgaris",
+    "f89r": "f89r",
+    "frankincense-resin-boswellia-sacra": "f89r",
+    "boswellia sacra": "f89r",
+    "black-mustard-brassica-nigra": "black-mustard-brassica-nigra",
+    "brassica nigra": "black-mustard-brassica-nigra",
+    "cabbage-brassica-oleracea": "cabbage-brassica-oleracea",
+    "brassica oleracea": "cabbage-brassica-oleracea",
+    "f18r": "f18r",
+    "pot-marigold-calendula-officinalis": "f18r",
+    "calendula officinalis": "f18r",
+    "f33v": "f33v",
+    "blessed-thistle-centaurea-benedicta": "f33v",
+    "centaurea benedicta": "f33v",
+    "f4v": "f4v",
+    "common-centaury-centaurium-erythraea": "f4v",
+    "centaurium erythraea": "f4v",
+    "f14r": "f14r",
+    "wild-chicory-cichorium-intybus": "f14r",
+    "cichorium intybus": "f14r",
+    "stoneroot-collinsonia-canadensis": "stoneroot-collinsonia-canadensis",
+    "collinsonia canadensis": "stoneroot-collinsonia-canadensis",
+    "f88r": "f88r",
+    "saffron-crocus-crocus-sativus": "f88r",
+    "crocus sativus": "f88r",
+    "carrot-daucus-carota": "carrot-daucus-carota",
+    "daucus carota": "carrot-daucus-carota",
+    "purple-coneflower-echinacea-purpurea": "purple-coneflower-echinacea-purpurea",
+    "echinacea purpurea": "purple-coneflower-echinacea-purpurea",
+    "f32r": "f32r",
+    "field-eryngo-eryngium-campestre": "f32r",
+    "eryngium campestre": "f32r",
+    "f90r": "f90r",
+    "asafoetida-devils-dung-ferula-assa-foetida": "f90r",
+    "ferula assa": "f90r",
+    "f55r": "f55r",
+    "meadowsweet-filipendula-ulmaria": "f55r",
+    "filipendula ulmaria": "f55r",
+    "f30r": "f30r",
+    "cross-gentian-gentiana-cruciata": "f30r",
+    "gentiana cruciata": "f30r",
+    "f55v": "f55v",
+    "water-avens-geum-rivale": "f55v",
+    "geum rivale": "f55v",
+    "f40r": "f40r",
+    "wood-avens-geum-urbanum": "f40r",
+    "geum urbanum": "f40r",
+    "ginkgo-ginkgo-biloba": "ginkgo-ginkgo-biloba",
+    "ginkgo biloba": "ginkgo-ginkgo-biloba",
+    "f45v": "f45v",
+    "ground-ivy-glechoma-hederacea": "f45v",
+    "glechoma hederacea": "f45v",
+    "goldenseal-hydrastis-canadensis": "goldenseal-hydrastis-canadensis",
+    "hydrastis canadensis": "goldenseal-hydrastis-canadensis",
+    "f15v": "f15v",
+    "common-juniper-juniperus-communis": "f15v",
+    "juniperus communis": "f15v",
+    "f46v": "f46v",
+    "white-deadnettle-lamium-album": "f46v",
+    "lamium album": "f46v",
+    "f18v": "f18v",
+    "common-mallow-malva-sylvestris": "f18v",
+    "malva sylvestris": "f18v",
+    "f44r": "f44r",
+    "white-horehound-marrubium-vulgare": "f44r",
+    "marrubium vulgare": "f44r",
+    "chamomile-matricaria-chamomilla": "chamomile-matricaria-chamomilla",
+    "matricaria chamomilla": "chamomile-matricaria-chamomilla",
+    "peppermint-mentha-piperita": "peppermint-mentha-piperita",
+    "mentha piperita": "peppermint-mentha-piperita",
+    "f46r": "f46r",
+    "catnip-nepeta-cataria": "f46r",
+    "nepeta cataria": "f46r",
+    "holy-basil-tulsi-ocimum-tenuiflorum": "holy-basil-tulsi-ocimum-tenuiflorum",
+    "ocimum tenuiflorum": "holy-basil-tulsi-ocimum-tenuiflorum",
+    "f3v": "f3v",
+    "common-peony-paeonia-officinalis": "f3v",
+    "paeonia officinalis": "f3v",
+    "asian-ginseng-panax-ginseng": "asian-ginseng-panax-ginseng",
+    "panax ginseng": "asian-ginseng-panax-ginseng",
+    "f28r": "f28r",
+    "burnet-saxifrage-pimpinella-saxifraga": "f28r",
+    "pimpinella saxifraga": "f28r",
+    "f90v": "f90v",
+    "black-pepper-vine-piper-nigrum": "f90v",
+    "piper nigrum": "f90v",
+    "f3r": "f3r",
+    "greater-plantain-plantago-major": "f3r",
+    "plantago major": "f3r",
+    "f25v": "f25v",
+    "bistort-polygonum-bistorta": "f25v",
+    "polygonum bistorta": "f25v",
+    "f54r": "f54r",
+    "tormentil-potentilla-erecta": "f54r",
+    "potentilla erecta": "f54r",
+    "f48v": "f48v",
+    "cowslip-primrose-primula-veris": "f48v",
+    "primula veris": "f48v",
+    "white-oak-quercus-alba": "white-oak-quercus-alba",
+    "quercus alba": "white-oak-quercus-alba",
+    "f35r": "f35r",
+    "medicinal-rhubarb-rheum-officinale": "f35r",
+    "rheum officinale": "f35r",
+    "white-willow-salix-alba": "white-willow-salix-alba",
+    "salix alba": "white-willow-salix-alba",
+    "f53v": "f53v",
+    "salad-burnet-sanguisorba-minor": "f53v",
+    "sanguisorba minor": "f53v",
+    "f52r": "f52r",
+    "meadow-saxifrage-saxifraga-granulata": "f52r",
+    "saxifraga granulata": "f52r",
+    "f31r": "f31r",
+    "common-figwort-scrophularia-nodosa": "f31r",
+    "scrophularia nodosa": "f31r",
+    "f51r": "f51r",
+    "common-houseleek-sempervivum-tectorum": "f51r",
+    "sempervivum tectorum": "f51r",
+    "f96r": "f96r",
+    "gum-arabic-tree-senegalia-senegal": "f96r",
+    "senegalia senegal": "f96r",
+    "f99v": "f99v",
+    "alexandrian-senna-senna-alexandrina": "f99v",
+    "senna alexandrina": "f99v",
+    "f8v": "f8v",
+    "bladder-campion-silene-vulgaris": "f8v",
+    "silene vulgaris": "f8v",
+    "f100r": "f100r",
+    "sarsaparilla-smilax-aspera": "f100r",
+    "smilax aspera": "f100r",
+    "tomato-solanum-lycopersicum": "tomato-solanum-lycopersicum",
+    "solanum lycopersicum": "tomato-solanum-lycopersicum",
+    "f45r": "f45r",
+    "wood-betony-stachys-officinalis": "f45r",
+    "stachys officinalis": "f45r",
+    "f89v": "f89v",
+    "gum-benzoin-resin-styrax-benzoin": "f89v",
+    "styrax benzoin": "f89v",
+    "f93v": "f93v",
+    "clove-tree-syzygium-aromaticum": "f93v",
+    "syzygium aromaticum": "f93v",
+    "f101r": "f101r",
+    "tamarind-tree-tamarindus-indica": "f101r",
+    "tamarindus indica": "f101r",
+    "f10r": "f10r",
+    "dandelion-taraxacum-officinale": "f10r",
+    "taraxacum officinale": "f10r",
+    "f31v": "f31v",
+    "purple-salsify-tragopogon-porrifolius": "f31v",
+    "tragopogon porrifolius": "f31v",
+    "f34r": "f34r",
+    "pyrenean-valerian-valeriana-pyrenaica": "f34r",
+    "valeriana pyrenaica": "f34r",
+    "f9v": "f9v",
+    "wild-pansy-viola-tricolor": "f9v",
+    "viola tricolor": "f9v",
+    "ashwagandha-withania-somnifera": "ashwagandha-withania-somnifera",
+    "withania somnifera": "ashwagandha-withania-somnifera",
+    "f27v": "f27v",
+    "iris germanica": "f27v",
+    "centaurea oocephala": "f33v",
+    "rheum palmatum": "f35r",
+    "f11r": "skirret",
+    "sium sisarum": "skirret"
+  },
+  "taxa": {
+    "black-cohosh-actaea-racemosa": {
+      "key": "black-cohosh-actaea-racemosa",
+      "folio_key": "",
+      "common_name": "Black Cohosh",
+      "scientific_name": "Actaea racemosa",
+      "family": "Ranunculaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "black-cohosh-actaea-racemosa",
+      "etsy_search_url": "https://www.etsy.com/search?q=actaea+racemosa+Black+Cohosh+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/black-cohosh-cimicifuga-racemosa-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/black-cohosh-cimicifuga-racemosa-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/black-cohosh-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/black-cohosh",
+          "shopify_variant_id": 39854771339307,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f19r": {
+      "key": "f19r",
+      "folio_key": "f19r",
+      "common_name": "Common Agrimony",
+      "scientific_name": "Agrimonia eupatoria",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-agrimony-agrimonia-eupatoria",
+      "etsy_search_url": "https://www.etsy.com/search?q=agrimonia+eupatoria+Common+Agrimony+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/agrimony-agrimonia-eupatoria-packet-of-10-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/agrimony-common-agrimonia-eup-potte-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f47v": {
+      "key": "f47v",
+      "folio_key": "f47v",
+      "common_name": "Common Bugle",
+      "scientific_name": "Ajuga reptans",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-bugle-ajuga-reptans",
+      "etsy_search_url": "https://www.etsy.com/search?q=ajuga+reptans+Common+Bugle+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/bugle-ajuga-reptans-packet-of-20-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/bugle-ajuga-reptans-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f24v": {
+      "key": "f24v",
+      "folio_key": "f24v",
+      "common_name": "Alpine Lady's Mantle",
+      "scientific_name": "Alchemilla alpina",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "alpine-ladys-mantle-alchemilla-alpina",
+      "etsy_search_url": "https://www.etsy.com/search?q=alchemilla+alpina+Alpine+Lady%27s+Mantle+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/ladys-mantle-alchemilla-vulgaris-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/ladys-mantle-alchemilla-vulgaris-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f4r": {
+      "key": "f4r",
+      "folio_key": "f4r",
+      "common_name": "Lady's Mantle",
+      "scientific_name": "Alchemilla vulgaris",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "ladys-mantle-alchemilla-vulgaris",
+      "etsy_search_url": "https://www.etsy.com/search?q=alchemilla+vulgaris+Lady%27s+Mantle+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/ladys-mantle-alchemilla-vulgaris-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/ladys-mantle-alchemilla-vulgaris-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "onion-allium-cepa": {
+      "key": "onion-allium-cepa",
+      "folio_key": "",
+      "common_name": "Onion",
+      "scientific_name": "Allium cepa",
+      "family": "Amaryllidaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "onion-allium-cepa",
+      "etsy_search_url": "https://www.etsy.com/search?q=allium+cepa+Onion+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/walla-walla-onion-seeds-organic",
+          "shopify_variant_id": 41622914465905,
+          "price_cents": 299,
+          "sku_label": "Pack"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/pregnant-onion-ornithogalum-longibracteatum-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f99r": {
+      "key": "f99r",
+      "folio_key": "f99r",
+      "common_name": "Barbados / Socotrine Aloe",
+      "scientific_name": "Aloe vera",
+      "family": "Asphodelaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "barbados-aloe-vera",
+      "etsy_search_url": "https://www.etsy.com/search?q=aloe+vera+Barbados+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/aloe-vera-x-vera-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/aloe-vera-plant-yellow-flowered-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/aloe-vera-leaf",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f37r": {
+      "key": "f37r",
+      "folio_key": "f37r",
+      "common_name": "Burdock",
+      "scientific_name": "Arctium lappa",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "greater-burdock-arctium-lappa",
+      "etsy_search_url": "https://www.etsy.com/search?q=arctium+lappa+Burdock+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/burdock-seeds-chiko",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/burdock-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f2r": {
+      "key": "f2r",
+      "folio_key": "f2r",
+      "common_name": "Wormwood",
+      "scientific_name": "Artemisia absinthium",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "wormwood-artemisia-absinthium",
+      "etsy_search_url": "https://www.etsy.com/search?q=artemisia+absinthium+Wormwood+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "eden_brothers",
+          "format": "seed",
+          "external_url": "https://www.edenbrothers.com/products/absinthe-wormwood-seeds",
+          "shopify_variant_id": 43090306859260,
+          "price_cents": 449,
+          "sku_label": "Packet"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/wormwood-absinthe-artemisia-absinthium-potted-plant-organic-sd-wa-no/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/wormwood-regenerative-organic-certified",
+          "shopify_variant_id": 39854865121323,
+          "price_cents": 1698,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f96v": {
+      "key": "f96v",
+      "folio_key": "f96v",
+      "common_name": "Gum Tragacanth",
+      "scientific_name": "Astragalus tragacantha",
+      "family": "Fabaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "gum-tragacanth-astragalus-tragacantha",
+      "etsy_search_url": "https://www.etsy.com/search?q=astragalus+tragacantha+Gum+Tragacanth+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/astragalus-astragalus-membranaceus-packet-of-50-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/astragalus-plant/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/astragalus-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/astragalus",
+          "shopify_variant_id": 39854768062507,
+          "price_cents": 1798,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "brahmi-bacopa-monnieri": {
+      "key": "brahmi-bacopa-monnieri",
+      "folio_key": "",
+      "common_name": "Brahmi",
+      "scientific_name": "Bacopa monnieri",
+      "family": "Plantaginaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "brahmi-bacopa-monnieri",
+      "etsy_search_url": "https://www.etsy.com/search?q=bacopa+monnieri+Brahmi+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/bacopa-utopia-blutopia-flower-seeds",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/brahmi-bacopa-monnieri-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/bacopa",
+          "shopify_variant_id": 39854768390187,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f47r": {
+      "key": "f47r",
+      "folio_key": "f47r",
+      "common_name": "Black Horehound",
+      "scientific_name": "Ballota nigra",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "black-horehound-ballota-nigra",
+      "etsy_search_url": "https://www.etsy.com/search?q=ballota+nigra+Black+Horehound+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/horehound-seeds",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/horehound-black-ballota-nigra-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/horehound",
+          "shopify_variant_id": 39854818459691,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f38r": {
+      "key": "f38r",
+      "folio_key": "f38r",
+      "common_name": "Common Lawn Daisy",
+      "scientific_name": "Bellis perennis",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-lawn-daisy-bellis-perennis",
+      "etsy_search_url": "https://www.etsy.com/search?q=bellis+perennis+Common+Lawn+Daisy+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/tough-turf-lawn-seed-5-lb-bag",
+          "shopify_variant_id": 21544216854641,
+          "price_cents": 2299,
+          "sku_label": ""
+        }
+      }
+    },
+    "beet-beta-vulgaris": {
+      "key": "beet-beta-vulgaris",
+      "folio_key": "",
+      "common_name": "Beet",
+      "scientific_name": "Beta vulgaris",
+      "family": "Amaranthaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "beet-beta-vulgaris",
+      "etsy_search_url": "https://www.etsy.com/search?q=beta+vulgaris+Beet+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/chioggia-beet-seeds-organic",
+          "shopify_variant_id": 41622916300913,
+          "price_cents": 399,
+          "sku_label": "Pack"
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/beet-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f89r": {
+      "key": "f89r",
+      "folio_key": "f89r",
+      "common_name": "Frankincense Resin",
+      "scientific_name": "Boswellia sacra",
+      "family": "Burseraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "frankincense-resin-boswellia-sacra",
+      "etsy_search_url": "https://www.etsy.com/search?q=boswellia+sacra+Frankincense+Resin+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/frankincense-boswellia-serrata-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/frankincense-resin",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/boswellia",
+          "shopify_variant_id": 39854778056747,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "black-mustard-brassica-nigra": {
+      "key": "black-mustard-brassica-nigra",
+      "folio_key": "",
+      "common_name": "Black Mustard",
+      "scientific_name": "Brassica nigra",
+      "family": "Brassicaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "black-mustard-brassica-nigra",
+      "etsy_search_url": "https://www.etsy.com/search?q=brassica+nigra+Black+Mustard+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/mizuna-red-streak-mustard-seeds-organic",
+          "shopify_variant_id": 71211185569905,
+          "price_cents": 599,
+          "sku_label": ""
+        }
+      }
+    },
+    "cabbage-brassica-oleracea": {
+      "key": "cabbage-brassica-oleracea",
+      "folio_key": "",
+      "common_name": "Cabbage/Broccoli",
+      "scientific_name": "Brassica oleracea",
+      "family": "Brassicaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "cabbage-brassica-oleracea",
+      "etsy_search_url": "https://www.etsy.com/search?q=brassica+oleracea+Cabbage+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/filderkraut-cabbage-seeds-organic",
+          "shopify_variant_id": 42825734127729,
+          "price_cents": 395,
+          "sku_label": ""
+        }
+      }
+    },
+    "f18r": {
+      "key": "f18r",
+      "folio_key": "f18r",
+      "common_name": "Calendula Pot Marigold",
+      "scientific_name": "Calendula officinalis",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "pot-marigold-calendula-officinalis",
+      "etsy_search_url": "https://www.etsy.com/search?q=calendula+officinalis+Calendula+Pot+Marigold+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/orange-calendula-seeds-organic",
+          "shopify_variant_id": 41622922788977,
+          "price_cents": 399,
+          "sku_label": "Pack"
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/calendula-flowers-us-grown-organic",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/calendula",
+          "shopify_variant_id": 39854781562923,
+          "price_cents": 1698,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f33v": {
+      "key": "f33v",
+      "folio_key": "f33v",
+      "common_name": "Blessed Thistle / Greater Centaury",
+      "scientific_name": "Centaurea oocephala Boiss. / Centaurea benedicta L.",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "",
+      "etsy_search_url": "https://www.etsy.com/search?q=centaurea+oocephala+Blessed+Thistle+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/thistle-blessed-cnicus-benedictus-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f4v": {
+      "key": "f4v",
+      "folio_key": "f4v",
+      "common_name": "Common Centaury",
+      "scientific_name": "Centaurium erythraea",
+      "family": "Gentianaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-centaury-centaurium-erythraea",
+      "etsy_search_url": "https://www.etsy.com/search?q=centaurium+erythraea+Common+Centaury+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/centaury-centaurium-erythraea-packet-of-100-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f14r": {
+      "key": "f14r",
+      "folio_key": "f14r",
+      "common_name": "Wild Chicory",
+      "scientific_name": "Cichorium intybus",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "wild-chicory-cichorium-intybus",
+      "etsy_search_url": "https://www.etsy.com/search?q=cichorium+intybus+Wild+Chicory+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/organic-chicory-catalogna",
+          "shopify_variant_id": 40338282643569,
+          "price_cents": 499,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/roasted-chicory-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "stoneroot-collinsonia-canadensis": {
+      "key": "stoneroot-collinsonia-canadensis",
+      "folio_key": "",
+      "common_name": "Stoneroot",
+      "scientific_name": "Collinsonia canadensis",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "stoneroot-collinsonia-canadensis",
+      "etsy_search_url": "https://www.etsy.com/search?q=collinsonia+canadensis+Stoneroot+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/stoneroot-collinsonia-canadensis-organic-packet-of-20-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/stoneroot-collinsonia-canadensis-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f88r": {
+      "key": "f88r",
+      "folio_key": "f88r",
+      "common_name": "Saffron Crocus",
+      "scientific_name": "Crocus sativus",
+      "family": "Iridaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "saffron-crocus-crocus-sativus",
+      "etsy_search_url": "https://www.etsy.com/search?q=crocus+sativus+Saffron+Crocus+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/saffron-crocus-sativus-pack-of-12",
+          "shopify_variant_id": 21543512998001,
+          "price_cents": 1099,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "eden_brothers",
+          "format": "plant",
+          "external_url": "https://www.edenbrothers.com/products/crocus_bulbs_remembrance",
+          "shopify_variant_id": 43104159662332,
+          "price_cents": 1999,
+          "sku_label": "25 Bulbs / Ships in Fall"
+        }
+      }
+    },
+    "carrot-daucus-carota": {
+      "key": "carrot-daucus-carota",
+      "folio_key": "",
+      "common_name": "Carrot",
+      "scientific_name": "Daucus carota",
+      "family": "Apiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "carrot-daucus-carota",
+      "etsy_search_url": "https://www.etsy.com/search?q=daucus+carota+Carrot+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/danvers-carrot-seeds-organic",
+          "shopify_variant_id": 41622916726897,
+          "price_cents": 399,
+          "sku_label": "Pack"
+        }
+      }
+    },
+    "purple-coneflower-echinacea-purpurea": {
+      "key": "purple-coneflower-echinacea-purpurea",
+      "folio_key": "",
+      "common_name": "Purple Coneflower",
+      "scientific_name": "Echinacea purpurea",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "purple-coneflower-echinacea-purpurea",
+      "etsy_search_url": "https://www.etsy.com/search?q=echinacea+purpurea+Purple+Coneflower+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/hh-echinacea-purpurea",
+          "shopify_variant_id": 21544426799217,
+          "price_cents": 589,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/echinacea-purpurea-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/echinacea-purpurea-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/echinacea",
+          "shopify_variant_id": 41059379707947,
+          "price_cents": 1798,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f32r": {
+      "key": "f32r",
+      "folio_key": "f32r",
+      "common_name": "Field Eryngo",
+      "scientific_name": "Eryngium campestre",
+      "family": "Apiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "field-eryngo-eryngium-campestre",
+      "etsy_search_url": "https://www.etsy.com/search?q=eryngium+campestre+Field+Eryngo+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/sea-holly-eryngium-planum-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f90r": {
+      "key": "f90r",
+      "folio_key": "f90r",
+      "common_name": "Asafoetida Devil's Dung",
+      "scientific_name": "Ferula assa-foetida",
+      "family": "Apiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "asafoetida-devils-dung-ferula-assa-foetida",
+      "etsy_search_url": "https://www.etsy.com/search?q=ferula+assa+Asafoetida+Devil%27s+Dung+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/giant-anise-fennel-ferula-communis-packet-of-20-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/giant-anise-fennel-ferula-communis-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f55r": {
+      "key": "f55r",
+      "folio_key": "f55r",
+      "common_name": "Meadowsweet",
+      "scientific_name": "Filipendula ulmaria",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "meadowsweet-filipendula-ulmaria",
+      "etsy_search_url": "https://www.etsy.com/search?q=filipendula+ulmaria+Meadowsweet+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/strictly-medicinal-organic-meadowsweet",
+          "shopify_variant_id": 32283714682993,
+          "price_cents": 364,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/meadowsweet-spirea-ulmaria-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/meadowsweet-herb",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/meadowsweet",
+          "shopify_variant_id": 39854827831339,
+          "price_cents": 1598,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f30r": {
+      "key": "f30r",
+      "folio_key": "f30r",
+      "common_name": "Cross Gentian",
+      "scientific_name": "Gentiana cruciata",
+      "family": "Gentianaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "cross-gentian-gentiana-cruciata",
+      "etsy_search_url": "https://www.etsy.com/search?q=gentiana+cruciata+Cross+Gentian+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "eden_brothers",
+          "format": "seed",
+          "external_url": "https://www.edenbrothers.com/products/maltese_cross_seeds",
+          "shopify_variant_id": 43097407783164,
+          "price_cents": 549,
+          "sku_label": "Packet"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/gentian-tibetan-gentiana-tibetica-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f55v": {
+      "key": "f55v",
+      "folio_key": "f55v",
+      "common_name": "Water Avens",
+      "scientific_name": "Geum rivale",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "water-avens-geum-rivale",
+      "etsy_search_url": "https://www.etsy.com/search?q=geum+rivale+Water+Avens+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/avens-geum-urbanum-packet-of-50-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/avens-geum-urbanum-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f40r": {
+      "key": "f40r",
+      "folio_key": "f40r",
+      "common_name": "Wood Avens / Herb Bennet",
+      "scientific_name": "Geum urbanum",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "wood-avens-geum-urbanum",
+      "etsy_search_url": "https://www.etsy.com/search?q=geum+urbanum+Wood+Avens+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/avens-geum-urbanum-packet-of-50-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/avens-geum-urbanum-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "ginkgo-ginkgo-biloba": {
+      "key": "ginkgo-ginkgo-biloba",
+      "folio_key": "",
+      "common_name": "Ginkgo",
+      "scientific_name": "Ginkgo biloba",
+      "family": "Ginkgoaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "ginkgo-ginkgo-biloba",
+      "etsy_search_url": "https://www.etsy.com/search?q=ginkgo+biloba+Ginkgo+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/ginkgo-ginkgo-biloba-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/ginkgo-leaf",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/ginkgo",
+          "shopify_variant_id": 39854811840555,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f45v": {
+      "key": "f45v",
+      "folio_key": "f45v",
+      "common_name": "Ground Ivy",
+      "scientific_name": "Glechoma hederacea",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "ground-ivy-glechoma-hederacea",
+      "etsy_search_url": "https://www.etsy.com/search?q=glechoma+hederacea+Ground+Ivy+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/alehoof-glechoma-hederacea-packet-of-50-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "goldenseal-hydrastis-canadensis": {
+      "key": "goldenseal-hydrastis-canadensis",
+      "folio_key": "",
+      "common_name": "Goldenseal",
+      "scientific_name": "Hydrastis canadensis",
+      "family": "Ranunculaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "goldenseal-hydrastis-canadensis",
+      "etsy_search_url": "https://www.etsy.com/search?q=hydrastis+canadensis+Goldenseal+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/goldenseal-hydrastis-canadensis-packet-of-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/goldenseal-live-root-hydrastis-canadensis-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/goldenseal-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/goldenseal",
+          "shopify_variant_id": 39854814199851,
+          "price_cents": 2098,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f15v": {
+      "key": "f15v",
+      "folio_key": "f15v",
+      "common_name": "Common Juniper",
+      "scientific_name": "Juniperus communis",
+      "family": "Cupressaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-juniper-juniperus-communis",
+      "etsy_search_url": "https://www.etsy.com/search?q=juniperus+communis+Common+Juniper+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/juniper-one-seeded-juniperus-monosperma-packet-of-20-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/juniper",
+          "shopify_variant_id": 39854821736491,
+          "price_cents": 1139,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f46v": {
+      "key": "f46v",
+      "folio_key": "f46v",
+      "common_name": "White Deadnettle",
+      "scientific_name": "Lamium album",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "white-deadnettle-lamium-album",
+      "etsy_search_url": "https://www.etsy.com/search?q=lamium+album+White+Deadnettle+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/henbit-red-lamium-purpureum-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f18v": {
+      "key": "f18v",
+      "folio_key": "f18v",
+      "common_name": "Common Mallow",
+      "scientific_name": "Malva sylvestris",
+      "family": "Malvaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-mallow-malva-sylvestris",
+      "etsy_search_url": "https://www.etsy.com/search?q=malva+sylvestris+Common+Mallow+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/malva-moschata-choice-rosea-flower-seeds",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f44r": {
+      "key": "f44r",
+      "folio_key": "f44r",
+      "common_name": "White Horehound",
+      "scientific_name": "Marrubium vulgare",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "white-horehound-marrubium-vulgare",
+      "etsy_search_url": "https://www.etsy.com/search?q=marrubium+vulgare+White+Horehound+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/horehound-seeds",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/horehound-white-marrubium-vulgare-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/horehound",
+          "shopify_variant_id": 39854818459691,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "chamomile-matricaria-chamomilla": {
+      "key": "chamomile-matricaria-chamomilla",
+      "folio_key": "",
+      "common_name": "Chamomile",
+      "scientific_name": "Matricaria chamomilla",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "chamomile-matricaria-chamomilla",
+      "etsy_search_url": "https://www.etsy.com/search?q=matricaria+chamomilla+Chamomile+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/chamomile-seeds-organic",
+          "shopify_variant_id": 41622914302065,
+          "price_cents": 349,
+          "sku_label": "Pack"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/chamomile-dyers-anthemis-tinctoria-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/chamomile-flowers-organic-us-grown",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/chamomile",
+          "shopify_variant_id": 39854792015915,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "peppermint-mentha-piperita": {
+      "key": "peppermint-mentha-piperita",
+      "folio_key": "",
+      "common_name": "Peppermint",
+      "scientific_name": "Mentha piperita",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "peppermint-mentha-piperita",
+      "etsy_search_url": "https://www.etsy.com/search?q=mentha+piperita+Peppermint+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/peppermint-stick-balsam-seeds-organic",
+          "shopify_variant_id": 71242819666033,
+          "price_cents": 499,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/peppermint-mentha-piperita-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/peppermint-leaf",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/peppermint-spirits",
+          "shopify_variant_id": 39854835531819,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f46r": {
+      "key": "f46r",
+      "folio_key": "f46r",
+      "common_name": "Catnip / Catmint",
+      "scientific_name": "Nepeta cataria",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "catnip-nepeta-cataria",
+      "etsy_search_url": "https://www.etsy.com/search?q=nepeta+cataria+Catnip+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "botanical_interests",
+          "format": "seed",
+          "external_url": "https://www.botanicalinterests.com/products/catnip-seeds",
+          "shopify_variant_id": 43922600362237,
+          "price_cents": 269,
+          "sku_label": "Conventional Heirloom"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/catnip-official-nepeta-cataria-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/catnip",
+          "shopify_variant_id": 39854785527851,
+          "price_cents": 1698,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "holy-basil-tulsi-ocimum-tenuiflorum": {
+      "key": "holy-basil-tulsi-ocimum-tenuiflorum",
+      "folio_key": "",
+      "common_name": "Holy Basil Tulsi",
+      "scientific_name": "Ocimum tenuiflorum",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "holy-basil-tulsi-ocimum-tenuiflorum",
+      "etsy_search_url": "https://www.etsy.com/search?q=ocimum+tenuiflorum+Holy+Basil+Tulsi+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/tulsi-krishna-shyam-holy-basil-ocimum-tenuiflorum-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/tulsi-krishna-holy-basil-shyama-tulasi-ocimum-tenuiflorum-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f3v": {
+      "key": "f3v",
+      "folio_key": "f3v",
+      "common_name": "Common Peony",
+      "scientific_name": "Paeonia officinalis",
+      "family": "Paeoniaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-peony-paeonia-officinalis",
+      "etsy_search_url": "https://www.etsy.com/search?q=paeonia+officinalis+Common+Peony+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "eden_brothers",
+          "format": "seed",
+          "external_url": "https://www.edenbrothers.com/products/peony-duchess-white-aster-seeds",
+          "shopify_variant_id": 43081525756156,
+          "price_cents": 449,
+          "sku_label": "Packet"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/peony-tree-paeonia-suffriticosa-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/white-peony-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "asian-ginseng-panax-ginseng": {
+      "key": "asian-ginseng-panax-ginseng",
+      "folio_key": "",
+      "common_name": "Asian Ginseng",
+      "scientific_name": "Panax ginseng",
+      "family": "Araliaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "asian-ginseng-panax-ginseng",
+      "etsy_search_url": "https://www.etsy.com/search?q=panax+ginseng+Asian+Ginseng+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/culantro-ngo-gai-asian-specialties-seeds",
+          "shopify_variant_id": 71211188945009,
+          "price_cents": 599,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/ginseng-root-powder-asian-organic-blemished-material",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/asian-ginseng",
+          "shopify_variant_id": 39854792507435,
+          "price_cents": 2498,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f28r": {
+      "key": "f28r",
+      "folio_key": "f28r",
+      "common_name": "Burnet Saxifrage",
+      "scientific_name": "Pimpinella saxifraga",
+      "family": "Apiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "burnet-saxifrage-pimpinella-saxifraga",
+      "etsy_search_url": "https://www.etsy.com/search?q=pimpinella+saxifraga+Burnet+Saxifrage+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/salad-burnet-herb-seeds",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f90v": {
+      "key": "f90v",
+      "folio_key": "f90v",
+      "common_name": "Black Pepper Vine",
+      "scientific_name": "Piper nigrum",
+      "family": "Piperaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "black-pepper-vine-piper-nigrum",
+      "etsy_search_url": "https://www.etsy.com/search?q=piper+nigrum+Black+Pepper+Vine+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "botanical_interests",
+          "format": "seed",
+          "external_url": "https://www.botanicalinterests.com/products/black-eyed-susan-vine-seeds",
+          "shopify_variant_id": 45090395291901,
+          "price_cents": 269,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "grow_organic",
+          "format": "plant",
+          "external_url": "https://www.groworganic.com/products/kiwi-iissai-hardy-kiwi-potted-vine",
+          "shopify_variant_id": 21543289389169,
+          "price_cents": 3999,
+          "sku_label": ""
+        }
+      }
+    },
+    "f3r": {
+      "key": "f3r",
+      "folio_key": "f3r",
+      "common_name": "Plantain Broadleaf Plantain",
+      "scientific_name": "Plantago major",
+      "family": "Plantaginaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "greater-plantain-plantago-major",
+      "etsy_search_url": "https://www.etsy.com/search?q=plantago+major+Plantain+Broadleaf+Plantain+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/florida-broadleaf-mustard-seeds-sow-true-seed",
+          "shopify_variant_id": 71427202351217,
+          "price_cents": 399,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/plantain-broadleaf-plantago-major-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f25v": {
+      "key": "f25v",
+      "folio_key": "f25v",
+      "common_name": "Bistort / Snakeweed",
+      "scientific_name": "Polygonum bistorta",
+      "family": "Polygonaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "bistort-polygonum-bistorta",
+      "etsy_search_url": "https://www.etsy.com/search?q=polygonum+bistorta+Bistort+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/bistort-polygonum-bistorta-packet-of-30-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/bistort-polygonum-bistorta-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f54r": {
+      "key": "f54r",
+      "folio_key": "f54r",
+      "common_name": "Tormentil",
+      "scientific_name": "Potentilla erecta",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "tormentil-potentilla-erecta",
+      "etsy_search_url": "https://www.etsy.com/search?q=potentilla+erecta+Tormentil+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/tormentil-potentilla-tormentilla-seeds-organic-wa-no/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f48v": {
+      "key": "f48v",
+      "folio_key": "f48v",
+      "common_name": "Cowslip Primrose",
+      "scientific_name": "Primula veris",
+      "family": "Primulaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "cowslip-primrose-primula-veris",
+      "etsy_search_url": "https://www.etsy.com/search?q=primula+veris+Cowslip+Primrose+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/cowslip-primula-veris-packet-of-100-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/cowslip-primula-veris-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "white-oak-quercus-alba": {
+      "key": "white-oak-quercus-alba",
+      "folio_key": "",
+      "common_name": "White Oak",
+      "scientific_name": "Quercus alba",
+      "family": "Fagaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "white-oak-quercus-alba",
+      "etsy_search_url": "https://www.etsy.com/search?q=quercus+alba+White+Oak+herb+seed",
+      "offers": {
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/white-oak-bark",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f35r": {
+      "key": "f35r",
+      "folio_key": "f35r",
+      "common_name": "Chinese Medicinal Rhubarb / Radix Rhabarbari",
+      "scientific_name": "Rheum palmatum L. / Rheum officinale Baill.",
+      "family": "Polygonaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "",
+      "etsy_search_url": "https://www.etsy.com/search?q=rheum+palmatum+Chinese+Medicinal+Rhubarb+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/rhubarb-turkey-tanguticum-rheum-palmatum-tanguticum-packet-of-10-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/rhubarb-turkey-rheum-palmatum-tanguticum-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "white-willow-salix-alba": {
+      "key": "white-willow-salix-alba",
+      "folio_key": "",
+      "common_name": "White Willow",
+      "scientific_name": "Salix alba",
+      "family": "Salicaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "white-willow-salix-alba",
+      "etsy_search_url": "https://www.etsy.com/search?q=salix+alba+White+Willow+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/desert-willow-chilopsis-linearis-packet-of-30-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/willow-weeping-salix-babylonica-potted-tree-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/white-willow-bark",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/willow-bark",
+          "shopify_variant_id": 39854864826411,
+          "price_cents": 1698,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f53v": {
+      "key": "f53v",
+      "folio_key": "f53v",
+      "common_name": "Salad Burnet",
+      "scientific_name": "Sanguisorba minor",
+      "family": "Rosaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "salad-burnet-sanguisorba-minor",
+      "etsy_search_url": "https://www.etsy.com/search?q=sanguisorba+minor+Salad+Burnet+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "true_leaf",
+          "format": "seed",
+          "external_url": "https://trueleafmarket.com/products/salad-burnet-herb-seeds",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f52r": {
+      "key": "f52r",
+      "folio_key": "f52r",
+      "common_name": "Meadow Saxifrage",
+      "scientific_name": "Saxifraga granulata",
+      "family": "Saxifragaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "meadow-saxifrage-saxifraga-granulata",
+      "etsy_search_url": "https://www.etsy.com/search?q=saxifraga+granulata+Meadow+Saxifrage+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "eden_brothers",
+          "format": "seed",
+          "external_url": "https://www.edenbrothers.com/products/sage-seeds-meadow-sage",
+          "shopify_variant_id": 44561888542972,
+          "price_cents": 599,
+          "sku_label": "Packet"
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/sage-meadow-salvia-pratensis-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f31r": {
+      "key": "f31r",
+      "folio_key": "f31r",
+      "common_name": "Common Figwort",
+      "scientific_name": "Scrophularia nodosa",
+      "family": "Scrophulariaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-figwort-scrophularia-nodosa",
+      "etsy_search_url": "https://www.etsy.com/search?q=scrophularia+nodosa+Common+Figwort+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/figwort-scrophularia-nodosa-packet-of-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/figwort-scrophularia-nodosa-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f51r": {
+      "key": "f51r",
+      "folio_key": "f51r",
+      "common_name": "Common Houseleek",
+      "scientific_name": "Sempervivum tectorum",
+      "family": "Crassulaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "common-houseleek-sempervivum-tectorum",
+      "etsy_search_url": "https://www.etsy.com/search?q=sempervivum+tectorum+Common+Houseleek+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/hen-and-chicks-sempervivum-tectorum-packet-of-100-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/hen-and-chicks-sempervivum-tectorum-bare-rooted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f96r": {
+      "key": "f96r",
+      "folio_key": "f96r",
+      "common_name": "Gum Arabic Tree",
+      "scientific_name": "Senegalia senegal",
+      "family": "Fabaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "gum-arabic-tree-senegalia-senegal",
+      "etsy_search_url": "https://www.etsy.com/search?q=senegalia+senegal+Gum+Arabic+Tree+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/gum-arabic-tree-acacia-arabica-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f99v": {
+      "key": "f99v",
+      "folio_key": "f99v",
+      "common_name": "Alexandrian Senna",
+      "scientific_name": "Senna alexandrina",
+      "family": "Fabaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "alexandrian-senna-senna-alexandrina",
+      "etsy_search_url": "https://www.etsy.com/search?q=senna+alexandrina+Alexandrian+Senna+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/senna-wild-senna-marilandica-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/senna-leaf",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f8v": {
+      "key": "f8v",
+      "folio_key": "f8v",
+      "common_name": "Bladder Campion",
+      "scientific_name": "Silene vulgaris",
+      "family": "Caryophyllaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "bladder-campion-silene-vulgaris",
+      "etsy_search_url": "https://www.etsy.com/search?q=silene+vulgaris+Bladder+Campion+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/maidens-tears-silene-vulgaris-packet-of-50-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/sculpit-silene-inflata-potte-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f100r": {
+      "key": "f100r",
+      "folio_key": "f100r",
+      "common_name": "Sarsaparilla / Rough Bindweed",
+      "scientific_name": "Smilax aspera",
+      "family": "Smilacaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "sarsaparilla-smilax-aspera",
+      "etsy_search_url": "https://www.etsy.com/search?q=smilax+aspera+Sarsaparilla+herb+seed",
+      "offers": {
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/sarsaparilla",
+          "shopify_variant_id": 39854845296683,
+          "price_cents": 1698,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "tomato-solanum-lycopersicum": {
+      "key": "tomato-solanum-lycopersicum",
+      "folio_key": "",
+      "common_name": "Tomato",
+      "scientific_name": "Solanum lycopersicum",
+      "family": "Solanaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "tomato-solanum-lycopersicum",
+      "etsy_search_url": "https://www.etsy.com/search?q=solanum+lycopersicum+Tomato+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "botanical_interests",
+          "format": "seed",
+          "external_url": "https://www.botanicalinterests.com/products/ace-55-bush-tomato-seeds",
+          "shopify_variant_id": 45090112766205,
+          "price_cents": 299,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/tomato-tree-cyphomandra-betacea-potted-tree-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f45r": {
+      "key": "f45r",
+      "folio_key": "f45r",
+      "common_name": "Wood Betony",
+      "scientific_name": "Stachys officinalis",
+      "family": "Lamiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "wood-betony-stachys-officinalis",
+      "etsy_search_url": "https://www.etsy.com/search?q=stachys+officinalis+Wood+Betony+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/organic-wood-betony",
+          "shopify_variant_id": 41569379483761,
+          "price_cents": 520,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/wood-betony-stachys-officinalis-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/wood-betony",
+          "shopify_variant_id": 39854865743915,
+          "price_cents": 1698,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f89v": {
+      "key": "f89v",
+      "folio_key": "f89v",
+      "common_name": "Gum Benzoin Resin",
+      "scientific_name": "Styrax benzoin",
+      "family": "Styracaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "gum-benzoin-resin-styrax-benzoin",
+      "etsy_search_url": "https://www.etsy.com/search?q=styrax+benzoin+Gum+Benzoin+Resin+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/spice-bush-lindera-benzoin-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/spice-bush-lindera-benzoin-potted-bush-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/benzoin-resin",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f93v": {
+      "key": "f93v",
+      "folio_key": "f93v",
+      "common_name": "Clove Tree",
+      "scientific_name": "Syzygium aromaticum",
+      "family": "Myrtaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "clove-tree-syzygium-aromaticum",
+      "etsy_search_url": "https://www.etsy.com/search?q=syzygium+aromaticum+Clove+Tree+herb+seed",
+      "offers": {
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/clove",
+          "shopify_variant_id": 39854795194411,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f101r": {
+      "key": "f101r",
+      "folio_key": "f101r",
+      "common_name": "Tamarind Tree",
+      "scientific_name": "Tamarindus indica",
+      "family": "Fabaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "tamarind-tree-tamarindus-indica",
+      "etsy_search_url": "https://www.etsy.com/search?q=tamarindus+indica+Tamarind+Tree+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/tamarind-mkwaju-tamarindus-indica-packet-of-7-seeds/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/tamarind-mkwaju-tamarindus-indica-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f10r": {
+      "key": "f10r",
+      "folio_key": "f10r",
+      "common_name": "Dandelion",
+      "scientific_name": "Taraxacum officinale",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "dandelion-taraxacum-officinale",
+      "etsy_search_url": "https://www.etsy.com/search?q=taraxacum+officinale+Dandelion+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/organic-wild-dandelion",
+          "shopify_variant_id": 41569379385457,
+          "price_cents": 520,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/dandelion-wild-taraxacum-officinale-plant/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/dandelion-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/dandelion",
+          "shopify_variant_id": 39854802370603,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f31v": {
+      "key": "f31v",
+      "folio_key": "f31v",
+      "common_name": "Purple Salsify",
+      "scientific_name": "Tragopogon porrifolius",
+      "family": "Asteraceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "purple-salsify-tragopogon-porrifolius",
+      "etsy_search_url": "https://www.etsy.com/search?q=tragopogon+porrifolius+Purple+Salsify+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "eden_brothers",
+          "format": "seed",
+          "external_url": "https://www.edenbrothers.com/products/mammoth-sandwich-island-salsify-seeds",
+          "shopify_variant_id": 43110065602812,
+          "price_cents": 499,
+          "sku_label": "Packet"
+        }
+      }
+    },
+    "f34r": {
+      "key": "f34r",
+      "folio_key": "f34r",
+      "common_name": "Pyrenean Valerian",
+      "scientific_name": "Valeriana pyrenaica",
+      "family": "Caprifoliaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "pyrenean-valerian-valeriana-pyrenaica",
+      "etsy_search_url": "https://www.etsy.com/search?q=valeriana+pyrenaica+Pyrenean+Valerian+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/valerian-official-valeriana-officinalis-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/valerian-official-plant-valeriana-officinalis-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "f9v": {
+      "key": "f9v",
+      "folio_key": "f9v",
+      "common_name": "Wild Pansy / Heartsease",
+      "scientific_name": "Viola tricolor",
+      "family": "Violaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "wild-pansy-viola-tricolor",
+      "etsy_search_url": "https://www.etsy.com/search?q=viola+tricolor+Wild+Pansy+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/king-jack-pansy-seeds",
+          "shopify_variant_id": 71242821501041,
+          "price_cents": 399,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/violet-heartsease-viola-tricolor-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/heartsease",
+          "shopify_variant_id": 39854861254699,
+          "price_cents": 1019,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "ashwagandha-withania-somnifera": {
+      "key": "ashwagandha-withania-somnifera",
+      "folio_key": "",
+      "common_name": "Ashwagandha",
+      "scientific_name": "Withania somnifera",
+      "family": "Solanaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "ashwagandha-withania-somnifera",
+      "etsy_search_url": "https://www.etsy.com/search?q=withania+somnifera+Ashwagandha+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "grow_organic",
+          "format": "seed",
+          "external_url": "https://www.groworganic.com/products/african-ashwagandha-seeds-organic",
+          "shopify_variant_id": 42825734750321,
+          "price_cents": 389,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/ashwagandha-vedic-withania-somnifera-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/ashwagandha-root-us-grown-organic",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "tincture": {
+          "partner_key": "herb_pharm",
+          "format": "tincture",
+          "external_url": "https://www.herb-pharm.com/products/ashwagandha",
+          "shopify_variant_id": 39854767341611,
+          "price_cents": 1898,
+          "sku_label": "1 OZ."
+        }
+      }
+    },
+    "f27v": {
+      "key": "f27v",
+      "folio_key": "f27v",
+      "common_name": "German Iris / Orris Root",
+      "scientific_name": "Iris germanica",
+      "family": "Iridaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "",
+      "etsy_search_url": "https://www.etsy.com/search?q=iris+germanica+German+Iris+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/blue-flag-iris-versicolor-packet-of-30-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "grow_organic",
+          "format": "plant",
+          "external_url": "https://www.groworganic.com/products/carmen-dutch-iris-bulbs-pack-of-20",
+          "shopify_variant_id": 40222704631921,
+          "price_cents": 749,
+          "sku_label": ""
+        },
+        "dried": {
+          "partner_key": "mountain_rose",
+          "format": "dried",
+          "external_url": "https://mountainroseherbs.com/orris-root",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    },
+    "skirret": {
+      "key": "skirret",
+      "folio_key": "f11r",
+      "common_name": "Skirret (Cluster-Root Crop)",
+      "scientific_name": "Sium sisarum",
+      "family": "Apiaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "dossier_slug": "",
+      "etsy_search_url": "https://www.etsy.com/search?q=sium+sisarum+Skirret+%28Cluster-Root+Crop%29+herb+seed",
+      "offers": {
+        "seed": {
+          "partner_key": "strictly_medicinal",
+          "format": "seed",
+          "external_url": "https://strictlymedicinalseeds.com/product/skirret-sium-sisarum-packet-of-30-seeds-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        },
+        "plant": {
+          "partner_key": "strictly_medicinal",
+          "format": "plant",
+          "external_url": "https://strictlymedicinalseeds.com/product/skirret-sium-sisarum-potted-plant-organic/",
+          "shopify_variant_id": 0,
+          "price_cents": 0,
+          "sku_label": ""
+        }
+      }
+    }
+  }
+}

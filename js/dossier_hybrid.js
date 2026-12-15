@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
-    var ASSET_VER = "20261215c";
+    var ASSET_VER = "20261215d";
     function withVer(u) {
         if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || "";
         return u.indexOf("?") === -1 ? (u + "?v=" + ASSET_VER) : u;
@@ -252,6 +252,9 @@
                 visualHtml = '<div style="display:grid; grid-template-columns:' + (rightTile ? "1fr 1fr" : "1fr") + '; gap:1px; background:var(--vellum-border); border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden; margin-bottom:0.8rem;">' +
                     leftTile + rightTile + "</div>";
             }
+            var gHtml = (d.safety_tier === "STANDARD_MEDICINAL" && window.MV_CART && window.MV_CART.renderGermplasmPanel)
+                ? window.MV_CART.renderGermplasmPanel({ folioKey: m.folioKey, slug: d.slug, scientificName: d.scientific_name, safetyTier: d.safety_tier, compact: true })
+                : "";
             return '<div style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--rubric); border-radius:4px; padding:1rem; display:flex; flex-direction:column;">' +
                 visualHtml +
                 '<div style="font-family:Cinzel,serif; color:var(--rubric); font-size:1.05rem; font-weight:700;">' + esc(d.common_name) + "</div>" +
@@ -260,6 +263,7 @@
                     (d.voynich_folios ? "Folios: <strong>" + esc(d.voynich_folios) + "</strong> &middot; " : "") +
                     "Tier: <strong>" + esc(d.safety_tier) + "</strong>" +
                 "</div>" +
+                gHtml +
                 '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '" class="btn-action btn-highlight" style="display:inline-flex; justify-content:center; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none;">Open Full Dossier &rarr;</a>' +
             "</div>";
         }).join("") + "</div>";
@@ -320,8 +324,12 @@
                 var orderBtnHtml = m.folioKey
                     ? ' <button type="button" onclick="if(window.MV_CART){window.MV_CART.quickPick(\'' + esc(m.folioKey) + '\');}else{window.location.href=\'bestiary.html?q=' + encodeURIComponent(m.folioKey) + '\';}" style="margin-left:0.75rem; background:#8B261D; color:#FFFDF9; border:1px solid #6E1C15; border-radius:3px; padding:0.25rem 0.65rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Order Print / 2D Cel</button>'
                     : "";
+                var detailGermplasmHtml = (herb.safety_tier === "STANDARD_MEDICINAL" && window.MV_CART && window.MV_CART.renderGermplasmPanel)
+                    ? window.MV_CART.renderGermplasmPanel({ folioKey: m.folioKey, slug: slug, scientificName: herb.scientific_name, safetyTier: herb.safety_tier, compact: false })
+                    : "";
                 root.innerHTML =
                     '<div style="margin-bottom:1rem; font-size:0.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;"><a href="dossier.html" style="color:var(--rubric); text-decoration:none; font-weight:700;">&larr; All Spagyric Dossiers</a> &middot; <a href="recipes.html" style="color:var(--azurite); text-decoration:none; font-weight:600;">223 Recipes &amp; Efficacy</a>' + orderBtnHtml + "</div>" +
+                    detailGermplasmHtml +
                     '<div style="position:relative; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-radius:4px; padding:2rem; line-height:1.7; color:var(--ink);">' +
                     cornerMedallionHtml +
                     galleryHtml +
@@ -330,16 +338,33 @@
             } catch (err) {
                 root.innerHTML = '<div style="padding:2rem; color:var(--rubric); font-weight:700;">Dossier not found for slug: ' + esc(slug) + "</div>";
             }
+            window.addEventListener("mvCartUpdated", function () {
+                initDossier();
+            }, { once: true });
             return;
         }
 
         try {
+            if (controls && !document.getElementById("voyCuratedKitsBar")) {
+                var kits = (window.VOYNICH_GERMPLASM_DATA && window.VOYNICH_GERMPLASM_DATA.curated_kits) || [];
+                if (kits.length) {
+                    var bar = document.createElement("div");
+                    bar.id = "voyCuratedKitsBar";
+                    bar.style.cssText = "display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; background:var(--vellum-inset); border:1px solid var(--vellum-border-strong); border-left:3px solid var(--verdigris); border-radius:4px; padding:0.55rem 0.85rem; margin-bottom:1.1rem;";
+                    bar.innerHTML = '<span style="font-family:JetBrains Mono,monospace; font-size:0.72rem; font-weight:700; color:var(--verdigris); text-transform:uppercase;">Partner Herb &amp; Seed Kits (External Affiliate Checkout):</span>' +
+                        kits.map(function (kt) {
+                            return '<button type="button" data-mv-add-kit="' + esc(kt.key) + '" class="btn-action" style="padding:0.28rem 0.65rem; font-size:0.76rem; border-color:var(--verdigris); color:var(--verdigris); font-weight:700;" title="' + esc(kt.subtitle || "") + '">+ ' + esc(kt.title) + "</button>";
+                        }).join("");
+                    controls.parentNode.insertBefore(bar, controls.nextSibling);
+                }
+            }
             var listRes = await fetchHybrid("/botanical/api/dossiers?limit=500", "data/voynich_dossiers_index.json");
             indexSource = listRes.source;
             indexCache = (listRes.data && listRes.data.dossiers) || [];
             document.getElementById("voyDossierScope").addEventListener("change", renderDirectory);
             document.getElementById("voyDossierSafety").addEventListener("change", renderDirectory);
             document.getElementById("voyDossierSearch").addEventListener("input", renderDirectory);
+            window.addEventListener("mvCartUpdated", renderDirectory);
             renderDirectory();
         } catch (err) {
             root.innerHTML = '<div style="padding:2rem; color:var(--rubric); font-weight:700;">Failed to load dossier catalog.</div>';
