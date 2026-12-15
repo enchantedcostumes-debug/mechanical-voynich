@@ -1,5 +1,5 @@
 {
-  "count": 276,
+  "count": 277,
   "dossiers": [
     {
       "slug": "rosary-pea-abrus-precatorius",
@@ -2717,6 +2717,25 @@
       "medical_uses": "Historical extreme drastic cathartic purgative; carried externally as primary Hoodoo sovereign curio root for luck, legal favor, and obstacle clearing",
       "ld50_toxicity": "",
       "source": "hoodoo_core_materia"
+    },
+    {
+      "slug": "german-iris-iris-germanica",
+      "scientific_name": "Iris germanica",
+      "common_name": "German Iris / Orris Root",
+      "family": "Iridaceae",
+      "safety_tier": "STANDARD_MEDICINAL",
+      "voynich_folios": "f27v",
+      "folio_key": "f27v",
+      "folio_image": "assets/images/27v.svg",
+      "folio_svg": "assets/images/27v.svg",
+      "plant_image": "assets/botanical/f27v_plant.jpg",
+      "root_image": "",
+      "grows_in_arkansas": "True",
+      "arkansas_native": "False",
+      "active_compounds": "cis-alpha-Irone (CID 5281559), Iridin (CID 5281778), Irigenin (CID 5464170), Tectorigenin (CID 5281811), cis-gamma-Irone, Iripallidal (uncured only)",
+      "medical_uses": "Historical cured-rhizome respiratory expectorant, aromatic pectoral lozenge, botanical dentifrice, perfumery fixative; Voynich MS 408 folio f27v specimen.",
+      "ld50_toxicity": "Cured dried rhizome low systemic toxicity in historical aromatic micro-doses; fresh rhizome causes acute oral/gastric mucosal irritation.",
+      "source": "botanical_research"
     },
     {
       "slug": "common-juniper-juniperus-communis",

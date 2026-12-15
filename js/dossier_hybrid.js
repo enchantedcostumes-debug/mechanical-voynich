@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
-    var ASSET_VER = "20261215d";
+    var ASSET_VER = "20261215e";
     function withVer(u) {
         if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || "";
         return u.indexOf("?") === -1 ? (u + "?v=" + ASSET_VER) : u;
@@ -150,8 +150,90 @@
         return t;
     }
 
+    function renderPaywallCardHtml() {
+        return [
+            '<aside style="margin:1.65rem 0; padding:1.35rem 1.45rem; background:linear-gradient(135deg, #F5ECDC 0%, #EADDC5 100%); border:1px solid var(--ochre); border-left:4px solid var(--rubric); border-radius:5px; box-shadow:0 4px 14px rgba(30,25,20,0.08);">',
+            '  <div style="font-family:JetBrains Mono,monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--rubric); font-weight:700; margin-bottom:0.3rem;">Subscriber Monograph &middot; Sections 5&ndash;8</div>',
+            '  <h3 style="font-family:Cinzel,serif; color:var(--rubric); margin:0 0 0.45rem; font-size:1.12rem;">Molecular Alchemy, Receptor Kinetics &amp; Spagyric Lab Protocols</h3>',
+            '  <p style="margin:0 0 0.95rem; font-size:0.95rem; color:var(--ink); line-height:1.55;">The deep cellular biochemistry, receptor binding affinity assays, body-weight geometric posology, and step-by-step spagyric Tri Prima extraction protocols for this botanical are reserved for paid subscribers on Substack and Patreon.</p>',
+            '  <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">',
+            '    <a href="https://tammylcasey.substack.com" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--rubric); color:#FFFDF9; border:1px solid #6E1C15; border-radius:4px; padding:0.5rem 0.95rem; font-family:Cinzel,serif; font-size:0.82rem; font-weight:700; text-decoration:none;">Read Full Monograph on Substack &#8599;</a>',
+            '    <a href="https://www.patreon.com/c/rightinghistory" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--azurite); color:#FFFDF9; border:1px solid #1B3755; border-radius:4px; padding:0.5rem 0.95rem; font-family:Cinzel,serif; font-size:0.82rem; font-weight:700; text-decoration:none;">Unlock Patron Dispatches on Patreon &#8599;</a>',
+            '  </div>',
+            '</aside>'
+        ].join("\n");
+    }
+
+    function enforceClientPaywallGate(md) {
+        var rawLines = String(md || "").split(/\r?\n/);
+        var outLines = [];
+        var inPaid = false;
+        var cardInserted = false;
+        for (var i = 0; i < rawLines.length; i++) {
+            var line = rawLines[i];
+            var s = line.trim();
+            var upper = s.toUpperCase();
+            if (s.indexOf("<!-- GOAL:") === 0 && s.endsWith("-->")) continue;
+            if (s === "> **Substack Standfirst:**" || s === ">**Substack Standfirst:**" || s === ">") continue;
+            if (s.indexOf("> **Substack Standfirst:**") === 0) {
+                line = "> " + s.slice(26).trim();
+                s = line.trim();
+            }
+            if (s === "<!-- MV_SUBSCRIBER_PAYWALL_CARD -->") {
+                if (!cardInserted) {
+                    outLines.push(line);
+                    cardInserted = true;
+                }
+                continue;
+            }
+            var isStart = (
+                upper.indexOf("PREMIUM MOLECULAR ALCHEMY") !== -1 ||
+                upper.indexOf("[ SUBSTACK PAYWALL BREAK ]") !== -1 ||
+                s.indexOf("## 5.") === 0 ||
+                s.indexOf("## 5 ") === 0
+            );
+            var isPost = (
+                s.indexOf("### \u26a0\ufe0f STRICT MEDICAL") === 0 ||
+                s.indexOf("### STRICT MEDICAL") === 0 ||
+                s.indexOf("## 9.") === 0 ||
+                s.indexOf("## 9 ") === 0 ||
+                s.indexOf("**Medical Disclaimer:**") === 0 ||
+                upper.indexOf("THE RABBIT HOLE") !== -1 ||
+                s.indexOf("## 10.") === 0 ||
+                s.indexOf("## 10 ") === 0 ||
+                s.indexOf("**Substack Tags:**") === 0
+            );
+            if (!inPaid && isStart) {
+                while (outLines.length) {
+                    var prev = outLines[outLines.length - 1].trim();
+                    if (prev === "" || prev === ">" || prev === "---") {
+                        outLines.pop();
+                    } else {
+                        break;
+                    }
+                }
+                if (!cardInserted) {
+                    outLines.push("<!-- MV_SUBSCRIBER_PAYWALL_CARD -->");
+                    cardInserted = true;
+                }
+                inPaid = true;
+                continue;
+            }
+            if (inPaid) {
+                if (isPost) {
+                    inPaid = false;
+                } else {
+                    continue;
+                }
+            }
+            outLines.push(line);
+        }
+        return outLines.join("\n");
+    }
+
     function renderMarkdownSafe(md) {
-        var lines = String(md || "").split(/\r?\n/);
+        var gatedMd = enforceClientPaywallGate(md);
+        var lines = gatedMd.split(/\r?\n/);
         var out = [];
         var inCode = false;
         var inList = false;
@@ -159,6 +241,12 @@
         for (var i = 0; i < lines.length; i++) {
             var raw = lines[i];
             var s = raw.trim();
+            if (s === "<!-- MV_SUBSCRIBER_PAYWALL_CARD -->") {
+                if (inList) { out.push("</ul>"); inList = false; }
+                if (inQuote) { out.push("</blockquote>"); inQuote = false; }
+                out.push(renderPaywallCardHtml());
+                continue;
+            }
             if (s.indexOf("<!--") === 0 && s.endsWith("-->")) continue;
             if (s.indexOf("```") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
@@ -179,11 +267,17 @@
                 out.push('<hr style="border:none; border-top:1px solid var(--vellum-border); margin:1.4rem 0;">');
                 continue;
             }
+            if (s === ">") {
+                if (inList) { out.push("</ul>"); inList = false; }
+                continue;
+            }
             if (s.indexOf("> ") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
                 if (!inQuote) { out.push('<blockquote style="border-left:3px solid var(--ochre); background:var(--vellum-inset); padding:0.85rem 1.15rem; margin:1rem 0; color:var(--ink);">'); inQuote = true; }
                 var inner = s.slice(2).trim();
-                out.push(inner.indexOf("### ") === 0 ? '<h3 style="color:var(--rubric); margin:0 0 0.4rem 0;">' + inlineMd(inner.slice(4)) + "</h3>" : "<p>" + inlineMd(inner) + "</p>");
+                if (inner) {
+                    out.push(inner.indexOf("### ") === 0 ? '<h3 style="color:var(--rubric); margin:0 0 0.4rem 0;">' + inlineMd(inner.slice(4)) + "</h3>" : "<p>" + inlineMd(inner) + "</p>");
+                }
                 continue;
             }
             if (inQuote) { out.push("</blockquote>"); inQuote = false; }
@@ -322,7 +416,7 @@
                     ? '<img src="' + esc(m.animGif) + '" alt="' + esc(herb.common_name) + ' Living Cel" style="position:absolute; top:1rem; right:1.25rem; width:96px; height:96px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 3px 6px rgba(30,25,20,0.28));" onerror="this.onerror=null; this.style.display=\'none\';">'
                     : "";
                 var orderBtnHtml = m.folioKey
-                    ? ' <button type="button" onclick="if(window.MV_CART){window.MV_CART.quickPick(\'' + esc(m.folioKey) + '\');}else{window.location.href=\'bestiary.html?q=' + encodeURIComponent(m.folioKey) + '\';}" style="margin-left:0.75rem; background:#8B261D; color:#FFFDF9; border:1px solid #6E1C15; border-radius:3px; padding:0.25rem 0.65rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Order Print / 2D Cel</button>'
+                    ? ' <button type="button" id="mvDossierOrderBtn" data-folio-key="' + esc(m.folioKey) + '" style="margin-left:0.75rem; background:#8B261D; color:#FFFDF9; border:1px solid #6E1C15; border-radius:3px; padding:0.25rem 0.65rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Order Print / 2D Cel</button>'
                     : "";
                 var detailGermplasmHtml = (herb.safety_tier === "STANDARD_MEDICINAL" && window.MV_CART && window.MV_CART.renderGermplasmPanel)
                     ? window.MV_CART.renderGermplasmPanel({ folioKey: m.folioKey, slug: slug, scientificName: herb.scientific_name, safetyTier: herb.safety_tier, compact: false })
@@ -335,6 +429,17 @@
                     galleryHtml +
                     renderMarkdownSafe(herb.full_dossier_md || ("No markdown body stored for " + slug)) +
                     "</div>";
+                var ordBtn = document.getElementById("mvDossierOrderBtn");
+                if (ordBtn) {
+                    ordBtn.addEventListener("click", function () {
+                        var fk = this.getAttribute("data-folio-key") || "";
+                        if (window.MV_CART && window.MV_CART.quickPick) {
+                            window.MV_CART.quickPick(fk);
+                        } else {
+                            window.location.href = "bestiary.html?q=" + encodeURIComponent(fk);
+                        }
+                    });
+                }
             } catch (err) {
                 root.innerHTML = '<div style="padding:2rem; color:var(--rubric); font-weight:700;">Dossier not found for slug: ' + esc(slug) + "</div>";
             }

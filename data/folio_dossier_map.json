@@ -1697,6 +1697,24 @@
     "scientific_name": "Ipomoea jalapa",
     "safety_tier": "RESTRICTED_TOXIC_OR_PA"
   },
+  "iris germanica": {
+    "slug": "german-iris-iris-germanica",
+    "common_name": "German Iris / Orris Root",
+    "scientific_name": "Iris germanica",
+    "safety_tier": "STANDARD_MEDICINAL"
+  },
+  "f27v": {
+    "slug": "german-iris-iris-germanica",
+    "common_name": "German Iris / Orris Root",
+    "scientific_name": "Iris germanica",
+    "safety_tier": "STANDARD_MEDICINAL"
+  },
+  "27v": {
+    "slug": "german-iris-iris-germanica",
+    "common_name": "German Iris / Orris Root",
+    "scientific_name": "Iris germanica",
+    "safety_tier": "STANDARD_MEDICINAL"
+  },
   "juniperus communis": {
     "slug": "common-juniper-juniperus-communis",
     "common_name": "Common Juniper",

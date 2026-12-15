@@ -105,6 +105,7 @@
         items: [],
         bundles: [],
         contradoSkus: [],
+        atelierColorIdx: {},
         activeStudioId: 'f25v',
         modalPlate: null,
         modalMode: 'facsimile'
@@ -246,41 +247,117 @@
     function renderContradoAtelier() {
         var grid = document.getElementById('bestiaryContradoGrid');
         if (!grid || !state.contradoSkus.length) return;
+        var vSel = document.getElementById('mvBestiaryVariantSelect');
+        var selectedVid = (vSel && vSel.value) ? vSel.value : 'contrado_fabric_yardage';
+        var templates = (state.catalog && state.catalog.variant_templates) || [];
+        var tplMap = {};
+        for (var t = 0; t < templates.length; t++) {
+            tplMap[templates[t].variant_id] = templates[t];
+        }
+        var fabricCompatibleModes = {
+            contrado_fabric_yardage: 1,
+            contrado_silk_necktie: 1,
+            contrado_silk_scarf: 1,
+            contrado_flax_linen_banner: 1,
+            contrado_journal_pouch: 1,
+            contrado_fine_art_print: 1
+        };
+
         grid.innerHTML = state.contradoSkus.map(function (cSku, idx) {
+            var isFabric = Boolean(cSku.is_atelier_fabric);
+            var activeVid = (isFabric && fabricCompatibleModes[selectedVid]) ? selectedVid : cSku.variant_id;
+            var vTpl = tplMap[activeVid] || {};
+            var activePriceCents = (activeVid === cSku.variant_id || !isFabric)
+                ? cSku.price_cents
+                : (vTpl.price_cents || cSku.price_cents);
+            var activeSize = (activeVid === cSku.variant_id || !isFabric)
+                ? (cSku.size || vTpl.default_size || '')
+                : (vTpl.default_size || '');
+            var activeLabel = isFabric ? (vTpl.label || 'Artisan Textile Edition') : (cSku.title || 'Artisan Textile Edition');
+            var cws = cSku.colorways || [];
+            var cwIdx = state.atelierColorIdx[cSku.sku] || 0;
+            if (cwIdx < 0 || cwIdx >= cws.length) cwIdx = 0;
+            var activeCw = cws.length ? cws[cwIdx] : null;
+            var basePreview = activeCw ? activeCw.preview_image : cSku.preview_image;
+            var baseTiePreview = activeCw ? activeCw.tie_preview_image : cSku.tie_preview_image;
+            var activePreview = (activeVid === 'contrado_silk_necktie' && baseTiePreview)
+                ? baseTiePreview
+                : basePreview;
+            var imgStyle = (activeVid === 'contrado_silk_necktie' || !isFabric)
+                ? 'width:100%; height:210px; object-fit:contain; background:#14171F; border-radius:4px; display:block;'
+                : 'width:100%; height:210px; object-fit:cover; background:#14171F; border-radius:4px; display:block;';
+            var metaLine = cSku.repeat_note || cSku.substrates || '';
+            var swatchRowHtml = cws.length > 1
+                ? ('<div style="margin-bottom:0.45rem;"><div style="font-size:0.74rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">Ground: <span style="color:#8B261D;">' + esc(activeCw.label) + '</span></div><div class="mv-swatch-row">' +
+                    cws.map(function (cw, cwi) {
+                        return '<button type="button" class="mv-swatch' + (cwi === cwIdx ? ' active' : '') + '" data-atelier-cw="' + idx + '|' + cwi + '" title="' + esc(cw.label) + '" style="background:' + esc(cw.hex) + ';"></button>';
+                    }).join('') + '</div></div>')
+                : '';
+
             return [
                 '<article style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:0.95rem; display:flex; flex-direction:column;">',
-                '  <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:0.55rem;">',
-                '    <img src="' + esc(cSku.preview_image) + '" alt="' + esc(cSku.title) + '" loading="lazy" style="width:82px; height:82px; object-fit:contain; background:#1E1914; border-radius:4px; flex-shrink:0;">',
-                '    <div>',
-                '      <div style="font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#7A4B16; font-weight:700; text-transform:uppercase;">Artisan Textile &amp; Print Edition &middot; ' + esc(cSku.folio_key) + '</div>',
-                '      <div style="font-family:Cinzel,serif; font-weight:700; color:var(--rubric); font-size:0.95rem;">' + esc(cSku.title) + '</div>',
-                '      <div style="font-size:1.02rem; font-weight:700; color:var(--verdigris); margin-top:0.15rem;">' + fmtMoney(cSku.price_cents) + '</div>',
-                '    </div>',
+                '  <div style="margin-bottom:0.7rem; position:relative; border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden;">',
+                '    <img src="' + esc(activePreview) + '" alt="' + esc(cSku.title) + '" loading="lazy" style="' + imgStyle + '">',
+                '    <span style="position:absolute; top:8px; left:8px; background:rgba(20,23,31,0.88); color:#F8F3E8; border:1px solid #C69B49; border-radius:3px; padding:0.15rem 0.45rem; font-family:JetBrains Mono,monospace; font-size:0.68rem; font-weight:700;">' + esc(cSku.folio_key) + '</span>',
                 '  </div>',
-                '  <div style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:var(--azurite); margin-bottom:0.35rem;">' + esc(cSku.substrates || '') + '</div>',
-                '  <p style="font-size:0.84rem; color:var(--ink-muted); margin:0 0 0.75rem; flex:1;">' + esc(cSku.spec || '') + '</p>',
-                '  <button type="button" class="bestiary-btn-primary" data-contrado-sku-idx="' + idx + '" style="background:#7A4B16; border-color:#5A350C; padding:0.48rem 0.85rem; font-size:0.78rem;">Add to Cart &mdash; ' + fmtMoney(cSku.price_cents) + '</button>',
+                '  <div style="font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#7A4B16; font-weight:700; text-transform:uppercase; margin-bottom:0.2rem;">' + esc(activeLabel) + '</div>',
+                '  <div style="font-family:Cinzel,serif; font-weight:700; color:var(--rubric); font-size:0.98rem; line-height:1.3;">' + esc(cSku.title) + '</div>',
+                '  <div style="font-size:1.05rem; font-weight:700; color:var(--verdigris); margin:0.25rem 0 0.35rem;">' + fmtMoney(activePriceCents) + (activeSize ? (' <span style="font-size:0.78rem; color:var(--ink-muted); font-weight:500;">&middot; ' + esc(activeSize) + '</span>') : '') + '</div>',
+                swatchRowHtml,
+                '  <div style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:var(--azurite); margin-bottom:0.35rem;">' + esc(metaLine) + '</div>',
+                '  <p style="font-size:0.84rem; color:var(--ink-muted); margin:0 0 0.8rem; flex:1;">' + esc(cSku.spec || '') + '</p>',
+                '  <button type="button" class="bestiary-btn-primary" data-contrado-sku-idx="' + idx + '" style="background:#7A4B16; border-color:#5A350C; padding:0.5rem 0.85rem; font-size:0.8rem;">Add to Cart &mdash; ' + fmtMoney(activePriceCents) + '</button>',
                 '</article>'
             ].join('');
         }).join('');
+
+        var cwBtns = grid.querySelectorAll('[data-atelier-cw]');
+        for (var ci = 0; ci < cwBtns.length; ci++) {
+            cwBtns[ci].addEventListener('click', function () {
+                var pair = String(this.getAttribute('data-atelier-cw') || '').split('|');
+                var sIdx = Number(pair[0]);
+                var cIdx = Number(pair[1]);
+                var sObj = state.contradoSkus[sIdx];
+                if (!sObj) return;
+                state.atelierColorIdx[sObj.sku] = cIdx;
+                renderContradoAtelier();
+            });
+        }
 
         var cBtns = grid.querySelectorAll('[data-contrado-sku-idx]');
         for (var i = 0; i < cBtns.length; i++) {
             cBtns[i].addEventListener('click', function () {
                 var sObj = state.contradoSkus[Number(this.getAttribute('data-contrado-sku-idx'))];
                 if (!sObj || !window.MV_CART) return;
+                var curSel = document.getElementById('mvBestiaryVariantSelect');
+                var curVid = (curSel && curSel.value) ? curSel.value : 'contrado_fabric_yardage';
+                var isFab = Boolean(sObj.is_atelier_fabric);
+                var useVid = (isFab && fabricCompatibleModes[curVid]) ? curVid : sObj.variant_id;
+                var useTpl = tplMap[useVid] || {};
+                var usePrice = (useVid === sObj.variant_id || !isFab) ? sObj.price_cents : (useTpl.price_cents || sObj.price_cents);
+                var useSize = (useVid === sObj.variant_id || !isFab) ? (sObj.size || useTpl.default_size || '') : (useTpl.default_size || '');
+                var cws = sObj.colorways || [];
+                var cwIdx = state.atelierColorIdx[sObj.sku] || 0;
+                var cw = cws.length ? (cws[cwIdx] || cws[0]) : null;
+                var baseImg = cw ? cw.preview_image : sObj.preview_image;
+                var baseTie = cw ? cw.tie_preview_image : sObj.tie_preview_image;
+                var useImg = (useVid === 'contrado_silk_necktie' && baseTie) ? baseTie : baseImg;
+                var itemSku = useVid === sObj.variant_id ? sObj.sku : (sObj.sku + '-' + useVid);
+                if (cw && cw.key) itemSku = itemSku + '-' + cw.key;
                 window.MV_CART.addItem({
-                    sku: sObj.sku,
+                    sku: itemSku,
                     folio_key: sObj.folio_key,
                     title: sObj.title,
-                    variant_id: sObj.variant_id,
-                    variant_label: 'Artisan Textile Edition',
-                    size: sObj.size || '',
-                    unit_price_cents: sObj.price_cents,
+                    variant_id: useVid,
+                    variant_label: useTpl.label || 'Artisan Textile Edition',
+                    color_key: cw ? cw.key : '',
+                    color_label: cw ? cw.label : '',
+                    size: useSize,
+                    unit_price_cents: usePrice,
                     qty: 1,
-                    preview_image: sObj.preview_image,
+                    preview_image: useImg,
                     fulfillment: 'contrado_helix_uk',
-                    contrado_sku: sObj.sku
+                    contrado_sku: itemSku
                 });
                 window.MV_CART.openDrawer();
             });
@@ -758,7 +835,16 @@
                 });
             }
             if (geoVarSel) {
-                geoVarSel.addEventListener('change', updateBestiaryGeoReadout);
+                geoVarSel.addEventListener('change', function () {
+                    updateBestiaryGeoReadout();
+                    renderContradoAtelier();
+                });
+            }
+            var heroCartBtn = document.getElementById('mvBestiaryHeroCartBtn');
+            if (heroCartBtn) {
+                heroCartBtn.addEventListener('click', function () {
+                    if (window.MV_CART) window.MV_CART.openDrawer();
+                });
             }
             updateBestiaryGeoReadout();
             updateStudioSelection(state.activeStudioId, false);
