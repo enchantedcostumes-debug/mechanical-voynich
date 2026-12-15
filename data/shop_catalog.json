@@ -10,7 +10,7 @@
     "pod_fulfillment": "two_api_gelato_local_and_contrado_uk",
     "standard_merch_hub": "regional_local_hubs",
     "contrado_hub": "london_uk",
-    "route_preview_endpoint": "/api/v1/oracle_checkout/voynich/route-preview",
+    "route_preview_endpoint": "/api/checkout/voynich/route-preview",
     "waitlist_endpoint": "/api/checkout/voynich/waitlist",
     "eu_uk_iso": [
       "AT",
