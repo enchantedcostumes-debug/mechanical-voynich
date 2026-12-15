@@ -1,972 +1,1163 @@
 {
-  "f1r": {
-    "plant_local": "assets/botanical/f1r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Atropa_belladonna_%2816421213557%29.jpg/1280px-Atropa_belladonna_%2816421213557%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Atropa belladonna",
-    "common_name": "Deadly Nightshade",
-    "family": "Solanaceae"
-  },
-  "f1v": {
-    "plant_local": "assets/botanical/f1v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Hyoscyamus_niger_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-073.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Hyoscyamus niger",
-    "common_name": "Black Henbane",
-    "family": "Solanaceae"
-  },
-  "f2r": {
-    "plant_local": "assets/botanical/f2r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Artemisia_absinthium_P1210748.jpg/1280px-Artemisia_absinthium_P1210748.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Artemisia absinthium",
-    "common_name": "Wormwood",
-    "family": "Asteraceae"
-  },
-  "f2v": {
-    "plant_local": "assets/botanical/f2v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2016_Kwiat_grzybieni_bia%C5%82ych_2.jpg/1280px-2016_Kwiat_grzybieni_bia%C5%82ych_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Nymphaea alba",
-    "common_name": "European White Water Lily",
-    "family": "Nymphaeaceae"
-  },
-  "f3r": {
-    "plant_local": "assets/botanical/f3r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/3/33/Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Plantago major",
-    "common_name": "Greater Plantain",
-    "family": "Plantaginaceae"
-  },
-  "f3v": {
-    "plant_local": "assets/botanical/f3v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Paeonia_officinalis_01.JPG/1280px-Paeonia_officinalis_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Paeonia officinalis",
-    "common_name": "Common Peony",
-    "family": "Paeoniaceae"
-  },
-  "f4r": {
-    "plant_local": "assets/botanical/f4r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/8/84/Nordens_flora_Alchemilla_vulgaris.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Alchemilla vulgaris",
-    "common_name": "Lady's Mantle",
-    "family": "Rosaceae"
-  },
-  "f4v": {
-    "plant_local": "assets/botanical/f4v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Centaurium_erythraea_220603.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Centaurium erythraea",
-    "common_name": "Common Centaury",
-    "family": "Gentianaceae"
-  },
-  "f5r": {
-    "plant_local": "assets/botanical/f5r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Chelidonium_majus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-033.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Chelidonium majus",
-    "common_name": "Greater Celandine",
-    "family": "Papaveraceae"
-  },
-  "f5v": {
-    "plant_local": "assets/botanical/f5v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Helleborus_niger_Kaiser.jpg/1280px-Helleborus_niger_Kaiser.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Helleborus niger",
-    "common_name": "Black Hellebore",
-    "family": "Ranunculaceae"
-  },
-  "f6r": {
-    "plant_local": "assets/botanical/f6r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aconitum_napellus_230705.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Aconitum napellus",
-    "common_name": "Monkshood / Wolfsbane",
-    "family": "Ranunculaceae"
-  },
-  "f6v": {
-    "plant_local": "assets/botanical/f6v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Mandragora_officinarum_002.JPG/1280px-Mandragora_officinarum_002.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Mandragora officinarum",
-    "common_name": "Mediterranean Mandrake",
-    "family": "Solanaceae"
-  },
-  "f7r": {
-    "plant_local": "assets/botanical/f7r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Symphytum_officinale_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Symphytum officinale",
-    "common_name": "Common Comfrey",
-    "family": "Boraginaceae"
-  },
-  "f7v": {
-    "plant_local": "assets/botanical/f7v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Polygonatum_multiflorum_7789.jpg/1280px-Polygonatum_multiflorum_7789.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Polygonatum multiflorum",
-    "common_name": "Solomon's Seal",
-    "family": "Asparagaceae"
-  },
-  "f8r": {
-    "plant_local": "assets/botanical/f8r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/%28MHNT%29_Hypericum_perforatum_flower_and_buttons.jpg/1280px-%28MHNT%29_Hypericum_perforatum_flower_and_buttons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Hypericum perforatum",
-    "common_name": "St. John's Wort",
-    "family": "Hypericaceae"
-  },
-  "f8v": {
-    "plant_local": "assets/botanical/f8v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/21/Bladder_Campion.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Silene vulgaris",
-    "common_name": "Bladder Campion",
-    "family": "Caryophyllaceae"
-  },
-  "f9r": {
-    "plant_local": "assets/botanical/f9r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Salvia_officinalis0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Salvia officinalis",
-    "common_name": "Common Sage",
-    "family": "Lamiaceae"
-  },
-  "f9v": {
-    "plant_local": "assets/botanical/f9v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Violatricolorarvensis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Viola tricolor",
-    "common_name": "Wild Pansy / Heartsease",
-    "family": "Violaceae"
-  },
-  "f10r": {
-    "plant_local": "assets/botanical/f10r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Taraxacum_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-135.jpg/1280px-Taraxacum_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-135.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Taraxacum officinale",
-    "common_name": "Dandelion / Dens Leonis",
-    "family": "Asteraceae"
-  },
-  "f10v": {
-    "plant_local": "assets/botanical/f10v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Asarum_europaeum_170406.jpg/1280px-Asarum_europaeum_170406.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Asarum europaeum",
-    "common_name": "Asarabacca",
-    "family": "Aristolochiaceae"
-  },
-  "f11r": {
-    "plant_local": "assets/botanical/f11r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Rumex_X_patientia_Sturm55.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Rumex acetosa",
-    "common_name": "Common Sorrel",
-    "family": "Polygonaceae"
-  },
-  "f11v": {
-    "plant_local": "assets/botanical/f11v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Succisa_pratensis_sl6.jpg/1280px-Succisa_pratensis_sl6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Succisa pratensis",
-    "common_name": "Devil's-bit Scabious",
-    "family": "Caprifoliaceae"
-  },
-  "f12r": {
-    "plant_local": "assets/botanical/f12r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Cannabis_sativa_2.jpg/1280px-Cannabis_sativa_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Cannabis sativa",
-    "common_name": "Hemp / Cannabis",
-    "family": "Cannabaceae"
-  },
-  "f12v": {
-    "plant_local": "assets/botanical/f12v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Die_Weinraute%2C_lat._Ruta_graveolens%2C_Pflanze_mit_den_gelben_Bl%C3%BCten.jpg/1280px-Die_Weinraute%2C_lat._Ruta_graveolens%2C_Pflanze_mit_den_gelben_Bl%C3%BCten.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Ruta graveolens",
-    "common_name": "Common Rue / Herb of Grace",
-    "family": "Rutaceae"
-  },
-  "f13r": {
-    "plant_local": "assets/botanical/f13r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Fen_nettle_%28Urtica_dioica_ssp._galeopsifolia%29_-_geograph.org.uk_-_5423125.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Urtica dioica",
-    "common_name": "Stinging Nettle",
-    "family": "Urticaceae"
-  },
-  "f13v": {
-    "plant_local": "assets/botanical/f13v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bryonia_alba1pl.jpg/1280px-Bryonia_alba1pl.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Bryonia alba",
-    "common_name": "White Bryony",
-    "family": "Cucurbitaceae"
-  },
-  "f14r": {
-    "plant_local": "assets/botanical/f14r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Cichorium_pumilum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Cichorium intybus",
-    "common_name": "Wild Chicory",
-    "family": "Asteraceae"
-  },
-  "f14v": {
-    "plant_local": "assets/botanical/f14v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg/1280px-Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Verbena officinalis",
-    "common_name": "Common Vervain",
-    "family": "Verbenaceae"
-  },
-  "f15r": {
-    "plant_local": "assets/botanical/f15r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/53/Inula_helenium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-210.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Inula helenium",
-    "common_name": "Elecampane / Horseheal",
-    "family": "Asteraceae"
-  },
-  "f15v": {
-    "plant_local": "assets/botanical/f15v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jeneverbes.jpg/1280px-Jeneverbes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Juniperus communis",
-    "common_name": "Common Juniper",
-    "family": "Cupressaceae"
-  },
-  "f16r": {
-    "plant_local": "assets/botanical/f16r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Aristolochia_rotunda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Aristolochia rotunda",
-    "common_name": "Round Birthwort",
-    "family": "Aristolochiaceae"
-  },
-  "f16v": {
-    "plant_local": "assets/botanical/f16v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Foeniculum_July_2011-1a.jpg/1280px-Foeniculum_July_2011-1a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Foeniculum vulgare",
-    "common_name": "Fennel / Dill",
-    "family": "Apiaceae"
-  },
-  "f17r": {
-    "plant_local": "assets/botanical/f17r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ranunculus_aquatilis_plant.jpg/1280px-Ranunculus_aquatilis_plant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Ranunculus aquatilis",
-    "common_name": "Water Crowfoot",
-    "family": "Ranunculaceae"
-  },
-  "f17v": {
-    "plant_local": "assets/botanical/f17v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Valeriana_officinalis_002.JPG/1280px-Valeriana_officinalis_002.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Valeriana officinalis",
-    "common_name": "Garden Valerian",
-    "family": "Caprifoliaceae"
-  },
-  "f18r": {
-    "plant_local": "assets/botanical/f18r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Calendula_officinalis%2C_pot_marigold.JPG/1280px-Calendula_officinalis%2C_pot_marigold.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Calendula officinalis",
-    "common_name": "Pot Marigold",
-    "family": "Asteraceae"
-  },
-  "f18v": {
-    "plant_local": "assets/botanical/f18v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mallow_January_2008-1.jpg/1280px-Mallow_January_2008-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Malva sylvestris",
-    "common_name": "Common Mallow",
-    "family": "Malvaceae"
-  },
-  "f19r": {
-    "plant_local": "assets/botanical/f19r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Illustration_Agrimonia_eupatoria0.jpg/1280px-Illustration_Agrimonia_eupatoria0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Agrimonia eupatoria",
-    "common_name": "Common Agrimony",
-    "family": "Rosaceae"
-  },
-  "f19v": {
-    "plant_local": "assets/botanical/f19v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Wild_Rosa_gallica_Romania.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Rosa gallica",
-    "common_name": "Apothecary's Rose",
-    "family": "Rosaceae"
-  },
-  "f20r": {
-    "plant_local": "assets/botanical/f20r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Achillea_millefolium_%28bright%29.jpg/1280px-Achillea_millefolium_%28bright%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Achillea millefolium",
-    "common_name": "Common Yarrow",
-    "family": "Asteraceae"
-  },
-  "f20v": {
-    "plant_local": "assets/botanical/f20v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ursa_ajlo_1.jpg/1280px-Ursa_ajlo_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Allium sativum",
-    "common_name": "Cultivated Garlic",
-    "family": "Amaryllidaceae"
-  },
-  "f21r": {
-    "plant_local": "assets/botanical/f21r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Digitalis_purpurea_LC0101.jpg/1280px-Digitalis_purpurea_LC0101.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Digitalis purpurea",
-    "common_name": "Common Foxglove",
-    "family": "Plantaginaceae"
-  },
-  "f21v": {
-    "plant_local": "assets/botanical/f21v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flora_Monte_di_Mezzo_riserva_UNESCO_M.A.B._-_estate_2015.JPG/1280px-Flora_Monte_di_Mezzo_riserva_UNESCO_M.A.B._-_estate_2015.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Cyclamen hederifolium",
-    "common_name": "Ivy-Leaved Sowbread",
-    "family": "Primulaceae"
-  },
-  "f22r": {
-    "plant_local": "assets/botanical/f22r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Illustration_Colchicum_autumnale0.jpg/1280px-Illustration_Colchicum_autumnale0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Colchicum autumnale",
-    "common_name": "Autumn Crocus / Meadow Saffron",
-    "family": "Colchicaceae"
-  },
-  "f22v": {
-    "plant_local": "assets/botanical/f22v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2751_rbgs11jan.jpg/1280px-Gardenology.org-IMG_2751_rbgs11jan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Mentha pulegium",
-    "common_name": "European Pennyroyal",
-    "family": "Lamiaceae"
-  },
-  "f23r": {
-    "plant_local": "assets/botanical/f23r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/P1000627_Bryonia_dioica_%28Cucurbitaceae%29_Plant.JPG/1280px-P1000627_Bryonia_dioica_%28Cucurbitaceae%29_Plant.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Bryonia dioica",
-    "common_name": "Red Bryony / White Bryony",
-    "family": "Cucurbitaceae"
-  },
-  "f23v": {
-    "plant_local": "assets/botanical/f23v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Asarum_europaeum_170406.jpg/1280px-Asarum_europaeum_170406.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Asarum europaeum",
-    "common_name": "Wild Asarabacca",
-    "family": "Aristolochiaceae"
-  },
-  "f24r": {
-    "plant_local": "assets/botanical/f24r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Nardostachys_grandiflora.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Nardostachys jatamansi",
-    "common_name": "Himalayan Spikenard",
-    "family": "Caprifoliaceae"
-  },
-  "f24v": {
-    "plant_local": "assets/botanical/f24v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Alchemilla_alpina1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Alchemilla alpina",
-    "common_name": "Alpine Lady's Mantle",
-    "family": "Rosaceae"
-  },
-  "f25r": {
-    "plant_local": "assets/botanical/f25r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%28MHNT%29_Coriandrum_sativum_-_inflorescence.jpg/1280px-%28MHNT%29_Coriandrum_sativum_-_inflorescence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Coriandrum sativum",
-    "common_name": "Coriander / Cilantro",
-    "family": "Apiaceae"
-  },
-  "f25v": {
-    "plant_local": "assets/botanical/f25v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Polygonum_aviculare_4.JPG/1280px-Polygonum_aviculare_4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Polygonum bistorta",
-    "common_name": "Bistort / Snakeweed",
-    "family": "Polygonaceae"
-  },
-  "f26r": {
-    "plant_local": "assets/botanical/f26r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/60/Duda.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Mandragora autumnalis",
-    "common_name": "Autumn Mandrake",
-    "family": "Solanaceae"
-  },
-  "f26v": {
-    "plant_local": "assets/botanical/f26v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Cyclamen_purpurascens_Orchi_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Cyclamen purpurascens",
-    "common_name": "Alpine Cyclamen",
-    "family": "Primulaceae"
-  },
-  "f27r": {
-    "plant_local": "assets/botanical/f27r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Papaver_somniferum_flowers.jpg/1280px-Papaver_somniferum_flowers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Papaver somniferum",
-    "common_name": "Opium Poppy",
-    "family": "Papaveraceae"
-  },
-  "f28r": {
-    "plant_local": "assets/botanical/f28r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Pimpinella_saxifraga_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-241.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Pimpinella saxifraga",
-    "common_name": "Burnet Saxifrage",
-    "family": "Apiaceae"
-  },
-  "f28v": {
-    "plant_local": "assets/botanical/f28v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dracunculus_vulgaris_LC0044.jpg/1280px-Dracunculus_vulgaris_LC0044.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Dracunculus vulgaris",
-    "common_name": "Dragon Arum",
-    "family": "Araceae"
-  },
-  "f29r": {
-    "plant_local": "assets/botanical/f29r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Conium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Conium maculatum",
-    "common_name": "Poison Hemlock",
-    "family": "Apiaceae"
-  },
-  "f29v": {
-    "plant_local": "assets/botanical/f29v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Carduus_Nutans_in_the_Carpathian_Mountains.jpg/1280px-Carduus_Nutans_in_the_Carpathian_Mountains.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Carduus nutans",
-    "common_name": "Musk Thistle",
-    "family": "Asteraceae"
-  },
-  "f30r": {
-    "plant_local": "assets/botanical/f30r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Gentianaceae_-_Gentiana_cruciata-4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Gentiana cruciata",
-    "common_name": "Cross Gentian",
-    "family": "Gentianaceae"
-  },
-  "f30v": {
-    "plant_local": "assets/botanical/f30v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Solanum_dulcamara_%285386574212%29.jpg/1280px-Solanum_dulcamara_%285386574212%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Solanum dulcamara",
-    "common_name": "Bittersweet Nightshade",
-    "family": "Solanaceae"
-  },
-  "f31r": {
-    "plant_local": "assets/botanical/f31r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/24/Scrophularia_nodosa8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Scrophularia nodosa",
-    "common_name": "Common Figwort",
-    "family": "Scrophulariaceae"
-  },
-  "f31v": {
-    "plant_local": "assets/botanical/f31v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Purple_Salsify_-_Stierch.jpg/1280px-Purple_Salsify_-_Stierch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Tragopogon porrifolius",
-    "common_name": "Purple Salsify",
-    "family": "Asteraceae"
-  },
-  "f32r": {
-    "plant_local": "assets/botanical/f32r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Eryngium_campestre_310705b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Eryngium campestre",
-    "common_name": "Field Eryngo",
-    "family": "Apiaceae"
-  },
-  "f32v": {
-    "plant_local": "assets/botanical/f32v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Rubia_tinctorum_flowers.jpg/1280px-Rubia_tinctorum_flowers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Rubia tinctorum",
-    "common_name": "Common Madder",
-    "family": "Rubiaceae"
-  },
-  "f33r": {
-    "plant_local": "assets/botanical/f33r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Euphorbia_lathyris_Sturm33.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Euphorbia lathyris",
-    "common_name": "Caper Spurge",
-    "family": "Euphorbiaceae"
-  },
-  "f33v": {
-    "plant_local": "assets/botanical/f33v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/%28MHNT%29_Centaurea_Benedicta_-_Jardin_Botanique_Henri_GAUSSEN.jpg/1280px-%28MHNT%29_Centaurea_Benedicta_-_Jardin_Botanique_Henri_GAUSSEN.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Centaurea benedicta",
-    "common_name": "Blessed Thistle",
-    "family": "Asteraceae"
-  },
-  "f34r": {
-    "plant_local": "assets/botanical/f34r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Valeriana_pyrenaica_flowers%2C_Annick_Water%2C_Lainshaw%2C_Stewarton%2C_East_Ayrshire.jpg/1280px-Valeriana_pyrenaica_flowers%2C_Annick_Water%2C_Lainshaw%2C_Stewarton%2C_East_Ayrshire.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Valeriana pyrenaica",
-    "common_name": "Pyrenean Valerian",
-    "family": "Caprifoliaceae"
-  },
-  "f34v": {
-    "plant_local": "assets/botanical/f34v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/1280px-Sambucus_nigra_004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Sambucus nigra",
-    "common_name": "European Black Elder",
-    "family": "Adoxaceae"
-  },
-  "f35r": {
-    "plant_local": "assets/botanical/f35r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Rheum_officinale1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Rheum officinale",
-    "common_name": "Medicinal Rhubarb",
-    "family": "Polygonaceae"
-  },
-  "f35v": {
-    "plant_local": "assets/botanical/f35v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Borage-flower-hr.jpg/1280px-Borage-flower-hr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Borago officinalis",
-    "common_name": "Common Borage",
-    "family": "Boraginaceae"
-  },
-  "f36r": {
-    "plant_local": "assets/botanical/f36r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cynoglossum_officinale_W.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Cynoglossum officinale",
-    "common_name": "Houndstongue",
-    "family": "Boraginaceae"
-  },
-  "f36v": {
-    "plant_local": "assets/botanical/f36v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Anemones5.jpg/1280px-Anemones5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Anemone nemorosa",
-    "common_name": "Wood Anemone",
-    "family": "Ranunculaceae"
-  },
-  "f37r": {
-    "plant_local": "assets/botanical/f37r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/ArctiumLappa1.jpg/1280px-ArctiumLappa1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Arctium lappa",
-    "common_name": "Greater Burdock",
-    "family": "Asteraceae"
-  },
-  "f37v": {
-    "plant_local": "assets/botanical/f37v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/7/71/Pulmonaria_officinalis_800.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Pulmonaria officinalis",
-    "common_name": "Common Lungwort",
-    "family": "Boraginaceae"
-  },
-  "f38r": {
-    "plant_local": "assets/botanical/f38r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Bellis_perennis_sl1.jpg/1280px-Bellis_perennis_sl1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Bellis perennis",
-    "common_name": "Common Lawn Daisy",
-    "family": "Asteraceae"
-  },
-  "f38v": {
-    "plant_local": "assets/botanical/f38v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Saponaria-officinalis-flower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Saponaria officinalis",
-    "common_name": "Common Soapwort",
-    "family": "Caryophyllaceae"
-  },
-  "f39r": {
-    "plant_local": "assets/botanical/f39r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Coltsfoot.jpg/1280px-Coltsfoot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Tussilago farfara",
-    "common_name": "Coltsfoot",
-    "family": "Asteraceae"
-  },
-  "f39v": {
-    "plant_local": "assets/botanical/f39v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sanicula_europaea_050606.jpg/1280px-Sanicula_europaea_050606.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Sanicula europaea",
-    "common_name": "Wood Sanicle",
-    "family": "Apiaceae"
-  },
-  "f40r": {
-    "plant_local": "assets/botanical/f40r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%28MHNT%29_Geum_urbanum_-_Habit.jpg/1280px-%28MHNT%29_Geum_urbanum_-_Habit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Geum urbanum",
-    "common_name": "Wood Avens / Herb Bennet",
-    "family": "Rosaceae"
-  },
-  "f40v": {
-    "plant_local": "assets/botanical/f40v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/4/40/Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Lavandula angustifolia",
-    "common_name": "English Lavender",
-    "family": "Lamiaceae"
-  },
-  "f41v": {
-    "plant_local": "assets/botanical/f41v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Origanum-vulgare.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Origanum vulgare",
-    "common_name": "Wild Marjoram / Oregano",
-    "family": "Lamiaceae"
-  },
-  "f42r": {
-    "plant_local": "assets/botanical/f42r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Thymus_vulgaris1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Thymus vulgaris",
-    "common_name": "Garden Thyme",
-    "family": "Lamiaceae"
-  },
-  "f42v": {
-    "plant_local": "assets/botanical/f42v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Seseli_libanotis_sl3.jpg/1280px-Seseli_libanotis_sl3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Seseli libanotis",
-    "common_name": "Moon Carrot / Siler Montanum",
-    "family": "Apiaceae"
-  },
-  "f43r": {
-    "plant_local": "assets/botanical/f43r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/ArtemisiaVulgaris.jpg/1280px-ArtemisiaVulgaris.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Artemisia vulgaris",
-    "common_name": "Common Mugwort",
-    "family": "Asteraceae"
-  },
-  "f43v": {
-    "plant_local": "assets/botanical/f43v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Tansy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Tanacetum vulgare",
-    "common_name": "Common Tansy",
-    "family": "Asteraceae"
-  },
-  "f44r": {
-    "plant_local": "assets/botanical/f44r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/8/84/Marrubium_vulgare_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-224.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Marrubium vulgare",
-    "common_name": "White Horehound",
-    "family": "Lamiaceae"
-  },
-  "f44v": {
-    "plant_local": "assets/botanical/f44v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Gamander_Passau.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Teucrium chamaedrys",
-    "common_name": "Wall Germander",
-    "family": "Lamiaceae"
-  },
-  "f45r": {
-    "plant_local": "assets/botanical/f45r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/20130703Stachys_sylvatica1.jpg/1280px-20130703Stachys_sylvatica1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Stachys officinalis",
-    "common_name": "Wood Betony",
-    "family": "Lamiaceae"
-  },
-  "f45v": {
-    "plant_local": "assets/botanical/f45v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Glechoma_hederacea_-_Keila.jpg/1280px-Glechoma_hederacea_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Glechoma hederacea",
-    "common_name": "Ground Ivy",
-    "family": "Lamiaceae"
-  },
-  "f46r": {
-    "plant_local": "assets/botanical/f46r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Catnip-blossom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Nepeta cataria",
-    "common_name": "Catnip / Catmint",
-    "family": "Lamiaceae"
-  },
-  "f46v": {
-    "plant_local": "assets/botanical/f46v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ortie_blanche_05.jpg/1280px-Ortie_blanche_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Lamium album",
-    "common_name": "White Deadnettle",
-    "family": "Lamiaceae"
-  },
-  "f47r": {
-    "plant_local": "assets/botanical/f47r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ballota_nigra_subsp._nigra_sl13.jpg/1280px-Ballota_nigra_subsp._nigra_sl13.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Ballota nigra",
-    "common_name": "Black Horehound",
-    "family": "Lamiaceae"
-  },
-  "f47v": {
-    "plant_local": "assets/botanical/f47v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ajuga_reptans_20070429_132711_1.jpg/1280px-Ajuga_reptans_20070429_132711_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Ajuga reptans",
-    "common_name": "Common Bugle",
-    "family": "Lamiaceae"
-  },
-  "f48r": {
-    "plant_local": "assets/botanical/f48r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/68/Oenanthe_pimpinelloides2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Oenanthe pimpinelloides",
-    "common_name": "Parsley Water Dropwort",
-    "family": "Apiaceae"
-  },
-  "f48v": {
-    "plant_local": "assets/botanical/f48v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/3/31/Primula_veris_230405.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Primula veris",
-    "common_name": "Cowslip Primrose",
-    "family": "Primulaceae"
-  },
-  "f49r": {
-    "plant_local": "assets/botanical/f49r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Convolvulus_arvensis_in_Aveyron_%282%29.jpg/1280px-Convolvulus_arvensis_in_Aveyron_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Convolvulus arvensis",
-    "common_name": "Field Bindweed",
-    "family": "Convolvulaceae"
-  },
-  "f49v": {
-    "plant_local": "assets/botanical/f49v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Calystegia_April_2008-1.jpg/1280px-Calystegia_April_2008-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Calystegia sepium",
-    "common_name": "Hedge Bindweed",
-    "family": "Convolvulaceae"
-  },
-  "f50r": {
-    "plant_local": "assets/botanical/f50r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cuscuta_europaea_%28on_Urtica_dioica%29.jpg/1280px-Cuscuta_europaea_%28on_Urtica_dioica%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Cuscuta europaea",
-    "common_name": "Greater Dodder",
-    "family": "Convolvulaceae"
-  },
-  "f50v": {
-    "plant_local": "assets/botanical/f50v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sedum_acre_single_-_Niitv%C3%A4lja.jpg/1280px-Sedum_acre_single_-_Niitv%C3%A4lja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Sedum acre",
-    "common_name": "Goldmoss Stonecrop",
-    "family": "Crassulaceae"
-  },
-  "f51r": {
-    "plant_local": "assets/botanical/f51r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Sempervivum_tectorum_Almindelig_Husl%C3%B8g.jpg/1280px-Sempervivum_tectorum_Almindelig_Husl%C3%B8g.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Sempervivum tectorum",
-    "common_name": "Common Houseleek",
-    "family": "Crassulaceae"
-  },
-  "f51v": {
-    "plant_local": "assets/botanical/f51v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Asarum_europaeum_170406.jpg/1280px-Asarum_europaeum_170406.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Asarum europaeum",
-    "common_name": "Galled Asarabacca",
-    "family": "Aristolochiaceae"
-  },
-  "f52r": {
-    "plant_local": "assets/botanical/f52r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Saxifraga_granulata_140505.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Saxifraga granulata",
-    "common_name": "Meadow Saxifrage",
-    "family": "Saxifragaceae"
-  },
-  "f52v": {
-    "plant_local": "assets/botanical/f52v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Parnassia_palustris_-_Niitv%C3%A4lja_bog.jpg/1280px-Parnassia_palustris_-_Niitv%C3%A4lja_bog.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Parnassia palustris",
-    "common_name": "Grass of Parnassus",
-    "family": "Celastraceae"
-  },
-  "f53r": {
-    "plant_local": "assets/botanical/f53r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Drosera_anglica_ne1.JPG/1280px-Drosera_anglica_ne1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Drosera anglica",
-    "common_name": "English Sundew",
-    "family": "Droseraceae"
-  },
-  "f53v": {
-    "plant_local": "assets/botanical/f53v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Wiesenknopf_Bl%C3%BCte_6260037-PSD-PSD.jpg/1280px-Wiesenknopf_Bl%C3%BCte_6260037-PSD-PSD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Sanguisorba minor",
-    "common_name": "Salad Burnet",
-    "family": "Rosaceae"
-  },
-  "f54r": {
-    "plant_local": "assets/botanical/f54r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Potentilla_erecta_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-248.jpg/1280px-Potentilla_erecta_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-248.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Potentilla erecta",
-    "common_name": "Tormentil",
-    "family": "Rosaceae"
-  },
-  "f54v": {
-    "plant_local": "assets/botanical/f54v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Illustration_Fragaria_vesca0.jpg/1280px-Illustration_Fragaria_vesca0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Fragaria vesca",
-    "common_name": "Wild Woodland Strawberry",
-    "family": "Rosaceae"
-  },
-  "f55r": {
-    "plant_local": "assets/botanical/f55r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/20140715Filipendula_ulmaria.jpg/1280px-20140715Filipendula_ulmaria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Filipendula ulmaria",
-    "common_name": "Meadowsweet",
-    "family": "Rosaceae"
-  },
-  "f55v": {
-    "plant_local": "assets/botanical/f55v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Geum_rivale_flower_-_Keila.jpg/1280px-Geum_rivale_flower_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Geum rivale",
-    "common_name": "Water Avens",
-    "family": "Rosaceae"
-  },
-  "f56r": {
-    "plant_local": "assets/botanical/f56r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Drosera_rotundifolia_Ohio.jpg/1280px-Drosera_rotundifolia_Ohio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Drosera rotundifolia",
-    "common_name": "Round-Leaved Sundew",
-    "family": "Droseraceae"
-  },
-  "f56v": {
-    "plant_local": "assets/botanical/f56v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Caltha_palustris_plant.JPG/1280px-Caltha_palustris_plant.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Caltha palustris",
-    "common_name": "Marsh Marigold / Kingcup",
-    "family": "Ranunculaceae"
-  },
-  "f57r": {
-    "plant_local": "assets/botanical/f57r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Helleborus_viridis_003.JPG/1280px-Helleborus_viridis_003.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Helleborus viridis",
-    "common_name": "Green Hellebore",
-    "family": "Ranunculaceae"
-  },
-  "f57v": {
-    "plant_local": "assets/botanical/f57v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Aquilegia_vulgaris_-_Harilik_kurekell.jpg/1280px-Aquilegia_vulgaris_-_Harilik_kurekell.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Aquilegia vulgaris",
-    "common_name": "Common Columbine",
-    "family": "Ranunculaceae"
-  },
-  "f58r": {
-    "plant_local": "assets/botanical/f58r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Delphinium_elatum_var._palmatifidum_as_Delphinium_intermedium_var._palmatifidum_by_S._A._Drake._Edwards%27s_Botanical_Register_vol._24%2C_t._38_%281838%29.tif/lossless-page1-1280px-Delphinium_elatum_var._palmatifidum_as_Delphinium_intermedium_var._palmatifidum_by_S._A._Drake._Edwards%27s_Botanical_Register_vol._24%2C_t._38_%281838%29.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Delphinium staphisagria",
-    "common_name": "Lousewort Stavesacre",
-    "family": "Ranunculaceae"
-  },
-  "f58v": {
-    "plant_local": "assets/botanical/f58v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Thalictrum_flavum0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Thalictrum flavum",
-    "common_name": "Yellow Meadow-Rue",
-    "family": "Ranunculaceae"
-  },
-  "f87r": {
-    "plant_local": "assets/botanical/f87r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Koeh-146-no_text.jpg/1280px-Koeh-146-no_text.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Zingiber officinale",
-    "common_name": "Ginger Root",
-    "family": "Zingiberaceae"
-  },
-  "f87v": {
-    "plant_local": "assets/botanical/f87v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Curcuma_zedoaria_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-048.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Curcuma longa",
-    "common_name": "Turmeric Root",
-    "family": "Zingiberaceae"
-  },
-  "f88r": {
-    "plant_local": "assets/botanical/f88r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Crocus_sativus2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Crocus sativus",
-    "common_name": "Saffron Crocus",
-    "family": "Iridaceae"
-  },
-  "f88v": {
-    "plant_local": "assets/botanical/f88v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/8/86/Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Commiphora myrrha",
-    "common_name": "Myrrh Gum Resin",
-    "family": "Burseraceae"
-  },
-  "f89r": {
-    "plant_local": "assets/botanical/f89r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Boswellia_sacra.jpg/1280px-Boswellia_sacra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Boswellia sacra",
-    "common_name": "Frankincense Resin",
-    "family": "Burseraceae"
-  },
-  "f89v": {
-    "plant_local": "assets/botanical/f89v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Styrax_benzoin_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-133.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Styrax benzoin",
-    "common_name": "Gum Benzoin Resin",
-    "family": "Styracaceae"
-  },
-  "f90r": {
-    "plant_local": "assets/botanical/f90r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Asa_foetida_Kaempfer.jpg/1280px-Asa_foetida_Kaempfer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Ferula assa-foetida",
-    "common_name": "Asafoetida Devil's Dung",
-    "family": "Apiaceae"
-  },
-  "f93r": {
-    "plant_local": "assets/botanical/f93r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/53/Inula_helenium_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-210.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Inula helenium",
-    "common_name": "Elecampane Root",
-    "family": "Asteraceae"
-  },
-  "f93v": {
-    "plant_local": "assets/botanical/f93v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Starr_070321-6132_Syzygium_malaccense.jpg/1280px-Starr_070321-6132_Syzygium_malaccense.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Syzygium aromaticum",
-    "common_name": "Clove Tree",
-    "family": "Myrtaceae"
-  },
-  "f94r": {
-    "plant_local": "assets/botanical/f94r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/24/Myristica_fragrans_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-097.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Myristica fragrans",
-    "common_name": "Nutmeg / Mace Tree",
-    "family": "Myristicaceae"
-  },
-  "f94v": {
-    "plant_local": "assets/botanical/f94v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Elettaria_cardamomum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-057.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Elettaria cardamomum",
-    "common_name": "True Green Cardamom",
-    "family": "Zingiberaceae"
-  },
-  "f95r": {
-    "plant_local": "assets/botanical/f95r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Garcinia_subelliptica_%28200703%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Garcinia morella",
-    "common_name": "Gamboge Tree Resin",
-    "family": "Clusiaceae"
-  },
-  "f95v": {
-    "plant_local": "assets/botanical/f95v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Pistacia_lentiscus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Pistacia lentiscus",
-    "common_name": "Chios Mastic Tree",
-    "family": "Anacardiaceae"
-  },
-  "f96r": {
-    "plant_local": "assets/botanical/f96r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Senegalia senegal",
-    "common_name": "Gum Arabic Tree",
-    "family": "Fabaceae"
-  },
-  "f96v": {
-    "plant_local": "assets/botanical/f96v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Astragalus_tragacantha_4.jpg/1280px-Astragalus_tragacantha_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Astragalus tragacantha",
-    "common_name": "Gum Tragacanth",
-    "family": "Fabaceae"
-  },
-  "f99r": {
-    "plant_local": "assets/botanical/f99r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Aloe_vera_flower_inset.png/1280px-Aloe_vera_flower_inset.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Aloe vera",
-    "common_name": "Barbados / Socotrine Aloe",
-    "family": "Asphodelaceae"
-  },
-  "f99v": {
-    "plant_local": "assets/botanical/f99v_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Senna_alexandrina_Mill.-Cassia_angustifolia_L._%28Senna_Plant%29.jpg/1280px-Senna_alexandrina_Mill.-Cassia_angustifolia_L._%28Senna_Plant%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "taxon": "Senna alexandrina",
-    "common_name": "Alexandrian Senna",
-    "family": "Fabaceae"
-  },
   "f100r": {
     "plant_local": "assets/botanical/f100r_plant.jpg",
     "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/7/74/Smilax_aspera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "taxon": "Smilax aspera",
     "common_name": "Sarsaparilla / Rough Bindweed",
-    "family": "Smilacaceae"
+    "family": "Smilacaceae",
+    "sha256": "e2c702863a9f7b865da47d5d882df14ecd295224eee6343f22776bdce995f385"
   },
   "f100v": {
     "plant_local": "assets/botanical/f100v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Glycyrrhiza_glabra_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-207.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/334646896/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) J. IGNASI, some rights reserved (CC BY-NC), uploaded by J. IGNASI",
+    "source_api": "inaturalist",
     "taxon": "Glycyrrhiza glabra",
     "common_name": "Liquorice Root",
-    "family": "Fabaceae"
+    "family": "Fabaceae",
+    "sha256": "fbdeffde19c58c6e5bed59a96e3f05a1ccde63c8a62f67860a96f81358acbe2d"
+  },
+  "f101r": {
+    "plant_local": "assets/botanical/f101r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Tamarindus_indica_pods.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Tamarindus indica",
+    "common_name": "Tamarind Tree",
+    "sha256": "27afff3f25c0c95c5cbc6fe6b858ba55882d73714b036b8a1c312e2ea29e0364"
   },
   "f101v": {
     "plant_local": "assets/botanical/f101v_plant.jpg",
     "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Golden_shower_tree.jpg/1280px-Golden_shower_tree.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "taxon": "Cassia fistula",
     "common_name": "Golden Shower Purging Cassia",
-    "family": "Fabaceae"
+    "family": "Fabaceae",
+    "sha256": "17e6c24427f8b974aa383e40c27c66306daa8f03c1381369991020b9cb2e901d"
   },
   "f102r": {
     "plant_local": "assets/botanical/f102r_plant.jpg",
-    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Strychnos_nux-vomica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-266.jpg/1280px-Strychnos_nux-vomica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-266.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "plant_remote": "https://static.inaturalist.org/photos/98064697/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Sundara Pandiyan, all rights reserved, uploaded by Sundara Pandiyan",
+    "source_api": "inaturalist",
     "taxon": "Strychnos nux-vomica",
     "common_name": "Poison Nut / Nux Vomica",
-    "family": "Loganiaceae"
+    "family": "Loganiaceae",
+    "sha256": "45496630513c0add6c217cce9fd1c551a982685a879ce863702decfda899fd25"
   },
   "f102v": {
     "plant_local": "assets/botanical/f102v_plant.jpg",
     "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Pterocarpus_santalinus_in_Talakona_forest%2C_AP_W_IMG_8145.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "taxon": "Pterocarpus santalinus",
     "common_name": "Red Sandalwood",
-    "family": "Fabaceae"
+    "family": "Fabaceae",
+    "sha256": "587b43725692540bfb829fef6221872b737235de3d64a17a342d95f9e01ccbc5"
+  },
+  "f10r": {
+    "plant_local": "assets/botanical/f10r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/23575133/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Paul Reeves, some rights reserved (CC BY-NC-SA), uploaded by Paul Reeves",
+    "source_api": "inaturalist",
+    "taxon": "Taraxacum officinale",
+    "common_name": "Dandelion / Dens Leonis",
+    "family": "Asteraceae",
+    "sha256": "1174b811f44d2544c497b7b5d2c1802cf408ab75d275e5706378a06f6a79e89d"
+  },
+  "f10v": {
+    "plant_local": "assets/botanical/f10v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Asarum_europaeum_170406.jpg/1280px-Asarum_europaeum_170406.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Asarum europaeum",
+    "common_name": "Asarabacca",
+    "family": "Aristolochiaceae",
+    "sha256": "eb4a489f7414b16d6e9ebf9a711eb40d0192b5b813aa150b130294be000a69d7"
+  },
+  "f11r": {
+    "plant_local": "assets/botanical/f11r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/130014502/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Patrick Hacker, some rights reserved (CC BY), uploaded by Patrick Hacker",
+    "source_api": "inaturalist",
+    "taxon": "Rumex acetosa",
+    "common_name": "Common Sorrel",
+    "family": "Polygonaceae",
+    "sha256": "9829994a527d668a25c922f3de5c836964a3f456a0fe34c09f5b031479269c00"
+  },
+  "f11v": {
+    "plant_local": "assets/botanical/f11v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Succisa_pratensis_sl6.jpg/1280px-Succisa_pratensis_sl6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Succisa pratensis",
+    "common_name": "Devil's-bit Scabious",
+    "family": "Caprifoliaceae",
+    "sha256": "dfe95602d9a548bbeb1dcb2552c6843ebe49a086e599821a8b86e6bea0591471"
+  },
+  "f13r": {
+    "plant_local": "assets/botanical/f13r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Fen_nettle_%28Urtica_dioica_ssp._galeopsifolia%29_-_geograph.org.uk_-_5423125.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Urtica dioica",
+    "common_name": "Stinging Nettle",
+    "family": "Urticaceae",
+    "sha256": "56935f47aa90093f431d18b61866bb8cabd67b699ed89be51126c8864fa08f67"
+  },
+  "f13v": {
+    "plant_local": "assets/botanical/f13v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bryonia_alba1pl.jpg/1280px-Bryonia_alba1pl.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Bryonia alba",
+    "common_name": "White Bryony",
+    "family": "Cucurbitaceae",
+    "sha256": "ec9b51156cf2de3bbe4dd864a89a7c2ad61f787199e78f39284272b0d7ff47e8"
+  },
+  "f14r": {
+    "plant_local": "assets/botanical/f14r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Cichorium_pumilum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Cichorium intybus",
+    "common_name": "Wild Chicory",
+    "family": "Asteraceae",
+    "sha256": "2fa934d8eed3bd22973367fd45eea352109583bd5b36a4c2a59d815f88e484f5"
+  },
+  "f14v": {
+    "plant_local": "assets/botanical/f14v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg/1280px-Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Verbena officinalis",
+    "common_name": "Common Vervain",
+    "family": "Verbenaceae",
+    "sha256": "8eaf0b75cc49ea3d6dd87d0b155cac44f80d08a051c35e4c39ea9a9b0328d6ef"
+  },
+  "f15r": {
+    "plant_local": "assets/botanical/f15r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/542852762/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) lauridsen81, some rights reserved (CC BY-NC)",
+    "source_api": "inaturalist",
+    "taxon": "Inula helenium",
+    "common_name": "Elecampane / Horseheal",
+    "family": "Asteraceae",
+    "sha256": "a41659f557d84122f1348c92be57eb6ff7e4981f56440d3ae85bf9916c4a8020"
+  },
+  "f15v": {
+    "plant_local": "assets/botanical/f15v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jeneverbes.jpg/1280px-Jeneverbes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Juniperus communis",
+    "common_name": "Common Juniper",
+    "family": "Cupressaceae",
+    "sha256": "d2951b504da89376a29657329b06b2cdec78edc0ca28180ad3ffe4d4c9cb73ef"
+  },
+  "f16r": {
+    "plant_local": "assets/botanical/f16r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Aristolochia_rotunda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Aristolochia rotunda",
+    "common_name": "Round Birthwort",
+    "family": "Aristolochiaceae",
+    "sha256": "f270d06d0f9d83645cf9c7f8734f6eda21f46e193abe8514f9222d54976e21c8"
+  },
+  "f16v": {
+    "plant_local": "assets/botanical/f16v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Foeniculum_July_2011-1a.jpg/1280px-Foeniculum_July_2011-1a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Foeniculum vulgare",
+    "common_name": "Fennel / Dill",
+    "family": "Apiaceae",
+    "sha256": "afa515948b087fabf97a46771575c89434d3956883cbc98c0457d7267662e884"
+  },
+  "f17r": {
+    "plant_local": "assets/botanical/f17r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ranunculus_aquatilis_plant.jpg/1280px-Ranunculus_aquatilis_plant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Ranunculus aquatilis",
+    "common_name": "Water Crowfoot",
+    "family": "Ranunculaceae",
+    "sha256": "e65af3230ecb740b842ead8d625ee8185b06a93990264143c5bf679813f0fc12"
+  },
+  "f17v": {
+    "plant_local": "assets/botanical/f17v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Valeriana_officinalis_002.JPG/1280px-Valeriana_officinalis_002.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Valeriana officinalis",
+    "common_name": "Garden Valerian",
+    "family": "Caprifoliaceae",
+    "sha256": "3801ab8052c96e864e8cf4b01d185366310123fcbe619b4baf17a8e2444d4008"
+  },
+  "f18r": {
+    "plant_local": "assets/botanical/f18r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Calendula_officinalis%2C_pot_marigold.JPG/1280px-Calendula_officinalis%2C_pot_marigold.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Calendula officinalis",
+    "common_name": "Pot Marigold",
+    "family": "Asteraceae",
+    "sha256": "ff6b99bd36d20de285c754c2ce76ae5189a877b4e89591caa9bcb3b90d52665d"
+  },
+  "f18v": {
+    "plant_local": "assets/botanical/f18v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mallow_January_2008-1.jpg/1280px-Mallow_January_2008-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Malva sylvestris",
+    "common_name": "Common Mallow",
+    "family": "Malvaceae",
+    "sha256": "d60ef1ca8ff82c9bc091586230198fe58b11fcd53d91a4038ba331134a46fd38"
+  },
+  "f19r": {
+    "plant_local": "assets/botanical/f19r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/592307268/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Mikko Lehikoinen, some rights reserved (CC BY-NC), uploaded by Mikko Lehikoinen",
+    "source_api": "inaturalist",
+    "taxon": "Agrimonia eupatoria",
+    "common_name": "Common Agrimony",
+    "family": "Rosaceae",
+    "sha256": "2103161451bd39d0b7ffb27d67cd1229d711d046c239a5ee149983d1186454ea"
+  },
+  "f19v": {
+    "plant_local": "assets/botanical/f19v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Wild_Rosa_gallica_Romania.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Rosa gallica",
+    "common_name": "Apothecary's Rose",
+    "family": "Rosaceae",
+    "sha256": "0806472be0ab51e79cecee4b1f9e6b9507bf3e7a3a4640c5e0b6a767c39ec722"
+  },
+  "f1r": {
+    "plant_local": "assets/botanical/f1r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Atropa_belladonna_%2816421213557%29.jpg/1280px-Atropa_belladonna_%2816421213557%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Atropa belladonna",
+    "common_name": "Deadly Nightshade",
+    "family": "Solanaceae",
+    "sha256": "46028b96047ede2bcdb7b1c8d74581e8d559c4cb1651a9c2e5c914a9f502a323"
+  },
+  "f1v": {
+    "plant_local": "assets/botanical/f1v_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/318097960/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Antoine Guilbaud, some rights reserved (CC BY-NC), uploaded by Antoine Guilbaud",
+    "source_api": "inaturalist",
+    "taxon": "Hyoscyamus niger",
+    "common_name": "Black Henbane",
+    "family": "Solanaceae",
+    "sha256": "1c8c5e250fbd619dceb97441f8585d3d8985068a52b4cdb7df11e21f4c2d6a70"
+  },
+  "f20r": {
+    "plant_local": "assets/botanical/f20r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Achillea_millefolium_%28bright%29.jpg/1280px-Achillea_millefolium_%28bright%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Achillea millefolium",
+    "common_name": "Common Yarrow",
+    "family": "Asteraceae",
+    "sha256": "a3a2168eab13a46f21e4fa14c7d3f9beb0b7d6d09b7a8ba0532b8c38c24dd41d"
+  },
+  "f20v": {
+    "plant_local": "assets/botanical/f20v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Ursa_ajlo_1.jpg/1280px-Ursa_ajlo_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Allium sativum",
+    "common_name": "Cultivated Garlic",
+    "family": "Amaryllidaceae",
+    "sha256": "f9706e347bfe4309b0c73b9b4cdb5d5cc114c86fcb08bdacb521e9494e42fbf9"
+  },
+  "f21r": {
+    "plant_local": "assets/botanical/f21r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Digitalis_purpurea_LC0101.jpg/1280px-Digitalis_purpurea_LC0101.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Digitalis purpurea",
+    "common_name": "Common Foxglove",
+    "family": "Plantaginaceae",
+    "sha256": "5ab865cc880c6baa2b9bf92f1c033c6a3e2ff10dabbae0a0aaa2cb971e43b301"
+  },
+  "f21v": {
+    "plant_local": "assets/botanical/f21v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flora_Monte_di_Mezzo_riserva_UNESCO_M.A.B._-_estate_2015.JPG/1280px-Flora_Monte_di_Mezzo_riserva_UNESCO_M.A.B._-_estate_2015.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Cyclamen hederifolium",
+    "common_name": "Ivy-Leaved Sowbread",
+    "family": "Primulaceae",
+    "sha256": "e8d9ea5a3bfd5db2673b59a7ef6d9c9998b8664db94a4da7504ce264a5083c8d"
+  },
+  "f22r": {
+    "plant_local": "assets/botanical/f22r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/730800059/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) dittant, some rights reserved (CC BY-NC), uploaded by dittant",
+    "source_api": "inaturalist",
+    "taxon": "Colchicum autumnale",
+    "common_name": "Autumn Crocus / Meadow Saffron",
+    "family": "Colchicaceae",
+    "sha256": "3057d2631f970a33ff0e16691d6743a8cbee0b1eb346b7549db67890031aac66"
+  },
+  "f22v": {
+    "plant_local": "assets/botanical/f22v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2751_rbgs11jan.jpg/1280px-Gardenology.org-IMG_2751_rbgs11jan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Mentha pulegium",
+    "common_name": "European Pennyroyal",
+    "family": "Lamiaceae",
+    "sha256": "97fb2c55e503cc9d85868a291145b2d2abffb3c950013f9694779f62f2f93d90"
+  },
+  "f23r": {
+    "plant_local": "assets/botanical/f23r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/P1000627_Bryonia_dioica_%28Cucurbitaceae%29_Plant.JPG/1280px-P1000627_Bryonia_dioica_%28Cucurbitaceae%29_Plant.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Bryonia dioica",
+    "common_name": "Red Bryony / White Bryony",
+    "family": "Cucurbitaceae",
+    "sha256": "e177d2056bf100a910a7d5cc0eb39efb3193af84194c82908b7edcf6761f31ac"
+  },
+  "f23v": {
+    "plant_local": "assets/botanical/f10v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Asarum_europaeum_170406.jpg/1280px-Asarum_europaeum_170406.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Asarum europaeum",
+    "common_name": "Wild Asarabacca",
+    "family": "Aristolochiaceae",
+    "photo_credit": "",
+    "canonical_pointer": "f10v",
+    "sha256": "eb4a489f7414b16d6e9ebf9a711eb40d0192b5b813aa150b130294be000a69d7"
+  },
+  "f24r": {
+    "plant_local": "assets/botanical/f24r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/46362373/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Suman Poudel, some rights reserved (CC BY-NC), uploaded by Suman Poudel",
+    "source_api": "inaturalist",
+    "taxon": "Nardostachys jatamansi",
+    "common_name": "Himalayan Spikenard",
+    "family": "Caprifoliaceae",
+    "sha256": "a7cfd3951871cccd83bc1e1ff6011f5e6a6fdb19209d6a4a0965a2aff546cfec"
+  },
+  "f24v": {
+    "plant_local": "assets/botanical/f24v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Alchemilla_alpina1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Alchemilla alpina",
+    "common_name": "Alpine Lady's Mantle",
+    "family": "Rosaceae",
+    "sha256": "0ca50b62282334f9795652d7656aef103bb24329217ca4a29d89a29f7eeef284"
+  },
+  "f25r": {
+    "plant_local": "assets/botanical/f25r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%28MHNT%29_Coriandrum_sativum_-_inflorescence.jpg/1280px-%28MHNT%29_Coriandrum_sativum_-_inflorescence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Coriandrum sativum",
+    "common_name": "Coriander / Cilantro",
+    "family": "Apiaceae",
+    "sha256": "50ce88609f50cf6f9e136777432aecdd22a4efe7c41379ce8681fa2f2db80fe3"
+  },
+  "f25v": {
+    "plant_local": "assets/botanical/f25v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Polygonum_aviculare_4.JPG/1280px-Polygonum_aviculare_4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Polygonum bistorta",
+    "common_name": "Bistort / Snakeweed",
+    "family": "Polygonaceae",
+    "sha256": "8b7d01763339e508084e26702bfd3e4a0c7553e534a3ef1894c2717e15c76171"
+  },
+  "f26r": {
+    "plant_local": "assets/botanical/f26r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/60/Duda.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Mandragora autumnalis",
+    "common_name": "Autumn Mandrake",
+    "family": "Solanaceae",
+    "sha256": "fbf3e60a22549819b91ccb7bc4dd4fb8c40e9c03ec15b020b02910f3cce47cdd"
+  },
+  "f26v": {
+    "plant_local": "assets/botanical/f26v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Cyclamen_purpurascens_Orchi_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Cyclamen purpurascens",
+    "common_name": "Alpine Cyclamen",
+    "family": "Primulaceae",
+    "sha256": "9425d9ecef884e5eb12459dc7242c47b01f456fdc88c8476e100ff6e990e7cfb"
+  },
+  "f27r": {
+    "plant_local": "assets/botanical/f27r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Papaver_somniferum_flowers.jpg/1280px-Papaver_somniferum_flowers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Papaver somniferum",
+    "common_name": "Opium Poppy",
+    "family": "Papaveraceae",
+    "sha256": "657a220b118124ab72a4095e9dde9312ae503aac53ac094812e8d2da152153ea"
+  },
+  "f27v": {
+    "plant_local": "assets/botanical/f27v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/00_1238_Deutsche_Schwertlilie_%28Iris_%C3%97_germanica%29.jpg/1280px-00_1238_Deutsche_Schwertlilie_%28Iris_%C3%97_germanica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "photo_credit": "Wikimedia Commons \u2014 00 1238 Deutsche Schwertlilie (Iris \u00d7 germanica).jpg",
+    "source_api": "wikimedia_commons",
+    "taxon": "Iris germanica",
+    "common_name": "German Iris / Orris Root",
+    "family": "Iridaceae",
+    "sha256": "f8113df2dffd86e2586fcfe37dca5c7c3d080e849014fd3dc46236de83169c18"
+  },
+  "f28r": {
+    "plant_local": "assets/botanical/f28r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/576279158/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Udo Schmidt, some rights reserved (CC BY-SA)",
+    "source_api": "inaturalist",
+    "taxon": "Pimpinella saxifraga",
+    "common_name": "Burnet Saxifrage",
+    "family": "Apiaceae",
+    "sha256": "afb14b4b483f3291fcd071e0e7697a7cd1646aa4fc6f133cc69d322dd50f7381"
+  },
+  "f28v": {
+    "plant_local": "assets/botanical/f28v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dracunculus_vulgaris_LC0044.jpg/1280px-Dracunculus_vulgaris_LC0044.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Dracunculus vulgaris",
+    "common_name": "Dragon Arum",
+    "family": "Araceae",
+    "sha256": "88115a7188c91474c5d0c15427c426d80b90d820816e93a3eb6b54d40db34ce9"
+  },
+  "f29r": {
+    "plant_local": "assets/botanical/f29r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Conium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Conium maculatum",
+    "common_name": "Poison Hemlock",
+    "family": "Apiaceae",
+    "sha256": "d7d8b7a5c924c64e77b4ba6098531800ff5fa4203fde2fb9bd0eecd09896ff58"
+  },
+  "f29v": {
+    "plant_local": "assets/botanical/f29v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Carduus_Nutans_in_the_Carpathian_Mountains.jpg/1280px-Carduus_Nutans_in_the_Carpathian_Mountains.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Carduus nutans",
+    "common_name": "Musk Thistle",
+    "family": "Asteraceae",
+    "sha256": "2bfdb59c706f6849ba8afad1bd838b1260ba6433ccdcd91e356d000f6b3b68ff"
+  },
+  "f2r": {
+    "plant_local": "assets/botanical/f2r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Artemisia_absinthium_P1210748.jpg/1280px-Artemisia_absinthium_P1210748.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Artemisia absinthium",
+    "common_name": "Wormwood",
+    "family": "Asteraceae",
+    "sha256": "22489f1ae4fa8c890af6fae786cace63bda86409f04ead6c8673a07141c76154"
+  },
+  "f2v": {
+    "plant_local": "assets/botanical/f2v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2016_Kwiat_grzybieni_bia%C5%82ych_2.jpg/1280px-2016_Kwiat_grzybieni_bia%C5%82ych_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Nymphaea alba",
+    "common_name": "European White Water Lily",
+    "family": "Nymphaeaceae",
+    "sha256": "8b3739e1ff98832873836bbcc208baf83fde01658f9b9f63b70e8ccab321137d"
+  },
+  "f30r": {
+    "plant_local": "assets/botanical/f30r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Gentianaceae_-_Gentiana_cruciata-4.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Gentiana cruciata",
+    "common_name": "Cross Gentian",
+    "family": "Gentianaceae",
+    "sha256": "f8734d875a194fd3bbfccbc34b3411d70211f91b0aca3aa95f3bcc8952c2ed44"
+  },
+  "f30v": {
+    "plant_local": "assets/botanical/f30v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Solanum_dulcamara_%285386574212%29.jpg/1280px-Solanum_dulcamara_%285386574212%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Solanum dulcamara",
+    "common_name": "Bittersweet Nightshade",
+    "family": "Solanaceae",
+    "sha256": "c7f4a49a34736bc56e1ec05ee1c6941ca1276156092410cf2878cf751a616407"
+  },
+  "f31r": {
+    "plant_local": "assets/botanical/f31r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/24/Scrophularia_nodosa8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Scrophularia nodosa",
+    "common_name": "Common Figwort",
+    "family": "Scrophulariaceae",
+    "sha256": "2902a3f399e5b65e832e18ec3277fbfe08965d59815065bbcd3d82e78a947d7a"
+  },
+  "f31v": {
+    "plant_local": "assets/botanical/f31v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Purple_Salsify_-_Stierch.jpg/1280px-Purple_Salsify_-_Stierch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Tragopogon porrifolius",
+    "common_name": "Purple Salsify",
+    "family": "Asteraceae",
+    "sha256": "51f32f64b3106b5e0e6ec019f0e8b0bf75e5f5302cc6feafcde095aa381dc0bd"
+  },
+  "f32r": {
+    "plant_local": "assets/botanical/f32r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Eryngium_campestre_310705b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Eryngium campestre",
+    "common_name": "Field Eryngo",
+    "family": "Apiaceae",
+    "sha256": "c8fcea3fa38219c6c915cb2f047bd2379fb302f9c462959f265436102f58f2d8"
+  },
+  "f32v": {
+    "plant_local": "assets/botanical/f32v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Rubia_tinctorum_flowers.jpg/1280px-Rubia_tinctorum_flowers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Rubia tinctorum",
+    "common_name": "Common Madder",
+    "family": "Rubiaceae",
+    "sha256": "beddc045270cf27478c25e3adee06adcf6d860e9393499b4ae0c20fa896cb5f4"
+  },
+  "f33r": {
+    "plant_local": "assets/botanical/f33r_plant.jpg",
+    "plant_remote": "https://static.inaturalist.org/photos/40138725/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Addison Tate, all rights reserved, uploaded by Addison Tate",
+    "source_api": "inaturalist",
+    "taxon": "Euphorbia lathyris",
+    "common_name": "Caper Spurge",
+    "family": "Euphorbiaceae",
+    "sha256": "e093229a9fe4887a171e6a63aa21ad3ba05140562051b2c545a648c991e3d2ce"
+  },
+  "f33v": {
+    "plant_local": "assets/botanical/f33v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/%28MHNT%29_Centaurea_Benedicta_-_Jardin_Botanique_Henri_GAUSSEN.jpg/1280px-%28MHNT%29_Centaurea_Benedicta_-_Jardin_Botanique_Henri_GAUSSEN.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Centaurea benedicta",
+    "common_name": "Blessed Thistle",
+    "family": "Asteraceae",
+    "sha256": "ba75e67261af85ae4b02ff5bc223aec718266d508fb347c3a591ee59932350ee"
+  },
+  "f34r": {
+    "plant_local": "assets/botanical/f34r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Valeriana_pyrenaica_flowers%2C_Annick_Water%2C_Lainshaw%2C_Stewarton%2C_East_Ayrshire.jpg/1280px-Valeriana_pyrenaica_flowers%2C_Annick_Water%2C_Lainshaw%2C_Stewarton%2C_East_Ayrshire.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Valeriana pyrenaica",
+    "common_name": "Pyrenean Valerian",
+    "family": "Caprifoliaceae",
+    "sha256": "e536bdc2a6935421c2d3063a136c8748198062bba5c4d669120a453a991b6002"
+  },
+  "f34v": {
+    "plant_local": "assets/botanical/f34v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/1280px-Sambucus_nigra_004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Sambucus nigra",
+    "common_name": "European Black Elder",
+    "family": "Adoxaceae",
+    "sha256": "b49d4ea1adb58a0c8ac0bff53acedc573864def83d970585dcb38392ed3573d5"
+  },
+  "f35r": {
+    "plant_local": "assets/botanical/f35r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Rheum_officinale1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Rheum officinale",
+    "common_name": "Medicinal Rhubarb",
+    "family": "Polygonaceae",
+    "sha256": "c9d50b52f9fb2c8a0bec87d8ed5e607beae83e0be5183c0b4104e2397c599705"
+  },
+  "f35v": {
+    "plant_local": "assets/botanical/f35v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Borage-flower-hr.jpg/1280px-Borage-flower-hr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Borago officinalis",
+    "common_name": "Common Borage",
+    "family": "Boraginaceae",
+    "sha256": "0347c6860900b1653d9bdc51c088e27cb169a31d0fae9084ce361fd6d8ebeee1"
+  },
+  "f36r": {
+    "plant_local": "assets/botanical/f36r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cynoglossum_officinale_W.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Cynoglossum officinale",
+    "common_name": "Houndstongue",
+    "family": "Boraginaceae",
+    "sha256": "4a1a119055dbb455f25a4e9b162829284dd3745dfc3fff78b04c5be61e5f9b3c"
+  },
+  "f36v": {
+    "plant_local": "assets/botanical/f36v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Anemones5.jpg/1280px-Anemones5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Anemone nemorosa",
+    "common_name": "Wood Anemone",
+    "family": "Ranunculaceae",
+    "sha256": "758b458de85e49da345b56ab8820f575c6e83d655c33848e959c538ffb013b81"
+  },
+  "f37r": {
+    "plant_local": "assets/botanical/f37r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/ArctiumLappa1.jpg/1280px-ArctiumLappa1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Arctium lappa",
+    "common_name": "Greater Burdock",
+    "family": "Asteraceae",
+    "sha256": "8abcb5028c6e48db02efe7a922b3ed886d3b75d4eb5d47b63154fbfb4dc422b7"
+  },
+  "f37v": {
+    "plant_local": "assets/botanical/f37v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/7/71/Pulmonaria_officinalis_800.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Pulmonaria officinalis",
+    "common_name": "Common Lungwort",
+    "family": "Boraginaceae",
+    "sha256": "261da38594ef8d497656b9654fb5bb7fb7d373a23faf2cf02b269a77e8a4b112"
+  },
+  "f38r": {
+    "plant_local": "assets/botanical/f38r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Bellis_perennis_sl1.jpg/1280px-Bellis_perennis_sl1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Bellis perennis",
+    "common_name": "Common Lawn Daisy",
+    "family": "Asteraceae",
+    "sha256": "cd4aec1acdb0f32039bffe28bfa557a01ee5c8b9cfc504ddc9cdf8af3e84aaa7"
+  },
+  "f38v": {
+    "plant_local": "assets/botanical/f38v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Saponaria-officinalis-flower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Saponaria officinalis",
+    "common_name": "Common Soapwort",
+    "family": "Caryophyllaceae",
+    "sha256": "2abe803929158d4dbf13a046145a6969a85bec2d42bed806cdc48eef7ff2517a"
+  },
+  "f39r": {
+    "plant_local": "assets/botanical/f39r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Coltsfoot.jpg/1280px-Coltsfoot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Tussilago farfara",
+    "common_name": "Coltsfoot",
+    "family": "Asteraceae",
+    "sha256": "7fb916a81b9b45cc6dd9bca139b002bc6aaa20b8eabfb2fd07e59e722f700bc8"
+  },
+  "f39v": {
+    "plant_local": "assets/botanical/f39v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sanicula_europaea_050606.jpg/1280px-Sanicula_europaea_050606.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Sanicula europaea",
+    "common_name": "Wood Sanicle",
+    "family": "Apiaceae",
+    "sha256": "fba970f398bedc80212860b25304296070d322b9dcc4a029e0056eaa37abbe09"
+  },
+  "f3r": {
+    "plant_local": "assets/botanical/f3r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/3/33/Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Plantago major",
+    "common_name": "Greater Plantain",
+    "family": "Plantaginaceae",
+    "sha256": "88e190c5ee041f2bab30ab812708b71b69ac92ffbf623de0ed9ae60c9da328e5"
+  },
+  "f3v": {
+    "plant_local": "assets/botanical/f3v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Paeonia_officinalis_01.JPG/1280px-Paeonia_officinalis_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Paeonia officinalis",
+    "common_name": "Common Peony",
+    "family": "Paeoniaceae",
+    "sha256": "073b70a997c4bb825129eb3d35d265d9aa9282d20f5f2ae32de6c3bb555e26ad"
+  },
+  "f40r": {
+    "plant_local": "assets/botanical/f40r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%28MHNT%29_Geum_urbanum_-_Habit.jpg/1280px-%28MHNT%29_Geum_urbanum_-_Habit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Geum urbanum",
+    "common_name": "Wood Avens / Herb Bennet",
+    "family": "Rosaceae",
+    "sha256": "670738411e6d5cda20ac8f8e94084000cca13514ca93e763e4e05f3a239c2332"
+  },
+  "f40v": {
+    "plant_local": "assets/botanical/f40v_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/157057/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) epicnom, some rights reserved (CC BY-NC)",
+    "source_api": "inaturalist",
+    "taxon": "Lavandula angustifolia",
+    "common_name": "English Lavender",
+    "family": "Lamiaceae",
+    "sha256": "901a15882fee7f12119390f5cca21af201b82bb975ec49cfee5d6b643919107f"
   },
   "f41r": {
     "plant_local": "assets/botanical/f41r_plant.jpg",
     "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Lemon_balm_plant.jpg/1280px-Lemon_balm_plant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "taxon": "Melissa officinalis",
-    "common_name": "Lemon Balm"
+    "common_name": "Lemon Balm",
+    "sha256": "ff3bc757ee2c6b7182335a481c2294d507cefeb3f4617f6fb38117724b0d804c"
+  },
+  "f41v": {
+    "plant_local": "assets/botanical/f41v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Origanum-vulgare.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Origanum vulgare",
+    "common_name": "Wild Marjoram / Oregano",
+    "family": "Lamiaceae",
+    "sha256": "82e2db0d7610d47a1fcaec133619cbbd8c4d2131270dcac921fbe90868efd89d"
+  },
+  "f42r": {
+    "plant_local": "assets/botanical/f42r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Thymus_vulgaris1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Thymus vulgaris",
+    "common_name": "Garden Thyme",
+    "family": "Lamiaceae",
+    "sha256": "b219028225e6b5be6ca27f7beb1b09c096fcc4faceea54c475c04c6bef8c90cd"
+  },
+  "f42v": {
+    "plant_local": "assets/botanical/f42v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Seseli_libanotis_sl3.jpg/1280px-Seseli_libanotis_sl3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Seseli libanotis",
+    "common_name": "Moon Carrot / Siler Montanum",
+    "family": "Apiaceae",
+    "sha256": "416d8215eeec34f1ee1e94d40fa5f57004b0cf6442ed020911421c42293a0207"
+  },
+  "f43r": {
+    "plant_local": "assets/botanical/f43r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/ArtemisiaVulgaris.jpg/1280px-ArtemisiaVulgaris.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Artemisia vulgaris",
+    "common_name": "Common Mugwort",
+    "family": "Asteraceae",
+    "sha256": "1b15ce8f12a0cc9413562713e30ab5a924fc185bad1053fd1ee757c00c272cba"
+  },
+  "f43v": {
+    "plant_local": "assets/botanical/f43v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Tansy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Tanacetum vulgare",
+    "common_name": "Common Tansy",
+    "family": "Asteraceae",
+    "sha256": "fa33619881688160a7a97d8724febb63b1a27413fa00935e31c6ed46ca8ef4df"
+  },
+  "f44r": {
+    "plant_local": "assets/botanical/f44r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/34608821/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) gail, some rights reserved (CC BY-NC), uploaded by gail",
+    "source_api": "inaturalist",
+    "taxon": "Marrubium vulgare",
+    "common_name": "White Horehound",
+    "family": "Lamiaceae",
+    "sha256": "8c65b7865a404ea2ab83e9ee939584fbdaaff71c06c6171c3f48b475eff68609"
+  },
+  "f44v": {
+    "plant_local": "assets/botanical/f44v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Gamander_Passau.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Teucrium chamaedrys",
+    "common_name": "Wall Germander",
+    "family": "Lamiaceae",
+    "sha256": "18e6ffb74db39e6d5218452781dc8b72a45f4806d732eeab7c752043872db7a0"
+  },
+  "f45r": {
+    "plant_local": "assets/botanical/f45r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/20130703Stachys_sylvatica1.jpg/1280px-20130703Stachys_sylvatica1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Stachys officinalis",
+    "common_name": "Wood Betony",
+    "family": "Lamiaceae",
+    "sha256": "eb998835653c591f2578819ac289e2af88c2c20176a5fa8132d0a5795899d3d2"
+  },
+  "f45v": {
+    "plant_local": "assets/botanical/f45v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Glechoma_hederacea_-_Keila.jpg/1280px-Glechoma_hederacea_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Glechoma hederacea",
+    "common_name": "Ground Ivy",
+    "family": "Lamiaceae",
+    "sha256": "1d969a79c848647cdcf057eaace1b747015b9037dd0a8f405110c31166f7c48a"
+  },
+  "f46r": {
+    "plant_local": "assets/botanical/f46r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Catnip-blossom.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Nepeta cataria",
+    "common_name": "Catnip / Catmint",
+    "family": "Lamiaceae",
+    "sha256": "30b15ae108981b548494de43b9f16ee8164309fe0e74f5f1ebdd55bbc7c70769"
+  },
+  "f46v": {
+    "plant_local": "assets/botanical/f46v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ortie_blanche_05.jpg/1280px-Ortie_blanche_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Lamium album",
+    "common_name": "White Deadnettle",
+    "family": "Lamiaceae",
+    "sha256": "5ae3f9b0f8c9f9ec8fb0b4e9a430f2068641d8e5561d7f05d2e512f605ffff7b"
+  },
+  "f47r": {
+    "plant_local": "assets/botanical/f47r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ballota_nigra_subsp._nigra_sl13.jpg/1280px-Ballota_nigra_subsp._nigra_sl13.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Ballota nigra",
+    "common_name": "Black Horehound",
+    "family": "Lamiaceae",
+    "sha256": "906d90c732840f45210bca79c0f3d7468f775b4320b0927e88f6efa221cae32f"
+  },
+  "f47v": {
+    "plant_local": "assets/botanical/f47v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ajuga_reptans_20070429_132711_1.jpg/1280px-Ajuga_reptans_20070429_132711_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Ajuga reptans",
+    "common_name": "Common Bugle",
+    "family": "Lamiaceae",
+    "sha256": "ffff37604ed698b7d2d67031faffbb2e2227762caa841c0717e6e867de4476a9"
+  },
+  "f48r": {
+    "plant_local": "assets/botanical/f48r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/6/68/Oenanthe_pimpinelloides2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Oenanthe pimpinelloides",
+    "common_name": "Parsley Water Dropwort",
+    "family": "Apiaceae",
+    "sha256": "4aa61ae4537ede7d5c36d4dd57709fbc7ec6521ae1e7264ecef55f23b7129d14"
+  },
+  "f48v": {
+    "plant_local": "assets/botanical/f48v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/3/31/Primula_veris_230405.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Primula veris",
+    "common_name": "Cowslip Primrose",
+    "family": "Primulaceae",
+    "sha256": "1c1a0f80c545d9a5a02fb3abde1014126c7640e83eb8899bbe5040bc71c84654"
+  },
+  "f49r": {
+    "plant_local": "assets/botanical/f49r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Convolvulus_arvensis_in_Aveyron_%282%29.jpg/1280px-Convolvulus_arvensis_in_Aveyron_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Convolvulus arvensis",
+    "common_name": "Field Bindweed",
+    "family": "Convolvulaceae",
+    "sha256": "b2e95009fd4fd387fd86c1f73dbc0729a406ce6d124cb26ad12272e029a00cff"
+  },
+  "f49v": {
+    "plant_local": "assets/botanical/f49v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Calystegia_April_2008-1.jpg/1280px-Calystegia_April_2008-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Calystegia sepium",
+    "common_name": "Hedge Bindweed",
+    "family": "Convolvulaceae",
+    "sha256": "90618eb050a4fd91a703f07132940892aefcdba2f98aa36e926b00ef68bc453a"
+  },
+  "f4r": {
+    "plant_local": "assets/botanical/f4r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/10414/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) AnneTanne, some rights reserved (CC BY-NC)",
+    "source_api": "inaturalist",
+    "taxon": "Alchemilla vulgaris",
+    "common_name": "Lady's Mantle",
+    "family": "Rosaceae",
+    "sha256": "cf5c21647de17690d7f1fb77d1de12ee2ac93f76ffa15c9606612946245da066"
+  },
+  "f4v": {
+    "plant_local": "assets/botanical/f4v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Centaurium_erythraea_220603.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Centaurium erythraea",
+    "common_name": "Common Centaury",
+    "family": "Gentianaceae",
+    "sha256": "059ac94c19af183e0a74c41decb7c94f3ef28104280f95d449460135b68d364f"
+  },
+  "f50r": {
+    "plant_local": "assets/botanical/f50r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cuscuta_europaea_%28on_Urtica_dioica%29.jpg/1280px-Cuscuta_europaea_%28on_Urtica_dioica%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Cuscuta europaea",
+    "common_name": "Greater Dodder",
+    "family": "Convolvulaceae",
+    "sha256": "a2837a4ea1842afd7cac26e5164d1ae1b3ae365be98284b65230a58c892d80cc"
+  },
+  "f50v": {
+    "plant_local": "assets/botanical/f50v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sedum_acre_single_-_Niitv%C3%A4lja.jpg/1280px-Sedum_acre_single_-_Niitv%C3%A4lja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Sedum acre",
+    "common_name": "Goldmoss Stonecrop",
+    "family": "Crassulaceae",
+    "sha256": "38e9876e9c330e1a51ad4f9f22cd47c51f1eeb6569fd2483362db8a76e823f0d"
+  },
+  "f51r": {
+    "plant_local": "assets/botanical/f51r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Sempervivum_tectorum_Almindelig_Husl%C3%B8g.jpg/1280px-Sempervivum_tectorum_Almindelig_Husl%C3%B8g.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Sempervivum tectorum",
+    "common_name": "Common Houseleek",
+    "family": "Crassulaceae",
+    "sha256": "4852e90e9935ffef3c1030c953f948b0c4372f3256154e3e1d1c5ddfa99cf7b6"
+  },
+  "f51v": {
+    "plant_local": "assets/botanical/f10v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Asarum_europaeum_170406.jpg/1280px-Asarum_europaeum_170406.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Asarum europaeum",
+    "common_name": "Galled Asarabacca",
+    "family": "Aristolochiaceae",
+    "photo_credit": "",
+    "canonical_pointer": "f10v",
+    "sha256": "eb4a489f7414b16d6e9ebf9a711eb40d0192b5b813aa150b130294be000a69d7"
+  },
+  "f52r": {
+    "plant_local": "assets/botanical/f52r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Saxifraga_granulata_140505.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Saxifraga granulata",
+    "common_name": "Meadow Saxifrage",
+    "family": "Saxifragaceae",
+    "sha256": "0da8564d5df35c916c62b2773bb0638f11afe8d54410e361a7a3fa6db4525d61"
+  },
+  "f52v": {
+    "plant_local": "assets/botanical/f52v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Parnassia_palustris_-_Niitv%C3%A4lja_bog.jpg/1280px-Parnassia_palustris_-_Niitv%C3%A4lja_bog.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Parnassia palustris",
+    "common_name": "Grass of Parnassus",
+    "family": "Celastraceae",
+    "sha256": "9c91b8dc6e390005f757498890337a4be5695209bb1576ea813da60b2a3afd90"
+  },
+  "f53r": {
+    "plant_local": "assets/botanical/f53r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Drosera_anglica_ne1.JPG/1280px-Drosera_anglica_ne1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Drosera anglica",
+    "common_name": "English Sundew",
+    "family": "Droseraceae",
+    "sha256": "5a5bdea830463feb3ae06f5a564e2a567383fc27238f7118fc56de565edfcb45"
+  },
+  "f53v": {
+    "plant_local": "assets/botanical/f53v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Wiesenknopf_Bl%C3%BCte_6260037-PSD-PSD.jpg/1280px-Wiesenknopf_Bl%C3%BCte_6260037-PSD-PSD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Sanguisorba minor",
+    "common_name": "Salad Burnet",
+    "family": "Rosaceae",
+    "sha256": "c1fa8f7a6daff2dd6bc45798dc1a5969dff8b69d7d3c33d8439dfa3874ceded1"
+  },
+  "f54r": {
+    "plant_local": "assets/botanical/f54r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/78451211/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Alexander Baransky, some rights reserved (CC BY-NC), uploaded by Alexander Baransky",
+    "source_api": "inaturalist",
+    "taxon": "Potentilla erecta",
+    "common_name": "Tormentil",
+    "family": "Rosaceae",
+    "sha256": "0ebcc5dd2bac5d9b18ea61e3fda5e450c6276dac7e66a9f12476e4618b62843d"
+  },
+  "f54v": {
+    "plant_local": "assets/botanical/f54v_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/134106423/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) \u0410\u043b\u0435\u043a\u0441\u0435\u0439 \u0410\u0444\u043e\u043d\u0438\u043d, some rights reserved (CC BY-NC), uploaded by \u0410\u043b\u0435\u043a\u0441\u0435\u0439 \u0410\u0444\u043e\u043d\u0438\u043d",
+    "source_api": "inaturalist",
+    "taxon": "Fragaria vesca",
+    "common_name": "Wild Woodland Strawberry",
+    "family": "Rosaceae",
+    "sha256": "93f7ee0c1fda369718a92b33a8df2f3e761f3a0002a3d9c8ef09689930235b07"
+  },
+  "f55r": {
+    "plant_local": "assets/botanical/f55r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/20140715Filipendula_ulmaria.jpg/1280px-20140715Filipendula_ulmaria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Filipendula ulmaria",
+    "common_name": "Meadowsweet",
+    "family": "Rosaceae",
+    "sha256": "ac8aadfb1d19af5e52919a75420daf909279bee7af2fe9f3cd2fc887cc20b1fb"
+  },
+  "f55v": {
+    "plant_local": "assets/botanical/f55v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Geum_rivale_flower_-_Keila.jpg/1280px-Geum_rivale_flower_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Geum rivale",
+    "common_name": "Water Avens",
+    "family": "Rosaceae",
+    "sha256": "f8ec00fc1acb015fb7a34ae48f45883cb0b755dd2927fad4fdca057116466cfd"
+  },
+  "f56r": {
+    "plant_local": "assets/botanical/f56r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Drosera_rotundifolia_Ohio.jpg/1280px-Drosera_rotundifolia_Ohio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Drosera rotundifolia",
+    "common_name": "Round-Leaved Sundew",
+    "family": "Droseraceae",
+    "sha256": "c273c6a4de0b0b5d25bf73d8d7cb75316bfb521f3be7eac876ceabda76671536"
+  },
+  "f56v": {
+    "plant_local": "assets/botanical/f56v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Caltha_palustris_plant.JPG/1280px-Caltha_palustris_plant.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Caltha palustris",
+    "common_name": "Marsh Marigold / Kingcup",
+    "family": "Ranunculaceae",
+    "sha256": "9b53593a0d636305f73b03fcc087cb090c41bb7b6de40779a9d8e871a88d99d7"
+  },
+  "f57r": {
+    "plant_local": "assets/botanical/f57r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Helleborus_viridis_003.JPG/1280px-Helleborus_viridis_003.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Helleborus viridis",
+    "common_name": "Green Hellebore",
+    "family": "Ranunculaceae",
+    "sha256": "8282fe2049f18fcfc52c11cf4510bdad93082ca18bd18c6448d660d2d551e4e5"
+  },
+  "f57v": {
+    "plant_local": "assets/botanical/f57v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Aquilegia_vulgaris_-_Harilik_kurekell.jpg/1280px-Aquilegia_vulgaris_-_Harilik_kurekell.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Aquilegia vulgaris",
+    "common_name": "Common Columbine",
+    "family": "Ranunculaceae",
+    "sha256": "b1df7a1e75f2fe1d26235b64bd27badfee840ae0a23c198337406b587b0390b6"
+  },
+  "f58r": {
+    "plant_local": "assets/botanical/f58r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Delphinium_staphisagria_%2835080320970%29.jpg/1280px-Delphinium_staphisagria_%2835080320970%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "photo_credit": "Wikimedia Commons \u2014 Delphinium staphisagria (35080320970).jpg",
+    "source_api": "wikimedia_commons",
+    "taxon": "Delphinium staphisagria",
+    "common_name": "Lousewort Stavesacre",
+    "family": "Ranunculaceae",
+    "sha256": "8ac964f569423f8fdb00c3dfa99a51c57b74454841471abf6d39dbd8537d97c9"
+  },
+  "f58v": {
+    "plant_local": "assets/botanical/f58v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Thalictrum_flavum0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Thalictrum flavum",
+    "common_name": "Yellow Meadow-Rue",
+    "family": "Ranunculaceae",
+    "sha256": "4f84fd7d765f48a261a4bbafe41ef2b1eccd3ac8dc376fbf22cf5500699c89df"
+  },
+  "f5r": {
+    "plant_local": "assets/botanical/f5r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/202516664/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Ken Potter, some rights reserved (CC BY-NC), uploaded by Ken Potter",
+    "source_api": "inaturalist",
+    "taxon": "Chelidonium majus",
+    "common_name": "Greater Celandine",
+    "family": "Papaveraceae",
+    "sha256": "1aee41827d77d9a5fd2d99e9ae8f13b12676b8b145868082dd8b7106147c5123"
+  },
+  "f5v": {
+    "plant_local": "assets/botanical/f5v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Helleborus_niger_Kaiser.jpg/1280px-Helleborus_niger_Kaiser.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Helleborus niger",
+    "common_name": "Black Hellebore",
+    "family": "Ranunculaceae",
+    "sha256": "7c81880d052047d4c590fed3a78962f8e94929ce00df896d8cf5ce19ccd0ec28"
+  },
+  "f6r": {
+    "plant_local": "assets/botanical/f6r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aconitum_napellus_230705.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Aconitum napellus",
+    "common_name": "Monkshood / Wolfsbane",
+    "family": "Ranunculaceae",
+    "sha256": "1a53df056d44afead85c6b253b2b96a0fe9585560614c5fe574beed593bdffea"
+  },
+  "f6v": {
+    "plant_local": "assets/botanical/f6v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Mandragora_officinarum_002.JPG/1280px-Mandragora_officinarum_002.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Mandragora officinarum",
+    "common_name": "Mediterranean Mandrake",
+    "family": "Solanaceae",
+    "sha256": "14be8bbe564d5a96715504de1b561678cfcf13cd1ea4470f6875af7ec0aa9bcd"
+  },
+  "f7r": {
+    "plant_local": "assets/botanical/f7r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Symphytum_officinale_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Symphytum officinale",
+    "common_name": "Common Comfrey",
+    "family": "Boraginaceae",
+    "sha256": "201de52922359b949b263ec772b285ef04b762fdcdfb001cd7476b2db1149c07"
+  },
+  "f7v": {
+    "plant_local": "assets/botanical/f7v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Polygonatum_multiflorum_7789.jpg/1280px-Polygonatum_multiflorum_7789.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Polygonatum multiflorum",
+    "common_name": "Solomon's Seal",
+    "family": "Asparagaceae",
+    "sha256": "204697971e4bbbd34b86866620825675c1296ff246d4bc84f89ab8253be10bd0"
+  },
+  "f87r": {
+    "plant_local": "assets/botanical/f87r_plant.jpg",
+    "plant_remote": "https://static.inaturalist.org/photos/247973845/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Nuwan Chathuranga, all rights reserved, uploaded by Nuwan Chathuranga",
+    "source_api": "inaturalist",
+    "taxon": "Zingiber officinale",
+    "common_name": "Ginger Root",
+    "family": "Zingiberaceae",
+    "sha256": "a09a5eebe473e088fe3143e3a0539a7d6edd67c863ec44ff7c5ee10b9f9cc68c"
+  },
+  "f87v": {
+    "plant_local": "assets/botanical/f87v_plant.jpg",
+    "plant_remote": "https://static.inaturalist.org/photos/428017250/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) LM Wang-\u8336\u7c73, all rights reserved, uploaded by LM Wang-\u8336\u7c73",
+    "source_api": "inaturalist",
+    "taxon": "Curcuma longa",
+    "common_name": "Turmeric Root",
+    "family": "Zingiberaceae",
+    "sha256": "15fadbb940df316c64bf594099f192c5d9a88ff3d20a4d94be701b5a3cbd8059"
+  },
+  "f88r": {
+    "plant_local": "assets/botanical/f88r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Crocus_sativus2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Crocus sativus",
+    "common_name": "Saffron Crocus",
+    "family": "Iridaceae",
+    "sha256": "a841926f786c6728b046bd728c537758faa66d327a8a5b5b8a41a5e3a1e63248"
+  },
+  "f88v": {
+    "plant_local": "assets/botanical/f88v_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/769994236/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Caio Leon, some rights reserved (CC BY-NC)",
+    "source_api": "inaturalist",
+    "taxon": "Commiphora myrrha",
+    "common_name": "Myrrh Gum Resin",
+    "family": "Burseraceae",
+    "sha256": "d462b27485f35f93ad80df08f7ac4a5b07504b5c40162fe227cb09b60b0d4dd3"
+  },
+  "f89r": {
+    "plant_local": "assets/botanical/f89r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Boswellia_sacra.jpg/1280px-Boswellia_sacra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Boswellia sacra",
+    "common_name": "Frankincense Resin",
+    "family": "Burseraceae",
+    "sha256": "14c8da52638e72f6362ad002dfd6c120e3fc36339c16cdf9ef7c45dca65f5aae"
+  },
+  "f89v": {
+    "plant_local": "assets/botanical/f89v_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/1455903/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) James Gaither, certains droits r\u00e9serv\u00e9s (CC BY-NC-ND)",
+    "source_api": "inaturalist",
+    "taxon": "Styrax benzoin",
+    "common_name": "Gum Benzoin Resin",
+    "family": "Styracaceae",
+    "sha256": "0b54d1ec452ce6f738314290764f00485596f85299c10a54f8ccd68314dd9cf7"
+  },
+  "f8r": {
+    "plant_local": "assets/botanical/f8r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/%28MHNT%29_Hypericum_perforatum_flower_and_buttons.jpg/1280px-%28MHNT%29_Hypericum_perforatum_flower_and_buttons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Hypericum perforatum",
+    "common_name": "St. John's Wort",
+    "family": "Hypericaceae",
+    "sha256": "f014fc3b9d5b281f5ce81a870d614ae343bf1ee0db4114a7924737550236a1b8"
+  },
+  "f8v": {
+    "plant_local": "assets/botanical/f8v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/21/Bladder_Campion.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Silene vulgaris",
+    "common_name": "Bladder Campion",
+    "family": "Caryophyllaceae",
+    "sha256": "95215bc7f036cdc2a0fe6d355f210849afe1a21ba9194ba3e521aa6278d1052a"
+  },
+  "f90r": {
+    "plant_local": "assets/botanical/f90r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/32539754/large.jpeg",
+    "photo_credit": "iNaturalist \u2014 (c) Marina Nikonorova, some rights reserved (CC BY-NC), uploaded by Marina Nikonorova",
+    "source_api": "inaturalist",
+    "taxon": "Ferula assa-foetida",
+    "common_name": "Asafoetida Devil's Dung",
+    "family": "Apiaceae",
+    "sha256": "9da69f6fc4ac2de5947f26479bfe1142eaeaa74eecd4d404971b6fbf10659a05"
   },
   "f90v": {
     "plant_local": "assets/botanical/f90v_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "plant_remote": "https://static.inaturalist.org/photos/155902482/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Alexander R. Meza, all rights reserved, uploaded by Alexander R. Meza",
+    "source_api": "inaturalist",
     "taxon": "Piper nigrum",
-    "common_name": "Black Pepper Vine"
+    "common_name": "Black Pepper Vine",
+    "family": "Piperaceae",
+    "sha256": "106a7266476d72e59445d83fc9358730bc3ae3a704f2375f3eeae4f5a2d17f3a"
   },
-  "f101r": {
-    "plant_local": "assets/botanical/f101r_plant.jpg",
-    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Tamarindus_indica_pods.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "taxon": "Tamarindus indica",
-    "common_name": "Tamarind Tree"
+  "f93r": {
+    "plant_local": "assets/botanical/f15r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/542852762/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) lauridsen81, some rights reserved (CC BY-NC)",
+    "canonical_pointer": "f15r",
+    "sha256": "a41659f557d84122f1348c92be57eb6ff7e4981f56440d3ae85bf9916c4a8020"
+  },
+  "f93v": {
+    "plant_local": "assets/botanical/f93v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Starr_070321-6132_Syzygium_malaccense.jpg/1280px-Starr_070321-6132_Syzygium_malaccense.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Syzygium aromaticum",
+    "common_name": "Clove Tree",
+    "family": "Myrtaceae",
+    "sha256": "18fe4863ce4f640f1191f86c290d93cd56cc4a3c3b991e244afeadd1d6e648ac"
+  },
+  "f94r": {
+    "plant_local": "assets/botanical/f94r_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/75657/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) Jim, some rights reserved (CC BY-NC-ND)",
+    "source_api": "inaturalist",
+    "taxon": "Myristica fragrans",
+    "common_name": "Nutmeg / Mace Tree",
+    "family": "Myristicaceae",
+    "sha256": "d7e230f30b00a4a81a2dddebe27e7ec6ebef0b5c49b0a4d61f016b95cf488d99"
+  },
+  "f94v": {
+    "plant_local": "assets/botanical/f94v_plant.jpg",
+    "plant_remote": "https://inaturalist-open-data.s3.amazonaws.com/photos/4838944/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) permaculturacaimito, some rights reserved (CC BY-NC), uploaded by permaculturacaimito",
+    "source_api": "inaturalist",
+    "taxon": "Elettaria cardamomum",
+    "common_name": "True Green Cardamom",
+    "family": "Zingiberaceae",
+    "sha256": "ef4cbacc2e008af6d0c4acd16c9be54dbff96d4f3bb9321d48cb505db0eefb30"
+  },
+  "f95r": {
+    "plant_local": "assets/botanical/f95r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Garcinia_subelliptica_%28200703%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Garcinia morella",
+    "common_name": "Gamboge Tree Resin",
+    "family": "Clusiaceae",
+    "sha256": "be9745e415c88a21df5b35235c74b6f0dde2fd312b5a045bfb9543bc484b6ffd"
+  },
+  "f95v": {
+    "plant_local": "assets/botanical/f95v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Pistacia_lentiscus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Pistacia lentiscus",
+    "common_name": "Chios Mastic Tree",
+    "family": "Anacardiaceae",
+    "sha256": "65b703ce259d03d3ad997a0e97b6d2c2b72113de36fdaf4ff8476bf22f14bd39"
+  },
+  "f96r": {
+    "plant_local": "assets/botanical/f96r_plant.jpg",
+    "plant_remote": "https://static.inaturalist.org/photos/75134640/large.jpg",
+    "photo_credit": "iNaturalist \u2014 (c) mspnutt, all rights reserved",
+    "source_api": "inaturalist",
+    "taxon": "Senegalia senegal",
+    "common_name": "Gum Arabic Tree",
+    "family": "Fabaceae",
+    "sha256": "961eaaf594384c46325fa9428719fd27967dfd561bc49a28d79252290465d0a1"
+  },
+  "f96v": {
+    "plant_local": "assets/botanical/f96v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Astragalus_tragacantha_4.jpg/1280px-Astragalus_tragacantha_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Astragalus tragacantha",
+    "common_name": "Gum Tragacanth",
+    "family": "Fabaceae",
+    "sha256": "e9bc558f454f4f3036b23fde30fcbedefbe28b5a2d3a5133307f1f03673a280a"
+  },
+  "f99r": {
+    "plant_local": "assets/botanical/f99r_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Aloe_vera_flower_inset.png/1280px-Aloe_vera_flower_inset.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Aloe vera",
+    "common_name": "Barbados / Socotrine Aloe",
+    "family": "Asphodelaceae",
+    "sha256": "2751037a4b92a03ed36738bf99f23dc063fad86e613c3fa17fb3314c7eac93c8"
+  },
+  "f99v": {
+    "plant_local": "assets/botanical/f99v_plant.jpg",
+    "plant_remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Senna_alexandrina_Mill.-Cassia_angustifolia_L._%28Senna_Plant%29.jpg/1280px-Senna_alexandrina_Mill.-Cassia_angustifolia_L._%28Senna_Plant%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "taxon": "Senna alexandrina",
+    "common_name": "Alexandrian Senna",
+    "family": "Fabaceae",
+    "sha256": "55473114cf4d990742e34a4d7c068ed8e66092e76a0852960974c5a8386e743e"
+  },
+  "f9r": {
+    "plant_local": "assets/botanical/f9r_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Salvia_officinalis0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Salvia officinalis",
+    "common_name": "Common Sage",
+    "family": "Lamiaceae",
+    "sha256": "b2041267ad3d344ef02464ea16251be82b965eea7c45f36cbb66cfd527db019d"
+  },
+  "f9v": {
+    "plant_local": "assets/botanical/f9v_plant.jpg",
+    "plant_remote": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Violatricolorarvensis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "taxon": "Viola tricolor",
+    "common_name": "Wild Pansy / Heartsease",
+    "family": "Violaceae",
+    "sha256": "3c3712613d84124b2b9236fbaa24571f4cd8a0196705c0662e83fd0133359e72"
   }
 }

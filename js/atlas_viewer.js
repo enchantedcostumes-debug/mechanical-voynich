@@ -1026,7 +1026,7 @@ const TRANSCRIPTION_DATA = window.TRANSCRIPTION_DATA || {};
                     <div class="botanical-card-img-wrap" style="height:210px; min-height:210px; max-height:210px; overflow:hidden; position:relative; background:#05070a; display:grid; grid-template-columns:1fr 1fr;">
                         <img src="${facsImg}" alt="" style="width:100%; height:100%; object-fit:contain; border-right:1px solid rgba(255,255,255,0.08); background:#05070a;" onerror="this.onerror=null; this.src='https://collections.library.yale.edu/iiif/2/1006076/full/1024,/0/default.jpg';">
                         <div style="position:relative; width:100%; height:100%; overflow:hidden;">
-                            <img src="${entry.plant_photo || entry.root_photo || ''}" alt="" style="width:100%; height:100%; object-fit:contain; background:#05070a;" onerror="this.onerror=null; this.src='assets/botanical_svg/${fKey}_plant.svg';">
+                            <img src="${entry.plant_photo || entry.root_photo || ''}" alt="" style="width:100%; height:100%; object-fit:contain; background:#05070a;" onerror="this.onerror=null; this.style.display='none';">
                         </div>
                     </div>
                     <div style="padding:0.85rem; flex:1; display:flex; flex-direction:column; min-width:0;">

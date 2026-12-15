@@ -14,7 +14,7 @@ function setBotanicalFilter(filterType) {
 
 function updateBotanicalCountsAndBanner(entriesAll) {
     const verifiedCount = entriesAll.filter(e => e.status === 'IDENTIFIED').length;
-    const unverifiedCount = entriesAll.filter(e => e.status !== 'IDENTIFIED').length;
+    const unverifiedCount = entriesAll.filter(e => e.status !== 'IDENTIFIED' && e.status !== 'MISSING_FOLIO').length;
     const keywords = ['venetian', 'trade', 'import', 'spice', 'theriac', 'rhubarb', 'spikenard', 'ginger', 'gamboge', 'resin', 'gum', 'silphium', 'asafoetida', 'siler', 'alexipharmic', 'albarello', 'exotic', 'oriental'];
     const importedCount = entriesAll.filter(e => {
         if (e.status === 'IMPORTED_SPICE_TRADE' || e.is_imported) return true;
@@ -108,7 +108,7 @@ function renderBotanicalGallery() {
             return keywords.some(kw => txt.includes(kw));
         });
     } else if (currentBotanicalFilter === 'pending') {
-        entries = entries.filter(e => e.status !== 'IDENTIFIED');
+        entries = entries.filter(e => e.status !== 'IDENTIFIED' && e.status !== 'MISSING_FOLIO');
     }
 
     if (query) {
@@ -134,31 +134,39 @@ function renderBotanicalGallery() {
         const cleanFolio = entry.folio.toLowerCase().replace(/^f/, '').trim();
         const fKey = 'f' + cleanFolio;
         const facsInfo = resolveBotanicalFolioImg(cleanFolio, fKey, folioImages);
-        const plantPhotoSrc = 'assets/botanical/' + fKey + '_plant.jpg';
+        const plantPhotoSrc = (entry.plant_photo && entry.plant_photo !== '') ? entry.plant_photo : '';
         const animGifSrc = getBotanicalAnimGifSrc(fKey);
         const animGifBadgeHtml = animGifSrc
             ? `<img src="${animGifSrc}" alt="${entry.common_name} Animated Cel" title="Living 2D Watercolor Cel (${fKey})" loading="lazy" style="position:absolute; right:6px; bottom:6px; width:54px; height:54px; object-fit:contain; background:rgba(248,243,232,0.92); border:1px solid rgba(139,30,30,0.45); border-radius:6px; padding:2px; box-shadow:0 2px 6px rgba(0,0,0,0.45); pointer-events:none;">`
             : '';
-        const plantFallback = (entry.plant_photo && entry.plant_photo !== '') ? entry.plant_photo : ('assets/botanical_svg/' + fKey + '_plant.svg');
+        const noPhotoCellHtml = `<div style="display:flex; align-items:center; justify-content:center; text-align:center; height:100%; width:100%; padding:0.5rem; background:#1E1914; color:#C4B69C; font-size:0.74rem; line-height:1.35;">No verified photograph on file</div>`;
+        const plantCellHtml = plantPhotoSrc
+            ? `<img src="${plantPhotoSrc}" alt="${entry.common_name}" style="height:100%; width:100%; object-fit:contain;" loading="lazy" onerror="this.onerror=null; this.outerHTML='<div style=&quot;display:flex;align-items:center;justify-content:center;text-align:center;height:100%;width:100%;padding:0.5rem;background:#1E1914;color:#C4B69C;font-size:0.74rem;line-height:1.35;&quot;>No verified photograph on file</div>';">`
+            : noPhotoCellHtml;
         const facsCellHtml = facsInfo.isLost
             ? `<div style="display:flex; align-items:center; justify-content:center; text-align:center; height:100%; width:100%; padding:0.5rem; background:#1E1914; color:#F3ECE0; font-size:0.74rem; line-height:1.35; border-right:1px solid rgba(206,191,164,0.28);">Lost Folio ${fKey}<br>(pre-1912)</div>`
             : `<img src="${facsInfo.src}" alt="${fKey} Drawing" style="height:100%; width:100%; object-fit:contain; border-right:1px solid rgba(206,191,164,0.28);" loading="lazy">`;
+        const diagRaw = entry.root_diagnosis || '';
+        const diagShort = diagRaw.length > 115 ? (diagRaw.substring(0, 115) + '...') : diagRaw;
         const card = document.createElement('div');
         card.className = 'botanical-card';
 
         const isIdentified = entry.status === 'IDENTIFIED';
+        const isMissingFolio = entry.status === 'MISSING_FOLIO';
 
-        if (isIdentified) {
+        if (isIdentified || isMissingFolio) {
+            const pillClass = isIdentified ? 'identified' : 'pending';
+            const pillLabel = isIdentified ? '✓ VERIFIED · Uncontested' : 'MISSING LEAF · Pre-1912';
             card.innerHTML = `
                 <div class="botanical-card-header">
                     <span>Folio ${fKey}</span>
-                    <span class="dossier-pill identified" style="font-size:0.68rem; padding:0.15rem 0.45rem; font-weight:700;">
-                        ✓ VERIFIED · Uncontested
+                    <span class="dossier-pill ${pillClass}" style="font-size:0.68rem; padding:0.15rem 0.45rem; font-weight:700;">
+                        ${pillLabel}
                     </span>
                 </div>
                 <div class="botanical-card-img-wrap" style="display:grid; grid-template-columns:1fr 1fr; background:#1E1914; position:relative;">
                     ${facsCellHtml}
-                    <img src="${plantPhotoSrc}" alt="${entry.common_name}" style="height:100%; width:100%; object-fit:contain;" loading="lazy" onerror="this.onerror=null; this.src='${plantFallback}';">
+                    ${plantCellHtml}
                     ${animGifBadgeHtml}
                 </div>
                 <div style="padding:0.85rem; flex:1; display:flex; flex-direction:column;">
@@ -169,7 +177,7 @@ function renderBotanicalGallery() {
                         ${entry.binomial} (${entry.family})
                     </div>
                     <div style="font-size:0.78rem; color:var(--ink-muted); line-height:1.45; margin-bottom:0.75rem; flex:1;">
-                        ${(entry.root_diagnosis || '').substring(0, 115)}...
+                        ${diagShort}
                     </div>
                     <div style="display:flex; gap:0.35rem;">
                         <button class="btn-action btn-highlight" onclick="openBotanicalDossier('${fKey}')" style="flex:1; justify-content:center; padding:0.35rem; font-size:0.75rem;">
@@ -204,7 +212,7 @@ function renderBotanicalGallery() {
                 </div>
                 <div class="botanical-card-img-wrap" style="display:grid; grid-template-columns:1fr 1fr; background:#1E1914; position:relative;">
                     ${facsCellHtml}
-                    <img src="${plantPhotoSrc}" alt="${entry.common_name}" style="height:100%; width:100%; object-fit:contain;" loading="lazy" onerror="this.onerror=null; this.src='${plantFallback}';">
+                    ${plantCellHtml}
                     ${animGifBadgeHtml}
                 </div>
                 <div style="padding:0.85rem; flex:1; display:flex; flex-direction:column;">
@@ -215,7 +223,7 @@ function renderBotanicalGallery() {
                         ${entry.binomial}${entry.family ? ' (' + entry.family + ')' : ''}
                     </div>
                     <div style="font-size:0.78rem; color:var(--ink-muted); line-height:1.45; margin-bottom:0.65rem; flex:1;">
-                        ${(entry.root_diagnosis || '').substring(0, 115)}...
+                        ${diagShort}
                     </div>
                     <div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.45rem 0.55rem; margin-bottom:0.6rem;">
                         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; color:var(--ink-muted); margin-bottom:0.35rem;">
@@ -297,14 +305,19 @@ function openBotanicalDossier(folio, focusZone) {
     }
 
     const facsInfo = resolveBotanicalFolioImg(cleanFolio, fKey, folioImages);
-    const plantPhotoSrc = 'assets/botanical/' + fKey + '_plant.jpg';
-    const rootPhotoSrc = 'assets/botanical/' + fKey + '_root.jpg';
-    const plantFallback = (entry.plant_photo && entry.plant_photo !== '') ? entry.plant_photo : ('assets/botanical_svg/' + fKey + '_plant.svg');
-    const rootFallback = (entry.root_photo && entry.root_photo !== '') ? entry.root_photo : ('assets/botanical_svg/' + fKey + '_root.svg');
+    const plantPhotoSrc = (entry.plant_photo && entry.plant_photo !== '') ? entry.plant_photo : '';
+    const rootPhotoSrc = (entry.root_photo && entry.root_photo !== '') ? entry.root_photo : '';
+    const missingPhotoCardHtml = `<div style="display:flex; align-items:center; justify-content:center; height:100%; min-height:220px; background:#1E1914; color:#C4B69C; text-align:center; padding:1rem; font-size:0.84rem;">No verified photograph on file</div>`;
+    const dossierPlantBody = plantPhotoSrc
+        ? `<img src="${plantPhotoSrc}" alt="${entry.common_name}" onerror="this.onerror=null; this.outerHTML='<div style=&quot;display:flex;align-items:center;justify-content:center;height:100%;min-height:220px;background:#1E1914;color:#C4B69C;text-align:center;padding:1rem;font-size:0.84rem;&quot;>No verified photograph on file</div>';">`
+        : missingPhotoCardHtml;
+    const dossierRootBody = rootPhotoSrc
+        ? `<img src="${rootPhotoSrc}" alt="${entry.common_name} Root" onerror="this.onerror=null; this.outerHTML='<div style=&quot;display:flex;align-items:center;justify-content:center;height:100%;min-height:220px;background:#1E1914;color:#C4B69C;text-align:center;padding:1rem;font-size:0.84rem;&quot;>No verified photograph on file</div>';">`
+        : missingPhotoCardHtml;
     const dossierFacsBody = facsInfo.isLost
         ? `<div style="display:flex; align-items:center; justify-content:center; height:100%; min-height:220px; background:#1E1914; color:#F3ECE0; text-align:center; padding:1rem; font-size:0.88rem;">Lost Folio ${fKey} (missing prior to 1912)</div>`
         : `<img src="${facsInfo.src}" alt="${fKey} Drawing">`;
-    const isPending = entry.status !== 'IDENTIFIED';
+    const isPending = entry.status !== 'IDENTIFIED' && entry.status !== 'MISSING_FOLIO';
     const tallies = typeof getFolioVoteTallies === 'function' ? getFolioVoteTallies(fKey) : { up: 0, down: 0, net: 0 };
     const dailyVote = typeof getDailyVoteStatus === 'function' ? getDailyVoteStatus() : { allowed: true };
 
@@ -351,7 +364,7 @@ function openBotanicalDossier(folio, focusZone) {
                         2. Comparative Botanical Photograph (${entry.common_name})
                     </div>
                     <div class="dossier-img-card">
-                        <img src="${plantPhotoSrc}" alt="${entry.common_name}" onerror="this.onerror=null; this.src='${plantFallback}';">
+                        ${dossierPlantBody}
                     </div>
                 </div>
                 <div>
@@ -359,7 +372,7 @@ function openBotanicalDossier(folio, focusZone) {
                         3. Microscopic Root / Specimen Morphology
                     </div>
                     <div class="dossier-img-card">
-                        <img src="${rootPhotoSrc}" alt="${entry.common_name} Root" onerror="this.onerror=null; this.src='${rootFallback}';">
+                        ${dossierRootBody}
                     </div>
                 </div>
             </div>
@@ -374,8 +387,8 @@ function openBotanicalDossier(folio, focusZone) {
                             ${entry.binomial}${entry.family ? ' (' + entry.family + ')' : ''}
                         </div>
                     </div>
-                    <span class="dossier-pill ${isPending ? 'pending' : 'identified'}">
-                        ${isPending ? 'UNVERIFIED · Proposed Match (Open to Vote)' : '✓ VERIFIED · Uncontested Identification'}
+                    <span class="dossier-pill ${entry.status === 'MISSING_FOLIO' ? 'pending' : (isPending ? 'pending' : 'identified')}">
+                        ${entry.status === 'MISSING_FOLIO' ? 'MISSING LEAF · Pre-1912' : (isPending ? 'UNVERIFIED · Proposed Match (Open to Vote)' : '✓ VERIFIED · Uncontested Identification')}
                     </span>
                 </div>
 
