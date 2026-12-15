@@ -5,7 +5,7 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261208b';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215c';
     var catalogPromise = null;
     var catalogCache = null;
 

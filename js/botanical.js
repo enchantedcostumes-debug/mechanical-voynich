@@ -3,6 +3,11 @@
  * Independent Researcher: Tammy Lou Casey
  */
 let currentBotanicalFilter = 'all';
+const BOTANICAL_ASSET_VER = '20261215c';
+function withBotanicalVer(u) {
+    if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || '';
+    return u.indexOf('?') === -1 ? (u + '?v=' + BOTANICAL_ASSET_VER) : u;
+}
 
 function setBotanicalFilter(filterType) {
     currentBotanicalFilter = filterType;
@@ -134,7 +139,7 @@ function renderBotanicalGallery() {
         const cleanFolio = entry.folio.toLowerCase().replace(/^f/, '').trim();
         const fKey = 'f' + cleanFolio;
         const facsInfo = resolveBotanicalFolioImg(cleanFolio, fKey, folioImages);
-        const plantPhotoSrc = (entry.plant_photo && entry.plant_photo !== '') ? entry.plant_photo : '';
+        const plantPhotoSrc = (entry.plant_photo && entry.plant_photo !== '') ? withBotanicalVer(entry.plant_photo) : '';
         const animGifSrc = getBotanicalAnimGifSrc(fKey);
         const animGifBadgeHtml = animGifSrc
             ? `<img src="${animGifSrc}" alt="${entry.common_name} Animated Cel" title="Living 2D Watercolor Cel (${fKey})" loading="lazy" style="position:absolute; right:6px; bottom:6px; width:54px; height:54px; object-fit:contain; background:rgba(248,243,232,0.92); border:1px solid rgba(139,30,30,0.45); border-radius:6px; padding:2px; box-shadow:0 2px 6px rgba(0,0,0,0.45); pointer-events:none;">`
@@ -305,8 +310,8 @@ function openBotanicalDossier(folio, focusZone) {
     }
 
     const facsInfo = resolveBotanicalFolioImg(cleanFolio, fKey, folioImages);
-    const plantPhotoSrc = (entry.plant_photo && entry.plant_photo !== '') ? entry.plant_photo : '';
-    const rootPhotoSrc = (entry.root_photo && entry.root_photo !== '') ? entry.root_photo : '';
+    const plantPhotoSrc = (entry.plant_photo && entry.plant_photo !== '') ? withBotanicalVer(entry.plant_photo) : '';
+    const rootPhotoSrc = (entry.root_photo && entry.root_photo !== '') ? withBotanicalVer(entry.root_photo) : '';
     const missingPhotoCardHtml = `<div style="display:flex; align-items:center; justify-content:center; height:100%; min-height:220px; background:#1E1914; color:#C4B69C; text-align:center; padding:1rem; font-size:0.84rem;">No verified photograph on file</div>`;
     const dossierPlantBody = plantPhotoSrc
         ? `<img src="${plantPhotoSrc}" alt="${entry.common_name}" onerror="this.onerror=null; this.outerHTML='<div style=&quot;display:flex;align-items:center;justify-content:center;height:100%;min-height:220px;background:#1E1914;color:#C4B69C;text-align:center;padding:1rem;font-size:0.84rem;&quot;>No verified photograph on file</div>';">`

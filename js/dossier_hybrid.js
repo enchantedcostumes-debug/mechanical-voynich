@@ -2,6 +2,11 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
+    var ASSET_VER = "20261215c";
+    function withVer(u) {
+        if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || "";
+        return u.indexOf("?") === -1 ? (u + "?v=" + ASSET_VER) : u;
+    }
     var COMPOSITE_SVG_MAP = {
         "88v": "88v_and_89r.svg",
         "89r": "88v_and_89r.svg",
@@ -55,7 +60,7 @@
                 clearTimeout(timer);
             }
         }
-        var snapRes = await fetch(staticPath);
+        var snapRes = await fetch(withVer(staticPath));
         if (!snapRes.ok) throw new Error("Failed to load " + staticPath);
         return { source: "PostgreSQL Static Snapshot", data: await snapRes.json() };
     }
@@ -80,10 +85,15 @@
         var clean = folioKey.replace(/^f/, "");
         var svgFile = COMPOSITE_SVG_MAP[clean] || (clean ? clean + ".svg" : "");
         var isLost = Boolean(clean && LOST_FOLIOS[clean]);
+        var bEntry = (folioKey && window.BOTANICAL_DATA) ? (window.BOTANICAL_DATA[folioKey] || window.BOTANICAL_DATA[clean] || null) : null;
         var folioSvg = d.folio_svg || (!isLost && svgFile ? "assets/images/" + svgFile : "");
         var folioImg = d.folio_image || folioSvg || (window.FOLIO_IMAGES_DATA && !isLost ? (window.FOLIO_IMAGES_DATA[clean] || window.FOLIO_IMAGES_DATA[folioKey] || "") : "");
-        var plantImg = d.plant_image || (folioKey ? "assets/botanical/" + folioKey + "_plant.jpg" : "");
-        var rootImg = d.root_image || (folioKey ? "assets/botanical/" + folioKey + "_root.jpg" : "");
+        var rawPlant = (bEntry && typeof bEntry.plant_photo === "string") ? bEntry.plant_photo : (d.plant_image || "");
+        if (rawPlant.indexOf("botanical_svg") !== -1) rawPlant = "";
+        var rawRoot = (bEntry && typeof bEntry.root_photo === "string") ? bEntry.root_photo : (d.root_image || "");
+        if (rawRoot.indexOf("botanical_svg") !== -1) rawRoot = "";
+        var plantImg = withVer(rawPlant);
+        var rootImg = withVer(rawRoot);
         var animGif = (folioKey && !isLost && ANIM_GIF_FOLIOS[folioKey]) ? (d.anim_gif || ("assets/plants_anim/" + folioKey + ".gif")) : "";
         return {
             folioKey: folioKey,
@@ -283,14 +293,14 @@
                         plates.push(
                             '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.6rem;">' +
                             '<div style="font-size:0.74rem; font-weight:700; color:var(--azurite); text-transform:uppercase; margin-bottom:0.35rem;">Reference Botanical Plate</div>' +
-                            '<img src="' + esc(m.plantImage) + '" alt="' + esc(herb.common_name) + '" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;"></div>'
+                            '<img src="' + esc(m.plantImage) + '" alt="' + esc(herb.common_name) + '" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;" onerror="this.onerror=null; var p=this.parentNode; if(p){p.style.display=\'none\';}"></div>'
                         );
                     }
                     if (m.rootImage) {
                         plates.push(
                             '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.6rem;">' +
                             '<div style="font-size:0.74rem; font-weight:700; color:var(--verdigris); text-transform:uppercase; margin-bottom:0.35rem;">Root &amp; Specimen Morphology</div>' +
-                            '<img src="' + esc(m.rootImage) + '" alt="' + esc(herb.common_name) + ' Root" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;"></div>'
+                            '<img src="' + esc(m.rootImage) + '" alt="' + esc(herb.common_name) + ' Root" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;" onerror="this.onerror=null; var p=this.parentNode; if(p){p.style.display=\'none\';}"></div>'
                         );
                     }
                     if (m.animGif) {

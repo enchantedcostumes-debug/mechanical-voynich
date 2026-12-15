@@ -236,7 +236,7 @@
 
         if (!window.MV_CART && !document.querySelector('script[src*="js/voynich_cart.js"]')) {
             var cartScript = document.createElement('script');
-            cartScript.src = 'js/voynich_cart.js' + '?v=20261208b';
+            cartScript.src = 'js/voynich_cart.js' + '?v=20261215c';
             document.body.appendChild(cartScript);
         }
 
