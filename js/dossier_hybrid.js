@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
-    var ASSET_VER = "20261215e";
+    var ASSET_VER = "20261215f";
     function withVer(u) {
         if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || "";
         return u.indexOf("?") === -1 ? (u + "?v=" + ASSET_VER) : u;
@@ -349,16 +349,16 @@
             var gHtml = (d.safety_tier === "STANDARD_MEDICINAL" && window.MV_CART && window.MV_CART.renderGermplasmPanel)
                 ? window.MV_CART.renderGermplasmPanel({ folioKey: m.folioKey, slug: d.slug, scientificName: d.scientific_name, safetyTier: d.safety_tier, compact: true })
                 : "";
-            return '<div style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--rubric); border-radius:4px; padding:1rem; display:flex; flex-direction:column;">' +
+            return '<div style="background:var(--vellum-plate,#FAF6EE); color:var(--ink,#1E1914); border:1px solid var(--vellum-border-strong,#A69170); border-top:3px solid var(--rubric,#8B261D); border-radius:4px; padding:1rem; display:flex; flex-direction:column;">' +
                 visualHtml +
-                '<div style="font-family:Cinzel,serif; color:var(--rubric); font-size:1.05rem; font-weight:700;">' + esc(d.common_name) + "</div>" +
-                '<div style="color:var(--azurite); font-style:italic; font-size:0.88rem; margin-bottom:0.45rem;">' + esc(d.scientific_name) + (d.family ? " &middot; " + esc(d.family) : "") + "</div>" +
-                '<div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:0.75rem; flex:1;">' +
+                '<div style="font-family:Cinzel,serif; color:var(--rubric,#8B261D); font-size:1.05rem; font-weight:700;">' + esc(d.common_name) + "</div>" +
+                '<div style="color:var(--azurite,#24476B); font-style:italic; font-weight:600; font-size:0.88rem; margin-bottom:0.45rem;">' + esc(d.scientific_name) + (d.family ? " &middot; " + esc(d.family) : "") + "</div>" +
+                '<div style="font-size:0.8rem; color:var(--ink-muted,#584C3E); margin-bottom:0.75rem; flex:1;">' +
                     (d.voynich_folios ? "Folios: <strong>" + esc(d.voynich_folios) + "</strong> &middot; " : "") +
                     "Tier: <strong>" + esc(d.safety_tier) + "</strong>" +
                 "</div>" +
                 gHtml +
-                '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '" class="btn-action btn-highlight" style="display:inline-flex; justify-content:center; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none;">Open Full Dossier &rarr;</a>' +
+                '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '" class="btn-action btn-highlight" style="display:inline-flex; justify-content:center; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none; background:var(--rubric,#8B261D); color:#FFFDF9; border:1px solid #6E1C15; border-radius:4px; font-weight:700;">Open Full Dossier &rarr;</a>' +
             "</div>";
         }).join("") + "</div>";
     }

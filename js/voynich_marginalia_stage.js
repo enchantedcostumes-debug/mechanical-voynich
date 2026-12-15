@@ -61,6 +61,23 @@
         f72v3_leolion: 'assets/cels/f72v3_leolion_idle.png'
     };
 
+    var CEL_FRAME_ORDER = {
+        f73r: [1, 0, 3, 2],
+        f79v_hound: [3, 2, 1, 0],
+        f79v_redbeast: [3, 0, 2, 1],
+        f80v_cloudbadger: [1, 0, 2, 3],
+        f70v1_greenram: [3, 1, 0, 2],
+        f72v3_leolion: [3, 0, 2, 1],
+        f25v_black_devil: [0, 1, 3, 2]
+    };
+
+    function resolveCelFrame(charId, stepIdx) {
+        var seq = CEL_FRAME_ORDER[charId] || [0, 1, 2, 3];
+        var n = seq.length || 4;
+        var raw = Math.floor(Number(stepIdx) || 0);
+        return seq[((raw % n) + n) % n];
+    }
+
     var celCache = {};
     function getCelImage(key) {
         if (!key) return null;
@@ -81,34 +98,34 @@
     }
 
     var WALKERS = [
-        { id: 'f25v', src: FOLIO_SPRITES.f25v, label: 'f25v · otaiin', title: 'Leaf-Chewing Dragon ("Devil Guy")', x: 60, speed: 44, dir: 1, yaw: 1.57, scale: 0.72, celScale: 0.94, gaitFreq: 7.4, phase: 0.0, idleEvery: 8.5 },
-        { id: 'f73r', src: FOLIO_SPRITES.f73r, label: 'f73r · Scorpius', title: 'Scorpio Spiky Lizard-Dragon', x: 130, speed: 48, dir: -1, yaw: -1.57, scale: 0.68, celScale: 0.90, gaitFreq: 9.2, phase: 1.7, idleEvery: 11.0 },
-        { id: 'f116v', src: FOLIO_SPRITES.f116v, label: 'f116v · michiton', title: 'Final-Folio Horned Goat', x: 200, speed: 35, dir: 1, yaw: 1.57, scale: 0.66, celScale: 0.84, gaitFreq: 6.4, phase: 3.1, idleEvery: 12.5 },
-        { id: 'f73v', src: FOLIO_SPRITES.f73v, label: 'f73v · Sagittarius', title: 'Northern Italian Crossbowman', x: 270, speed: 28, dir: -1, yaw: -1.57, scale: 0.68, celScale: 0.90, gaitFreq: 5.4, phase: 4.4, idleEvery: 10.0 },
-        { id: 'f79v_mermaid', src: FOLIO_SPRITES.f79v_mermaid, label: 'f79v · Mermaid', title: 'Spotted-Tail Pool Mermaid', x: 340, speed: 32, dir: 1, yaw: 1.57, scale: 0.72, celScale: 0.96, gaitFreq: 5.8, phase: 0.8, idleEvery: 13.0 },
-        { id: 'f79v_fox', src: FOLIO_SPRITES.f79v_fox, label: 'f79v · Spotted Fox', title: 'Spotted Pool Fox / Weasel', x: 410, speed: 52, dir: -1, yaw: -1.57, scale: 0.64, celScale: 0.82, gaitFreq: 9.4, phase: 2.3, idleEvery: 9.5 },
-        { id: 'f79v_hound', src: FOLIO_SPRITES.f79v_hound, label: 'f79v · Curled Hound', title: 'Curled-Tail Tan Hound', x: 480, speed: 46, dir: 1, yaw: 1.57, scale: 0.66, celScale: 0.86, gaitFreq: 8.6, phase: 1.1, idleEvery: 11.5 },
-        { id: 'f79v_redbeast', src: FOLIO_SPRITES.f79v_redbeast, label: 'f79v · Red Beast', title: 'Crimson Pool Badger', x: 550, speed: 38, dir: -1, yaw: -1.57, scale: 0.62, celScale: 0.78, gaitFreq: 8.4, phase: 3.7, idleEvery: 10.5 },
-        { id: 'f80v_cloudbadger', src: FOLIO_SPRITES.f80v_cloudbadger, label: 'f80v · Cloud Badger', title: 'Striped Cloud Badger', x: 620, speed: 30, dir: 1, yaw: 1.57, scale: 0.62, celScale: 0.78, gaitFreq: 7.2, phase: 2.9, idleEvery: 14.0 },
-        { id: 'f70v1_greenram', src: FOLIO_SPRITES.f70v1_greenram, label: 'f70v1 · Aries Green', title: 'Light Aries Green-Backed Ram', x: 690, speed: 40, dir: -1, yaw: -1.57, scale: 0.70, celScale: 0.92, gaitFreq: 7.6, phase: 0.4, idleEvery: 12.0 },
-        { id: 'f71r_whiteram', src: FOLIO_SPRITES.f71r_whiteram, label: 'f71r · Aries Cream', title: 'Dark Aries Cream Grazing Ram', x: 760, speed: 42, dir: 1, yaw: 1.57, scale: 0.70, celScale: 0.92, gaitFreq: 7.8, phase: 4.1, idleEvery: 10.2 },
-        { id: 'f71v_pinkbull', src: FOLIO_SPRITES.f71v_pinkbull, label: 'f71v · Taurus Rose', title: 'Taurus Pale Rose-Ochre Bull', x: 830, speed: 33, dir: -1, yaw: -1.57, scale: 0.74, celScale: 0.96, gaitFreq: 6.4, phase: 1.9, idleEvery: 15.0 },
-        { id: 'f72r1_redbull', src: FOLIO_SPRITES.f72r1_redbull, label: 'f72r1 · Taurus Crimson', title: 'Taurus Deep-Crimson Bull', x: 900, speed: 45, dir: 1, yaw: 1.57, scale: 0.76, celScale: 0.98, gaitFreq: 7.8, phase: 3.3, idleEvery: 11.8 },
-        { id: 'f72r3_crayfish', src: FOLIO_SPRITES.f72r3_crayfish, label: 'f72r3 · Cancer', title: 'Cancer Crimson Crayfish', x: 970, speed: 36, dir: -1, yaw: -1.57, scale: 0.62, celScale: 0.80, gaitFreq: 9.6, phase: 0.6, idleEvery: 9.2 },
-        { id: 'f70v2_pisces', src: FOLIO_SPRITES.f70v2_pisces, label: 'f70v2 · Pisces', title: 'Pisces Tied Silver-Blue Fish', x: 1040, speed: 34, dir: 1, yaw: 1.57, scale: 0.68, celScale: 0.90, gaitFreq: 6.0, phase: 2.5, idleEvery: 13.5 },
-        { id: 'f72v3_leolion', src: FOLIO_SPRITES.f72v3_leolion, label: 'f72v3 · Leo', title: 'Leo Tufted-Tail Heraldic Lion', x: 1110, speed: 44, dir: -1, yaw: -1.57, scale: 0.76, celScale: 0.98, gaitFreq: 7.6, phase: 1.4, idleEvery: 12.2 }
+        { id: 'f25v', src: FOLIO_SPRITES.f25v, label: 'f25v · otaiin', title: 'Leaf-Chewing Dragon ("Devil Guy")', x: 60, speed: 22, dir: 1, yaw: 1.57, scale: 0.72, celScale: 0.94, gaitFreq: 3.1, phase: 0.0, idleEvery: 11.5 },
+        { id: 'f73r', src: FOLIO_SPRITES.f73r, label: 'f73r · Scorpius', title: 'Scorpio Spiky Lizard-Dragon', x: 130, speed: 24, dir: -1, yaw: -1.57, scale: 0.68, celScale: 0.90, gaitFreq: 3.4, phase: 1.7, idleEvery: 13.0 },
+        { id: 'f116v', src: FOLIO_SPRITES.f116v, label: 'f116v · michiton', title: 'Final-Folio Horned Goat', x: 200, speed: 19, dir: 1, yaw: 1.57, scale: 0.66, celScale: 0.84, gaitFreq: 2.8, phase: 3.1, idleEvery: 14.5 },
+        { id: 'f73v', src: FOLIO_SPRITES.f73v, label: 'f73v · Sagittarius', title: 'Northern Italian Crossbowman', x: 270, speed: 16, dir: -1, yaw: -1.57, scale: 0.68, celScale: 0.90, gaitFreq: 2.5, phase: 4.4, idleEvery: 12.0 },
+        { id: 'f79v_mermaid', src: FOLIO_SPRITES.f79v_mermaid, label: 'f79v · Mermaid', title: 'Spotted-Tail Pool Mermaid', x: 340, speed: 18, dir: 1, yaw: 1.57, scale: 0.72, celScale: 0.96, gaitFreq: 2.6, phase: 0.8, idleEvery: 15.0 },
+        { id: 'f79v_fox', src: FOLIO_SPRITES.f79v_fox, label: 'f79v · Spotted Fox', title: 'Spotted Pool Fox / Weasel', x: 410, speed: 25, dir: -1, yaw: -1.57, scale: 0.64, celScale: 0.82, gaitFreq: 3.4, phase: 2.3, idleEvery: 11.5 },
+        { id: 'f79v_hound', src: FOLIO_SPRITES.f79v_hound, label: 'f79v · Curled Hound', title: 'Curled-Tail Tan Hound', x: 480, speed: 23, dir: 1, yaw: 1.57, scale: 0.66, celScale: 0.86, gaitFreq: 3.2, phase: 1.1, idleEvery: 13.5 },
+        { id: 'f79v_redbeast', src: FOLIO_SPRITES.f79v_redbeast, label: 'f79v · Red Beast', title: 'Crimson Pool Badger', x: 550, speed: 20, dir: -1, yaw: -1.57, scale: 0.62, celScale: 0.78, gaitFreq: 3.0, phase: 3.7, idleEvery: 12.5 },
+        { id: 'f80v_cloudbadger', src: FOLIO_SPRITES.f80v_cloudbadger, label: 'f80v · Cloud Badger', title: 'Striped Cloud Badger', x: 620, speed: 17, dir: 1, yaw: 1.57, scale: 0.62, celScale: 0.78, gaitFreq: 2.7, phase: 2.9, idleEvery: 16.0 },
+        { id: 'f70v1_greenram', src: FOLIO_SPRITES.f70v1_greenram, label: 'f70v1 · Aries Green', title: 'Light Aries Green-Backed Ram', x: 690, speed: 20, dir: -1, yaw: -1.57, scale: 0.70, celScale: 0.92, gaitFreq: 2.9, phase: 0.4, idleEvery: 14.0 },
+        { id: 'f71r_whiteram', src: FOLIO_SPRITES.f71r_whiteram, label: 'f71r · Aries Cream', title: 'Dark Aries Cream Grazing Ram', x: 760, speed: 21, dir: 1, yaw: 1.57, scale: 0.70, celScale: 0.92, gaitFreq: 2.9, phase: 4.1, idleEvery: 12.2 },
+        { id: 'f71v_pinkbull', src: FOLIO_SPRITES.f71v_pinkbull, label: 'f71v · Taurus Rose', title: 'Taurus Pale Rose-Ochre Bull', x: 830, speed: 18, dir: -1, yaw: -1.57, scale: 0.74, celScale: 0.96, gaitFreq: 2.6, phase: 1.9, idleEvery: 17.0 },
+        { id: 'f72r1_redbull', src: FOLIO_SPRITES.f72r1_redbull, label: 'f72r1 · Taurus Crimson', title: 'Taurus Deep-Crimson Bull', x: 900, speed: 22, dir: 1, yaw: 1.57, scale: 0.76, celScale: 0.98, gaitFreq: 2.9, phase: 3.3, idleEvery: 13.8 },
+        { id: 'f72r3_crayfish', src: FOLIO_SPRITES.f72r3_crayfish, label: 'f72r3 · Cancer', title: 'Cancer Crimson Crayfish', x: 970, speed: 18, dir: -1, yaw: -1.57, scale: 0.62, celScale: 0.80, gaitFreq: 3.2, phase: 0.6, idleEvery: 11.2 },
+        { id: 'f70v2_pisces', src: FOLIO_SPRITES.f70v2_pisces, label: 'f70v2 · Pisces', title: 'Pisces Tied Silver-Blue Fish', x: 1040, speed: 18, dir: 1, yaw: 1.57, scale: 0.68, celScale: 0.90, gaitFreq: 2.6, phase: 2.5, idleEvery: 15.5 },
+        { id: 'f72v3_leolion', src: FOLIO_SPRITES.f72v3_leolion, label: 'f72v3 · Leo', title: 'Leo Tufted-Tail Heraldic Lion', x: 1110, speed: 22, dir: -1, yaw: -1.57, scale: 0.76, celScale: 0.98, gaitFreq: 2.9, phase: 1.4, idleEvery: 14.2 }
     ];
 
     /* ----------------------------------------------------------------------
        PART I: 6 INDEPENDENTLY ANIMATED BATHING LADIES (f78r PEN & WASH SKETCH)
        ---------------------------------------------------------------------- */
     var BATHERS = [
-        { xFrac: 0.11, action: 'pouring', cycle: 5.2, phase: 0.2, curlTone: '#7B6552', skin: '#E6DDD0', skinShade: '#D2C5B3', style: 'long' },
-        { xFrac: 0.26, action: 'washing_hair', cycle: 4.4, phase: 1.3, curlTone: '#8C755E', skin: '#E5DCD0', skinShade: '#D0C3B0', style: 'waves' },
-        { xFrac: 0.42, action: 'splashing', cycle: 3.7, phase: 2.1, curlTone: '#6F5A48', skin: '#E7DED1', skinShade: '#D3C6B4', style: 'bob' },
-        { xFrac: 0.58, action: 'lounging', cycle: 6.1, phase: 0.9, curlTone: '#89735B', skin: '#E6DDD0', skinShade: '#D1C4B1', style: 'floating' },
-        { xFrac: 0.74, action: 'sponging', cycle: 4.9, phase: 3.4, curlTone: '#755F4C', skin: '#E5DCCF', skinShade: '#CFC2AF', style: 'crown' },
-        { xFrac: 0.89, action: 'under_spout', cycle: 4.1, phase: 2.7, curlTone: '#806A54', skin: '#E6DDD0', skinShade: '#D2C5B3', style: 'long' }
+        { xFrac: 0.11, action: 'pouring', cycle: 7.4, phase: 0.2, curlTone: '#7B6552', skin: '#E6DDD0', skinShade: '#D2C5B3', style: 'long' },
+        { xFrac: 0.26, action: 'washing_hair', cycle: 6.6, phase: 1.3, curlTone: '#8C755E', skin: '#E5DCD0', skinShade: '#D0C3B0', style: 'waves' },
+        { xFrac: 0.42, action: 'splashing', cycle: 6.0, phase: 2.1, curlTone: '#6F5A48', skin: '#E7DED1', skinShade: '#D3C6B4', style: 'bob' },
+        { xFrac: 0.58, action: 'lounging', cycle: 8.5, phase: 0.9, curlTone: '#89735B', skin: '#E6DDD0', skinShade: '#D1C4B1', style: 'floating' },
+        { xFrac: 0.74, action: 'sponging', cycle: 7.2, phase: 3.4, curlTone: '#755F4C', skin: '#E5DCCF', skinShade: '#CFC2AF', style: 'crown' },
+        { xFrac: 0.89, action: 'under_spout', cycle: 6.4, phase: 2.7, curlTone: '#806A54', skin: '#E6DDD0', skinShade: '#D2C5B3', style: 'long' }
     ];
 
     var batherCanvas = null;
@@ -189,10 +206,10 @@
         var localT = (t + b.phase) % b.cycle;
         var p = (localT / b.cycle) * Math.PI * 2.0;
         var boost = isHover ? 1.5 : 1.0;
-        var boil = Math.floor(t * 6.0);
+        var boil = Math.floor(t * 2.5);
         var jit = Math.sin(boil * 2.3 + b.phase * 5.0) * 0.55;
 
-        var bodyBob = Math.sin(t * 2.1 + b.phase) * 1.4 * sc;
+        var bodyBob = Math.sin(t * 1.2 + b.phase) * 1.1 * sc;
         var shoulderY = waterY + 2.5 * sc + bodyBob;
         var headTilt = Math.sin(p) * 0.10 * boost;
         var armLAng = -2.35;
@@ -484,7 +501,7 @@
                 }
 
                 var cxPos = cbr.xFrac * w + (cbr.action === 'under_spout' ? Math.sin(cp) * 2.0 * sc : 0);
-                var cyBob = Math.sin(t * 2.1 + cbr.phase) * 1.4 * sc * amp;
+                var cyBob = Math.sin(t * 1.2 + cbr.phase) * 1.1 * sc * amp;
                 var sway = Math.sin(cp) * 0.045 * amp;
 
                 if (cbr.action === 'splashing' && (Math.random() < 0.09 || isHov)) {
@@ -758,7 +775,7 @@
         'varying vec3 vCol;',
         'void main() {',
         '  vec3 nObj = normalize(aNorm);',
-        '  float boil = floor(uTime * 6.0);',
+        '  float boil = floor(uTime * 2.5);',
         '  float jitter = sin(aPos.x * 29.0 + aPos.y * 37.0 + aPos.z * 23.0 + boil * 1.9);',
         '  vec3 pos = aPos + ((uOutlinePass == 1) ? nObj * (0.011 + 0.003 * jitter) : vec3(0.0));',
         '  vObjPos = aPos;',
@@ -788,7 +805,7 @@
         '    return;',
         '  }',
         '  if (uOutlinePass == 1) {',
-        '    float strokeBreak = 0.88 + 0.12 * sin(vObjPos.x * 52.0 + vObjPos.y * 61.0 + floor(uTime * 6.0));',
+        '    float strokeBreak = 0.88 + 0.12 * sin(vObjPos.x * 52.0 + vObjPos.y * 61.0 + floor(uTime * 2.5));',
         '    gl_FragColor = vec4(mix(quillInk, paperBase, 0.12 * (1.0 - strokeBreak)), 1.0);',
         '    return;',
         '  }',
@@ -985,27 +1002,27 @@
     }
 
     function computeRigPose(rigId, action, t, phase) {
-        var s = Math.sin(t * 7.2 + phase);
-        var c = Math.cos(t * 7.2 + phase);
+        var s = Math.sin(t * 3.4 + phase);
+        var c = Math.cos(t * 3.4 + phase);
         var pose = {};
 
         if (rigId === 'f25v') {
             if (action === 'chomp') {
-                pose.body = { ty: 0.03 * Math.abs(Math.sin(t * 5.0)), rx: 0.08 * Math.sin(t * 5.0), ry: 0.14 * Math.sin(t * 2.5) };
-                pose.head = { rx: -0.14 + 0.16 * Math.sin(t * 6.5), ry: 0.25 * Math.sin(t * 2.5) };
-                pose.jaw = { rx: 0.32 + 0.28 * Math.sin(t * 9.0) };
-                pose.wing_l = { rz: 0.35 + 0.42 * Math.sin(t * 8.0), ry: -0.25 };
-                pose.wing_r = { rz: -0.35 - 0.42 * Math.sin(t * 8.0), ry: 0.25 };
-                pose.tail_1 = { ry: 0.35 * Math.sin(t * 5.0), rx: 0.08 };
-                pose.tail_2 = { ry: 0.42 * Math.sin(t * 5.0 - 0.7) };
-                pose.tail_3 = { ry: 0.48 * Math.sin(t * 5.0 - 1.4) };
+                pose.body = { ty: 0.03 * Math.abs(Math.sin(t * 2.5)), rx: 0.08 * Math.sin(t * 2.5), ry: 0.14 * Math.sin(t * 1.3) };
+                pose.head = { rx: -0.14 + 0.16 * Math.sin(t * 3.2), ry: 0.25 * Math.sin(t * 1.3) };
+                pose.jaw = { rx: 0.32 + 0.28 * Math.sin(t * 4.2) };
+                pose.wing_l = { rz: 0.35 + 0.42 * Math.sin(t * 3.6), ry: -0.25 };
+                pose.wing_r = { rz: -0.35 - 0.42 * Math.sin(t * 3.6), ry: 0.25 };
+                pose.tail_1 = { ry: 0.35 * Math.sin(t * 2.5), rx: 0.08 };
+                pose.tail_2 = { ry: 0.42 * Math.sin(t * 2.5 - 0.7) };
+                pose.tail_3 = { ry: 0.48 * Math.sin(t * 2.5 - 1.4) };
             } else if (action === 'hop') {
-                var hopWave = Math.abs(Math.sin(t * 5.5));
-                pose.body = { ty: 0.18 * hopWave, rx: -0.16 * Math.sin(t * 5.5) };
+                var hopWave = Math.abs(Math.sin(t * 2.8));
+                pose.body = { ty: 0.18 * hopWave, rx: -0.16 * Math.sin(t * 2.8) };
                 pose.head = { rx: -0.12 * hopWave };
                 pose.jaw = { rx: 0.22 * hopWave };
-                pose.wing_l = { rz: 0.2 + 0.75 * Math.sin(t * 14.0), ry: -0.2 };
-                pose.wing_r = { rz: -0.2 - 0.75 * Math.sin(t * 14.0), ry: 0.2 };
+                pose.wing_l = { rz: 0.2 + 0.75 * Math.sin(t * 6.5), ry: -0.2 };
+                pose.wing_r = { rz: -0.2 - 0.75 * Math.sin(t * 6.5), ry: 0.2 };
                 pose.leg_fl = { rx: 0.45 * hopWave };
                 pose.leg_fr = { rx: 0.45 * hopWave };
                 pose.leg_bl = { rx: -0.35 * hopWave };
@@ -1013,52 +1030,52 @@
                 pose.tail_1 = { rx: 0.22 * hopWave };
             } else {
                 pose.body = { ty: 0.035 * Math.abs(s), rz: 0.05 * c };
-                pose.head = { rx: 0.06 * s, ry: 0.12 * Math.sin(t * 2.2 + phase) };
-                pose.jaw = { rx: 0.12 + 0.14 * Math.abs(Math.sin(t * 4.5 + phase)) };
-                pose.wing_l = { rz: 0.22 + 0.28 * Math.sin(t * 6.0 + phase), ry: -0.18 };
-                pose.wing_r = { rz: -0.22 - 0.28 * Math.sin(t * 6.0 + phase), ry: 0.18 };
+                pose.head = { rx: 0.06 * s, ry: 0.12 * Math.sin(t * 1.2 + phase) };
+                pose.jaw = { rx: 0.12 + 0.14 * Math.abs(Math.sin(t * 2.2 + phase)) };
+                pose.wing_l = { rz: 0.22 + 0.28 * Math.sin(t * 3.0 + phase), ry: -0.18 };
+                pose.wing_r = { rz: -0.22 - 0.28 * Math.sin(t * 3.0 + phase), ry: 0.18 };
                 pose.leg_fl = { rx: 0.42 * s };
                 pose.leg_br = { rx: 0.42 * s };
                 pose.leg_fr = { rx: -0.42 * s };
                 pose.leg_bl = { rx: -0.42 * s };
-                pose.tail_1 = { ry: 0.28 * Math.sin(t * 4.8 + phase) };
-                pose.tail_2 = { ry: 0.34 * Math.sin(t * 4.8 + phase - 0.8) };
-                pose.tail_3 = { ry: 0.38 * Math.sin(t * 4.8 + phase - 1.6) };
+                pose.tail_1 = { ry: 0.28 * Math.sin(t * 2.4 + phase) };
+                pose.tail_2 = { ry: 0.34 * Math.sin(t * 2.4 + phase - 0.8) };
+                pose.tail_3 = { ry: 0.38 * Math.sin(t * 2.4 + phase - 1.6) };
             }
             return pose;
         }
 
         if (rigId === 'f73r') {
-            var sL = Math.sin(t * 9.5 + phase);
+            var sL = Math.sin(t * 4.2 + phase);
             pose.body = { ty: 0.025 * Math.abs(sL), ry: 0.08 * sL };
-            pose.head = { ry: 0.16 * Math.sin(t * 3.1 + phase) };
+            pose.head = { ry: 0.16 * Math.sin(t * 1.6 + phase) };
             pose.leg_fl = { rx: 0.50 * sL };
             pose.leg_br = { rx: 0.50 * sL };
             pose.leg_fr = { rx: -0.50 * sL };
             pose.leg_bl = { rx: -0.50 * sL };
-            pose.tail_1 = { rx: 0.16 * Math.sin(t * 5.0 + phase), ry: 0.22 * sL };
-            pose.tail_2 = { rx: 0.25 * Math.sin(t * 5.0 + phase - 0.7) };
+            pose.tail_1 = { rx: 0.16 * Math.sin(t * 2.5 + phase), ry: 0.22 * sL };
+            pose.tail_2 = { rx: 0.25 * Math.sin(t * 2.5 + phase - 0.7) };
             return pose;
         }
 
         if (rigId === 'f116v') {
-            var sG = Math.sin(t * 6.4 + phase);
+            var sG = Math.sin(t * 3.0 + phase);
             pose.body = { ty: 0.045 * Math.abs(sG), rx: 0.06 * sG };
-            pose.head = { rx: 0.10 * Math.sin(t * 3.8 + phase), ry: 0.14 * Math.sin(t * 2.1 + phase) };
+            pose.head = { rx: 0.10 * Math.sin(t * 1.9 + phase), ry: 0.14 * Math.sin(t * 1.1 + phase) };
             pose.leg_fl = { rx: 0.46 * sG };
             pose.leg_br = { rx: 0.46 * sG };
             pose.leg_fr = { rx: -0.46 * sG };
             pose.leg_bl = { rx: -0.46 * sG };
-            pose.tail_1 = { rx: 0.30 * Math.sin(t * 8.0 + phase) };
+            pose.tail_1 = { rx: 0.30 * Math.sin(t * 3.8 + phase) };
             return pose;
         }
 
-        var sA = Math.sin(t * 5.4 + phase);
+        var sA = Math.sin(t * 2.6 + phase);
         pose.body = { ty: 0.03 * Math.abs(sA), ry: 0.08 * sA };
-        pose.head = { ry: 0.14 * Math.sin(t * 2.0 + phase) };
+        pose.head = { ry: 0.14 * Math.sin(t * 1.0 + phase) };
         pose.leg_fl = { rx: 0.44 * sA };
         pose.leg_fr = { rx: -0.44 * sA };
-        pose.arm_bow = { rx: 0.12 * Math.sin(t * 2.4 + phase) };
+        pose.arm_bow = { rx: 0.12 * Math.sin(t * 1.2 + phase) };
         return pose;
     }
 
@@ -1200,7 +1217,7 @@
             lastTs = now;
             state.t += dt;
             if (state.action === 'spin' && !state.dragging) {
-                state.yaw += dt * 1.15;
+                state.yaw += dt * 0.55;
             }
             var rect = canvas.getBoundingClientRect();
             var w = Math.max(240, Math.floor(rect.width || 440));
@@ -1265,12 +1282,12 @@
             var celImg = getCelImage(state.charId);
             if (celImg) {
                 var frameNum = state.mode === 'walk'
-                    ? (Math.floor(state.t * 8.0) % 4)
-                    : (state.mode === 'chomp' ? 1 : (state.stepIdx % 4));
+                    ? resolveCelFrame(state.charId, Math.floor(state.t * 3.2))
+                    : (state.mode === 'chomp' ? 1 : resolveCelFrame(state.charId, state.stepIdx));
                 var drawH = Math.min(w * 0.72, h * 0.84);
                 var drawX = (w - drawH) * 0.5;
                 var drawY = h - drawH - 18;
-                var bob = state.mode === 'walk' ? Math.abs(Math.sin(state.t * Math.PI * 4.0)) * 4.0 : 0;
+                var bob = state.mode === 'walk' ? Math.abs(Math.sin(state.t * Math.PI * 1.6)) * 2.5 : 0;
 
                 ctx.beginPath();
                 ctx.ellipse(w * 0.5, h - 18, drawH * 0.30, 7, 0, 0, Math.PI * 2);
@@ -1463,10 +1480,10 @@
                         if (!cImg) continue;
                         var isWAct = elapsed < cwk.actingUntil;
                         var isWHop = elapsed < cwk.hopUntil;
-                        var rateHz = cwk.gaitFreq || 8.2;
-                        var celIdx2 = isWAct ? 1 : (Math.floor(elapsed * rateHz + cwk.phase * 2.0) % 4);
+                        var rateHz = cwk.gaitFreq || 3.0;
+                        var celIdx2 = isWAct ? 1 : resolveCelFrame(cwk.id, Math.floor(elapsed * rateHz + cwk.phase * 2.0));
                         var spriteSize = Math.min(sh * 0.90, 96) * (cwk.celScale || 1.0);
-                        var hopLift = isWHop ? Math.abs(Math.sin(elapsed * 14.0)) * 11 : 0;
+                        var hopLift = isWHop ? Math.abs(Math.sin(elapsed * 6.5)) * 11 : 0;
                         var bobY = isWAct ? 0 : Math.abs(Math.sin(elapsed * rateHz + cwk.phase)) * 2.0;
                         var baseY = sh - 4 - hopLift - bobY;
 

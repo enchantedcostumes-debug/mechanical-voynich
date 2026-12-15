@@ -476,6 +476,62 @@
         "preview_image": "assets/images/85v_and_86r_(foldout).svg",
         "tie_preview_image": "assets/images/85v_and_86r_(foldout).svg",
         "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-gift-f25v-silk-pocket-square",
+        "variant_id": "contrado_silk_pocket_square",
+        "is_atelier_fabric": false,
+        "folio_key": "f25v",
+        "title": "Leaf-Chewing Dragon (f25v) 100% Real Silk Pocket Square",
+        "price_cents": 3400,
+        "size": "33x33cm Silk Satin",
+        "substrates": "100% Real Silk Satin / Twill (33x33cm, Baby-Hem Edge)",
+        "spec": "Lecture-blazer scale obsidian dragon & bistort leaf specimen on natural silk; printed to order in London, UK.",
+        "preview_image": "assets/cels/f25v_dragon_idle.png",
+        "tie_preview_image": "assets/cels/f25v_dragon_idle.png",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-gift-f85v-rosette-desk-mat",
+        "variant_id": "contrado_desk_mat",
+        "is_atelier_fabric": false,
+        "folio_key": "f85v-86r",
+        "title": "Nine-Rosette Foldout & Ghibelline Castles (f85v-f86r) Study Desk Blotter Mat",
+        "price_cents": 4400,
+        "size": "60x35cm Study Blotter",
+        "substrates": "Stitched Study Surface with Non-Slip Base (60x35cm or 80x40cm)",
+        "spec": "Six-panel cosmological rosette foldout mapped for academic desks, keyboards, and reading tables; printed to order in London, UK.",
+        "preview_image": "assets/images/85v_and_86r_(foldout).svg",
+        "tie_preview_image": "assets/images/85v_and_86r_(foldout).svg",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-gift-f67r-solar-desk-mat",
+        "variant_id": "contrado_desk_mat",
+        "is_atelier_fabric": false,
+        "folio_key": "f67r",
+        "title": "Radiant Solar Wheel (f67r) Astronomical Study Desk Blotter Mat",
+        "price_cents": 4400,
+        "size": "60x35cm Study Blotter",
+        "substrates": "Stitched Study Surface with Non-Slip Base (60x35cm or 80x40cm)",
+        "spec": "Golden solar face and radial Voynichese label spokes from the Quire 9 cosmological diagrams; printed to order in London, UK.",
+        "preview_image": "assets/cels/f67r_sun_face_idle.png",
+        "tie_preview_image": "assets/cels/f67r_sun_face_idle.png",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-gift-f49v-cipher-journal",
+        "variant_id": "contrado_journal_pouch",
+        "is_atelier_fabric": false,
+        "folio_key": "f49v",
+        "title": "26-Symbol Cipher Key Column (f49v) Handbound A5 Satin Seminar Journal",
+        "price_cents": 3600,
+        "size": "A5 Hardcover Journal (80pp)",
+        "substrates": "Handbound A5 Hardcover with Satin Print Cover & 80 Ivory Leaves",
+        "spec": "Twenty-six isolated marginal key glyphs from Beinecke MS 408 f49v bound on a 160-page seminar notebook; printed to order in London, UK.",
+        "preview_image": "assets/images/49v.svg",
+        "tie_preview_image": "assets/images/49v.svg",
+        "fulfillment": "contrado_helix_uk"
       }
     ],
     "excluded_platforms": [
@@ -559,7 +615,7 @@
       "subtitle": "Every animated MS 408 herbal specimen: 86 PNGs at 300 DPI + 43 looping GIFs + 172 HD frames",
       "category": "bundle",
       "price_cents": 2900,
-      "preview_image": "assets/plants_anim/f93r.gif",
+      "preview_image": "assets/cels/f93r_sunflower_idle.png",
       "preview_anim": "assets/plants_anim/f93r.gif",
       "asset_count": 43,
       "formats": [
@@ -586,8 +642,143 @@
       ],
       "stripe_payment_link": "",
       "fulfillment": "digital_r2"
+    },
+    {
+      "sku": "mv-bundle-scholar-gift-edition",
+      "title": "Scholar's Printable Gift Certificate & 16-Plate Fine-Art Offprint Folio",
+      "subtitle": "Evergreen academic gift edition for professors, thesis defenses, birthdays & sabbaticals: printable illuminated presentation certificate + 16 archival 300-DPI folio plates + Digital Monograph Companion",
+      "category": "bundle",
+      "price_cents": 3900,
+      "preview_image": "assets/cels/f25v_dragon_idle.png",
+      "preview_anim": "assets/plants_anim/f93r.gif",
+      "asset_count": 16,
+      "formats": [
+        "Printable Illuminated Presentation Certificate (Letter & A4 PDF-Ready Plate)",
+        "16 x Flagship 300-DPI Beinecke MS 408 Transparent & Archival Plates",
+        "Complete Curated Monograph & Codicological Offprint Companion"
+      ],
+      "stripe_payment_link": "",
+      "fulfillment": "digital_r2"
     }
   ],
+  "academic_gift_guides": {
+    "crypto_math": {
+      "key": "crypto_math",
+      "label": "Math, CS & Cryptology",
+      "tagline": "Cipher keys, combinatorial wheels, and topological rosette networks for computer scientists, cryptanalysts, and mathematicians.",
+      "recommended_skus": [
+        "mv-gift-f49v-cipher-journal",
+        "mv-gift-f85v-rosette-desk-mat",
+        "mv-gift-f25v-silk-pocket-square",
+        "mv-bundle-scholar-gift-edition"
+      ],
+      "edition_ids": [
+        "f49v",
+        "f17r",
+        "f85v-86r",
+        "f66r",
+        "f25v",
+        "f25v_black_devil",
+        "codex_gigas_devil",
+        "f67r_sun_face",
+        "f67v_sun_face"
+      ]
+    },
+    "botany_med": {
+      "key": "botany_med",
+      "label": "Botany, Pharmacy & Medicine",
+      "tagline": "All 43 animated herbal folios, Quire 13 hydrotherapy basins, and living medieval root/bath botanicals via safe partner seed links.",
+      "recommended_skus": [
+        "mv-bundle-botanical-43",
+        "mv-gift-f25v-silk-pocket-square",
+        "mv-bundle-scholar-gift-edition"
+      ],
+      "seed_kits": [
+        "medieval_root_garden",
+        "quire13_bath_herbs",
+        "venetian_resins_spices"
+      ],
+      "edition_ids": [
+        "f75r",
+        "f78r",
+        "f79v_mermaid",
+        "f80r",
+        "f82r",
+        "f84v"
+      ]
+    },
+    "history_classics": {
+      "key": "history_classics",
+      "label": "Medieval History & Rare Books",
+      "tagline": "Beinecke MS 408 & Codex Gigas comparanda, scribal marginalia, and museum-grade woven linen & silk editions for humanists and archivists.",
+      "recommended_skus": [
+        "mv-banner-rosettes-gatefold-linen",
+        "mv-gift-f49v-cipher-journal",
+        "mv-gift-f25v-silk-pocket-square",
+        "mv-bundle-scholar-gift-edition"
+      ],
+      "edition_ids": [
+        "codex_gigas_devil",
+        "f25v",
+        "f25v_black_devil",
+        "f73r",
+        "f73v",
+        "f79v_mermaid",
+        "f116v",
+        "f49v",
+        "f17r",
+        "f85v-86r"
+      ]
+    },
+    "astro_physics": {
+      "key": "astro_physics",
+      "label": "Astronomy & Physics",
+      "tagline": "Volvelle-inspired solar/lunar faces and all 12 Zodiac medallion folios across silk accessories, desk blotters, and mugs.",
+      "recommended_skus": [
+        "mv-gift-f67r-solar-desk-mat",
+        "mv-gift-f85v-rosette-desk-mat",
+        "mv-bundle-scholar-gift-edition"
+      ],
+      "edition_ids": [
+        "f67r_sun_face",
+        "f67v_sun_face",
+        "f68r_sun_face",
+        "f68v_moon_face",
+        "f70v1",
+        "f70v2",
+        "f71r",
+        "f71v",
+        "f72r1",
+        "f72r2",
+        "f72r3",
+        "f72v1",
+        "f72v2",
+        "f72v3",
+        "f73r",
+        "f73v"
+      ]
+    },
+    "under_40": {
+      "key": "under_40",
+      "label": "Advisor & Seminar Gifts Under $40",
+      "tagline": "Student-friendly gifts for thesis advisors, lab directors, dissertation defenses, birthdays, and sabbaticals ($12 to $39).",
+      "recommended_skus": [
+        "mv-gift-f25v-silk-pocket-square",
+        "mv-gift-f49v-cipher-journal",
+        "mv-bundle-scholar-gift-edition"
+      ],
+      "edition_ids": [
+        "f25v",
+        "codex_gigas_devil",
+        "f49v",
+        "f67r_sun_face",
+        "f73r",
+        "f79v_mermaid",
+        "f93r_sunflower",
+        "f85v-86r"
+      ]
+    }
+  },
   "contrado_atelier_skus": [
     {
       "sku": "mv-yardage-atelier-00-black-monster-dragons",
@@ -1019,6 +1210,62 @@
       "preview_image": "assets/images/85v_and_86r_(foldout).svg",
       "tie_preview_image": "assets/images/85v_and_86r_(foldout).svg",
       "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-gift-f25v-silk-pocket-square",
+      "variant_id": "contrado_silk_pocket_square",
+      "is_atelier_fabric": false,
+      "folio_key": "f25v",
+      "title": "Leaf-Chewing Dragon (f25v) 100% Real Silk Pocket Square",
+      "price_cents": 3400,
+      "size": "33x33cm Silk Satin",
+      "substrates": "100% Real Silk Satin / Twill (33x33cm, Baby-Hem Edge)",
+      "spec": "Lecture-blazer scale obsidian dragon & bistort leaf specimen on natural silk; printed to order in London, UK.",
+      "preview_image": "assets/cels/f25v_dragon_idle.png",
+      "tie_preview_image": "assets/cels/f25v_dragon_idle.png",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-gift-f85v-rosette-desk-mat",
+      "variant_id": "contrado_desk_mat",
+      "is_atelier_fabric": false,
+      "folio_key": "f85v-86r",
+      "title": "Nine-Rosette Foldout & Ghibelline Castles (f85v-f86r) Study Desk Blotter Mat",
+      "price_cents": 4400,
+      "size": "60x35cm Study Blotter",
+      "substrates": "Stitched Study Surface with Non-Slip Base (60x35cm or 80x40cm)",
+      "spec": "Six-panel cosmological rosette foldout mapped for academic desks, keyboards, and reading tables; printed to order in London, UK.",
+      "preview_image": "assets/images/85v_and_86r_(foldout).svg",
+      "tie_preview_image": "assets/images/85v_and_86r_(foldout).svg",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-gift-f67r-solar-desk-mat",
+      "variant_id": "contrado_desk_mat",
+      "is_atelier_fabric": false,
+      "folio_key": "f67r",
+      "title": "Radiant Solar Wheel (f67r) Astronomical Study Desk Blotter Mat",
+      "price_cents": 4400,
+      "size": "60x35cm Study Blotter",
+      "substrates": "Stitched Study Surface with Non-Slip Base (60x35cm or 80x40cm)",
+      "spec": "Golden solar face and radial Voynichese label spokes from the Quire 9 cosmological diagrams; printed to order in London, UK.",
+      "preview_image": "assets/cels/f67r_sun_face_idle.png",
+      "tie_preview_image": "assets/cels/f67r_sun_face_idle.png",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-gift-f49v-cipher-journal",
+      "variant_id": "contrado_journal_pouch",
+      "is_atelier_fabric": false,
+      "folio_key": "f49v",
+      "title": "26-Symbol Cipher Key Column (f49v) Handbound A5 Satin Seminar Journal",
+      "price_cents": 3600,
+      "size": "A5 Hardcover Journal (80pp)",
+      "substrates": "Handbound A5 Hardcover with Satin Print Cover & 80 Ivory Leaves",
+      "spec": "Twenty-six isolated marginal key glyphs from Beinecke MS 408 f49v bound on a 160-page seminar notebook; printed to order in London, UK.",
+      "preview_image": "assets/images/49v.svg",
+      "tie_preview_image": "assets/images/49v.svg",
+      "fulfillment": "contrado_helix_uk"
     }
   ],
   "curated_merch": [
@@ -1271,7 +1518,7 @@
       "title": "Double Starburst Sunflower",
       "folio": "Beinecke MS 408 f33v",
       "tagline": "Beinecke MS 408 f33v Double Starburst Sunflower",
-      "preview_image": "assets/plants_anim/f33v.gif",
+      "preview_image": "assets/cels/f33v_sunflower_idle.png",
       "tee_colors": [
         "cream",
         "black",
@@ -1444,7 +1691,7 @@
       "title": "Mandrake / Spiky Blue-Green Thistle Globes",
       "folio": "Beinecke MS 408 f6v",
       "tagline": "Beinecke MS 408 f6v Mandrake Thistle & Root",
-      "preview_image": "assets/plants_anim/f6v.gif",
+      "preview_image": "assets/cels/f6v_mandrake_idle.png",
       "tee_colors": [
         "cream",
         "black",
@@ -1479,7 +1726,7 @@
       "title": "Nettle / Red Pot-Root & Spiky Cone Crown",
       "folio": "Beinecke MS 408 f13r",
       "tagline": "Beinecke MS 408 f13r Nettle Red Pot-Root",
-      "preview_image": "assets/plants_anim/f13r.gif",
+      "preview_image": "assets/cels/f13r_nettle_idle.png",
       "tee_colors": [
         "cream",
         "black",
@@ -1514,7 +1761,7 @@
       "title": "Chicory / Striped Serpent-Root & Crimson Stars",
       "folio": "Beinecke MS 408 f14r",
       "tagline": "Beinecke MS 408 f14r Chicory Serpent-Root",
-      "preview_image": "assets/plants_anim/f14r.gif",
+      "preview_image": "assets/cels/f14r_chicory_idle.png",
       "tee_colors": [
         "cream",
         "black",
@@ -1549,7 +1796,7 @@
       "title": "Giant Sunflower / Heliotrope Dome & 4 Leaf Pairs",
       "folio": "Beinecke MS 408 f93r",
       "tagline": "Beinecke MS 408 f93r Giant Heliotrope Sunflower",
-      "preview_image": "assets/plants_anim/f93r.gif",
+      "preview_image": "assets/cels/f93r_sunflower_idle.png",
       "tee_colors": [
         "cream",
         "black",
@@ -1666,6 +1913,44 @@
         "90x90cm Square": 8800
       },
       "spec": "Printed to order in London, UK on natural silk (satin or twill weave) with machine baby-hem edge; centered 2400x2400 px motif."
+    },
+    {
+      "variant_id": "contrado_silk_pocket_square",
+      "short_tab_label": "Silk Pocket Square ($34)",
+      "label": "100% Real Silk Pocket Square (33x33cm)",
+      "tier": "contrado",
+      "price_cents": 3400,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "33x33cm Silk Satin",
+        "33x33cm Silk Twill"
+      ],
+      "default_size": "33x33cm Silk Satin",
+      "size_prices_cents": {
+        "33x33cm Silk Satin": 3400,
+        "33x33cm Silk Twill": 3400
+      },
+      "spec": "Printed to order in London, UK on 100% real silk satin or twill (33x33cm / 13x13 in) with fine machine baby-hem edge; proportioned for lecture blazers and faculty gifts."
+    },
+    {
+      "variant_id": "contrado_desk_mat",
+      "short_tab_label": "Study Desk Mat ($44+)",
+      "label": "Archival Study & Seminar Desk Blotter Mat",
+      "tier": "contrado",
+      "price_cents": 4400,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "60x35cm Study Blotter",
+        "80x40cm Reading-Room Mat"
+      ],
+      "default_size": "60x35cm Study Blotter",
+      "size_prices_cents": {
+        "60x35cm Study Blotter": 4400,
+        "80x40cm Reading-Room Mat": 5600
+      },
+      "spec": "Printed to order in London, UK on smooth tight-weave study surface with stitched edge and non-slip rubber base; lays flat across keyboard and reading desks."
     },
     {
       "variant_id": "contrado_silk_necktie",
@@ -1807,9 +2092,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -1856,9 +2143,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -1903,9 +2192,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -1952,9 +2243,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2001,9 +2294,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2033,9 +2328,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2065,9 +2362,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2097,9 +2396,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2129,9 +2430,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2161,9 +2464,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2193,9 +2498,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2225,9 +2532,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2257,9 +2566,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2289,9 +2600,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2321,9 +2634,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2353,9 +2668,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2402,9 +2719,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2449,9 +2768,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2464,7 +2785,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Double Starburst Sunflower",
       "folio": "Beinecke MS 408 f33v",
-      "preview_image": "assets/plants_anim/f33v.gif",
+      "preview_image": "assets/cels/f33v_sunflower_idle.png",
       "idle_image": "assets/cels/f33v_sunflower_idle.png",
       "cel_strip": "assets/cels/f33v_sunflower_cel.png",
       "anim_gif": "assets/plants_anim/f33v.gif",
@@ -2498,9 +2819,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2513,7 +2836,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Green Pad-Leaf & Lily Bell",
       "folio": "Beinecke MS 408 f2v",
-      "preview_image": "assets/plants_anim/f2v.gif",
+      "preview_image": "assets/cels/f2v_bluebulb_idle.png",
       "idle_image": "assets/cels/f2v_bluebulb_idle.png",
       "cel_strip": "assets/cels/f2v_bluebulb_cel.png",
       "anim_gif": "assets/plants_anim/f2v.gif",
@@ -2530,9 +2853,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2545,7 +2870,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Four-Bloom Blue Violet",
       "folio": "Beinecke MS 408 f9v",
-      "preview_image": "assets/plants_anim/f9v.gif",
+      "preview_image": "assets/cels/f9v_violet_idle.png",
       "idle_image": "assets/cels/f9v_violet_idle.png",
       "cel_strip": "assets/cels/f9v_violet_cel.png",
       "anim_gif": "assets/plants_anim/f9v.gif",
@@ -2562,9 +2887,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2577,7 +2904,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Half-Tint Leaf & Acorn Crown",
       "folio": "Beinecke MS 408 f1v",
-      "preview_image": "assets/plants_anim/f1v.gif",
+      "preview_image": "assets/cels/f1v_henbane_idle.png",
       "idle_image": "assets/cels/f1v_henbane_idle.png",
       "cel_strip": "assets/cels/f1v_henbane_cel.png",
       "anim_gif": "assets/plants_anim/f1v.gif",
@@ -2594,9 +2921,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2609,7 +2938,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Eleven-Leaf Starburst Crown",
       "folio": "Beinecke MS 408 f25v",
-      "preview_image": "assets/plants_anim/f25v.gif",
+      "preview_image": "assets/cels/f25v_snakeweed_idle.png",
       "idle_image": "assets/cels/f25v_snakeweed_idle.png",
       "cel_strip": "assets/cels/f25v_snakeweed_cel.png",
       "anim_gif": "assets/plants_anim/f25v.gif",
@@ -2626,9 +2955,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2641,7 +2972,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Fern-Arm Blue Bell & Tangled-Knot Root",
       "folio": "Beinecke MS 408 f26v",
-      "preview_image": "assets/plants_anim/f26v.gif",
+      "preview_image": "assets/cels/f26v_weirdplant_idle.png",
       "idle_image": "assets/cels/f26v_weirdplant_idle.png",
       "cel_strip": "assets/cels/f26v_weirdplant_cel.png",
       "anim_gif": "assets/plants_anim/f26v.gif",
@@ -2658,9 +2989,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2673,7 +3006,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Diamond-Scale Tower & Blue Rosette",
       "folio": "Beinecke MS 408 f38v",
-      "preview_image": "assets/plants_anim/f38v.gif",
+      "preview_image": "assets/cels/f38v_iris_idle.png",
       "idle_image": "assets/cels/f38v_iris_idle.png",
       "cel_strip": "assets/cels/f38v_iris_cel.png",
       "anim_gif": "assets/plants_anim/f38v.gif",
@@ -2690,9 +3023,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2705,7 +3040,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Double Crimson-Radish & Dotted Umbel",
       "folio": "Beinecke MS 408 f41v",
-      "preview_image": "assets/plants_anim/f41v.gif",
+      "preview_image": "assets/cels/f41v_weirdroot_idle.png",
       "idle_image": "assets/cels/f41v_weirdroot_idle.png",
       "cel_strip": "assets/cels/f41v_weirdroot_cel.png",
       "anim_gif": "assets/plants_anim/f41v.gif",
@@ -2722,9 +3057,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2737,7 +3074,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Serpentine Coiled-Leaf & Blue Raceme",
       "folio": "Beinecke MS 408 f51v",
-      "preview_image": "assets/plants_anim/f51v.gif",
+      "preview_image": "assets/cels/f51v_weirdplant_idle.png",
       "idle_image": "assets/cels/f51v_weirdplant_idle.png",
       "cel_strip": "assets/cels/f51v_weirdplant_cel.png",
       "anim_gif": "assets/plants_anim/f51v.gif",
@@ -2754,9 +3091,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2769,7 +3108,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Star-Umbel & Crimson Rosary-Bead Root",
       "folio": "Beinecke MS 408 f65r",
-      "preview_image": "assets/plants_anim/f65r.gif",
+      "preview_image": "assets/cels/f65r_redblossom_idle.png",
       "idle_image": "assets/cels/f65r_redblossom_idle.png",
       "cel_strip": "assets/cels/f65r_redblossom_cel.png",
       "anim_gif": "assets/plants_anim/f65r.gif",
@@ -2786,9 +3125,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2818,9 +3159,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2865,9 +3208,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2897,9 +3242,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2929,9 +3276,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -2978,9 +3327,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3010,9 +3361,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3042,9 +3395,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3074,9 +3429,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3106,9 +3463,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3138,9 +3497,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3170,9 +3531,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3202,9 +3565,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3234,9 +3599,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3266,9 +3633,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3298,9 +3667,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3330,9 +3701,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3362,9 +3735,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3394,9 +3769,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3426,9 +3803,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3475,9 +3854,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3507,9 +3888,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3556,9 +3939,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3588,9 +3973,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3603,7 +3990,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Wormwood / Thistle-Crown & Coiled Root",
       "folio": "Beinecke MS 408 f2r",
-      "preview_image": "assets/plants_anim/f2r.gif",
+      "preview_image": "assets/cels/f2r_wormwood_idle.png",
       "idle_image": "assets/cels/f2r_wormwood_idle.png",
       "cel_strip": "assets/cels/f2r_wormwood_cel.png",
       "anim_gif": "assets/plants_anim/f2r.gif",
@@ -3620,9 +4007,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3635,7 +4024,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Plantain / Two-Tone Striped Blade Stack",
       "folio": "Beinecke MS 408 f3r",
-      "preview_image": "assets/plants_anim/f3r.gif",
+      "preview_image": "assets/cels/f3r_plantain_idle.png",
       "idle_image": "assets/cels/f3r_plantain_idle.png",
       "cel_strip": "assets/cels/f3r_plantain_cel.png",
       "anim_gif": "assets/plants_anim/f3r.gif",
@@ -3652,9 +4041,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3667,7 +4058,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Peony / Blue-Cup Bloom & Segmented Rhizome",
       "folio": "Beinecke MS 408 f3v",
-      "preview_image": "assets/plants_anim/f3v.gif",
+      "preview_image": "assets/cels/f3v_peony_idle.png",
       "idle_image": "assets/cels/f3v_peony_idle.png",
       "cel_strip": "assets/cels/f3v_peony_cel.png",
       "anim_gif": "assets/plants_anim/f3v.gif",
@@ -3684,9 +4075,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3699,7 +4092,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Lady's Mantle / Red-and-Green Sprig Spray",
       "folio": "Beinecke MS 408 f4r",
-      "preview_image": "assets/plants_anim/f4r.gif",
+      "preview_image": "assets/cels/f4r_ladysmantle_idle.png",
       "idle_image": "assets/cels/f4r_ladysmantle_idle.png",
       "cel_strip": "assets/cels/f4r_ladysmantle_cel.png",
       "anim_gif": "assets/plants_anim/f4r.gif",
@@ -3716,9 +4109,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3731,7 +4126,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Centaury / Blue Bell & Crescent-Leaf Stalk",
       "folio": "Beinecke MS 408 f4v",
-      "preview_image": "assets/plants_anim/f4v.gif",
+      "preview_image": "assets/cels/f4v_centaury_idle.png",
       "idle_image": "assets/cels/f4v_centaury_idle.png",
       "cel_strip": "assets/cels/f4v_centaury_cel.png",
       "anim_gif": "assets/plants_anim/f4v.gif",
@@ -3748,9 +4143,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3763,7 +4160,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Greater Celandine / Twin Crescent-Leaf Hood",
       "folio": "Beinecke MS 408 f5r",
-      "preview_image": "assets/plants_anim/f5r.gif",
+      "preview_image": "assets/cels/f5r_celandine_idle.png",
       "idle_image": "assets/cels/f5r_celandine_idle.png",
       "cel_strip": "assets/cels/f5r_celandine_cel.png",
       "anim_gif": "assets/plants_anim/f5r.gif",
@@ -3780,9 +4177,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3795,7 +4194,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Black Hellebore / Crimson-Star Woodland Herb",
       "folio": "Beinecke MS 408 f5v",
-      "preview_image": "assets/plants_anim/f5v.gif",
+      "preview_image": "assets/cels/f5v_hellebore_idle.png",
       "idle_image": "assets/cels/f5v_hellebore_idle.png",
       "cel_strip": "assets/cels/f5v_hellebore_cel.png",
       "anim_gif": "assets/plants_anim/f5v.gif",
@@ -3812,9 +4211,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3827,7 +4228,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Monkshood / Red-Lipped Urn Buds & Bulb",
       "folio": "Beinecke MS 408 f6r",
-      "preview_image": "assets/plants_anim/f6r.gif",
+      "preview_image": "assets/cels/f6r_monkshood_idle.png",
       "idle_image": "assets/cels/f6r_monkshood_idle.png",
       "cel_strip": "assets/cels/f6r_monkshood_cel.png",
       "anim_gif": "assets/plants_anim/f6r.gif",
@@ -3844,9 +4245,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3859,7 +4262,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Mandrake / Spiky Blue-Green Thistle Globes",
       "folio": "Beinecke MS 408 f6v",
-      "preview_image": "assets/plants_anim/f6v.gif",
+      "preview_image": "assets/cels/f6v_mandrake_idle.png",
       "idle_image": "assets/cels/f6v_mandrake_idle.png",
       "cel_strip": "assets/cels/f6v_mandrake_cel.png",
       "anim_gif": "assets/plants_anim/f6v.gif",
@@ -3893,9 +4296,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3908,7 +4313,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Comfrey / Seven-Ray Starburst & Red Root",
       "folio": "Beinecke MS 408 f7r",
-      "preview_image": "assets/plants_anim/f7r.gif",
+      "preview_image": "assets/cels/f7r_comfrey_idle.png",
       "idle_image": "assets/cels/f7r_comfrey_idle.png",
       "cel_strip": "assets/cels/f7r_comfrey_cel.png",
       "anim_gif": "assets/plants_anim/f7r.gif",
@@ -3925,9 +4330,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3940,7 +4347,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Solomon's Seal / Crimson-Drop Crown & Rosette",
       "folio": "Beinecke MS 408 f7v",
-      "preview_image": "assets/plants_anim/f7v.gif",
+      "preview_image": "assets/cels/f7v_solomonsseal_idle.png",
       "idle_image": "assets/cels/f7v_solomonsseal_idle.png",
       "cel_strip": "assets/cels/f7v_solomonsseal_cel.png",
       "anim_gif": "assets/plants_anim/f7v.gif",
@@ -3957,9 +4364,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -3972,7 +4381,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "St. John's Wort / Broad Leaf Crown & Lacy Root",
       "folio": "Beinecke MS 408 f8r",
-      "preview_image": "assets/plants_anim/f8r.gif",
+      "preview_image": "assets/cels/f8r_stjohnswort_idle.png",
       "idle_image": "assets/cels/f8r_stjohnswort_idle.png",
       "cel_strip": "assets/cels/f8r_stjohnswort_cel.png",
       "anim_gif": "assets/plants_anim/f8r.gif",
@@ -3989,9 +4398,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4004,7 +4415,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Bladder Campion / Oval-Leaf & Red-Bud Stem",
       "folio": "Beinecke MS 408 f8v",
-      "preview_image": "assets/plants_anim/f8v.gif",
+      "preview_image": "assets/cels/f8v_bladdercampion_idle.png",
       "idle_image": "assets/cels/f8v_bladdercampion_idle.png",
       "cel_strip": "assets/cels/f8v_bladdercampion_cel.png",
       "anim_gif": "assets/plants_anim/f8v.gif",
@@ -4021,9 +4432,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4036,7 +4449,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Sage / Red-Stemmed Lobed Bush & Claw Root",
       "folio": "Beinecke MS 408 f9r",
-      "preview_image": "assets/plants_anim/f9r.gif",
+      "preview_image": "assets/cels/f9r_sage_idle.png",
       "idle_image": "assets/cels/f9r_sage_idle.png",
       "cel_strip": "assets/cels/f9r_sage_cel.png",
       "anim_gif": "assets/plants_anim/f9r.gif",
@@ -4053,9 +4466,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4068,7 +4483,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Dandelion / Twin Scarlet-Egg Root & Blue Blooms",
       "folio": "Beinecke MS 408 f10r",
-      "preview_image": "assets/plants_anim/f10r.gif",
+      "preview_image": "assets/cels/f10r_dandelion_idle.png",
       "idle_image": "assets/cels/f10r_dandelion_idle.png",
       "cel_strip": "assets/cels/f10r_dandelion_cel.png",
       "anim_gif": "assets/plants_anim/f10r.gif",
@@ -4085,9 +4500,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4100,7 +4517,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Asarabacca / Twin Blue-Hood Bells & Wavy Leaves",
       "folio": "Beinecke MS 408 f10v",
-      "preview_image": "assets/plants_anim/f10v.gif",
+      "preview_image": "assets/cels/f10v_asarabacca_idle.png",
       "idle_image": "assets/cels/f10v_asarabacca_idle.png",
       "cel_strip": "assets/cels/f10v_asarabacca_cel.png",
       "anim_gif": "assets/plants_anim/f10v.gif",
@@ -4117,9 +4534,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4132,7 +4551,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Sorrel / Blue-Florets Canopy Treelet",
       "folio": "Beinecke MS 408 f11r",
-      "preview_image": "assets/plants_anim/f11r.gif",
+      "preview_image": "assets/cels/f11r_sorrel_idle.png",
       "idle_image": "assets/cels/f11r_sorrel_idle.png",
       "cel_strip": "assets/cels/f11r_sorrel_cel.png",
       "anim_gif": "assets/plants_anim/f11r.gif",
@@ -4149,9 +4568,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4164,7 +4585,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Nettle / Red Pot-Root & Spiky Cone Crown",
       "folio": "Beinecke MS 408 f13r",
-      "preview_image": "assets/plants_anim/f13r.gif",
+      "preview_image": "assets/cels/f13r_nettle_idle.png",
       "idle_image": "assets/cels/f13r_nettle_idle.png",
       "cel_strip": "assets/cels/f13r_nettle_cel.png",
       "anim_gif": "assets/plants_anim/f13r.gif",
@@ -4198,9 +4619,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4213,7 +4636,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "White Bryony / Stacked Discs & Blue Trumpets",
       "folio": "Beinecke MS 408 f13v",
-      "preview_image": "assets/plants_anim/f13v.gif",
+      "preview_image": "assets/cels/f13v_bryony_idle.png",
       "idle_image": "assets/cels/f13v_bryony_idle.png",
       "cel_strip": "assets/cels/f13v_bryony_cel.png",
       "anim_gif": "assets/plants_anim/f13v.gif",
@@ -4230,9 +4653,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4245,7 +4670,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Chicory / Striped Serpent-Root & Crimson Stars",
       "folio": "Beinecke MS 408 f14r",
-      "preview_image": "assets/plants_anim/f14r.gif",
+      "preview_image": "assets/cels/f14r_chicory_idle.png",
       "idle_image": "assets/cels/f14r_chicory_idle.png",
       "cel_strip": "assets/cels/f14r_chicory_cel.png",
       "anim_gif": "assets/plants_anim/f14r.gif",
@@ -4279,9 +4704,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4294,7 +4721,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Vervain / Split-Wing Leaves & Five Berry Pods",
       "folio": "Beinecke MS 408 f14v",
-      "preview_image": "assets/plants_anim/f14v.gif",
+      "preview_image": "assets/cels/f14v_vervain_idle.png",
       "idle_image": "assets/cels/f14v_vervain_idle.png",
       "cel_strip": "assets/cels/f14v_vervain_cel.png",
       "anim_gif": "assets/plants_anim/f14v.gif",
@@ -4311,9 +4738,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4326,7 +4755,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Elecampane / Diamond Ochre Leaves & Star Daisy",
       "folio": "Beinecke MS 408 f15r",
-      "preview_image": "assets/plants_anim/f15r.gif",
+      "preview_image": "assets/cels/f15r_elecampane_idle.png",
       "idle_image": "assets/cels/f15r_elecampane_idle.png",
       "cel_strip": "assets/cels/f15r_elecampane_cel.png",
       "anim_gif": "assets/plants_anim/f15r.gif",
@@ -4343,9 +4772,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4358,7 +4789,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Juniper / Berry-Cluster Shrub",
       "folio": "Beinecke MS 408 f15v",
-      "preview_image": "assets/plants_anim/f15v.gif",
+      "preview_image": "assets/cels/f15v_juniper_idle.png",
       "idle_image": "assets/cels/f15v_juniper_idle.png",
       "cel_strip": "assets/cels/f15v_juniper_cel.png",
       "anim_gif": "assets/plants_anim/f15v.gif",
@@ -4375,9 +4806,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4390,7 +4823,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Birthwort / Spotted Leaf & Blue Bell",
       "folio": "Beinecke MS 408 f16r",
-      "preview_image": "assets/plants_anim/f16r.gif",
+      "preview_image": "assets/cels/f16r_birthwort_idle.png",
       "idle_image": "assets/cels/f16r_birthwort_idle.png",
       "cel_strip": "assets/cels/f16r_birthwort_cel.png",
       "anim_gif": "assets/plants_anim/f16r.gif",
@@ -4407,9 +4840,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4422,7 +4857,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Fennel / Sun-Wheel Umbel & Feathery Plumes",
       "folio": "Beinecke MS 408 f16v",
-      "preview_image": "assets/plants_anim/f16v.gif",
+      "preview_image": "assets/cels/f16v_fennel_idle.png",
       "idle_image": "assets/cels/f16v_fennel_idle.png",
       "cel_strip": "assets/cels/f16v_fennel_cel.png",
       "anim_gif": "assets/plants_anim/f16v.gif",
@@ -4439,9 +4874,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4454,7 +4891,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Valerian / Red-Root Rosette & Bell Flowers",
       "folio": "Beinecke MS 408 f17v",
-      "preview_image": "assets/plants_anim/f17v.gif",
+      "preview_image": "assets/cels/f17v_valerian_idle.png",
       "idle_image": "assets/cels/f17v_valerian_idle.png",
       "cel_strip": "assets/cels/f17v_valerian_cel.png",
       "anim_gif": "assets/plants_anim/f17v.gif",
@@ -4471,9 +4908,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4486,7 +4925,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Marigold / Celestial Starry Crown & Red Root",
       "folio": "Beinecke MS 408 f18r",
-      "preview_image": "assets/plants_anim/f18r.gif",
+      "preview_image": "assets/cels/f18r_marigold_idle.png",
       "idle_image": "assets/cels/f18r_marigold_idle.png",
       "cel_strip": "assets/cels/f18r_marigold_cel.png",
       "anim_gif": "assets/plants_anim/f18r.gif",
@@ -4503,9 +4942,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4518,7 +4959,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Mallow / Serrated Lobed Leaves & Budding Crown",
       "folio": "Beinecke MS 408 f18v",
-      "preview_image": "assets/plants_anim/f18v.gif",
+      "preview_image": "assets/cels/f18v_mallow_idle.png",
       "idle_image": "assets/cels/f18v_mallow_idle.png",
       "cel_strip": "assets/cels/f18v_mallow_cel.png",
       "anim_gif": "assets/plants_anim/f18v.gif",
@@ -4535,9 +4976,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4550,7 +4993,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Agrimony / Tentacle Root & Blue Bellflower",
       "folio": "Beinecke MS 408 f19r",
-      "preview_image": "assets/plants_anim/f19r.gif",
+      "preview_image": "assets/cels/f19r_agrimony_idle.png",
       "idle_image": "assets/cels/f19r_agrimony_idle.png",
       "cel_strip": "assets/cels/f19r_agrimony_cel.png",
       "anim_gif": "assets/plants_anim/f19r.gif",
@@ -4567,9 +5010,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4582,7 +5027,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Dog Rose / Serrated Green Bush & Pink Buds",
       "folio": "Beinecke MS 408 f19v",
-      "preview_image": "assets/plants_anim/f19v.gif",
+      "preview_image": "assets/cels/f19v_dogrose_idle.png",
       "idle_image": "assets/cels/f19v_dogrose_idle.png",
       "cel_strip": "assets/cels/f19v_dogrose_cel.png",
       "anim_gif": "assets/plants_anim/f19v.gif",
@@ -4599,9 +5044,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4614,7 +5061,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Yarrow / Coin-Leaf Woody Shrub",
       "folio": "Beinecke MS 408 f20r",
-      "preview_image": "assets/plants_anim/f20r.gif",
+      "preview_image": "assets/cels/f20r_yarrow_idle.png",
       "idle_image": "assets/cels/f20r_yarrow_idle.png",
       "cel_strip": "assets/cels/f20r_yarrow_cel.png",
       "anim_gif": "assets/plants_anim/f20r.gif",
@@ -4631,9 +5078,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4646,7 +5095,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Coriander / Twin Bells, Berries & Comb Root",
       "folio": "Beinecke MS 408 f25r",
-      "preview_image": "assets/plants_anim/f25r.gif",
+      "preview_image": "assets/cels/f25r_coriander_idle.png",
       "idle_image": "assets/cels/f25r_coriander_idle.png",
       "cel_strip": "assets/cels/f25r_coriander_cel.png",
       "anim_gif": "assets/plants_anim/f25r.gif",
@@ -4663,9 +5112,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     },
@@ -4678,7 +5129,7 @@
       "category_label": "Illuminated Botanicals (43)",
       "title": "Giant Sunflower / Heliotrope Dome & 4 Leaf Pairs",
       "folio": "Beinecke MS 408 f93r",
-      "preview_image": "assets/plants_anim/f93r.gif",
+      "preview_image": "assets/cels/f93r_sunflower_idle.png",
       "idle_image": "assets/cels/f93r_sunflower_idle.png",
       "cel_strip": "assets/cels/f93r_sunflower_cel.png",
       "anim_gif": "assets/plants_anim/f93r.gif",
@@ -4712,9 +5163,11 @@
         "pod_sticker": "",
         "contrado_flax_linen_banner": "",
         "contrado_silk_scarf": "",
+        "contrado_silk_pocket_square": "",
         "contrado_silk_necktie": "",
         "contrado_fabric_yardage": "",
         "contrado_journal_pouch": "",
+        "contrado_desk_mat": "",
         "contrado_fine_art_print": ""
       }
     }

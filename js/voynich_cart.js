@@ -5,8 +5,8 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215e';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215e';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215f';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215f';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;
@@ -27,9 +27,11 @@
     var CONTRADO_GLOBAL_MODES = {
         contrado_flax_linen_banner: 1,
         contrado_silk_scarf: 1,
+        contrado_silk_pocket_square: 1,
         contrado_silk_necktie: 1,
         contrado_fabric_yardage: 1,
         contrado_journal_pouch: 1,
+        contrado_desk_mat: 1,
         contrado_fine_art_print: 1
     };
     var SHIP_COUNTRIES = [
@@ -346,11 +348,13 @@
             '.mv-cntr-linen { width:74%; height:84%; background:repeating-linear-gradient(0deg, rgba(168,148,118,0.12) 0 2px, transparent 2px 5px), repeating-linear-gradient(90deg, rgba(168,148,118,0.12) 0 2px, transparent 2px 5px), #E6DAC2; border:1px solid rgba(110,92,69,0.52); border-radius:3px; box-shadow:0 12px 24px rgba(20,16,12,0.28); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8%; box-sizing:border-box; position:relative; }',
             '.mv-cntr-dowel { position:absolute; top:-8px; left:-10%; right:-10%; height:10px; background:linear-gradient(180deg, #9C7244, #5E4020); border-radius:5px; box-shadow:0 3px 6px rgba(0,0,0,0.35); }',
             '.mv-cntr-silk { width:80%; height:80%; background:radial-gradient(circle at 30% 25%, #FFFDF8, #F4EBDC 72%, #E8DBC3 100%); border:6px double #8B261D; outline:2px solid #C69B49; outline-offset:-11px; box-shadow:0 14px 28px rgba(20,16,12,0.26); display:flex; align-items:center; justify-content:center; padding:10%; box-sizing:border-box; position:relative; }',
-            '.mv-cntr-yard { width:86%; height:78%; background:#EFE5D0; border:1px dashed rgba(110,92,69,0.62); box-shadow:0 10px 22px rgba(20,16,12,0.22); display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); gap:6px; padding:16px 12px 18px; box-sizing:border-box; position:relative; }',
+            '.mv-cntr-yard { width:86%; height:78%; background:#EFE5D0; border:1px dashed rgba(110,92,69,0.62); box-shadow:0 10px 22px rgba(20,16,12,0.22); display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); gap:6px; padding:12px; box-sizing:border-box; position:relative; }',
             '.mv-cntr-book { width:62%; height:80%; background:linear-gradient(90deg, #5F1A14 0 14%, #8B261D 14% 17%, #DFD2B8 17% 100%); border:2px solid #6E1C15; border-radius:3px 7px 7px 3px; box-shadow:8px 14px 24px rgba(20,16,12,0.32); display:flex; align-items:center; justify-content:center; padding:10% 8% 10% 20%; box-sizing:border-box; position:relative; }',
             '.mv-cntr-pouch { width:76%; height:58%; background:linear-gradient(160deg, #4B1D24, #2E1015); border:2px solid #C69B49; border-radius:8px; box-shadow:0 12px 24px rgba(20,16,12,0.34); display:flex; align-items:center; justify-content:center; padding:8%; box-sizing:border-box; position:relative; }',
             '.mv-cntr-frame { width:78%; height:86%; background:#2C2017; padding:12px; box-sizing:border-box; box-shadow:0 14px 28px rgba(20,16,12,0.36); display:flex; }',
             '.mv-cntr-mat { flex:1; background:#FAF5EA; border:1px solid #CBB99B; padding:12%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }',
+            '.mv-cntr-pocket-sq { width:66%; height:66%; background:radial-gradient(circle at 30% 25%, #FFFDF8, #F4EBDC 74%, #E6D7BE 100%); border:4px solid #8B261D; outline:1.5px solid #C69B49; outline-offset:-8px; border-radius:4px; box-shadow:0 10px 22px rgba(20,16,12,0.28); transform:rotate(-4deg); display:flex; align-items:center; justify-content:center; padding:10%; box-sizing:border-box; position:relative; }',
+            '.mv-cntr-desk-mat { width:88%; height:58%; background:linear-gradient(135deg, #251C16 0%, #372A20 100%); border:3px solid #A69170; border-radius:10px; box-shadow:0 14px 26px rgba(20,16,12,0.34); display:flex; align-items:center; justify-content:center; padding:6%; box-sizing:border-box; position:relative; }',
             '.mv-germplasm-box { background:#EFE6D4; border:1px solid rgba(43,89,66,0.42); border-left:3px solid #2B5942; border-radius:4px; padding:0.55rem 0.65rem; margin-bottom:0.65rem; }',
             '.mv-germplasm-hdr { display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.38rem; }',
             '.mv-germplasm-tag { font-family:"JetBrains Mono", monospace; font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#2B5942; }',
@@ -490,7 +494,7 @@
             if (it.size) metaParts.push(esc(it.size));
             return [
                 '<div class="mv-cart-row">',
-                '  <img class="mv-cart-thumb" src="' + esc(it.preview_image || 'assets/plants_anim/f93r.gif') + '" alt="' + esc(it.title) + '">',
+                '  <img class="mv-cart-thumb" src="' + esc(it.preview_image || 'assets/cels/f93r_sunflower_idle.png') + '" alt="' + esc(it.title) + '">',
                 '  <div style="min-width:0;">',
                 '    <div style="font-family:Cinzel,serif; font-size:0.88rem; font-weight:700; color:#8B261D; line-height:1.25;">' + esc(it.title) + '</div>',
                 '    <div style="font-size:0.82rem; color:#584C3E; margin:0.15rem 0;">' + metaParts.join(' &middot; ') + '</div>',
@@ -1203,8 +1207,7 @@
                 '<div class="mv-qp-mug-handle"></div>',
                 '<div class="mv-qp-mug-body">',
                 '  <img src="' + esc(wrapSrc) + '" alt="' + esc(item.title) + ' 4-Frame Mug Wrap" style="width:100%; max-height:100%; object-fit:contain; display:block;">',
-                '</div>',
-                '<span style="position:absolute; bottom:10px; left:12px; font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#584C3E;">11oz Ceramic &middot; 4-Frame Wrap</span>'
+                '</div>'
             ].join('');
         }
         if (mode === 'pod_sticker') {
@@ -1217,8 +1220,7 @@
             return [
                 '<div class="mv-cntr-linen">',
                 '  <div class="mv-cntr-dowel"></div>',
-                '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Woven Wall Hanging" style="max-width:86%; max-height:76%; object-fit:contain; display:block;">',
-                '  <div style="font-family:JetBrains Mono,monospace; font-size:0.64rem; color:#584C3E; margin-top:0.35rem; text-transform:uppercase;">Woven Wall Hanging &middot; ' + esc(activeOptSize || '50x70cm') + '</div>',
+                '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Woven Wall Hanging" style="max-width:88%; max-height:86%; object-fit:contain; display:block;">',
                 '</div>'
             ].join('');
         }
@@ -1226,7 +1228,20 @@
             return [
                 '<div class="mv-cntr-silk">',
                 '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Silk Scarf" style="max-width:84%; max-height:84%; object-fit:contain; display:block;">',
-                '  <span style="position:absolute; bottom:6px; right:8px; font-family:JetBrains Mono,monospace; font-size:0.62rem; color:#8B261D;">Natural Silk &middot; ' + esc(activeOptSize || '50x50cm') + '</span>',
+                '</div>'
+            ].join('');
+        }
+        if (mode === 'contrado_silk_pocket_square') {
+            return [
+                '<div class="mv-cntr-pocket-sq">',
+                '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Silk Pocket Square" style="max-width:82%; max-height:82%; object-fit:contain; display:block;">',
+                '</div>'
+            ].join('');
+        }
+        if (mode === 'contrado_desk_mat') {
+            return [
+                '<div class="mv-cntr-desk-mat">',
+                '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Study Desk Mat" style="max-width:92%; max-height:88%; object-fit:contain; display:block;">',
                 '</div>'
             ].join('');
         }
@@ -1241,7 +1256,6 @@
                 '  <polygon points="190,72 210,72 246,312 200,362 154,312" fill="#F2EADA" stroke="rgba(110,92,69,0.45)" stroke-width="2"/>',
                 '  <g clip-path="url(#mvTieBladeClip)"><image href="' + esc(artSrc) + '" x="158" y="198" width="84" height="106" preserveAspectRatio="xMidYMid meet"/></g>',
                 '  <polygon points="174,34 226,34 212,76 188,76" fill="#EBE1CE" stroke="rgba(110,92,69,0.5)" stroke-width="2"/>',
-                '  <text x="12" y="388" fill="#584C3E" font-family="JetBrains Mono,monospace" font-size="11">100% Real Silk Satin &middot; ' + esc(activeOptSize || '58.5x3.7 in') + '</text>',
                 '</svg>'
             ].join('');
         }
@@ -1253,7 +1267,6 @@
             return [
                 '<div class="mv-cntr-yard">',
                 repeatCells,
-                '  <span style="position:absolute; bottom:3px; left:8px; right:8px; display:flex; justify-content:space-between; font-family:JetBrains Mono,monospace; font-size:0.62rem; color:#584C3E;"><span>136&ndash;138 cm Bolt &middot; 8x8 in 300-DPI Tile</span><span>' + esc(activeOptSize || '1m Cotton-Linen (228gsm)') + '</span></span>',
                 '</div>'
             ].join('');
         }
@@ -1263,14 +1276,12 @@
                 return [
                     '<div class="mv-cntr-pouch">',
                     '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Soft Velvet Zip Pouch" style="max-width:74%; max-height:84%; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.45));">',
-                    '  <span style="position:absolute; bottom:6px; right:10px; font-family:JetBrains Mono,monospace; font-size:0.62rem; color:#F8F3E8;">Soft Velvet Zip Pouch</span>',
                     '</div>'
                 ].join('');
             }
             return [
                 '<div class="mv-cntr-book">',
                 '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Satin A5 Journal" style="max-width:86%; max-height:76%; object-fit:contain; background:#FFFDF9; border:1px solid #C69B49; padding:4px; border-radius:2px;">',
-                '  <span style="position:absolute; bottom:6px; right:8px; font-family:JetBrains Mono,monospace; font-size:0.6rem; color:#584C3E;">Handbound Satin A5 Journal &middot; 80 Pages</span>',
                 '</div>'
             ].join('');
         }
@@ -1280,11 +1291,10 @@
                 '  <div class="mv-cntr-mat">',
                 '    <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Archival Matte Paper Print" style="max-width:90%; max-height:86%; object-fit:contain; display:block;">',
                 '  </div>',
-                '</div>',
-                '<span style="position:absolute; bottom:16px; font-family:JetBrains Mono,monospace; font-size:0.62rem; color:#584C3E; background:rgba(250,245,234,0.92); padding:0.08rem 0.4rem; border-radius:2px;">Archival Matte Fine-Art Paper &middot; ' + esc(activeOptSize || '8x10 in') + '</span>'
+                '</div>'
             ].join('');
         }
-        var digSrc = item.anim_gif || artSrc;
+        var digSrc = artSrc;
         return '<div style="width:100%; height:100%; background:#1E1914; display:flex; align-items:center; justify-content:center; padding:8%; box-sizing:border-box;"><img src="' + esc(digSrc) + '" alt="' + esc(item.title) + ' Digital 300-DPI Preview" style="max-width:100%; max-height:100%; object-fit:contain; display:block;"></div>';
     }
 
@@ -1322,9 +1332,11 @@
             var contradoModes = [
                 'contrado_flax_linen_banner',
                 'contrado_silk_scarf',
+                'contrado_silk_pocket_square',
                 'contrado_silk_necktie',
                 'contrado_fabric_yardage',
                 'contrado_journal_pouch',
+                'contrado_desk_mat',
                 'contrado_fine_art_print'
             ];
             var availableModes = standardModes.concat(contradoModes);
@@ -1367,7 +1379,7 @@
                 } else if (mode === 'contrado_silk_necktie' && mks.necktie_mockup) {
                     cartThumbSrc = mks.necktie_mockup;
                 } else if (mode === 'digital_single') {
-                    cartThumbSrc = item.anim_gif || item.idle_image || item.preview_image || '';
+                    cartThumbSrc = item.idle_image || item.preview_image || '';
                 }
 
                 function buildModeBtn(mId) {
@@ -1528,10 +1540,13 @@
             var allItems = cat.items || [];
             var palette = cat.tee_palette || {};
             var params = new URLSearchParams(window.location.search);
-            var activeProductTab = params.get('tab') || 'tees'; // tees | fabrics | ties | mugs | stickers | digital
+            var activeProductTab = params.get('tab') || 'tees'; // tees | gifts | fabrics | ties | mugs | stickers | digital
             if (params.get('q') && !params.get('tab')) activeProductTab = 'digital';
             var activeDigitalCat = 'all';
+            var activeGiftDept = params.get('dept') || 'all';
             var searchQuery = params.get('q') || '';
+            var giftGuides = cat.academic_gift_guides || {};
+            var allAtelierSkus = cat.contrado_atelier_skus || [];
             var statusMsg = params.get('status') === 'success'
                 ? '<div style="background:#ECF7F0; border:1px solid #2B5942; color:#2B5942; border-radius:4px; padding:0.8rem 1rem; margin-bottom:1rem; font-weight:600;">Checkout complete. Your Stripe receipt, digital download link, and shipment tracking details will arrive by email.</div>'
                 : '';
@@ -1539,6 +1554,7 @@
             function renderShop() {
                 var tabsHtml = [
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'tees' ? ' active' : '') + '" data-prod-tab="tees">Unisex T-Shirts (' + curated.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'gifts' ? ' active' : '') + '" data-prod-tab="gifts">Academic &amp; Faculty Gifts</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'fabrics' ? ' active' : '') + '" data-prod-tab="fabrics">Custom Fabrics, Silks &amp; Prints (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'ties' ? ' active' : '') + '" data-prod-tab="ties">100% Silk Neckties (' + curated.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'mugs' ? ' active' : '') + '" data-prod-tab="mugs">11oz Animated-Wrap Mugs (' + curated.length + ')</button>',
@@ -1577,6 +1593,55 @@
                             '</article>'
                         ].join('');
                     }).join('') + '</div>';
+                } else if (activeProductTab === 'gifts') {
+                    var deptKeys = ['all', 'crypto_math', 'botany_med', 'history_classics', 'astro_physics', 'under_40'];
+                    var deptPillsHtml = deptKeys.map(function (dk) {
+                        var lbl = dk === 'all' ? 'All Academic Disciplines' : ((giftGuides[dk] && giftGuides[dk].label) || dk);
+                        return '<button type="button" class="btn-filter' + (activeGiftDept === dk ? ' active' : '') + '" data-shop-gift-dept="' + esc(dk) + '" style="padding:0.35rem 0.72rem; border-radius:4px; border:1px solid rgba(110,92,69,0.4); background:' + (activeGiftDept === dk ? '#8B261D' : '#EFE6D4') + '; color:' + (activeGiftDept === dk ? '#FFFDF9' : '#261F18') + '; font-weight:700; cursor:pointer; font-size:0.8rem;">' + esc(lbl) + '</button>';
+                    }).join('');
+                    var gSpec = giftGuides[activeGiftDept] || null;
+                    var skuMap = {};
+                    allAtelierSkus.forEach(function (s) { skuMap[s.sku] = s; });
+                    bundles.forEach(function (b) { skuMap[b.sku] = b; });
+                    var pickSkus = gSpec
+                        ? (gSpec.recommended_skus || [])
+                        : ['mv-gift-f25v-silk-pocket-square', 'mv-gift-f49v-cipher-journal', 'mv-gift-f85v-rosette-desk-mat', 'mv-gift-f67r-solar-desk-mat', 'mv-bundle-scholar-gift-edition', 'mv-banner-rosettes-gatefold-linen'];
+                    var cardsHtml = pickSkus.map(function (sk) {
+                        var obj = skuMap[sk];
+                        if (!obj) return '';
+                        var isBdl = Boolean(obj.formats);
+                        return [
+                            '<article style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(110,92,69,0.42); border-top:3px solid ' + (isBdl ? '#8B261D' : '#7A4B16') + '; border-radius:4px; padding:0.95rem; display:flex; flex-direction:column;">',
+                            '  <div style="background:#14171F; border-radius:4px; height:170px; display:flex; align-items:center; justify-content:center; margin-bottom:0.65rem; overflow:hidden; position:relative;">',
+                            '    <img src="' + esc(obj.preview_image) + '" alt="' + esc(obj.title) + '" loading="lazy" style="max-width:90%; max-height:156px; object-fit:contain;">',
+                            (obj.folio_key ? '<span style="position:absolute; top:7px; left:7px; background:rgba(248,243,232,0.92); color:#8B261D; padding:0.1rem 0.4rem; border-radius:3px; font-family:JetBrains Mono,monospace; font-size:0.68rem; font-weight:700;">' + esc(obj.folio_key) + '</span>' : ''),
+                            '  </div>',
+                            '  <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.96rem; margin-bottom:0.2rem;">' + esc(obj.title) + '</div>',
+                            '  <div style="font-size:1.05rem; font-weight:700; color:#2B5942; margin-bottom:0.35rem;">' + fmtMoney(obj.price_cents) + (obj.size ? (' <span style="font-size:0.78rem; color:#584C3E; font-weight:500;">&middot; ' + esc(obj.size) + '</span>') : '') + '</div>',
+                            '  <p style="font-size:0.84rem; color:#584C3E; margin:0 0 0.75rem; flex:1; line-height:1.45;">' + esc(obj.spec || obj.subtitle || '') + '</p>',
+                            '  <button type="button" class="mv-cart-primary mv-gift-direct-add" data-gift-sku="' + esc(obj.sku) + '" style="padding:0.48rem 0.75rem; font-size:0.8rem;">Add Gift to Cart &mdash; ' + fmtMoney(obj.price_cents) + '</button>',
+                            '</article>'
+                        ].join('');
+                    }).join('');
+                    var seedHtml = '';
+                    if (gSpec && gSpec.seed_kits && gSpec.seed_kits.length) {
+                        seedHtml = '<div style="margin-top:1rem; padding:0.85rem 1rem; background:#EFE6D4; border:1px solid rgba(43,89,66,0.42); border-left:3px solid #2B5942; border-radius:4px;">' +
+                            '<div style="font-family:JetBrains Mono,monospace; font-size:0.74rem; font-weight:700; color:#2B5942; text-transform:uppercase; margin-bottom:0.45rem;">Living Botany &amp; Pharmacy Partner Seed Kits (External Partner List &middot; Zero PII):</div>' +
+                            '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+                            gSpec.seed_kits.map(function (kk) {
+                                return '<button type="button" data-mv-add-kit="' + esc(kk) + '" style="background:#FFFDF9; color:#2B5942; border:1px solid #2B5942; border-radius:4px; padding:0.38rem 0.75rem; font-weight:700; font-size:0.78rem; cursor:pointer;">+ Load ' + esc(kk.replace(/_/g, ' ')) + ' Kit</button>';
+                            }).join('') +
+                            '</div></div>';
+                    }
+                    bodyHtml = [
+                        '<div style="background:#EFE6D4; border:1px solid rgba(110,92,69,0.35); border-left:4px solid #8B261D; border-radius:4px; padding:0.95rem 1.1rem; margin-bottom:1rem;">',
+                        '  <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:1.05rem; margin-bottom:0.25rem;">Year-Round Gifts for Professors, Advisors &amp; Rare-Book Scholars</div>',
+                        '  <p style="margin:0 0 0.7rem; font-size:0.88rem; color:#584C3E; line-height:1.5;">' + esc(gSpec ? gSpec.tagline : 'Browse zero-inventory printed silk pocket squares ($34), seminar desk blotter mats ($44), handbound satin journals ($36), woven wall hangings ($94), 100% silk neckties ($128), and printable gift certificate packs ($39) curated for faculty offices, dissertation defenses, birthdays, and sabbaticals.') + '</p>',
+                        '  <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' + deptPillsHtml + '</div>',
+                        '</div>',
+                        '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:1rem;">' + cardsHtml + '</div>',
+                        seedHtml
+                    ].join('');
                 } else if (activeProductTab === 'fabrics') {
                     bodyHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem;">' + atelierFabrics.map(function (f, fIdx) {
                         var isLinenDefault = (f.size || '').indexOf('100% Linen') !== -1;
@@ -1604,7 +1669,9 @@
                             '      <option value="contrado_fine_art_print|8x10 in (300 DPI)|4400">Archival Fine-Art Paper 8x10 ($44)</option>',
                             '      <option value="contrado_fine_art_print|12x16 in (Matte Bordered)|6400">Archival Fine-Art Paper 12x16 ($64)</option>',
                             '      <option value="contrado_silk_scarf|50x50cm Kerchief|5800">100% Real Silk Scarf ($58)</option>',
+                            '      <option value="contrado_silk_pocket_square|33x33cm Silk Satin|3400">100% Real Silk Pocket Square ($34)</option>',
                             '      <option value="contrado_silk_necktie|Standard Single-Side (58.5x3.7 in)|12800">100% Real Silk Necktie ($128)</option>',
+                            '      <option value="contrado_desk_mat|60x35cm Study Blotter|4400">Archival Study Desk Mat ($44)</option>',
                             '      <option value="contrado_journal_pouch|Soft Velvet Zip Pouch|3200">Soft Velvet Zip Pouch ($32)</option>',
                             '      <option value="contrado_flax_linen_banner|50x70cm|6800">Woven Wall Hanging ($68)</option>',
                             '    </select>',
@@ -1715,6 +1782,50 @@
                     tabBtns[ti].addEventListener('click', function () {
                         activeProductTab = this.getAttribute('data-prod-tab');
                         renderShop();
+                    });
+                }
+
+                var giftDeptBtns = document.querySelectorAll('[data-shop-gift-dept]');
+                for (var gdi = 0; gdi < giftDeptBtns.length; gdi++) {
+                    giftDeptBtns[gdi].addEventListener('click', function () {
+                        activeGiftDept = this.getAttribute('data-shop-gift-dept') || 'all';
+                        renderShop();
+                    });
+                }
+                var giftAddBtns = document.querySelectorAll('.mv-gift-direct-add');
+                for (var gai = 0; gai < giftAddBtns.length; gai++) {
+                    giftAddBtns[gai].addEventListener('click', function () {
+                        var gSku = this.getAttribute('data-gift-sku') || '';
+                        var bObj = bundles.filter(function (x) { return x.sku === gSku; })[0];
+                        if (bObj) {
+                            addItem({
+                                sku: bObj.sku,
+                                title: bObj.title,
+                                variant_id: 'bundle',
+                                variant_label: bObj.asset_count + '-Plate Scholarly Gift Bundle',
+                                unit_price_cents: bObj.price_cents,
+                                qty: 1,
+                                preview_image: bObj.preview_image,
+                                fulfillment: bObj.fulfillment || 'digital_r2'
+                            });
+                            return;
+                        }
+                        var sObj = allAtelierSkus.filter(function (x) { return x.sku === gSku; })[0];
+                        if (sObj) {
+                            addItem({
+                                sku: sObj.sku,
+                                folio_key: sObj.folio_key,
+                                title: sObj.title,
+                                variant_id: sObj.variant_id,
+                                variant_label: 'Scholarly Edition',
+                                size: sObj.size || '',
+                                unit_price_cents: sObj.price_cents,
+                                qty: 1,
+                                preview_image: sObj.preview_image,
+                                fulfillment: 'contrado_helix_uk',
+                                contrado_sku: sObj.sku
+                            });
+                        }
                     });
                 }
 

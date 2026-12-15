@@ -118,7 +118,7 @@ main.standalone-page-container,
     width: 100% !important;
     max-width: min(1440px, 100%) !important;
     margin: 0 auto !important;
-    padding: clamp(0.9rem, 2vw, 2rem) !important;
+    padding: clamp(0.9rem, 2vw, 2rem) clamp(0.9rem, 2vw, 2rem) 5.5rem !important;
     box-sizing: border-box !important;
 }
 
@@ -1075,18 +1075,14 @@ table td {
     width: 78%;
     height: 78%;
     object-fit: contain;
-    transition: transform 0.25s ease;
-}
-
-.bestiary-stage--cel:hover .bestiary-cel-idle {
-    transform: scale(1.04);
+    display: block;
 }
 
 .bestiary-cel-viewport {
     width: 176px;
     height: 176px;
     overflow: hidden;
-    display: none;
+    display: none !important;
 }
 
 .bestiary-cel-strip {
@@ -1095,6 +1091,7 @@ table td {
     max-width: none;
     object-fit: fill;
     display: block;
+    animation: none !important;
 }
 
 @keyframes mvCelStrip4 {
@@ -1102,22 +1099,19 @@ table td {
     to { transform: translateX(-100%); }
 }
 
-.bestiary-card.is-animated .bestiary-stage--cel .bestiary-cel-idle,
-.bestiary-grid.animate-all .bestiary-stage--cel .bestiary-cel-idle,
-.bestiary-stage--cel:hover .bestiary-cel-idle {
-    display: none;
-}
-
-.bestiary-card.is-animated .bestiary-stage--cel .bestiary-cel-viewport,
-.bestiary-grid.animate-all .bestiary-stage--cel .bestiary-cel-viewport,
-.bestiary-stage--cel:hover .bestiary-cel-viewport {
+.bestiary-card .bestiary-stage--cel .bestiary-cel-idle,
+.bestiary-grid .bestiary-stage--cel .bestiary-cel-idle {
     display: block;
 }
 
-.bestiary-card.is-animated .bestiary-cel-strip,
-.bestiary-grid.animate-all .bestiary-cel-strip,
-.bestiary-stage--cel:hover .bestiary-cel-strip {
-    animation: mvCelStrip4 0.56s steps(4) infinite;
+.bestiary-card .bestiary-stage--cel .bestiary-cel-viewport,
+.bestiary-grid .bestiary-stage--cel .bestiary-cel-viewport {
+    display: none !important;
+}
+
+.bestiary-card .bestiary-cel-strip,
+.bestiary-grid .bestiary-cel-strip {
+    animation: none !important;
 }
 
 .bestiary-price-pill {
@@ -1289,44 +1283,19 @@ table td {
     50% { transform: scale(calc(var(--fscale, 1.45) * 1.06)) translate3d(1.5%, -0.8%, 0); }
 }
 
-.bestiary-grid.animate-all .bestiary-kinetic-ring,
-.bestiary-card.is-animated .bestiary-kinetic-ring {
-    opacity: 1;
+.bestiary-grid .bestiary-kinetic-ring {
+    opacity: 0 !important;
 }
 
-.bestiary-grid.animate-all .anim-dragon,
-.bestiary-card.is-animated .anim-dragon {
-    animation: mvDragonChomp 2.8s ease-in-out infinite;
-}
-
-.bestiary-grid.animate-all .anim-archer,
-.bestiary-card.is-animated .anim-archer {
-    animation: mvArcherAim 2.6s ease-in-out infinite;
-}
-
-.bestiary-grid.animate-all .anim-solar,
-.bestiary-card.is-animated .anim-solar {
-    animation: mvSolarPulse 3.6s ease-in-out infinite;
-}
-
-.bestiary-grid.animate-all .anim-zodiac,
-.bestiary-card.is-animated .anim-zodiac {
-    animation: mvZodiacOrbit 4.2s ease-in-out infinite;
-}
-
-.bestiary-grid.animate-all .anim-balneo,
-.bestiary-card.is-animated .anim-balneo {
-    animation: mvBalneoRipple 3.2s ease-in-out infinite;
-}
-
-.bestiary-grid.animate-all .anim-marginalia,
-.bestiary-card.is-animated .anim-marginalia {
-    animation: mvMarginaliaFloat 3.4s ease-in-out infinite;
-}
-
-.bestiary-grid.animate-all .anim-rosette,
-.bestiary-card.is-animated .anim-rosette {
-    animation: mvRosetteDrift 5.5s ease-in-out infinite;
+.bestiary-grid .bestiary-stage-img,
+.bestiary-grid .anim-dragon,
+.bestiary-grid .anim-archer,
+.bestiary-grid .anim-solar,
+.bestiary-grid .anim-zodiac,
+.bestiary-grid .anim-balneo,
+.bestiary-grid .anim-marginalia,
+.bestiary-grid .anim-rosette {
+    animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

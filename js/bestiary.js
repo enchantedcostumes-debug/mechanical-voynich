@@ -96,11 +96,34 @@
         }
     ];
 
+    /* Product listing cards stay static (replaced legacy anim-dragon hover/strip playback; audition animations in #mvDragonStudioCard). */
+    var ACADEMIC_DEPT_EDITIONS = {
+        crypto_math: {
+            editionIds: { f49v: 1, f17r: 1, 'f85v-86r': 1, f66r: 1, f25v: 1, f25v_black_devil: 1, codex_gigas_devil: 1, f67r_sun_face: 1, f67v_sun_face: 1 },
+            categories: {}
+        },
+        botany_med: {
+            editionIds: { f75r: 1, f78r: 1, f79v_mermaid: 1, f80r: 1, f82r: 1, f84v: 1 },
+            categories: { botanical: 1 }
+        },
+        history_classics: {
+            editionIds: { codex_gigas_devil: 1, f25v: 1, f25v_black_devil: 1, f73r: 1, f73v: 1, f79v_mermaid: 1, f116v: 1, f49v: 1, f17r: 1, 'f85v-86r': 1 },
+            categories: {}
+        },
+        astro_physics: {
+            editionIds: { f67r_sun_face: 1, f67v_sun_face: 1, f68r_sun_face: 1, f68v_moon_face: 1, f70v1: 1, f70v2: 1, f71r: 1, f71v: 1, f72r1: 1, f72r2: 1, f72r3: 1, f72v1: 1, f72v2: 1, f72v3: 1, f73r: 1, f73v: 1 },
+            categories: {}
+        },
+        under_40: {
+            editionIds: { f25v: 1, codex_gigas_devil: 1, f49v: 1, f67r_sun_face: 1, f73r: 1, f79v_mermaid: 1, f93r_sunflower: 1, 'f85v-86r': 1 },
+            categories: {}
+        }
+    };
+
     var state = {
         cat: 'all',
+        dept: 'all',
         query: '',
-        animateAll: false,
-        animatedIds: {},
         catalog: null,
         items: [],
         bundles: [],
@@ -208,9 +231,11 @@
         var contradoGlobal = {
             contrado_flax_linen_banner: 1,
             contrado_silk_scarf: 1,
+            contrado_silk_pocket_square: 1,
             contrado_silk_necktie: 1,
             contrado_fabric_yardage: 1,
             contrado_journal_pouch: 1,
+            contrado_desk_mat: 1,
             contrado_fine_art_print: 1
         };
         if (vid === 'digital_single') {
@@ -258,8 +283,10 @@
             contrado_fabric_yardage: 1,
             contrado_silk_necktie: 1,
             contrado_silk_scarf: 1,
+            contrado_silk_pocket_square: 1,
             contrado_flax_linen_banner: 1,
             contrado_journal_pouch: 1,
+            contrado_desk_mat: 1,
             contrado_fine_art_print: 1
         };
 
@@ -411,7 +438,6 @@
     function renderGrid() {
         var grid = document.getElementById('bestiaryGrid');
         if (!grid) return;
-        grid.classList.toggle('animate-all', state.animateAll);
 
         var q = (state.query || '').trim().toLowerCase();
         var filtered = [];
@@ -434,6 +460,14 @@
                 return hay.indexOf(q) !== -1;
             });
         }
+        if (state.dept && state.dept !== 'all') {
+            var dRule = ACADEMIC_DEPT_EDITIONS[state.dept];
+            if (dRule) {
+                filtered = filtered.filter(function (it) {
+                    return Boolean(dRule.editionIds[it.id] || dRule.editionIds[it.folio_key] || dRule.categories[it.category]);
+                });
+            }
+        }
 
         var countEl = document.getElementById('bestiaryCountBadge');
         if (countEl) {
@@ -448,10 +482,9 @@
         grid.innerHTML = '';
         filtered.forEach(function (item) {
             var isArchival = item.category === 'archival';
-            var isCardAnim = Boolean(state.animatedIds[item.id]);
             var folioInfo = resolveFolioInfo(item);
             var card = document.createElement('article');
-            card.className = 'bestiary-card' + (isCardAnim ? ' is-animated' : '');
+            card.className = 'bestiary-card';
             card.setAttribute('data-cat', item.category);
 
             var stage = document.createElement('div');
@@ -501,18 +534,6 @@
                 idleImg.src = item.idle_image || item.preview_image;
                 stage.appendChild(idleImg);
 
-                if (item.cel_strip) {
-                    var vp = document.createElement('div');
-                    vp.className = 'bestiary-cel-viewport';
-                    var stripImg = document.createElement('img');
-                    stripImg.className = 'bestiary-cel-strip';
-                    stripImg.alt = item.title + ' 4-frame cel strip';
-                    stripImg.loading = 'lazy';
-                    stripImg.src = item.cel_strip;
-                    vp.appendChild(stripImg);
-                    stage.appendChild(vp);
-                }
-
                 var pricePill = document.createElement('span');
                 pricePill.className = 'bestiary-price-pill';
                 var hasMerch = Boolean(item.mockups && item.mockups.tee_mockups && Object.keys(item.mockups.tee_mockups).length);
@@ -550,19 +571,9 @@
                 optBtn.className = 'bestiary-btn-primary';
                 optBtn.textContent = 'Options & Cart ($4.50+)';
                 optBtn.addEventListener('click', function () {
-                    openProductOptions(item.id);
+                    openProductOptions(item.id, state.dept === 'under_40' ? 'contrado_silk_pocket_square' : '');
                 });
                 actions.appendChild(optBtn);
-
-                var animBtn = document.createElement('button');
-                animBtn.type = 'button';
-                animBtn.className = 'bestiary-btn-sm' + ((state.animateAll || isCardAnim) ? ' is-active' : '');
-                animBtn.textContent = (state.animateAll || isCardAnim) ? 'Pause' : 'Animate';
-                animBtn.addEventListener('click', function () {
-                    state.animatedIds[item.id] = !state.animatedIds[item.id];
-                    renderGrid();
-                });
-                actions.appendChild(animBtn);
 
                 var studioBtn = document.createElement('button');
                 studioBtn.type = 'button';
@@ -602,6 +613,82 @@
             card.appendChild(body);
             grid.appendChild(card);
         });
+    }
+
+    function renderAcademicGiftShelf() {
+        var shelf = document.getElementById('bestiaryAcademicGiftShelf');
+        if (!shelf) return;
+        var guides = (state.catalog && state.catalog.academic_gift_guides) || {};
+        var gSpec = guides[state.dept] || null;
+        var skuMap = {};
+        state.contradoSkus.forEach(function (s) { skuMap[s.sku] = s; });
+        state.bundles.forEach(function (b) { skuMap[b.sku] = b; });
+        var pickSkus = gSpec
+            ? (gSpec.recommended_skus || [])
+            : ['mv-gift-f25v-silk-pocket-square', 'mv-gift-f49v-cipher-journal', 'mv-gift-f85v-rosette-desk-mat', 'mv-bundle-scholar-gift-edition'];
+        var cards = pickSkus.map(function (sk) {
+            var obj = skuMap[sk];
+            if (!obj) return '';
+            return [
+                '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border-strong); border-radius:4px; padding:0.55rem 0.7rem; display:flex; align-items:center; gap:0.65rem;">',
+                '  <img src="' + esc(obj.preview_image) + '" alt="' + esc(obj.title) + '" loading="lazy" style="width:46px; height:46px; object-fit:contain; background:#14171F; border-radius:3px; flex-shrink:0;">',
+                '  <div style="min-width:0; flex:1;">',
+                '    <div style="font-family:Cinzel,serif; font-weight:700; color:var(--rubric); font-size:0.8rem; line-height:1.25;">' + esc(obj.title) + '</div>',
+                '    <div style="font-size:0.78rem; font-weight:700; color:var(--verdigris);">' + fmtMoney(obj.price_cents) + (obj.size ? (' &middot; ' + esc(obj.size)) : '') + '</div>',
+                '  </div>',
+                '  <button type="button" class="bestiary-btn-primary mv-shelf-add-btn" data-shelf-sku="' + esc(obj.sku) + '" style="flex:0 0 auto; padding:0.32rem 0.62rem; font-size:0.74rem;">+ Add</button>',
+                '</div>'
+            ].join('');
+        }).join('');
+        var seedBar = (gSpec && gSpec.seed_kits && gSpec.seed_kits.length)
+            ? '<div style="margin-top:0.5rem; display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;"><span style="font-family:JetBrains Mono,monospace; font-size:0.7rem; font-weight:700; color:var(--verdigris);">Partner Botanical Seed Kits:</span>' +
+              gSpec.seed_kits.map(function (kk) {
+                  return '<button type="button" data-mv-add-kit="' + esc(kk) + '" class="bestiary-btn-sm" style="border-color:var(--verdigris); color:var(--verdigris); font-weight:700;">+ ' + esc(kk.replace(/_/g, ' ')) + '</button>';
+              }).join('') + '</div>'
+            : '';
+        shelf.innerHTML =
+            (gSpec ? '<div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:0.5rem;">' + esc(gSpec.tagline) + '</div>' : '') +
+            '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.6rem;">' + cards + '</div>' +
+            seedBar;
+
+        var addBtns = shelf.querySelectorAll('.mv-shelf-add-btn');
+        for (var ai = 0; ai < addBtns.length; ai++) {
+            addBtns[ai].addEventListener('click', function () {
+                var sk = this.getAttribute('data-shelf-sku') || '';
+                var bObj = state.bundles.filter(function (x) { return x.sku === sk; })[0];
+                if (bObj && window.MV_CART) {
+                    window.MV_CART.addItem({
+                        sku: bObj.sku,
+                        title: bObj.title,
+                        variant_id: 'bundle',
+                        variant_label: bObj.asset_count + '-Plate Scholarly Gift Bundle',
+                        unit_price_cents: bObj.price_cents,
+                        qty: 1,
+                        preview_image: bObj.preview_image,
+                        fulfillment: bObj.fulfillment || 'digital_r2'
+                    });
+                    window.MV_CART.openDrawer();
+                    return;
+                }
+                var sObj = state.contradoSkus.filter(function (x) { return x.sku === sk; })[0];
+                if (sObj && window.MV_CART) {
+                    window.MV_CART.addItem({
+                        sku: sObj.sku,
+                        folio_key: sObj.folio_key,
+                        title: sObj.title,
+                        variant_id: sObj.variant_id,
+                        variant_label: 'Scholarly Edition',
+                        size: sObj.size || '',
+                        unit_price_cents: sObj.price_cents,
+                        qty: 1,
+                        preview_image: sObj.preview_image,
+                        fulfillment: 'contrado_helix_uk',
+                        contrado_sku: sObj.sku
+                    });
+                    window.MV_CART.openDrawer();
+                }
+            });
+        }
     }
 
     function openPlateModal(plate) {
@@ -658,20 +745,30 @@
             });
         }
 
-        var searchEl = document.getElementById('bestiarySearchInput');
-        if (searchEl) {
-            searchEl.addEventListener('input', function (ev) {
-                state.query = ev.target.value || '';
+        var deptBtns = document.querySelectorAll('[data-academic-dept]');
+        for (var di = 0; di < deptBtns.length; di++) {
+            deptBtns[di].addEventListener('click', function (ev) {
+                var btn = ev.currentTarget;
+                state.dept = btn.getAttribute('data-academic-dept') || 'all';
+                for (var dj = 0; dj < deptBtns.length; dj++) {
+                    deptBtns[dj].classList.remove('active');
+                }
+                btn.classList.add('active');
+                if (state.dept !== 'all' && state.cat !== 'all') {
+                    state.cat = 'all';
+                    for (var k = 0; k < filterBtns.length; k++) {
+                        filterBtns[k].classList.toggle('active', filterBtns[k].getAttribute('data-bestiary-cat') === 'all');
+                    }
+                }
+                renderAcademicGiftShelf();
                 renderGrid();
             });
         }
 
-        var animAllBtn = document.getElementById('bestiaryAnimateAllBtn');
-        if (animAllBtn) {
-            animAllBtn.addEventListener('click', function () {
-                state.animateAll = !state.animateAll;
-                animAllBtn.classList.toggle('is-active', state.animateAll);
-                animAllBtn.textContent = state.animateAll ? 'Pause All Animations' : 'Animate All 84 Editions';
+        var searchEl = document.getElementById('bestiarySearchInput');
+        if (searchEl) {
+            searchEl.addEventListener('input', function (ev) {
+                state.query = ev.target.value || '';
                 renderGrid();
             });
         }
@@ -848,6 +945,7 @@
             }
             updateBestiaryGeoReadout();
             updateStudioSelection(state.activeStudioId, false);
+            renderAcademicGiftShelf();
             renderContradoAtelier();
             renderBundles();
             renderGrid();
