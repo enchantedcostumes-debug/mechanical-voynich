@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 0,
   "arkansas_notes": "Naturalized along Arkansas roadsides. Invasive but medicinal. Yellow flowers June-August. Harvest flowering tops.",
   "usda_zones": "5-9 (grows in Arkansas)",
-  "harvest_times": "June-August (flowering tops)"
+  "harvest_times": "June-August (flowering tops)",
+  "folio_key": "f8r",
+  "folio_image": "assets/images/8r.svg",
+  "folio_svg": "assets/images/8r.svg",
+  "plant_image": "assets/botanical/f8r_plant.jpg",
+  "root_image": "assets/botanical/f8r_root.jpg"
 }

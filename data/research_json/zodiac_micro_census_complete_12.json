@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "independent_researcher": "Tammy Lou Casey",
+    "source": "Local Beinecke MS 408 SVGs (9 panels) + Yale Beinecke IIIF 2002046 gatefolds (70v2, 72v3, 72v2) — 12/12 complete",
+    "note": "100% visually verified across all 12 surviving Zodiac panels (Rule P40)"
+  },
+  "folios": {
+    "70v2": {"visually_verified_local": true, "visually_verified_iiif": true, "tub_color_class": "mixed", "ray_style": "straight", "iiif_file": "01_70v_part.jpg"},
+    "70v1": {"visually_verified_local": true, "visually_verified_iiif": true, "tub_color_class": "mixed", "ray_style": "straight"},
+    "71r": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "red_dominant", "ray_style": "straight"},
+    "71v": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "red_dominant", "ray_style": "straight"},
+    "72r1": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "mixed", "ray_style": "straight"},
+    "72r2": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "mixed", "ray_style": "straight"},
+    "72r3": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "bare_no_tub", "ray_style": "none"},
+    "72v3": {"visually_verified_local": true, "visually_verified_iiif": true, "tub_color_class": "bare_no_tub", "ray_style": "none", "iiif_file": "04_72v_part.jpg"},
+    "72v2": {"visually_verified_local": true, "visually_verified_iiif": true, "tub_color_class": "bare_no_tub", "ray_style": "none", "iiif_file": "03_72v_part.jpg"},
+    "72v1": {"visually_verified_local": true, "visually_verified_iiif": true, "tub_color_class": "bare_no_tub", "ray_style": "none", "iiif_file": "03_72v_part.jpg"},
+    "73r": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "bare_no_tub", "ray_style": "none"},
+    "73v": {"visually_verified_local": true, "visually_verified_iiif": false, "tub_color_class": "bare_no_tub", "ray_style": "none"}
+  }
+}
+

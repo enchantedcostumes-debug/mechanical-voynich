@@ -9,62 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
 </head>
 <body>
-
-    <header>
-        <div class="header-inner">
-            <div class="header-brand-group">
-                <div class="header-brand-info">
-                    <h1>
-                        <a href="index.html" style="color:inherit; text-decoration:none; display:flex; align-items:center; gap:0.65rem;">
-                            <span>The Mechanical Voynich</span>
-                            <span class="badge">MS 408 Atlas</span>
-                        </a>
-                    </h1>
-                    <div class="authorship">
-                        Researcher: <span>Tammy Lou Casey</span> · Independent Codicological Research
-                    </div>
-                </div>
-            </div>
-
-            <!-- Primary Navigation Primitives -->
-            <nav class="primary-nav-tabs">
-                <a href="index.html" class="nav-tab-btn ">
-                    <span>✨</span> Concordance Atlas
-                </a>
-                <a href="botanical.html" class="nav-tab-btn ">
-                    <span>🌿</span> Botanical Index & Guesses
-                </a>
-                <a href="page-map.html" class="nav-tab-btn ">
-                    <span>🗺️</span> 131-Folio Page Map
-                </a>
-                <a href="lexicon.html" class="nav-tab-btn ">
-                    <span>🔤</span> Corpus Lexicon
-                </a>
-                <a href="monograph.html" class="nav-tab-btn active">
-                    <span>📚</span> Monograph & Papers
-                </a>
-            </nav>
-
-            <!-- Community & Outreach Navigation -->
-            <div class="community-nav-bar">
-                <button class="btn-action" onclick="document.getElementById('aboutModal').classList.add('active');">
-                    <span>ℹ️</span> About Me
-                </button>
-                <button class="btn-action" onclick="document.getElementById('contactModal').classList.add('active');">
-                    <span>✉️</span> Contact
-                </button>
-                <button class="btn-action" onclick="document.getElementById('newsletterModal').classList.add('active');">
-                    <span>📰</span> Newsletter
-                </button>
-                <button class="btn-action btn-patron" onclick="openSponsorModal();">
-                    <span>☕</span> Support / Donate
-                </button>
-            </div>
-        </div>
-    </header>
+        <div id="mvHeaderMount" data-active-nav="monograph"></div>
 
 
     <main class="standalone-page-container">
@@ -76,8 +24,12 @@
         </div>
 
 <!-- GOAL: Render full monograph navigation tabs and robust article switcher. Mother May I. -->
-        <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; flex-wrap:wrap;">
-            <button class="nav-tab-btn active" data-article="scribes" onclick="showArticle('scribes')">✍️ The Two Authors (Scribes 1 & 2)</button>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.85rem; flex-wrap:wrap;">
+            <button class="nav-tab-btn active" data-article="two_layer_monograph" onclick="showArticle('two_layer_monograph')">&#127963; Two-Layer Mechanical Grammar (AX-01&ndash;AX-51)</button>
+            <button class="nav-tab-btn" data-article="batch5a_overpaint" onclick="showArticle('batch5a_overpaint')">&#127912; Batch 5A: Paint Chronology (AX-41&ndash;AX-43)</button>
+            <button class="nav-tab-btn" data-article="batch5b_mechanisms" onclick="showArticle('batch5b_mechanisms')">&#9881; Batch 5B: 10-Invariant Benchmark (AX-44&ndash;AX-48)</button>
+            <button class="nav-tab-btn" data-article="batch5c_visual" onclick="showArticle('batch5c_visual')">&#128269; Batch 5C: 100% Visual Closure (AX-49&ndash;AX-51)</button>
+            <button class="nav-tab-btn" data-article="scribes" onclick="showArticle('scribes')">✍️ The Two Authors (Scribes 1 & 2)</button>
             <button class="nav-tab-btn" data-article="paleobotany" onclick="showArticle('paleobotany')">🌿 Paleobotany & Forgotten Crops</button>
             <button class="nav-tab-btn" data-article="morphology" onclick="showArticle('morphology')">🔬 Morphological Growth Patterns</button>
             <button class="nav-tab-btn" data-article="user_manual" onclick="showArticle('user_manual')">📖 System User Manual & Lexicon</button>
@@ -94,7 +46,15 @@
             <button class="nav-tab-btn" data-article="anomalies" onclick="showArticle('anomalies')">🔍 Cross-Reference Anomalies</button>
         </div>
 
-        <div id="articleContentContainer" style="background:rgba(15,20,30,0.85); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:2.5rem; line-height:1.7; font-size:0.95rem; color:#e2e8f0; max-width:1200px; margin:0 auto;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.35rem; font-size:0.82rem; color:var(--ink-muted);">
+            <span style="font-weight:700; color:var(--ink);">Standalone Critical Editions:</span>
+            <a href="VOYNICH_TWO_LAYER_MECHANICAL_GRAMMAR_MONOGRAPH.html" class="mini-pill" style="text-decoration:none;">Monograph AX-01&ndash;AX-51</a>
+            <a href="VOYNICH_BATCH5A_OVERPAINTING_AUDIT_REPORT.html" class="mini-pill" style="text-decoration:none;">Batch 5A Report</a>
+            <a href="VOYNICH_BATCH5B_DEEP_MECHANISMS_REPORT.html" class="mini-pill" style="text-decoration:none;">Batch 5B Report</a>
+            <a href="VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX_REPORT.html" class="mini-pill" style="text-decoration:none;">Batch 5C Report</a>
+        </div>
+
+        <div id="articleContentContainer" style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-radius:6px; padding:2.5rem; line-height:1.7; font-size:0.98rem; color:var(--ink); max-width:1200px; margin:0 auto;">
             <!-- Rendered by article switcher -->
         </div>
     </main>
@@ -277,7 +237,7 @@
     </div>
 
 
-    <script src="data/articles_data.js?v=20261130f"></script>
+    <script src="data/articles_data.js?v=20261208a"></script>
     <script src="js/app.js"></script>
     <script>
         function showArticle(key) {
@@ -295,10 +255,10 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            showArticle('scribes');
+            showArticle('two_layer_monograph');
         });
     </script>
-    <script src="js/voynich_header.js?v=20261130f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130f"></script>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
 </body>
 </html>

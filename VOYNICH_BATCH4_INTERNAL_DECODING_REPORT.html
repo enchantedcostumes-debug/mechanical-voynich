@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beinecke MS 408: Batch 4 Internal Decoding, Bridge Grammar &amp; X-Gap Audit (`AX-36`–`AX-40`) · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="monograph"></div>
+    <main class="standalone-page-container">
+        <article class="paper-container" style="padding:2rem 2.4rem; border-radius:12px; border:1px solid var(--vellum-border-strong);">
+<h1>Beinecke MS 408: Batch 4 Internal Decoding, Bridge Grammar &amp; X-Gap Audit (<code>AX-36</code>–<code>AX-40</code>)</h1>
+<p><strong>Independent Researcher:</strong> Tammy Lou Casey <strong>Calibration:</strong> <code>RNG_SEED=408</code> | <code>PERM_TRIALS=10000</code> | <code>0</code> network downloads</p>
+<hr />
+<h2>Module 1 (<code>AX-36</code>): Functional Grammar of Real Bridge Hubs (<code>f58r–f58v</code> &amp; <code>Herbal B</code>)</h2>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Bridge Cohort</th><th>Shared Types</th><th>Src Occ</th><th>Tgt Occ</th><th>Src Pos</th><th>Tgt Pos</th><th>Cos 18D</th><th>Null Cos 18D</th><th><code>p(Cos18)</code></th><th><code>FDR q</code></th></tr></thead><tbody><tr><td><code>F58_TO_RECIPE</code></td><td><code>128</code></td><td><code>163</code></td><td><code>382</code></td><td><code>0.5184</code></td><td><code>0.5592</code></td><td><code>0.8211</code></td><td><code>0.8403</code></td><td><code>0.7936</code></td><td><code>0.9964</code></td></tr><tr><td><code>F58_TO_BALNEO</code></td><td><code>78</code></td><td><code>113</code></td><td><code>191</code></td><td><code>0.5258</code></td><td><code>0.5807</code></td><td><code>0.7446</code></td><td><code>0.7559</code></td><td><code>0.6362</code></td><td><code>0.9964</code></td></tr><tr><td><code>HERBAL_B_TO_RECIPE</code></td><td><code>448</code></td><td><code>766</code></td><td><code>1373</code></td><td><code>0.4797</code></td><td><code>0.5042</code></td><td><code>0.9188</code></td><td><code>0.9208</code></td><td><code>0.6130</code></td><td><code>0.9964</code></td></tr><tr><td><code>HERBAL_B_TO_BALNEO</code></td><td><code>281</code></td><td><code>531</code></td><td><code>679</code></td><td><code>0.4959</code></td><td><code>0.5354</code></td><td><code>0.8640</code></td><td><code>0.8621</code></td><td><code>0.4380</code></td><td><code>0.9964</code></td></tr></tbody></table></div>
+<h2>Module 2 (<code>AX-37</code>): Compound-Concatenation De-Gluing of <code>LONG_COMPOUND_GE5</code> (<code>2,245</code> Tokens)</h2>
+<ul>
+<li><strong>corpus_attested (<code>freq &gt;= 2</code> halves):</strong> <code>1013/2245</code> (<code>45.1%</code> vs. null <code>17.9</code>, <strong><code>lift = 56.659x</code></strong>, <code>p = 0.0010</code>).</li>
+<li><strong>both_parse_4slot:</strong> <code>904/2245</code> (<code>40.3%</code> vs. null <code>14.6</code>, <strong><code>lift = 61.884x</code></strong>, <code>p = 0.0010</code>).</li>
+<li><strong>same_folio_attested:</strong> <code>113/2245</code> (<code>5.0%</code> vs. cross-folio null <code>35.2</code>, <strong><code>lift = 3.212x</code></strong>, <code>p = 0.0001</code>).</li>
+<li><strong>Impact of Applying <code>666</code> High-Confidence Splits:</strong> <code>h2</code> <code>2.1683</code> -&gt; <code>2.1609</code>, singleton <code>71.14%</code> -&gt; <code>69.64%</code>, strict 4-slot coverage <code>85.6%</code> -&gt; <code>87.6%</code>.</li>
+</ul>
+<h2>Module 3 (<code>AX-38</code>): Deep Dissection of <code>ASTRONOMICAL</code>'s <code>31.5%</code> <code>UNRESOLVED_CORE</code> Peak</h2>
+<ul>
+<li><strong>Astronomical Unresolved Pool:</strong> <code>539/1709</code> (<code>31.5%</code>); <code>4</code>-slot automaton rejects <code>206</code> (<code>38.2%</code>).</li>
+</ul>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Cross-Section / Scope Class</th><th>Count</th><th>Share</th></tr></thead><tbody><tr><td><code>SECTION_ONLY_HAPAX</code></td><td><code>295</code></td><td><code>54.7%</code></td></tr><tr><td><code>SHARED_ZODIAC</code></td><td><code>129</code></td><td><code>23.9%</code></td></tr><tr><td><code>SHARED_CURRIER_B</code></td><td><code>55</code></td><td><code>10.2%</code></td></tr><tr><td><code>SHARED_ROSETTES</code></td><td><code>38</code></td><td><code>7.1%</code></td></tr><tr><td><code>SHARED_HERBAL_OTHER</code></td><td><code>12</code></td><td><code>2.2%</code></td></tr><tr><td><code>SECTION_ONLY_RECURRENT</code></td><td><code>6</code></td><td><code>1.1%</code></td></tr><tr><td><code>SHARED_F58_HUB</code></td><td><code>4</code></td><td><code>0.7%</code></td></tr></tbody></table></div>
+<h2>Module 4 (<code>AX-39</code>): Physical Pixel X-Gap Bimodality on <code>8</code> Local SVGs</h2>
+<ul>
+<li><strong>Mean Sarle Bimodality Coefficient (<code>BC &gt; 0.555</code> = Bimodal):</strong> <code>0.6915</code> (<code>8/8</code> folios bimodal).</li>
+</ul>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Folio</th><th>Det. Lines</th><th>EVA Lines</th><th>Total X-Gaps</th><th>Narrow (&lt;T)</th><th>Wide (&gt;=T)</th><th>Sarle BC</th><th>Phys Words</th><th>EVA Tokens</th><th>Phys/EVA</th><th>FSG Comma %</th></tr></thead><tbody><tr><td><code>f58r</code></td><td><code>42</code></td><td><code>41</code></td><td><code>1907</code></td><td><code>1591</code></td><td><code>316</code></td><td><code>0.6956</code></td><td><code>358</code></td><td><code>367</code></td><td><code>0.975</code></td><td><code>7.5%</code></td></tr><tr><td><code>f58v</code></td><td><code>49</code></td><td><code>39</code></td><td><code>2172</code></td><td><code>1817</code></td><td><code>355</code></td><td><code>0.6636</code></td><td><code>404</code></td><td><code>365</code></td><td><code>1.107</code></td><td><code>3.8%</code></td></tr><tr><td><code>f76r</code></td><td><code>50</code></td><td><code>56</code></td><td><code>2077</code></td><td><code>1639</code></td><td><code>438</code></td><td><code>0.6539</code></td><td><code>488</code></td><td><code>556</code></td><td><code>0.878</code></td><td><code>5.3%</code></td></tr><tr><td><code>f103r</code></td><td><code>53</code></td><td><code>54</code></td><td><code>2487</code></td><td><code>2030</code></td><td><code>457</code></td><td><code>0.7130</code></td><td><code>510</code></td><td><code>525</code></td><td><code>0.971</code></td><td><code>6.7%</code></td></tr><tr><td><code>f103v</code></td><td><code>50</code></td><td><code>46</code></td><td><code>1865</code></td><td><code>1474</code></td><td><code>391</code></td><td><code>0.7205</code></td><td><code>441</code></td><td><code>449</code></td><td><code>0.982</code></td><td><code>9.0%</code></td></tr><tr><td><code>f107r</code></td><td><code>51</code></td><td><code>51</code></td><td><code>2123</code></td><td><code>1701</code></td><td><code>422</code></td><td><code>0.7290</code></td><td><code>473</code></td><td><code>488</code></td><td><code>0.969</code></td><td><code>11.7%</code></td></tr><tr><td><code>f111r</code></td><td><code>52</code></td><td><code>54</code></td><td><code>2624</code></td><td><code>2127</code></td><td><code>497</code></td><td><code>0.6537</code></td><td><code>549</code></td><td><code>615</code></td><td><code>0.893</code></td><td><code>9.5%</code></td></tr><tr><td><code>f116r</code></td><td><code>55</code></td><td><code>50</code></td><td><code>2265</code></td><td><code>1859</code></td><td><code>406</code></td><td><code>0.7030</code></td><td><code>461</code></td><td><code>538</code></td><td><code>0.857</code></td><td><code>4.2%</code></td></tr></tbody></table></div>
+<h2>Module 5 (<code>AX-40</code>): <code>f57v</code> Key Ring, <code>f116r-P10</code> &amp; <code>10</code>-Invariant Model 5 Benchmark</h2>
+<ul>
+<li><strong><code>f57v</code> 4-Quadrant Key Ring:</strong> <code>oldrvxkkf?tr??yc?</code> (<code>3/13</code> proclitic-set overlap; gallows <code>k, k, f, t</code>).</li>
+<li><strong><code>f116r-P10</code> (<code>51</code> tokens) vs. Starred Paragraphs (<code>487</code> tokens):</strong> top delta <code>simplex_rate</code> (<code>-0.0850</code>, <code>p = 0.2634</code>, <code>FDR q = 0.7230</code>).</li>
+</ul>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Model</th><th>Score</th><th><code>h2</code></th><th>Sing %</th><th>4-Slot %</th><th><code>y-&gt;q</code></th><th><code>Len_r1</code></th><th><code>drop_last</code></th><th>Open Gallows Lift</th><th>Term Len Ratio</th><th>Cross <code>y-&gt;q</code></th><th>Core MI</th></tr></thead><tbody><tr><td><code>MS_408_OBSERVED</code></td><td><strong>10/10</strong></td><td><code>2.168</code></td><td><code>71.1%</code></td><td><code>85.6%</code></td><td><code>1.77x</code></td><td><code>+0.1399</code></td><td><code>+0.1517</code></td><td><code>7.83x</code></td><td><code>0.894</code></td><td><code>0</code></td><td><code>1.7869</code></td></tr><tr><td><code>MODEL_5_CONSOLIDATED</code></td><td><strong>9/10</strong></td><td><code>2.359</code></td><td><code>68.1%</code></td><td><code>84.8%</code></td><td><code>1.53x</code></td><td><code>+0.0787</code></td><td><code>+0.0801</code></td><td><code>8.47x</code></td><td><code>0.904</code></td><td><code>0</code></td><td><code>1.9063</code></td></tr><tr><td><code>VERBOSE_HOMOPHONIC_TABLE</code></td><td><strong>2/10</strong></td><td><code>2.055</code></td><td><code>0.0%</code></td><td><code>88.5%</code></td><td><code>1.03x</code></td><td><code>-0.0066</code></td><td><code>-0.0072</code></td><td><code>0.78x</code></td><td><code>0.979</code></td><td><code>5</code></td><td><code>0.0183</code></td></tr><tr><td><code>LINE_SHUFFLED_NULL</code></td><td><strong>4/10</strong></td><td><code>2.168</code></td><td><code>71.1%</code></td><td><code>85.6%</code></td><td><code>0.99x</code></td><td><code>+0.0001</code></td><td><code>-0.0014</code></td><td><code>0.88x</code></td><td><code>1.011</code></td><td><code>9</code></td><td><code>1.7711</code></td></tr></tbody></table></div>
+<h2>Academic Bibliography</h2>
+<ul>
+<li><strong>Davis, L. F.</strong> (2020). "How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript." <em>Manuscript Studies</em> 5(1), 164–180.</li>
+<li><strong>Greshko, M. A.</strong> (2025). "The Naibbe cipher: A substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext." <em>Cryptologia</em> 49(6), 1–42.</li>
+<li><strong>Landini, G., &amp; Zandbergen, R.</strong> (1998). <em>The European Voynich Alphabet (EVA) Standard</em>. voynich.nu.</li>
+<li><strong>Takahashi, T.</strong> (1999). <em>Voynich Manuscript Interlinear EVA Transcription (<code>H</code>, <code>voynich_full_text_new.txt</code>)</em>.</li>
+</ul>
+<hr />
+<h2>Academic References &amp; Codicological Bibliography</h2>
+<ul>
+<li><strong>Beinecke Library</strong>: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404&ndash;1438). <em>Voynich Manuscript</em> [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046</li>
+<li><strong>Hodgins, G. W. L.</strong> (2011). <em>Radiocarbon Dating of the Voynich Manuscript Parchment</em>. NSF Arizona AMS Laboratory, University of Arizona &amp; Yale University Beinecke Library.</li>
+<li><strong>McCrone Associates</strong>. (2009). <em>Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408</em>. McCrone Research Institute Report to Yale University Library.</li>
+<li><strong>Casey, T. L.</strong> (2026). <em>The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408</em> (Independent Researcher: Tammy Lou Casey). https://voynich.ozark-oracle.com</li>
+<li><strong>Palmer, R.</strong> (1985). Medical botany in northern Italy in the Renaissance. <em>Journal of the Royal Society of Medicine</em>, 78(2), 149&ndash;157. https://doi.org/10.1177/014107688507800216</li>
+<li><strong>Steneck, N. H.</strong> (1974). <em>Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein</em>. University of Notre Dame Press.</li>
+<li><strong>K&ouml;hler, F. E.</strong> (1887). <em>K&ouml;hler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erl&auml;uterndem Texte</em>. Gera-Untermhaus.</li>
+<li><strong>Segre, A.</strong> (1998). <em>Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993</em>. Franco Maria Ricci.</li>
+<li><strong>Zandbergen, R.</strong> (2017). <em>Analysis of Currier Hand A and B Segregation in MS 408</em>. Voynich Information Portal.</li>
+</ul>
+
+        </article>
+    </main>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+</body>
+</html>

@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 0,
   "arkansas_notes": "Cannot survive Arkansas outdoors. Tropical only. Can grow in pots indoors.",
   "usda_zones": "9-11 (Arkansas too cold)",
-  "harvest_times": "Not applicable"
+  "harvest_times": "Not applicable",
+  "folio_key": "f87v",
+  "folio_image": "assets/images/87v.svg",
+  "folio_svg": "assets/images/87v.svg",
+  "plant_image": "assets/botanical/f87v_plant.jpg",
+  "root_image": "assets/botanical/f87v_root.jpg"
 }

@@ -2,6 +2,33 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
+    var COMPOSITE_SVG_MAP = {
+        "88v": "88v_and_89r.svg",
+        "89r": "88v_and_89r.svg",
+        "89v": "89v_(part).svg",
+        "90v": "90v_(part).svg",
+        "94v": "94v_and_95r.svg",
+        "95r": "94v_and_95r.svg",
+        "100v": "100v_and_101r.svg",
+        "101r": "100v_and_101r.svg",
+        "101v": "101v_(part).svg",
+        "102r": "101v_(part)_and_102r.svg",
+        "102v": "102v_(part).svg"
+    };
+    var LOST_FOLIOS = {
+        "12r": 1, "12v": 1, "59r": 1, "59v": 1, "60r": 1, "60v": 1,
+        "61r": 1, "61v": 1, "62r": 1, "62v": 1, "63r": 1, "63v": 1,
+        "64r": 1, "64v": 1, "74r": 1, "74v": 1, "91r": 1, "91v": 1,
+        "92r": 1, "92v": 1, "97r": 1, "97v": 1, "98r": 1, "98v": 1,
+        "109r": 1, "109v": 1, "110r": 1, "110v": 1
+    };
+    var ANIM_GIF_FOLIOS = {
+        "f1v": 1, "f2r": 1, "f2v": 1, "f3r": 1, "f3v": 1, "f4r": 1, "f4v": 1, "f5r": 1, "f5v": 1,
+        "f6r": 1, "f6v": 1, "f7r": 1, "f7v": 1, "f8r": 1, "f8v": 1, "f9r": 1, "f9v": 1, "f10r": 1,
+        "f10v": 1, "f11r": 1, "f13r": 1, "f13v": 1, "f14r": 1, "f14v": 1, "f15r": 1, "f15v": 1,
+        "f16r": 1, "f16v": 1, "f17v": 1, "f18r": 1, "f18v": 1, "f19r": 1, "f19v": 1, "f20r": 1,
+        "f25r": 1, "f25v": 1, "f26v": 1, "f33v": 1, "f38v": 1, "f41v": 1, "f51v": 1, "f65r": 1, "f93r": 1
+    };
 
     function esc(s) {
         var d = document.createElement("div");
@@ -9,8 +36,13 @@
         return d.innerHTML;
     }
 
+    function isLocalPreviewHost() {
+        var h = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : "";
+        return h === "127.0.0.1" || h === "localhost" || window.location.protocol === "file:";
+    }
+
     async function fetchHybrid(livePath, staticPath) {
-        if (API_BASE) {
+        if (API_BASE && !isLocalPreviewHost()) {
             var ctrl = new AbortController();
             var timer = setTimeout(function () { ctrl.abort(); }, 2500);
             try {
@@ -26,6 +58,43 @@
         var snapRes = await fetch(staticPath);
         if (!snapRes.ok) throw new Error("Failed to load " + staticPath);
         return { source: "PostgreSQL Static Snapshot", data: await snapRes.json() };
+    }
+
+    function resolveHerbMedia(d) {
+        var folioKey = String(d.folio_key || "").trim().toLowerCase();
+        if (!folioKey && d.voynich_folios) {
+            var tok = String(d.voynich_folios).split(/[,;\s]+/)[0] || "";
+            if (tok) folioKey = "f" + tok.toLowerCase().replace(/^f/, "");
+        }
+        if (!folioKey && window.BOTANICAL_DATA && d.scientific_name) {
+            var targetBin = String(d.scientific_name).toLowerCase().trim().split(/\s+/).slice(0, 2).join(" ");
+            var keys = Object.keys(window.BOTANICAL_DATA);
+            for (var i = 0; i < keys.length; i++) {
+                var e = window.BOTANICAL_DATA[keys[i]];
+                if (e && e.binomial && String(e.binomial).toLowerCase().indexOf(targetBin) !== -1) {
+                    folioKey = keys[i].toLowerCase();
+                    break;
+                }
+            }
+        }
+        var clean = folioKey.replace(/^f/, "");
+        var svgFile = COMPOSITE_SVG_MAP[clean] || (clean ? clean + ".svg" : "");
+        var isLost = Boolean(clean && LOST_FOLIOS[clean]);
+        var folioSvg = d.folio_svg || (!isLost && svgFile ? "assets/images/" + svgFile : "");
+        var folioImg = d.folio_image || folioSvg || (window.FOLIO_IMAGES_DATA && !isLost ? (window.FOLIO_IMAGES_DATA[clean] || window.FOLIO_IMAGES_DATA[folioKey] || "") : "");
+        var plantImg = d.plant_image || (folioKey ? "assets/botanical/" + folioKey + "_plant.jpg" : "");
+        var rootImg = d.root_image || (folioKey ? "assets/botanical/" + folioKey + "_root.jpg" : "");
+        var animGif = (folioKey && !isLost && ANIM_GIF_FOLIOS[folioKey]) ? (d.anim_gif || ("assets/plants_anim/" + folioKey + ".gif")) : "";
+        return {
+            folioKey: folioKey,
+            cleanFolio: clean,
+            folioImage: folioImg,
+            folioSvg: folioSvg,
+            plantImage: plantImg,
+            rootImage: rootImg,
+            animGif: animGif,
+            isLost: isLost
+        };
     }
 
     function inlineMd(raw) {
@@ -46,7 +115,7 @@
                 href = "dossier.html?slug=" + encodeURIComponent(mslug);
             }
             var safeLink = (href.indexOf("http://") === 0 || href.indexOf("https://") === 0 || href.indexOf("dossier.html") === 0 || href.indexOf("/") === 0)
-                ? '<a href="' + esc(href) + '" style="color:#38bdf8;">' + label + "</a>"
+                ? '<a href="' + esc(href) + '" style="color:var(--azurite); font-weight:600;">' + label + "</a>"
                 : label;
             t = t.slice(0, lb) + safeLink + t.slice(rb + 1);
         }
@@ -60,7 +129,7 @@
             var ca = t.indexOf("`");
             var cb = t.indexOf("`", ca + 1);
             if (cb === -1) break;
-            t = t.slice(0, ca) + '<code style="background:rgba(255,255,255,0.08); padding:0.1rem 0.3rem; border-radius:3px;">' + t.slice(ca + 1, cb) + "</code>" + t.slice(cb + 1);
+            t = t.slice(0, ca) + '<code style="background:var(--vellum-inset); color:var(--rubric); padding:0.1rem 0.3rem; border-radius:3px;">' + t.slice(ca + 1, cb) + "</code>" + t.slice(cb + 1);
         }
         while (t.indexOf("*") !== -1) {
             var ia = t.indexOf("*");
@@ -84,7 +153,7 @@
             if (s.indexOf("```") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
                 if (inQuote) { out.push("</blockquote>"); inQuote = false; }
-                out.push(inCode ? "</pre>" : '<pre style="background:#05070b; border:1px solid #232a36; border-radius:6px; padding:1rem; overflow-x:auto; color:#93c5fd; font-size:0.84rem;">');
+                out.push(inCode ? "</pre>" : '<pre style="background:var(--vellum-inset); border:1px solid var(--vellum-border-strong); border-radius:4px; padding:1rem; overflow-x:auto; color:var(--ink); font-size:0.86rem;">');
                 inCode = !inCode;
                 continue;
             }
@@ -97,26 +166,26 @@
             if (s.indexOf("---") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
                 if (inQuote) { out.push("</blockquote>"); inQuote = false; }
-                out.push('<hr style="border:none; border-top:1px solid rgba(255,255,255,0.1); margin:1.4rem 0;">');
+                out.push('<hr style="border:none; border-top:1px solid var(--vellum-border); margin:1.4rem 0;">');
                 continue;
             }
             if (s.indexOf("> ") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
-                if (!inQuote) { out.push('<blockquote style="border-left:3px solid #d4af37; background:rgba(212,175,55,0.08); padding:0.85rem 1.15rem; margin:1rem 0;">'); inQuote = true; }
+                if (!inQuote) { out.push('<blockquote style="border-left:3px solid var(--ochre); background:var(--vellum-inset); padding:0.85rem 1.15rem; margin:1rem 0; color:var(--ink);">'); inQuote = true; }
                 var inner = s.slice(2).trim();
-                out.push(inner.indexOf("### ") === 0 ? '<h3 style="color:#fef08a; margin:0 0 0.4rem 0;">' + inlineMd(inner.slice(4)) + "</h3>" : "<p>" + inlineMd(inner) + "</p>");
+                out.push(inner.indexOf("### ") === 0 ? '<h3 style="color:var(--rubric); margin:0 0 0.4rem 0;">' + inlineMd(inner.slice(4)) + "</h3>" : "<p>" + inlineMd(inner) + "</p>");
                 continue;
             }
             if (inQuote) { out.push("</blockquote>"); inQuote = false; }
             if (s.indexOf("### ") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
-                out.push('<h3 style="font-family:Cinzel,serif; color:#fef08a; margin:1.3rem 0 0.5rem;">' + inlineMd(s.slice(4)) + "</h3>");
+                out.push('<h3 style="font-family:Cinzel,serif; color:var(--azurite); margin:1.3rem 0 0.5rem;">' + inlineMd(s.slice(4)) + "</h3>");
             } else if (s.indexOf("## ") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
-                out.push('<h2 style="font-family:Cinzel,serif; color:#d4af37; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:0.3rem; margin:1.7rem 0 0.7rem;">' + inlineMd(s.slice(3)) + "</h2>");
+                out.push('<h2 style="font-family:Cinzel,serif; color:var(--rubric); border-bottom:1px solid var(--vellum-border); padding-bottom:0.3rem; margin:1.7rem 0 0.7rem;">' + inlineMd(s.slice(3)) + "</h2>");
             } else if (s.indexOf("# ") === 0) {
                 if (inList) { out.push("</ul>"); inList = false; }
-                out.push('<h1 style="font-family:Cinzel,serif; color:#fef08a; margin:0 0 0.8rem;">' + inlineMd(s.slice(2)) + "</h1>");
+                out.push('<h1 style="display:block; font-family:Cinzel,serif; color:var(--rubric); margin:0 0 0.8rem;">' + inlineMd(s.slice(2)) + "</h1>");
             } else if (s.indexOf("* ") === 0 || s.indexOf("- ") === 0) {
                 if (!inList) { out.push('<ul style="padding-left:1.35rem; margin:0.4rem 0 0.9rem;">'); inList = true; }
                 out.push('<li style="margin-bottom:0.35rem;">' + inlineMd(s.slice(2).trim()) + "</li>");
@@ -151,16 +220,37 @@
             return true;
         });
 
+        items.sort(function (a, b) {
+            var aHas = (a.plant_image || a.folio_svg || a.voynich_folios) ? 1 : 0;
+            var bHas = (b.plant_image || b.folio_svg || b.voynich_folios) ? 1 : 0;
+            if (bHas !== aHas) return bHas - aHas;
+            return String(a.common_name || "").localeCompare(String(b.common_name || ""));
+        });
+
         document.getElementById("voyDossierSourceBadge").textContent = indexSource + " · " + items.length + " / " + indexCache.length + " Dossiers";
         root.innerHTML = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1rem;">' + items.map(function (d) {
-            return '<div style="background:rgba(15,20,30,0.92); border:1px solid rgba(212,175,55,0.25); border-radius:10px; padding:1.15rem;">' +
-                '<div style="font-family:Cinzel,serif; color:#fef08a; font-size:1.05rem; font-weight:700;">' + esc(d.common_name) + "</div>" +
-                '<div style="color:#38bdf8; font-style:italic; font-size:0.88rem; margin-bottom:0.5rem;">' + esc(d.scientific_name) + " &middot; " + esc(d.family) + "</div>" +
-                '<div style="font-size:0.78rem; color:#94a3b8; margin-bottom:0.65rem;">' +
+            var m = resolveHerbMedia(d);
+            var visualHtml = "";
+            if (m.folioImage || m.plantImage) {
+                var leftTile = m.folioImage
+                    ? '<img src="' + esc(m.folioImage) + '" alt="MS 408 Folio ' + esc(m.folioKey) + '" loading="lazy" style="width:100%; height:148px; object-fit:contain; background:#1E1914;"' +
+                      (m.folioSvg ? ' onerror="this.onerror=null; this.src=\'' + esc(m.folioSvg) + '\';"' : "") + ">"
+                    : '<div style="display:flex; align-items:center; justify-content:center; height:148px; padding:0.5rem; text-align:center; font-size:0.74rem; color:#F3ECE0; background:#1E1914;">Lost Folio (pre-1912)</div>';
+                var rightTile = m.plantImage
+                    ? '<img src="' + esc(m.plantImage) + '" alt="' + esc(d.common_name) + ' botanical plate" loading="lazy" style="width:100%; height:148px; object-fit:contain; background:#1E1914;" onerror="this.onerror=null; if(this.parentNode){this.style.display=\'none\';}">'
+                    : "";
+                visualHtml = '<div style="display:grid; grid-template-columns:' + (rightTile ? "1fr 1fr" : "1fr") + '; gap:1px; background:var(--vellum-border); border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden; margin-bottom:0.8rem;">' +
+                    leftTile + rightTile + "</div>";
+            }
+            return '<div style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--rubric); border-radius:4px; padding:1rem; display:flex; flex-direction:column;">' +
+                visualHtml +
+                '<div style="font-family:Cinzel,serif; color:var(--rubric); font-size:1.05rem; font-weight:700;">' + esc(d.common_name) + "</div>" +
+                '<div style="color:var(--azurite); font-style:italic; font-size:0.88rem; margin-bottom:0.45rem;">' + esc(d.scientific_name) + (d.family ? " &middot; " + esc(d.family) : "") + "</div>" +
+                '<div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:0.75rem; flex:1;">' +
                     (d.voynich_folios ? "Folios: <strong>" + esc(d.voynich_folios) + "</strong> &middot; " : "") +
                     "Tier: <strong>" + esc(d.safety_tier) + "</strong>" +
                 "</div>" +
-                '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '" class="btn-action btn-highlight" style="display:inline-block; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none;">Open Full Dossier &rarr;</a>' +
+                '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '" class="btn-action btn-highlight" style="display:inline-flex; justify-content:center; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none;">Open Full Dossier &rarr;</a>' +
             "</div>";
         }).join("") + "</div>";
     }
@@ -176,14 +266,59 @@
             try {
                 var res = await fetchHybrid("/botanical/api/dossier/" + encodeURIComponent(slug), "data/dossiers/" + encodeURIComponent(slug) + ".json");
                 var herb = res.data || {};
+                var m = resolveHerbMedia(herb);
                 document.getElementById("voyDossierSourceBadge").textContent = res.source;
+                var galleryHtml = "";
+                if (m.folioImage || m.plantImage || m.rootImage || m.animGif) {
+                    var plates = [];
+                    if (m.folioImage) {
+                        plates.push(
+                            '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.6rem;">' +
+                            '<div style="font-size:0.74rem; font-weight:700; color:var(--rubric); text-transform:uppercase; margin-bottom:0.35rem;">Beinecke MS 408 (' + esc(m.folioKey) + ")</div>" +
+                            '<img src="' + esc(m.folioImage) + '" alt="MS 408 Folio ' + esc(m.folioKey) + '" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;"' +
+                            (m.folioSvg ? ' onerror="this.onerror=null; this.src=\'' + esc(m.folioSvg) + '\';"' : "") + "></div>"
+                        );
+                    }
+                    if (m.plantImage) {
+                        plates.push(
+                            '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.6rem;">' +
+                            '<div style="font-size:0.74rem; font-weight:700; color:var(--azurite); text-transform:uppercase; margin-bottom:0.35rem;">Reference Botanical Plate</div>' +
+                            '<img src="' + esc(m.plantImage) + '" alt="' + esc(herb.common_name) + '" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;"></div>'
+                        );
+                    }
+                    if (m.rootImage) {
+                        plates.push(
+                            '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.6rem;">' +
+                            '<div style="font-size:0.74rem; font-weight:700; color:var(--verdigris); text-transform:uppercase; margin-bottom:0.35rem;">Root &amp; Specimen Morphology</div>' +
+                            '<img src="' + esc(m.rootImage) + '" alt="' + esc(herb.common_name) + ' Root" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;"></div>'
+                        );
+                    }
+                    if (m.animGif) {
+                        plates.push(
+                            '<div style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.6rem;">' +
+                            '<div style="font-size:0.74rem; font-weight:700; color:var(--ochre); text-transform:uppercase; margin-bottom:0.35rem;">Living Animated Cel</div>' +
+                            '<img src="' + esc(m.animGif) + '" alt="' + esc(herb.common_name) + ' Animated Cel" style="width:100%; height:220px; object-fit:contain; background:#1E1914; border-radius:3px;" onerror="this.onerror=null; var p=this.parentNode; if(p){p.style.display=\'none\';}"></div>'
+                        );
+                    }
+                    if (plates.length) {
+                        galleryHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin-bottom:1.35rem;">' + plates.join("") + "</div>";
+                    }
+                }
+                var cornerMedallionHtml = m.animGif
+                    ? '<img src="' + esc(m.animGif) + '" alt="' + esc(herb.common_name) + ' Living Cel" style="position:absolute; top:1rem; right:1.25rem; width:96px; height:96px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 3px 6px rgba(30,25,20,0.28));" onerror="this.onerror=null; this.style.display=\'none\';">'
+                    : "";
+                var orderBtnHtml = m.folioKey
+                    ? ' <button type="button" onclick="if(window.MV_CART){window.MV_CART.quickPick(\'' + esc(m.folioKey) + '\');}else{window.location.href=\'bestiary.html?q=' + encodeURIComponent(m.folioKey) + '\';}" style="margin-left:0.75rem; background:#8B261D; color:#FFFDF9; border:1px solid #6E1C15; border-radius:3px; padding:0.25rem 0.65rem; font-size:0.78rem; font-weight:700; cursor:pointer;">Order Print / 2D Cel</button>'
+                    : "";
                 root.innerHTML =
-                    '<div style="margin-bottom:1rem;"><a href="dossier.html" style="color:#d4af37; text-decoration:none;">&larr; All Spagyric Dossiers</a> &middot; <a href="recipes.html" style="color:#38bdf8; text-decoration:none;">223 Recipes &amp; Efficacy</a></div>' +
-                    '<div style="background:rgba(15,20,30,0.92); border:1px solid rgba(212,175,55,0.3); border-radius:12px; padding:2rem; line-height:1.7; color:#e2e8f0;">' +
+                    '<div style="margin-bottom:1rem; font-size:0.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;"><a href="dossier.html" style="color:var(--rubric); text-decoration:none; font-weight:700;">&larr; All Spagyric Dossiers</a> &middot; <a href="recipes.html" style="color:var(--azurite); text-decoration:none; font-weight:600;">223 Recipes &amp; Efficacy</a>' + orderBtnHtml + "</div>" +
+                    '<div style="position:relative; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-radius:4px; padding:2rem; line-height:1.7; color:var(--ink);">' +
+                    cornerMedallionHtml +
+                    galleryHtml +
                     renderMarkdownSafe(herb.full_dossier_md || ("No markdown body stored for " + slug)) +
                     "</div>";
             } catch (err) {
-                root.innerHTML = '<div style="padding:2rem; color:#fca5a5;">Dossier not found for slug: ' + esc(slug) + "</div>";
+                root.innerHTML = '<div style="padding:2rem; color:var(--rubric); font-weight:700;">Dossier not found for slug: ' + esc(slug) + "</div>";
             }
             return;
         }
@@ -197,7 +332,7 @@
             document.getElementById("voyDossierSearch").addEventListener("input", renderDirectory);
             renderDirectory();
         } catch (err) {
-            root.innerHTML = '<div style="padding:2rem; color:#fca5a5;">Failed to load dossier catalog.</div>';
+            root.innerHTML = '<div style="padding:2rem; color:var(--rubric); font-weight:700;">Failed to load dossier catalog.</div>';
         }
     }
 

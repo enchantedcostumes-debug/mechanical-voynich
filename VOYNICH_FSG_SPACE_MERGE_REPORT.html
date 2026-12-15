@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voynich MS 408: FSG Comma Space-Merge &amp; Re-Tokenization Report (Deliverable 1) · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="monograph"></div>
+    <main class="standalone-page-container">
+        <article class="paper-container" style="padding:2rem 2.4rem; border-radius:12px; border:1px solid var(--vellum-border-strong);">
+<h1>Voynich MS 408: FSG Comma Space-Merge &amp; Re-Tokenization Report (Deliverable 1)</h1>
+<p><strong>Independent Researcher:</strong> Tammy Lou Casey <strong>Aligned Corpora:</strong> <code>voynich_full_text.txt</code> (<code>FSG</code>) &lt;-&gt; <code>voynich_full_text_new.txt</code> (<code>EVA</code>) <strong>Rule P40 Compliance:</strong> Dual-layer measurement preserving raw <code>37,025</code> EVA tokens alongside FSG-validated merge layers.</p>
+<hr />
+<h2>1. Line-by-Line FSG &lt;-&gt; EVA Boundary Alignment</h2>
+<ul>
+<li><strong>Non-Empty Line Overlap (<code>&lt;folio.line&gt;</code>):</strong> <code>3949</code> shared lines (<code>4484</code> FSG / <code>5207</code> EVA).</li>
+<li><strong>Exact 1:1 Break-Matched Lines:</strong> <code>1601</code> lines (<code>3353</code> within <code>+/-2</code> tokens).</li>
+<li><strong>Direct Mapped Inter-Word Boundaries on 1:1 Lines:</strong> <code>216</code> FSG uncertain <code>,</code> breaks vs. <code>10792</code> hard <code>.</code> breaks (<strong>2.0%</strong>).</li>
+</ul>
+<hr />
+<h2>2. Information-Theoretic &amp; Slot Coverage Comparison Across Merge Policies</h2>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Stage</th><th>Tokens</th><th>Types</th><th>Singletons (<code>%</code>)</th><th><code>h2</code> (bits)</th><th>Junction MI (bits)</th><th><code>y -&gt; q</code> Count (<code>Lift</code> / <code>PMI</code>)</th><th>All-Codex Slot Coverage</th><th>Recipe <code>UNRESOLVED_CORE</code></th></tr></thead><tbody><tr><td>Baseline (<code>Raw EVA</code>)</td><td>37025</td><td>8517</td><td>6059 (71.1%)</td><td>2.1683</td><td>0.1825</td><td>3479 (1.7730x / 0.8262)</td><td>79.2%</td><td>2560 (24.0%, 1310 types)</td></tr><tr><td>Policy A (<code>Exact 1:1 FSG ,</code>)</td><td>36977</td><td>8514</td><td>6045 (71.0%)</td><td>2.1685</td><td>0.1822</td><td>3479 (1.7715x / 0.8250)</td><td>79.2%</td><td>2559 (24.0%, 1309 types)</td></tr><tr><td>Policy B (<code>FSG-Validated Global</code>)</td><td>36724</td><td>8514</td><td>6045 (71.0%)</td><td>2.1694</td><td>0.1770</td><td>3479 (1.7600x / 0.8156)</td><td>79.3%</td><td>2548 (24.0%, 1309 types)</td></tr></tbody></table></div>
+<ul>
+<li><strong>Policy A Merges:</strong> <code>48</code> merges across <code>48</code> attested split pairs (<code>210</code> exact FSG comma slots had attested unsplit corpus forms).</li>
+<li><strong>Policy B Merges:</strong> <code>301</code> merges across <code>128</code> pairs (<code>{'attested_proclitic': 185, 'exact_fsg_comma_hit': 48, 'functor_bench_validated': 68}</code>).</li>
+</ul>
+<hr />
+<h2>3. Target Over-Split Candidate Audit (<code>s+aiin</code>, <code>r+aiin</code>, <code>ol+chedy</code>, <code>y+daiin</code>, etc.)</h2>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Split Pair</th><th>Joined</th><th>EVA Adj Freq</th><th>FSG <code>,</code> Hits</th><th>FSG <code>.</code> Hits</th><th>Aligned <code>,</code> %</th><th>Unsplit Freq</th><th>Merged (Policy B)</th></tr></thead><tbody><tr><td><code>s.aiin</code></td><td><code>saiin</code></td><td>28</td><td>0</td><td>9</td><td>0.0%</td><td>136</td><td>27</td></tr><tr><td><code>r.aiin</code></td><td><code>raiin</code></td><td>11</td><td>1</td><td>5</td><td>16.7%</td><td>75</td><td>10</td></tr><tr><td><code>r.ain</code></td><td><code>rain</code></td><td>6</td><td>0</td><td>1</td><td>0.0%</td><td>26</td><td>5</td></tr><tr><td><code>s.ar</code></td><td><code>sar</code></td><td>9</td><td>0</td><td>5</td><td>0.0%</td><td>83</td><td>9</td></tr><tr><td><code>o.aiin</code></td><td><code>oaiin</code></td><td>6</td><td>0</td><td>3</td><td>0.0%</td><td>25</td><td>6</td></tr><tr><td><code>o.daiin</code></td><td><code>odaiin</code></td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>57</td><td>0</td></tr><tr><td><code>d.aiin</code></td><td><code>daiin</code></td><td>2</td><td>0</td><td>0</td><td>0.0%</td><td>805</td><td>2</td></tr><tr><td><code>y.daiin</code></td><td><code>ydaiin</code></td><td>3</td><td>1</td><td>1</td><td>50.0%</td><td>19</td><td>3</td></tr><tr><td><code>ol.chedy</code></td><td><code>olchedy</code></td><td>21</td><td>0</td><td>11</td><td>0.0%</td><td>37</td><td>21</td></tr><tr><td><code>ol.shedy</code></td><td><code>olshedy</code></td><td>21</td><td>0</td><td>7</td><td>0.0%</td><td>21</td><td>21</td></tr><tr><td><code>ol.keedy</code></td><td><code>olkeedy</code></td><td>6</td><td>0</td><td>1</td><td>0.0%</td><td>42</td><td>6</td></tr><tr><td><code>ol.kedy</code></td><td><code>olkedy</code></td><td>4</td><td>1</td><td>0</td><td>100.0%</td><td>27</td><td>4</td></tr><tr><td><code>ol.chey</code></td><td><code>olchey</code></td><td>7</td><td>0</td><td>2</td><td>0.0%</td><td>29</td><td>7</td></tr><tr><td><code>ol.shey</code></td><td><code>olshey</code></td><td>10</td><td>0</td><td>1</td><td>0.0%</td><td>11</td><td>10</td></tr><tr><td><code>or.aiin</code></td><td><code>oraiin</code></td><td>51</td><td>1</td><td>17</td><td>5.6%</td><td>38</td><td>0</td></tr><tr><td><code>ar.aiin</code></td><td><code>araiin</code></td><td>21</td><td>1</td><td>10</td><td>9.1%</td><td>10</td><td>1</td></tr><tr><td><code>dy.shedy</code></td><td><code>dyshedy</code></td><td>2</td><td>0</td><td>0</td><td>0.0%</td><td>0</td><td>0</td></tr><tr><td><code>s.ol</code></td><td><code>sol</code></td><td>1</td><td>0</td><td>1</td><td>0.0%</td><td>67</td><td>1</td></tr><tr><td><code>l.chedy</code></td><td><code>lchedy</code></td><td>2</td><td>0</td><td>1</td><td>0.0%</td><td>119</td><td>2</td></tr><tr><td><code>l.kaiin</code></td><td><code>lkaiin</code></td><td>1</td><td>0</td><td>0</td><td>0.0%</td><td>49</td><td>1</td></tr></tbody></table></div>
+<hr />
+<h2>4. Top 20 Merged Pairs Under Policy B (<code>FSG-Validated Global</code>)</h2>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Split Pair</th><th>Merged Form</th><th>Merged Count</th><th>FSG <code>,</code> Hits</th><th>FSG <code>.</code> Hits</th><th>Pre-Existing Unsplit Freq</th></tr></thead><tbody><tr><td><code>s.aiin</code></td><td><code>saiin</code></td><td>27</td><td>0</td><td>9</td><td>136</td></tr><tr><td><code>ol.chedy</code></td><td><code>olchedy</code></td><td>21</td><td>0</td><td>11</td><td>37</td></tr><tr><td><code>ol.shedy</code></td><td><code>olshedy</code></td><td>21</td><td>0</td><td>7</td><td>21</td></tr><tr><td><code>r.aiin</code></td><td><code>raiin</code></td><td>10</td><td>1</td><td>5</td><td>75</td></tr><tr><td><code>ol.shey</code></td><td><code>olshey</code></td><td>10</td><td>0</td><td>1</td><td>11</td></tr><tr><td><code>s.ar</code></td><td><code>sar</code></td><td>9</td><td>0</td><td>5</td><td>83</td></tr><tr><td><code>s.y</code></td><td><code>sy</code></td><td>8</td><td>1</td><td>0</td><td>23</td></tr><tr><td><code>r.ol</code></td><td><code>rol</code></td><td>8</td><td>0</td><td>1</td><td>20</td></tr><tr><td><code>ol.chey</code></td><td><code>olchey</code></td><td>7</td><td>0</td><td>2</td><td>29</td></tr><tr><td><code>o.aiin</code></td><td><code>oaiin</code></td><td>6</td><td>0</td><td>3</td><td>25</td></tr><tr><td><code>s.air</code></td><td><code>sair</code></td><td>6</td><td>0</td><td>2</td><td>27</td></tr><tr><td><code>ol.keedy</code></td><td><code>olkeedy</code></td><td>6</td><td>0</td><td>1</td><td>42</td></tr><tr><td><code>s.or</code></td><td><code>sor</code></td><td>5</td><td>0</td><td>2</td><td>54</td></tr><tr><td><code>r.al</code></td><td><code>ral</code></td><td>5</td><td>0</td><td>1</td><td>17</td></tr><tr><td><code>s.al</code></td><td><code>sal</code></td><td>5</td><td>0</td><td>1</td><td>54</td></tr><tr><td><code>r.ain</code></td><td><code>rain</code></td><td>5</td><td>0</td><td>1</td><td>26</td></tr><tr><td><code>s.ain</code></td><td><code>sain</code></td><td>5</td><td>0</td><td>0</td><td>66</td></tr><tr><td><code>s.chol</code></td><td><code>schol</code></td><td>4</td><td>0</td><td>2</td><td>6</td></tr><tr><td><code>ol.kedy</code></td><td><code>olkedy</code></td><td>4</td><td>1</td><td>0</td><td>27</td></tr><tr><td><code>y.daiin</code></td><td><code>ydaiin</code></td><td>3</td><td>1</td><td>1</td><td>19</td></tr></tbody></table></div>
+<hr />
+<h2>Academic References &amp; Codicological Bibliography</h2>
+<ul>
+<li><strong>Beinecke Library</strong>: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404&ndash;1438). <em>Voynich Manuscript</em> [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046</li>
+<li><strong>Hodgins, G. W. L.</strong> (2011). <em>Radiocarbon Dating of the Voynich Manuscript Parchment</em>. NSF Arizona AMS Laboratory, University of Arizona &amp; Yale University Beinecke Library.</li>
+<li><strong>McCrone Associates</strong>. (2009). <em>Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408</em>. McCrone Research Institute Report to Yale University Library.</li>
+<li><strong>Casey, T. L.</strong> (2026). <em>The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408</em> (Independent Researcher: Tammy Lou Casey). https://voynich.ozark-oracle.com</li>
+<li><strong>Palmer, R.</strong> (1985). Medical botany in northern Italy in the Renaissance. <em>Journal of the Royal Society of Medicine</em>, 78(2), 149&ndash;157. https://doi.org/10.1177/014107688507800216</li>
+<li><strong>Steneck, N. H.</strong> (1974). <em>Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein</em>. University of Notre Dame Press.</li>
+<li><strong>K&ouml;hler, F. E.</strong> (1887). <em>K&ouml;hler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erl&auml;uterndem Texte</em>. Gera-Untermhaus.</li>
+<li><strong>Segre, A.</strong> (1998). <em>Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993</em>. Franco Maria Ricci.</li>
+<li><strong>Zandbergen, R.</strong> (2017). <em>Analysis of Currier Hand A and B Segregation in MS 408</em>. Voynich Information Portal.</li>
+</ul>
+
+        </article>
+    </main>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+</body>
+</html>

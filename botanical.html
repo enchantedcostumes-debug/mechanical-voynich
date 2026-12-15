@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
 </head>
 <body>
     <div id="mvHeaderMount" data-active-nav="botanical"></div>
@@ -55,6 +55,16 @@
         <div class="botanical-gallery-grid" id="botanicalGalleryGrid">
             <!-- Rendered dynamically by botanical.js -->
         </div>
+
+        <section style="margin-top:1.5rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--verdigris); border-radius:4px; padding:0.9rem 1.15rem;" aria-label="AX-49 Botanical Organ-Geometry Coupling">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
+                <h2 style="margin:0; font-size:1.05rem; color:var(--verdigris);">Empirical Sub-Organ Drawing Geometry &amp; Pharmaceutical Correlations (AX-49 &amp; AX-51)</h2>
+                <span class="badge" style="font-size:0.75rem;">123 Herbal SVGs &middot; 20/20 Pharma Complete</span>
+            </div>
+            <p style="margin:0; font-size:0.92rem; color:var(--ink-muted); line-height:1.5;">
+                Automated contour and color-zone parsing across <strong>123 single-folio Herbal plates</strong> (118 in Q01&ndash;Q08, 5 in Q17) establishes <strong>6/280 global BH-FDR &le; 0.05</strong> correlations between drawn anatomy and core text morphology: taller-than-wide habits (<code>aspect_h_over_w</code>) track <code>core:or</code> (<code>+0.3456, q = 0.0140</code>) and <code>core:ch</code> (<code>+0.3452, q = 0.0140</code>), lower rootstock mass tracks <code>core:t</code> (<code>+0.3674, q = 0.0140</code>), and upper floral share tracks <code>core:o</code> (<code>+0.3119, q = 0.0224</code>). Closing Pharmaceutical <strong>20/20</strong> via Yale IIIF <code>f102v2</code> confirms tiered lids and jar counts correlate with prose line density (<code>rho = +0.7136 / +0.7061, q = 0.0126</code>). Read the <a href="VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX_REPORT.html" style="color:var(--rubric); font-weight:700;">Batch 5C Complete Visual Index Report</a>.
+            </p>
+        </section>
     </main>
 
 
@@ -236,18 +246,18 @@
 
 
     <!-- Modular Script Primitives -->
-    <script src="data/botanical_data.js?v=20261130f"></script>
-    <script src="data/folio_images.js?v=20261130f"></script>
+    <script src="data/botanical_data.js?v=20261208b"></script>
+    <script src="data/folio_images.js?v=20261208b"></script>
     <script src="data/folio_dossier_map.js"></script>
-    <script src="js/consensus.js?v=20261130f"></script>
-    <script src="js/botanical.js?v=20261130f"></script>
+    <script src="js/consensus.js?v=20261208b"></script>
+    <script src="js/botanical.js?v=20261208b"></script>
     <script src="js/app.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             renderBotanicalGallery();
         });
     </script>
-    <script src="js/voynich_header.js?v=20261130f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130f"></script>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
 </body>
 </html>

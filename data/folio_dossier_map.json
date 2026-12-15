@@ -233,6 +233,18 @@
     "scientific_name": "Anethum graveolens",
     "safety_tier": "RESTRICTED_TOXIC_OR_PA"
   },
+  "f16v": {
+    "slug": "fennel-foeniculum-vulgare",
+    "common_name": "Fennel",
+    "scientific_name": "Foeniculum vulgare",
+    "safety_tier": "RESTRICTED_TOXIC_OR_PA"
+  },
+  "16v": {
+    "slug": "fennel-foeniculum-vulgare",
+    "common_name": "Fennel",
+    "scientific_name": "Foeniculum vulgare",
+    "safety_tier": "RESTRICTED_TOXIC_OR_PA"
+  },
   "aquilegia vulgaris": {
     "slug": "common-columbine-aquilegia-vulgaris",
     "common_name": "Common Columbine",
@@ -1350,18 +1362,6 @@
     "safety_tier": "STANDARD_MEDICINAL"
   },
   "foeniculum vulgare": {
-    "slug": "fennel-foeniculum-vulgare",
-    "common_name": "Fennel",
-    "scientific_name": "Foeniculum vulgare",
-    "safety_tier": "RESTRICTED_TOXIC_OR_PA"
-  },
-  "f16v": {
-    "slug": "fennel-foeniculum-vulgare",
-    "common_name": "Fennel",
-    "scientific_name": "Foeniculum vulgare",
-    "safety_tier": "RESTRICTED_TOXIC_OR_PA"
-  },
-  "16v": {
     "slug": "fennel-foeniculum-vulgare",
     "common_name": "Fennel",
     "scientific_name": "Foeniculum vulgare",

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
 </head>
 <body>
     <div id="mvHeaderMount" data-active-nav="forensics"></div>
@@ -109,11 +109,37 @@
                 </p>
             </div>
         </section>
+        <section class="forlab-section" aria-label="Physical Overpainting Unimodality and Drawing-Obstacle Reflexes">
+            <div class="forlab-card accent-rubric">
+                <h2 style="margin:0 0 0.35rem; color:var(--rubric); font-size:1.12rem;">Empirical Physical Findings: Paint Layering &amp; Mid-Line Drawing Obstacles (AX-42, AX-43 &amp; AX-47)</h2>
+                <p style="margin:0 0 0.75rem; color:var(--ink-muted); font-size:0.95rem;">
+                    Quantitative SVG &amp; IVTFF measurements establishing manuscript production sequence across all surviving leaves:
+                </p>
+                <div class="forlab-algo-grid">
+                    <div class="forlab-algo-item">
+                        <h3>Unimodal Paint Refutes Binary Overpainter (AX-42)</h3>
+                        <p>Across 118 Herbal folios, all 5 pigment metrics remain strictly unimodal (Sarle BC <code>0.2969&ndash;0.4316 &lt; 0.555</code>): paint variation tracks conjugate pre-binding bifolio sheets (<code>q = 0.0013</code>) and Davis&rsquo;s 5 Scribes (<code>eta^2 = 0.2486, q = 0.0005</code>).</p>
+                    </div>
+                    <div class="forlab-algo-item">
+                        <h3>Text-Band Wash Encroachment (AX-43)</h3>
+                        <p>Across 138 Herbal + Balneological folios, translucent green/ochre washes overlap <code>73.17%</code> of adjacent text-band ink versus <code>55.55%</code> manuscript-wide (<code>rho = +0.7402, q = 0.0002</code>), proving pigment wash applied after iron-gall script.</p>
+                    </div>
+                    <div class="forlab-algo-item">
+                        <h3>Art-First Mid-Line &lt;-&gt; Reflex (AX-47)</h3>
+                        <p>Across <code>1,353</code> obstacle lines, <code>PRE_OBSTACLE</code> tokens shorten by <code>-0.9668</code> chars (<code>q = 0.0007</code>) without taking line-final <code>-m</code> (<code>0.0245</code> vs. <code>0.1609</code>), while <code>POST_OBSTACLE</code> suppresses gallows/<code>qo-</code> (<code>q = 0.0002</code>) &mdash; text wraps continuously around pre-drawn ink art.</p>
+                    </div>
+                    <div class="forlab-algo-item">
+                        <h3>Extraneous Writing $X Folios (24)</h3>
+                        <p>Exact IVTFF audit isolates all <code>24</code> <code>$X</code> anomaly folios (<code>1r, 1v, 2v, 4r, 9v, 17r, 20r, 32r, 49v, 66r, 70v1&ndash;73v, 76r, 116v</code>). Inspect <a href="VOYNICH_BATCH5A_OVERPAINTING_AUDIT_REPORT.html" style="color:var(--rubric); font-weight:700;">Batch 5A Report</a> &amp; <a href="VOYNICH_BATCH5B_DEEP_MECHANISMS_REPORT.html" style="color:var(--rubric); font-weight:700;">Batch 5B Report</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <script src="js/voynich_header.js?v=20261130f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130f"></script>
-    <script src="js/forensic_imaging_engine.js?v=20261130f"></script>
-    <script src="js/forensics.js?v=20261130b"></script>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+    <script src="js/forensic_imaging_engine.js?v=20261208b"></script>
+    <script src="js/forensics.js?v=20261208b"></script>
 </body>
 </html>

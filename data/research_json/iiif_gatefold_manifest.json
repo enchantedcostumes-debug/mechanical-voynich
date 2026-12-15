@@ -1,0 +1,69 @@
+{
+  "independent_researcher": "Tammy Lou Casey",
+  "manifest_url": "https://collections.library.yale.edu/manifests/2002046",
+  "manifest_sha256": "317d58fd9ea90392a83d9858a91eada3d0b41416a3c835857dc0154bd123a309",
+  "total_canvases_in_manifest": 213,
+  "downloaded_count": 6,
+  "entries": [
+    {
+      "label": "70v (part)",
+      "canvas_id": "https://collections.library.yale.edu/manifests/oid/2002046/canvas/1006200",
+      "image_url": "https://collections.library.yale.edu/iiif/2/1006200/full/1400,/0/default.jpg",
+      "filename": "01_70v_part.jpg",
+      "bytes": 415900,
+      "sha256": "b37f2eca0fe08752bcfdd20c4e13e27d85a3cf9e70ccc0858380bc35981d87ad",
+      "width": 1400,
+      "height": 1339
+    },
+    {
+      "label": "70v (part)",
+      "canvas_id": "https://collections.library.yale.edu/manifests/oid/2002046/canvas/1006201",
+      "image_url": "https://collections.library.yale.edu/iiif/2/1006201/full/1400,/0/default.jpg",
+      "filename": "02_70v_part.jpg",
+      "bytes": 499615,
+      "sha256": "efeacb809c4f73daf3a5ee199601f3061c46bea403ce5f445f03a73975f4c139",
+      "width": 1400,
+      "height": 1739
+    },
+    {
+      "label": "72v (part)",
+      "canvas_id": "https://collections.library.yale.edu/manifests/oid/2002046/canvas/1006204",
+      "image_url": "https://collections.library.yale.edu/iiif/2/1006204/full/1400,/0/default.jpg",
+      "filename": "03_72v_part.jpg",
+      "bytes": 210470,
+      "sha256": "b13a89566aa17c5404affd90af43ed460e2a5eecc6187eefce10a42aec0f2415",
+      "width": 1400,
+      "height": 888
+    },
+    {
+      "label": "72v (part)",
+      "canvas_id": "https://collections.library.yale.edu/manifests/oid/2002046/canvas/1006205",
+      "image_url": "https://collections.library.yale.edu/iiif/2/1006205/full/1400,/0/default.jpg",
+      "filename": "04_72v_part.jpg",
+      "bytes": 560708,
+      "sha256": "770ffe18ac81fa342df273eaad02fd8bba11aaad6ede97002d8cb1f1ebc34a85",
+      "width": 1400,
+      "height": 1745
+    },
+    {
+      "label": "102v (part)",
+      "canvas_id": "https://collections.library.yale.edu/manifests/oid/2002046/canvas/1006252",
+      "image_url": "https://collections.library.yale.edu/iiif/2/1006252/full/1400,/0/default.jpg",
+      "filename": "05_102v_part.jpg",
+      "bytes": 551314,
+      "sha256": "9d5dde0e10a10dbc8cf2c4edc340c24a191f3d27b487a68c49864785e11a559a",
+      "width": 1400,
+      "height": 1782
+    },
+    {
+      "label": "102v (part)",
+      "canvas_id": "https://collections.library.yale.edu/manifests/oid/2002046/canvas/1006253",
+      "image_url": "https://collections.library.yale.edu/iiif/2/1006253/full/1400,/0/default.jpg",
+      "filename": "06_102v_part.jpg",
+      "bytes": 544004,
+      "sha256": "742683df9bc238f6ecbfc702ef9237785cf91bbae440481581953b1fcef8b289",
+      "width": 1400,
+      "height": 1823
+    }
+  ]
+}

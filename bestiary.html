@@ -3,30 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bestiary, Marginalia &amp; Extra Characters · The Mechanical Voynich</title>
+    <title>Bestiary, 84 Painted Editions &amp; Storefront · The Mechanical Voynich</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
 </head>
 <body>
     <div id="mvHeaderMount" data-active-nav="bestiary"></div>
 
     <main class="standalone-page-container">
         <div class="standalone-hero">
-            <h1>Non-Botanical Bestiary, Marginalia &amp; Extra Characters</h1>
+            <h1>Non-Botanical Bestiary, 84 Painted Editions &amp; Storefront</h1>
             <p>
-                A complete Beinecke MS 408 census of the 21 extra-botanical figurative plates: the leaf-chewing dragon on f25v, the final-folio goat and Latin marginalia on f116v, all ten surviving Zodiac beasts and crossbowman, solar and lunar faces, role-bearing bathers, and the Ghibelline swallowtail castles of the nine-rosette foldout. Static archival view by default; toggle animation per plate or across the gallery.
+                Every hand-painted sprite and animated botanical specimen across Beinecke MS 408 and Codex Gigas f. 290r introduces its manuscript folio below: 17 Zodiac &amp; marginal beasts, 2 devils, 16 bathing &amp; Zodiac maidens, 4 celestial faces, 2 marginal figures, 43 animated botanicals, plus 3 manuscript finding-aid plates. Click any edition to configure Unisex Tees, 4-frame 11oz Mugs, Vinyl Stickers, or 300-DPI Digital Packs.
             </p>
-            <div style="margin-top:0.85rem;">
-                <span class="badge" id="bestiaryCountBadge">21 Non-Botanical Plates Catalogued</span>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-top:0.85rem;">
+                <span class="badge" id="bestiaryCountBadge">84 Painted Editions Catalogued</span>
+                <span class="badge" style="border-color:var(--verdigris); color:var(--verdigris);">Tees &middot; Woven Wall Hangings &middot; Real Silk &middot; Fine-Art Paper &middot; 300-DPI</span>
+                <button type="button" onclick="if(window.MV_CART){window.MV_CART.openDrawer();}" class="bestiary-btn-primary" style="flex:0 0 auto; padding:0.35rem 0.9rem; font-size:0.78rem;">
+                    Open Cart (<span data-mv-cart-count>0</span>)
+                </button>
             </div>
         </div>
 
+        <div id="bestiaryCheckoutNotice"></div>
+
         <section id="mvDragonStudioCard" aria-label="Traditional 2-D Painted Cel &amp; 3-D Manuscript Animation Studio">
             <div class="mv-studio-canvas-wrap">
-                <canvas id="mvDragonCelCanvas" width="440" height="270" aria-label="Hand-Painted 2-D Watercolor Cel f25v Little Dragon"></canvas>
+                <canvas id="mvDragonCelCanvas" width="440" height="270" aria-label="Hand-Painted 2-D Watercolor Cel Stage"></canvas>
                 <canvas id="mvDragonStudioCanvas" class="mv-studio-canvas-hidden" width="440" height="270" aria-label="Interactive 3D Full-Round f25v Little Dragon"></canvas>
                 <div class="mv-studio-controls">
                     <button type="button" class="mv-studio-btn active" data-studio-engine="2d">2-D Painted Cel</button>
@@ -34,10 +40,15 @@
                 </div>
                 <div id="mvStudioControls2D" class="mv-studio-controls" style="flex-direction:column;">
                     <div class="mv-studio-controls">
+                        <button type="button" class="mv-studio-btn" data-cel-char="codex_gigas_devil">Codex Devil</button>
                         <button type="button" class="mv-studio-btn active" data-cel-char="f25v">f25v Dragon</button>
                         <button type="button" class="mv-studio-btn" data-cel-char="f73r">f73r Lizard</button>
-                        <button type="button" class="mv-studio-btn" data-cel-char="f116v">f116v Goat</button>
-                        <button type="button" class="mv-studio-btn" data-cel-char="f73v">f73v Archer</button>
+                        <button type="button" class="mv-studio-btn" data-cel-char="f79v_mermaid">f79v Mermaid</button>
+                        <button type="button" class="mv-studio-btn" data-cel-char="f67r_sun_face">f67r Sun</button>
+                        <button type="button" class="mv-studio-btn" data-cel-char="f93r_sunflower">f93r Sunflower</button>
+                    </div>
+                    <div class="mv-studio-controls">
+                        <select id="mvStudioCelSelect" aria-label="Select any of 84 painted cels" style="max-width:340px; width:100%; padding:0.32rem 0.5rem; font-size:0.78rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); color:var(--ink);"></select>
                     </div>
                     <div class="mv-studio-controls">
                         <button type="button" class="mv-studio-btn active" data-cel-action="walk">Walk Cycle (8 fps)</button>
@@ -60,16 +71,17 @@
                 </div>
             </div>
             <div class="mv-studio-meta">
-                <h2 style="margin:0; font-size:1.15rem; color:var(--verdigris);">Traditional 2-D Watercolor Cel &amp; Iron-Gall Ink Cast</h2>
+                <h2 style="margin:0; font-size:1.15rem; color:var(--verdigris);">Traditional 2-D Watercolor Cel &amp; Iron-Gall Ink Cast (All 84 Editions)</h2>
                 <p style="margin:0; font-size:0.98rem; color:var(--ink-muted);">
-                    Hand-painted storybook cel cycles (iron-gall quill ink, calfskin wash, and matte copper-resinate pigments) stepping at classic 8-fps cutout timing, paired with an optional 12-joint 3-D turnaround mesh via <code>pro_studio_engine</code>.
+                    Every hand-painted 4-frame cel strip steps cleanly at 8 fps on the stage. Select any of the 84 characters, devils, bathers, or animated botanicals below to audition its animation or click through to choose Unisex Tees, 11oz wrap mugs, stickers, woven wall hangings, 100% real silk scarves, Cotton-Linen / 100% Linen bolts, satin A5 journals, matte fine-art paper prints, or 300-DPI downloads.
                 </p>
                 <div class="mv-studio-ref">
-                    <img src="assets/sprites/f25v_dragon.png" alt="Beinecke MS 408 f25v Leaf-Chewing Dragon Cutout">
+                    <img id="mvStudioRefImg" src="assets/cels/f25v_dragon_idle.png" alt="Selected Bestiary Edition Reference">
                     <div>
-                        <div style="font-family:'Cinzel', serif; font-size:0.78rem; font-weight:700; color:var(--ink);">Manuscript Reference: f25v</div>
-                        <div style="font-size:0.88rem; color:var(--ink-muted); margin:0.15rem 0 0.45rem;">Isolated Beinecke MS 408 silhouette paired with the full-round 3-D manuscript rig.</div>
+                        <div id="mvStudioRefTitle" style="font-family:'Cinzel', serif; font-size:0.84rem; font-weight:700; color:var(--ink);">Leaf-Chewing Dragon (f25v)</div>
+                        <div id="mvStudioRefDesc" style="font-size:0.88rem; color:var(--ink-muted); margin:0.15rem 0 0.45rem;">Isolated Beinecke MS 408 silhouette paired with the full-round 3-D manuscript rig.</div>
                         <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                            <button type="button" id="mvStudioOrderBtn" class="bestiary-btn-primary" style="flex:0 0 auto;">Options &amp; Add to Cart &rarr;</button>
                             <button type="button" id="mvStudioInspectF25v" class="bestiary-btn-sm">Inspect Full Folio</button>
                             <a href="assets/models/f25v_dragon.obj" download="Voynich_f25v_Dragon.obj" class="bestiary-btn-sm" style="text-decoration:none;">Download 3D .OBJ</a>
                         </div>
@@ -80,20 +92,104 @@
 
         <section class="bestiary-toolbar" aria-label="Bestiary filters and animation controls">
             <div class="bestiary-filter-group">
-                <button type="button" class="btn-filter active" data-bestiary-cat="all">All Plates (21)</button>
-                <button type="button" class="btn-filter" data-bestiary-cat="creatures">Creatures &amp; Marginalia (5)</button>
-                <button type="button" class="btn-filter" data-bestiary-cat="zodiac">Zodiac Medallions (6)</button>
-                <button type="button" class="btn-filter" data-bestiary-cat="celestial">Sun &amp; Moon Faces (4)</button>
-                <button type="button" class="btn-filter" data-bestiary-cat="balneo">Bathers &amp; Role Figures (5)</button>
-                <button type="button" class="btn-filter" data-bestiary-cat="architecture">Architecture (1)</button>
+                <button type="button" class="btn-filter active" data-bestiary-cat="all">All 84 Editions (84)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="beast">Beasts &amp; Zodiac (17)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="devil">Codex Devils (2)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="lady">Maidens &amp; Bathers (16)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="celestial">Sun &amp; Moon (4)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="botanical">Animated Botanicals (43)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="figure_keys">Figures &amp; Keys (5)</button>
+                <button type="button" class="btn-filter" data-bestiary-cat="curated">Featured Merch (16)</button>
             </div>
             <div class="bestiary-controls-right">
-                <input type="text" id="bestiarySearchInput" class="bestiary-search-input" placeholder="Search folio, dragon, archer, sun, castle...">
-                <button type="button" id="bestiaryAnimateAllBtn" class="bestiary-animate-all-btn">Animate All Plates</button>
+                <input type="text" id="bestiarySearchInput" class="bestiary-search-input" placeholder="Search 84 folios, dragon, devil, maiden, botanical...">
+                <button type="button" id="bestiaryAnimateAllBtn" class="bestiary-animate-all-btn">Animate All 84 Editions</button>
             </div>
         </section>
 
-        <section class="bestiary-grid" id="bestiaryGrid" aria-label="Voynich extra character plates"></section>
+        <section class="bestiary-grid" id="bestiaryGrid" aria-label="Voynich 84 painted editions and bestiary plates"></section>
+
+        <section id="bestiaryContradoSection" style="margin-top:2rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:clamp(1rem, 2vw, 1.5rem); box-shadow:var(--shadow-subtle);" aria-label="Custom Textile Bolts, Woven Wall Hangings and Fine-Art Editions">
+            <h2 style="margin:0 0 0.4rem; font-size:1.22rem; color:#7A4B16;">Custom Textile Bolts, Woven Hangings &amp; Fine-Art Editions</h2>
+            <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.96rem;">
+                Printed to order via London, UK specialty textile fulfillment on Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide), Lino 100% Linen (143 gsm, 136 cm wide), natural silk satin/twill, woven Panama/Dorchester wall hangings, handbound 80-page A5 satin journals, and acid-free matte fine-art papers. Listed prices are pre-launch estimates; shipping and destination import taxes are calculated at checkout.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.75rem 0.9rem; margin-bottom:1rem;">
+                <label style="font-size:0.84rem; font-weight:700; color:var(--ink);">Destination:
+                    <select id="mvBestiaryCountrySelect" style="margin-left:0.3rem; padding:0.32rem 0.5rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
+                        <option value="US">United States (US)</option>
+                        <option value="CA">Canada (CA)</option>
+                        <option value="GB">United Kingdom (GB)</option>
+                        <option value="FR">France (FR)</option>
+                        <option value="DE">Germany (DE)</option>
+                        <option value="NL">Netherlands (NL)</option>
+                        <option value="IT">Italy (IT)</option>
+                        <option value="AU">Australia (AU)</option>
+                    </select>
+                </label>
+                <label style="font-size:0.84rem; font-weight:700; color:var(--ink);">Product Format:
+                    <select id="mvBestiaryVariantSelect" style="margin-left:0.3rem; padding:0.32rem 0.5rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
+                        <option value="contrado_flax_linen_banner">Woven Fabric Wall Hanging ($68+)</option>
+                        <option value="contrado_silk_scarf">100% Real Silk Square Scarf ($58+)</option>
+                        <option value="contrado_silk_necktie">100% Real Silk Satin Necktie ($128+)</option>
+                        <option value="contrado_fabric_yardage">Custom Fabric Bolt (Cotton-Linen / 100% Linen) ($54+)</option>
+                        <option value="contrado_journal_pouch">Handbound Satin Journal / Soft Velvet Pouch ($32+)</option>
+                        <option value="contrado_fine_art_print">Archival Matte Fine-Art Paper Print ($44+)</option>
+                        <option value="pod_tee">Unisex Softstyle Tee ($26)</option>
+                        <option value="pod_mug">4-Frame 11oz Ceramic Mug ($18)</option>
+                        <option value="digital_single">Digital 300-DPI Pack ($4.50)</option>
+                    </select>
+                </label>
+                <span id="mvBestiaryGeoReadout" style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--verdigris); font-weight:700;"></span>
+            </div>
+            <div id="bestiaryContradoGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:1rem;"></div>
+        </section>
+
+        <section id="bestiaryBundlesSection" style="margin-top:2rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--rubric); border-radius:4px; padding:clamp(1rem, 2vw, 1.5rem); box-shadow:var(--shadow-subtle);" aria-label="Master 300-DPI Digital Archive Bundles">
+            <h2 style="margin:0 0 0.45rem; font-size:1.22rem; color:var(--rubric);">Complete 300-DPI Digital Archive &amp; Print Master Bundles</h2>
+            <p style="margin:0 0 0.9rem; color:var(--ink-muted); font-size:0.96rem;">
+                Download the complete 84-asset studio archive (168 300-DPI transparent PNGs, 84 transparent animated GIFs, 336 HD frames, and commercial POD rights) or choose the Botanical-43 or Bestiary-41 collection.
+            </p>
+            <div id="bestiaryBundlesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:1rem;"></div>
+        </section>
+
+        <section id="bestiaryArchivalClosure" style="margin-top:2rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--verdigris); border-radius:4px; padding:clamp(1rem, 2vw, 1.5rem); box-shadow:var(--shadow-subtle);" aria-label="Complete Yale IIIF Gatefold and Q13 Micro-Pose Closure">
+            <h2 style="margin:0 0 0.45rem; font-size:1.22rem; color:var(--verdigris);">Complete Archival Visual Closure: Yale Beinecke IIIF Gatefolds &amp; Q13 Micro-Pose Census (AX-50 &ndash; AX-51)</h2>
+            <p style="margin:0 0 0.9rem; color:var(--ink-muted); font-size:0.98rem;">
+                Batch 5C indexed all <strong>201 local manuscript SVGs</strong> plus <strong>6 authentic Yale Beinecke Library IIIF 2002046 gatefold plates</strong> (1400px, SHA-256 verified), closing every surviving panel across Zodiac (<strong>12/12</strong>), Pharmaceutical (<strong>20/20</strong>), and Balneological Q13 (<strong>20/20 folios, 210 bathers</strong>). Only the 14 physical leaves lost prior to 1912 (f12, f59&ndash;f64, f74, f91&ndash;f92, f97&ndash;f98, f109&ndash;f110) are absent from the manuscript.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin-bottom:1rem;">
+                <article style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.7rem;">
+                    <a href="assets/iiif_gatefolds/01_70v_part.jpg" target="_blank" rel="noopener"><img src="assets/iiif_gatefolds/01_70v_part.jpg" alt="Yale IIIF Beinecke MS 408 f70v2 Pisces Zodiac gatefold" loading="lazy" style="width:100%; height:230px; object-fit:contain; background:#1E1914; border-radius:3px; border:1px solid var(--vellum-border-strong);"></a>
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; font-weight:700; color:var(--rubric); margin-top:0.45rem;">f70v2 &middot; Pisces (marz, IIIF 1006200)</div>
+                    <div style="font-size:0.88rem; color:var(--ink-muted);">Paired Piscean fish at center with mixed / straight tub bands, closing 12/12 Zodiac medallions (<code>FDR q = 0.1476</code> for individual tub color vs. text).</div>
+                </article>
+                <article style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.7rem;">
+                    <a href="assets/iiif_gatefolds/03_72v_part.jpg" target="_blank" rel="noopener"><img src="assets/iiif_gatefolds/03_72v_part.jpg" alt="Yale IIIF Beinecke MS 408 f72v3 and f72v2 Leo and Virgo Zodiac gatefold" loading="lazy" style="width:100%; height:230px; object-fit:contain; background:#1E1914; border-radius:3px; border:1px solid var(--vellum-border-strong);"></a>
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; font-weight:700; color:var(--rubric); margin-top:0.45rem;">f72v3 &amp; f72v2 &middot; Leo &amp; Virgo (IIIF 1006204)</div>
+                    <div style="font-size:0.88rem; color:var(--ink-muted);">Both outer gatefold panels hold bare nymphs without tubs (<code>bare_no_tub</code>, 30-nymph inner/outer layout).</div>
+                </article>
+                <article style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.7rem;">
+                    <a href="assets/iiif_gatefolds/06_102v_part.jpg" target="_blank" rel="noopener"><img src="assets/iiif_gatefolds/06_102v_part.jpg" alt="Yale IIIF Beinecke MS 408 f102v2 Pharmaceutical gatefold" loading="lazy" style="width:100%; height:230px; object-fit:contain; background:#1E1914; border-radius:3px; border:1px solid var(--vellum-border-strong);"></a>
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; font-weight:700; color:var(--rubric); margin-top:0.45rem;">f102v2 &middot; Final Pharma Plate (IIIF 1006253)</div>
+                    <div style="font-size:0.88rem; color:var(--ink-muted);">2 tall red-and-blue tiered jars + 2 root rows, closing 20/20 Pharma (<code>rho = +0.7136 / +0.7061, q = 0.0126</code>).</div>
+                </article>
+                <article style="background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.7rem;">
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; font-weight:700; color:var(--azurite);">Q13 Micro-Pose Census (20/20 Folios)</div>
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:1.35rem; font-weight:700; color:var(--ink); margin:0.35rem 0;">210 Bathers Indexed</div>
+                    <ul style="margin:0; padding-left:1.05rem; font-size:0.86rem; color:var(--ink-muted); line-height:1.45;">
+                        <li>Posture: 189 waist-immersed, 12 reclining, 9 standing</li>
+                        <li>Facing: 96 left, 96 right, 18 front</li>
+                        <li>Actions: 55 holding hands, 35 holding props, 18 crowned</li>
+                        <li><strong>Text coupling:</strong> <code>0/288 BH-FDR &le; 0.05</code> (prose tracks hydraulic layout, not gestures)</li>
+                    </ul>
+                    <div style="margin-top:0.55rem; display:flex; gap:0.4rem; flex-wrap:wrap;">
+                        <a href="VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX_REPORT.html" class="bestiary-btn-sm" style="text-decoration:none;">Read Batch 5C Report</a>
+                        <a href="data/research_json/q13_micro_pose_census.json" class="bestiary-btn-sm" style="text-decoration:none;">Q13 Pose JSON</a>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
     <div class="bestiary-modal-overlay" id="bestiaryModal" role="dialog" aria-modal="true" aria-labelledby="bestiaryModalTitle">
@@ -106,7 +202,7 @@
                 </div>
             </div>
             <div class="bestiary-modal-stage">
-                <img id="bestiaryModalImg" src="" alt="Full Folio Facsimile">
+                <img id="bestiaryModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Full Folio Facsimile">
             </div>
             <div style="padding:0.75rem 1rem; border-top:1px solid var(--vellum-border); background:var(--vellum-inset);">
                 <p id="bestiaryModalCaption" style="margin:0; color:var(--ink-muted); font-size:0.95rem;"></p>
@@ -114,9 +210,10 @@
         </div>
     </div>
 
-    <script src="data/folio_images.js?v=20261130f"></script>
-    <script src="js/voynich_header.js?v=20261130f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130f"></script>
-    <script src="js/bestiary.js"></script>
+    <script src="data/folio_images.js?v=20261208b"></script>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+    <script src="js/voynich_cart.js?v=20261208b"></script>
+    <script src="js/bestiary.js?v=20261208b"></script>
 </body>
 </html>

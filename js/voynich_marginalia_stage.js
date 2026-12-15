@@ -6,7 +6,19 @@
         f25v: 'assets/sprites/f25v_dragon.png',
         f73r: 'assets/sprites/f73r_lizard.png',
         f116v: 'assets/sprites/f116v_goat.png',
-        f73v: 'assets/sprites/f73v_archer.png'
+        f73v: 'assets/sprites/f73v_archer.png',
+        f79v_mermaid: 'assets/cels/f79v_mermaid_idle.png',
+        f79v_fox: 'assets/cels/f79v_fox_idle.png',
+        f79v_hound: 'assets/cels/f79v_hound_idle.png',
+        f79v_redbeast: 'assets/cels/f79v_redbeast_idle.png',
+        f80v_cloudbadger: 'assets/cels/f80v_cloudbadger_idle.png',
+        f70v1_greenram: 'assets/cels/f70v1_greenram_idle.png',
+        f71r_whiteram: 'assets/cels/f71r_whiteram_idle.png',
+        f71v_pinkbull: 'assets/cels/f71v_pinkbull_idle.png',
+        f72r1_redbull: 'assets/cels/f72r1_redbull_idle.png',
+        f72r3_crayfish: 'assets/cels/f72r3_crayfish_idle.png',
+        f70v2_pisces: 'assets/cels/f70v2_pisces_idle.png',
+        f72v3_leolion: 'assets/cels/f72v3_leolion_idle.png'
     };
 
     var CEL_SOURCES = {
@@ -14,6 +26,18 @@
         f73r: 'assets/cels/f73r_lizard_cel.png',
         f116v: 'assets/cels/f116v_goat_cel.png',
         f73v: 'assets/cels/f73v_archer_cel.png',
+        f79v_mermaid: 'assets/cels/f79v_mermaid_cel.png',
+        f79v_fox: 'assets/cels/f79v_fox_cel.png',
+        f79v_hound: 'assets/cels/f79v_hound_cel.png',
+        f79v_redbeast: 'assets/cels/f79v_redbeast_cel.png',
+        f80v_cloudbadger: 'assets/cels/f80v_cloudbadger_cel.png',
+        f70v1_greenram: 'assets/cels/f70v1_greenram_cel.png',
+        f71r_whiteram: 'assets/cels/f71r_whiteram_cel.png',
+        f71v_pinkbull: 'assets/cels/f71v_pinkbull_cel.png',
+        f72r1_redbull: 'assets/cels/f72r1_redbull_cel.png',
+        f72r3_crayfish: 'assets/cels/f72r3_crayfish_cel.png',
+        f70v2_pisces: 'assets/cels/f70v2_pisces_cel.png',
+        f72v3_leolion: 'assets/cels/f72v3_leolion_cel.png',
         bathers: 'assets/cels/f78r_bathers_cel.png',
         pool: 'assets/cels/f78r_pool_backdrop.png'
     };
@@ -22,15 +46,28 @@
         f25v: 'assets/cels/f25v_dragon_idle.png',
         f73r: 'assets/cels/f73r_lizard_idle.png',
         f116v: 'assets/cels/f116v_goat_idle.png',
-        f73v: 'assets/cels/f73v_archer_idle.png'
+        f73v: 'assets/cels/f73v_archer_idle.png',
+        f79v_mermaid: 'assets/cels/f79v_mermaid_idle.png',
+        f79v_fox: 'assets/cels/f79v_fox_idle.png',
+        f79v_hound: 'assets/cels/f79v_hound_idle.png',
+        f79v_redbeast: 'assets/cels/f79v_redbeast_idle.png',
+        f80v_cloudbadger: 'assets/cels/f80v_cloudbadger_idle.png',
+        f70v1_greenram: 'assets/cels/f70v1_greenram_idle.png',
+        f71r_whiteram: 'assets/cels/f71r_whiteram_idle.png',
+        f71v_pinkbull: 'assets/cels/f71v_pinkbull_idle.png',
+        f72r1_redbull: 'assets/cels/f72r1_redbull_idle.png',
+        f72r3_crayfish: 'assets/cels/f72r3_crayfish_idle.png',
+        f70v2_pisces: 'assets/cels/f70v2_pisces_idle.png',
+        f72v3_leolion: 'assets/cels/f72v3_leolion_idle.png'
     };
 
     var celCache = {};
     function getCelImage(key) {
-        if (!CEL_SOURCES[key]) return null;
+        if (!key) return null;
+        var celUrl = CEL_SOURCES[key] || ('assets/cels/' + key + '_cel.png');
         if (!celCache[key]) {
             var img = new Image();
-            img.src = CEL_SOURCES[key];
+            img.src = celUrl;
             celCache[key] = img;
         }
         var im = celCache[key];
@@ -38,71 +75,28 @@
     }
 
     function allWalkerCelsReady() {
-        return Boolean(
-            getCelImage('f25v') &&
-            getCelImage('f73r') &&
-            getCelImage('f116v') &&
-            getCelImage('f73v')
-        );
+        return WALKERS.every(function (wk) {
+            return Boolean(getCelImage(wk.id));
+        });
     }
 
     var WALKERS = [
-        {
-            id: 'f25v',
-            src: FOLIO_SPRITES.f25v,
-            label: 'f25v · otaiin',
-            title: '3D Full-Round Little Dragon ("Devil Guy")',
-            x: 110,
-            speed: 44,
-            dir: 1,
-            yaw: 1.57,
-            scale: 0.72,
-            gaitFreq: 7.4,
-            phase: 0.0,
-            idleEvery: 8.5
-        },
-        {
-            id: 'f73r',
-            src: FOLIO_SPRITES.f73r,
-            label: 'f73r · Scorpius',
-            title: '3D Scorpio Spiky Lizard-Dragon',
-            x: 360,
-            speed: 48,
-            dir: -1,
-            yaw: -1.57,
-            scale: 0.68,
-            gaitFreq: 9.2,
-            phase: 1.7,
-            idleEvery: 11.0
-        },
-        {
-            id: 'f116v',
-            src: FOLIO_SPRITES.f116v,
-            label: 'f116v · michiton',
-            title: '3D Final-Folio Horned Goat',
-            x: 630,
-            speed: 35,
-            dir: 1,
-            yaw: 1.57,
-            scale: 0.66,
-            gaitFreq: 6.4,
-            phase: 3.1,
-            idleEvery: 12.5
-        },
-        {
-            id: 'f73v',
-            src: FOLIO_SPRITES.f73v,
-            label: 'f73v · Sagittarius',
-            title: '3D Northern Italian Crossbowman',
-            x: 880,
-            speed: 28,
-            dir: -1,
-            yaw: -1.57,
-            scale: 0.68,
-            gaitFreq: 5.4,
-            phase: 4.4,
-            idleEvery: 10.0
-        }
+        { id: 'f25v', src: FOLIO_SPRITES.f25v, label: 'f25v · otaiin', title: 'Leaf-Chewing Dragon ("Devil Guy")', x: 60, speed: 44, dir: 1, yaw: 1.57, scale: 0.72, celScale: 0.94, gaitFreq: 7.4, phase: 0.0, idleEvery: 8.5 },
+        { id: 'f73r', src: FOLIO_SPRITES.f73r, label: 'f73r · Scorpius', title: 'Scorpio Spiky Lizard-Dragon', x: 130, speed: 48, dir: -1, yaw: -1.57, scale: 0.68, celScale: 0.90, gaitFreq: 9.2, phase: 1.7, idleEvery: 11.0 },
+        { id: 'f116v', src: FOLIO_SPRITES.f116v, label: 'f116v · michiton', title: 'Final-Folio Horned Goat', x: 200, speed: 35, dir: 1, yaw: 1.57, scale: 0.66, celScale: 0.84, gaitFreq: 6.4, phase: 3.1, idleEvery: 12.5 },
+        { id: 'f73v', src: FOLIO_SPRITES.f73v, label: 'f73v · Sagittarius', title: 'Northern Italian Crossbowman', x: 270, speed: 28, dir: -1, yaw: -1.57, scale: 0.68, celScale: 0.90, gaitFreq: 5.4, phase: 4.4, idleEvery: 10.0 },
+        { id: 'f79v_mermaid', src: FOLIO_SPRITES.f79v_mermaid, label: 'f79v · Mermaid', title: 'Spotted-Tail Pool Mermaid', x: 340, speed: 32, dir: 1, yaw: 1.57, scale: 0.72, celScale: 0.96, gaitFreq: 5.8, phase: 0.8, idleEvery: 13.0 },
+        { id: 'f79v_fox', src: FOLIO_SPRITES.f79v_fox, label: 'f79v · Spotted Fox', title: 'Spotted Pool Fox / Weasel', x: 410, speed: 52, dir: -1, yaw: -1.57, scale: 0.64, celScale: 0.82, gaitFreq: 9.4, phase: 2.3, idleEvery: 9.5 },
+        { id: 'f79v_hound', src: FOLIO_SPRITES.f79v_hound, label: 'f79v · Curled Hound', title: 'Curled-Tail Tan Hound', x: 480, speed: 46, dir: 1, yaw: 1.57, scale: 0.66, celScale: 0.86, gaitFreq: 8.6, phase: 1.1, idleEvery: 11.5 },
+        { id: 'f79v_redbeast', src: FOLIO_SPRITES.f79v_redbeast, label: 'f79v · Red Beast', title: 'Crimson Pool Badger', x: 550, speed: 38, dir: -1, yaw: -1.57, scale: 0.62, celScale: 0.78, gaitFreq: 8.4, phase: 3.7, idleEvery: 10.5 },
+        { id: 'f80v_cloudbadger', src: FOLIO_SPRITES.f80v_cloudbadger, label: 'f80v · Cloud Badger', title: 'Striped Cloud Badger', x: 620, speed: 30, dir: 1, yaw: 1.57, scale: 0.62, celScale: 0.78, gaitFreq: 7.2, phase: 2.9, idleEvery: 14.0 },
+        { id: 'f70v1_greenram', src: FOLIO_SPRITES.f70v1_greenram, label: 'f70v1 · Aries Green', title: 'Light Aries Green-Backed Ram', x: 690, speed: 40, dir: -1, yaw: -1.57, scale: 0.70, celScale: 0.92, gaitFreq: 7.6, phase: 0.4, idleEvery: 12.0 },
+        { id: 'f71r_whiteram', src: FOLIO_SPRITES.f71r_whiteram, label: 'f71r · Aries Cream', title: 'Dark Aries Cream Grazing Ram', x: 760, speed: 42, dir: 1, yaw: 1.57, scale: 0.70, celScale: 0.92, gaitFreq: 7.8, phase: 4.1, idleEvery: 10.2 },
+        { id: 'f71v_pinkbull', src: FOLIO_SPRITES.f71v_pinkbull, label: 'f71v · Taurus Rose', title: 'Taurus Pale Rose-Ochre Bull', x: 830, speed: 33, dir: -1, yaw: -1.57, scale: 0.74, celScale: 0.96, gaitFreq: 6.4, phase: 1.9, idleEvery: 15.0 },
+        { id: 'f72r1_redbull', src: FOLIO_SPRITES.f72r1_redbull, label: 'f72r1 · Taurus Crimson', title: 'Taurus Deep-Crimson Bull', x: 900, speed: 45, dir: 1, yaw: 1.57, scale: 0.76, celScale: 0.98, gaitFreq: 7.8, phase: 3.3, idleEvery: 11.8 },
+        { id: 'f72r3_crayfish', src: FOLIO_SPRITES.f72r3_crayfish, label: 'f72r3 · Cancer', title: 'Cancer Crimson Crayfish', x: 970, speed: 36, dir: -1, yaw: -1.57, scale: 0.62, celScale: 0.80, gaitFreq: 9.6, phase: 0.6, idleEvery: 9.2 },
+        { id: 'f70v2_pisces', src: FOLIO_SPRITES.f70v2_pisces, label: 'f70v2 · Pisces', title: 'Pisces Tied Silver-Blue Fish', x: 1040, speed: 34, dir: 1, yaw: 1.57, scale: 0.68, celScale: 0.90, gaitFreq: 6.0, phase: 2.5, idleEvery: 13.5 },
+        { id: 'f72v3_leolion', src: FOLIO_SPRITES.f72v3_leolion, label: 'f72v3 · Leo', title: 'Leo Tufted-Tail Heraldic Lion', x: 1110, speed: 44, dir: -1, yaw: -1.57, scale: 0.76, celScale: 0.98, gaitFreq: 7.6, phase: 1.4, idleEvery: 12.2 }
     ];
 
     /* ----------------------------------------------------------------------
@@ -1298,7 +1292,7 @@
         window.requestAnimationFrame(frame);
 
         return {
-            setCharacter: function (cid) { state.charId = CEL_SOURCES[cid] ? cid : 'f25v'; },
+            setCharacter: function (cid) { if (cid) state.charId = cid; },
             setMode: function (m) { state.mode = m || 'walk'; },
             stepFrame: function () {
                 state.mode = 'step';
@@ -1446,12 +1440,9 @@
                 }
             }
 
-            var anyCelReady = Boolean(
-                getCelImage('f25v') ||
-                getCelImage('f73r') ||
-                getCelImage('f116v') ||
-                getCelImage('f73v')
-            );
+            var anyCelReady = WALKERS.some(function (wk) {
+                return Boolean(getCelImage(wk.id));
+            });
             if (!isPaused || anyCelReady) {
 
                 if (anyCelReady && cel2dCanvas && cel2dCtx) {
@@ -1472,10 +1463,11 @@
                         if (!cImg) continue;
                         var isWAct = elapsed < cwk.actingUntil;
                         var isWHop = elapsed < cwk.hopUntil;
-                        var celIdx2 = isWAct ? 1 : (Math.floor(elapsed * 8.2 + cwk.phase * 2.0) % 4);
-                        var spriteSize = Math.min(sh * 0.90, 96);
+                        var rateHz = cwk.gaitFreq || 8.2;
+                        var celIdx2 = isWAct ? 1 : (Math.floor(elapsed * rateHz + cwk.phase * 2.0) % 4);
+                        var spriteSize = Math.min(sh * 0.90, 96) * (cwk.celScale || 1.0);
                         var hopLift = isWHop ? Math.abs(Math.sin(elapsed * 14.0)) * 11 : 0;
-                        var bobY = isWAct ? 0 : Math.abs(Math.sin(elapsed * 8.2 + cwk.phase)) * 2.0;
+                        var bobY = isWAct ? 0 : Math.abs(Math.sin(elapsed * rateHz + cwk.phase)) * 2.0;
                         var baseY = sh - 4 - hopLift - bobY;
 
                         cel2dCtx.save();

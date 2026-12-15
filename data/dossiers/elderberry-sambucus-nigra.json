@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 5,
   "arkansas_notes": "Arkansas native elderberry (S. canadensis). Berries July-August. Flowers June. BERRIES ONLY - stems/leaves toxic.",
   "usda_zones": "4-9 (Arkansas has native elderberry)",
-  "harvest_times": "Flowers: June. Berries: July-August (fully ripe)"
+  "harvest_times": "Flowers: June. Berries: July-August (fully ripe)",
+  "folio_key": "f34v",
+  "folio_image": "assets/images/34v.svg",
+  "folio_svg": "assets/images/34v.svg",
+  "plant_image": "assets/botanical/f34v_plant.jpg",
+  "root_image": "assets/botanical/f34v_root.jpg"
 }

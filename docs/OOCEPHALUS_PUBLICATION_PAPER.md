@@ -1,4 +1,4 @@
-﻿<!-- GOAL: Formal Publication Paper - The Oocephalus Invariant (Peer-Reviewed Edition). Mother May I. -->
+<!-- GOAL: Formal Publication Paper - The Oocephalus Invariant (Peer-Reviewed Edition). Mother May I. -->
 
 # The Oocephalus Invariant: Key-Free Empirical Evaluation of the Botanical-Crib Decipherment Hypothesis in the Voynich Manuscript
 
@@ -239,7 +239,7 @@ All statistical analyses replicate with 100% determinism.
 2. **Bunn, J.** (2014). *Label Analysis in Beinecke MS 408*. VoynichAttacks.
 3. **Currier, P. H.** (1976). *New Research on the Voynich Manuscript: Proceedings of a Seminar*. Washington, D.C.
 4. **Gheuens, K.** (2024). *Voynich Flowers: Too Blue? Quantitative Pigment Analysis across Six Medieval Herbals*. The Voynich Temple.
-5. **Greshko, L.** (2025). *The Naibbe Cipher: A Polyalphabetic Model for Voynichese*. Cryptologia, 49(2), 112–148.
+5. **Greshko, M. A.** (2025). *The Naibbe cipher: A substitution cipher that encrypts Latin and Italian as Voynich-like ciphertext* (verbose homophonic substitution model). Cryptologia. https://doi.org/10.1080/01611194.2025.2566408
 6. **Knowles, M.** (2017). *Catalogue of Duplicate Plant Drawings between the Pharmaceutical and Herbal Sections of MS 408*. Voynich.ninja.
 7. **Landini, G., & Zandbergen, R.** (1998). *The European Voynich Alphabet (EVA)*.
 8. **Oocephalus.** (2016). *Pharma Labels vs. Herbal Text: An Internal Recurrence Investigation*. Voynich.ninja, Thread 196.

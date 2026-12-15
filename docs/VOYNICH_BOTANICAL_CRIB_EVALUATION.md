@@ -13,7 +13,7 @@ Verification tags: **[V]** = read in primary source; **[R]** = secondary/reporte
 
   **Stephen Bax (2014).** **[V]** His method was exactly the thesis under test: identify the plant, then treat the page's distinctive word as the plant's name, then back out glyph values. He got ten "words" — Taurus, juniper, coriander, hellebore, Centaurea, Nigella sativa, cotton, crocus, Kaur — and 14 glyph/cluster values, explicitly invoking the Linear B and hieroglyph precedents ("bottom-up"). **[R]** He proposed a Near Eastern/Asian (Turkic-leaning) plaintext.
 
-  What killed it — Pelling's critique is the primary document and it is devastating on the specific mechanics **[V]**:
+  Empirical falsification — Pelling's critique provides the primary technical documentation of the statistical and mechanical failures **[V]**:
   - Bax assumed the first word of each herbal page is the plant name. But almost every Herbal A page begins with a gallows glyph: EVA `p` 53×, `t` 24×, `k` 21×, `f` 10×. To keep his readings, Bax had to map *all four* gallows to plaintext C/K — so nearly every plant name he "found" begins with C. Pelling: "directly contradicted by the immediate statistical evidence." Tiltman made essentially this observation ~50 years earlier.
   - Bax's alphabet assigns three separate glyphs (EVA `r`, `m`, `n`) to the letter R.
   - `oror` = Hebrew *arar* (juniper) on f15v — but f15v also carries "oror or" and "or or oro r" on consecutive lines, and `arar` itself is twice as frequent in the MS as `oror`. The "crib" is a fragment of an extremely common string.
@@ -23,7 +23,7 @@ Verification tags: **[V]** = read in primary source; **[R]** = secondary/reporte
 
   Pelling's summary **[V]**: "of the nine words Bax claims... I disagree with the evidence, reasoning, and linguistic rationale for every single one." **[R]** Bax died 22 November 2017 with no translation and no successor programme; his site survives only in archive.
 
-  **Edith Sherwood (with Erica Sherwood).** **[V]** — and this is the most important document I found, because Sherwood states the thesis verbatim and then demonstrates exactly how it self-destructs. From her "The Voynich Botanical Plant Names Decoded" (retrieved via Wayback; her live site is down):
+  **Edith Sherwood (with Erica Sherwood).** **[V]** — an instructive primary source because Sherwood states the crib thesis verbatim and then demonstrates how unconstrained degrees of freedom eliminate falsifiability. From her "The Voynich Botanical Plant Names Decoded" (retrieved via Wayback; her live site is down):
 
   > "This would require decoding the plant's name in the accompanying text to establish identity with certainty."
 
@@ -39,7 +39,7 @@ Verification tags: **[V]** = read in primary source; **[R]** = secondary/reporte
 
   **Arthur Tucker & Rexford Talbert (HerbalGram 100, 2013).** **[R]** 37 plants, 7 animals and the mineral boleite identified as New World/Nueva España; Voynichese read as a Nahuatl/Spanish/Taino/Mixtec polyglot; f1v matched to *xiuhamolli* in the 1552 Codex Cruz-Badianus; plant 8 on f100r read as a prickly-pear pad with the label transliterated *nashtli* ≈ Nahuatl *nochtli*. **[V]** This escalated into Tucker & Janick (2018), whose Chapter 5 is literally titled **"Phytomorphs in the Pharmaceutical Section: The Rosetta Stone of the Voynich Codex"** (DOI 10.1007/978-3-319-77294-3_5, confirmed via Crossref). Your thesis is that chapter's thesis.
 
-  What killed it **[V]** (Pelling, Jan 2014; the paper PDF itself was UNRETRIEVED — Purdue WAF and herbalgram.org both blocked):
+  Codicological and statistical falsification **[V]** (Pelling, Jan 2014; the paper PDF itself was UNRETRIEVED — Purdue WAF and herbalgram.org both blocked):
   - It brackets out radiocarbon dating of the vellum, 15th-c. digit and number forms in the quire marks, 15th-c. contractions in the zodiac hand, and 15th-c. parallel hatching — i.e. codicology, palaeography and art history are all set aside to preserve a post-1519 date.
   - It treats all pigment as original, unaware of the light-painter/heavy-painter debate, and treats the current foliation as original, unaware of the bifolio reordering evidence.
   - Pelling: "Selective abductivity is the disease, not the cure."
@@ -53,7 +53,7 @@ Verification tags: **[V]** = read in primary source; **[R]** = secondary/reporte
   **-JKP- in the same thread [V]**, on why this matters:
   > "these two approaches have probably been tried tens of thousands of times by historic persons and amateur Internet cryptographers. And no one has succeeded even though the VMS is packed full of 'labels'... That tells me they might not be labels in the traditional sense."
 
-  **Julian Bunn ("Computational Attacks on the Voynich Manuscript") [V].** Systematic crib attempts against star labels using Alfonso X's *Lapidario* stone names: "I drew a blank." His one interesting positive is an `ok-` = `ca-` hypothesis yielding plausible Castor/Pollux/Capella placements on f68r3. But the same work records the killer negative: the label `okoe89` labels **five** different objects — three plants/roots, a funnel from the balneological pages, **and a castle**. Labels are not unique object names.
+  **Julian Bunn ("Computational Attacks on the Voynich Manuscript") [V].** Systematic crib attempts against star labels using Alfonso X's *Lapidario* stone names: "I drew a blank." His one interesting positive is an `ok-` = `ca-` hypothesis yielding plausible Castor/Pollux/Capella placements on f68r3. Yet the same work records the decisive negative control: the label `okoe89` labels **five** different objects — three plants/roots, a funnel from the balneological pages, **and a castle**. Labels are not unique object names.
 
   **Koen Gheuens and Marco Ponzi [V]** — I found no crib attempt by either. Their published work is iconographic and statistical, not decipherment: Gheuens & Cary Rapaport's 2024 study established that herbal drawing details correlate with Currier A/B language assignment (incorporated into voynich.nu's page descriptions), and Gheuens & Ponzi jointly transcribed Ethel Voynich's Beinecke notebooks. Notably, neither has proposed using labels as cribs, which is itself informative about what serious researchers in the image side think the approach is worth.
 
@@ -249,9 +249,9 @@ Verification tags: **[V]** = read in primary source; **[R]** = secondary/reporte
 
   ## VERDICT ON THE CRIB THESIS
 
-  **Not viable.** Four independent kill-shots:
+  **Not viable.** Four independent statistical and structural falsifiers:
 
-  1. **The corpus doesn't exist.** The ~130 identifiable full-plant folios have no labels — only running text, and the first-word anchor is dead on gallows statistics **[V]**. The entire botanical label corpus is ~152 items in a 12-page section of partial drawings that are the hardest to identify.
+  1. **The corpus doesn't exist.** The ~130 identifiable full-plant folios have no labels — only running text, and the first-word anchor is falsified by gallows position statistics **[V]**. The entire botanical label corpus is ~152 items in a 12-page section of partial drawings that are the hardest to identify.
   2. **The labels are too short to hold plant names** under any verbosity consistent with the statistics — conceded by Greshko about his own cipher **[V]** — and they repeat across incompatible objects (`okoe89`: three plants, a funnel, a castle) **[V]**.
   3. **The anchor is unstable and has never been measured.** Credentialed botanists assign the same folios to different hemispheres **[V]**; the foundational IDs (O'Neill's sunflower) collapsed **[V]**; no inter-rater study exists.
   4. **There is no global consistency check for a crib to feed.** Token-order information is <1% of token entropy **[V]**, so a wrong key produces no detectable garbage. This is why every attempt in §1 "succeeded" and none replicated. The Linear B analogy inverts: cribs were the ignition, the paradigm and the coherence check were the engine, and here the engine is missing.

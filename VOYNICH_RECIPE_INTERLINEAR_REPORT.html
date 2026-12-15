@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voynich Recipe Section Interlinear Slot-by-Slot Parse (Folios 103r–116v) · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="monograph"></div>
+    <main class="standalone-page-container">
+        <article class="paper-container" style="padding:2rem 2.4rem; border-radius:12px; border:1px solid var(--vellum-border-strong);">
+<h1>Voynich Recipe Section Interlinear Slot-by-Slot Parse (Folios 103r–116v)</h1>
+<p><strong>Author:</strong> Tammy Lou Casey <strong>Corpus:</strong> <code>services/voynich/data/voynich_full_text_new.txt</code> (<code>f103r</code>–<code>f116v</code>) <strong>Rule P40 Compliance:</strong> Honest slot tagging only; zero guessed English/Latin plaintext for unresolved tokens.</p>
+<hr />
+<h2>1. Empirical Coverage Summary</h2>
+<ul>
+<li><strong>Total Recipe Units Parsed:</strong> 223</li>
+<li><strong>Total Lines Parsed:</strong> 1083</li>
+<li><strong>Total Running Tokens:</strong> 10679</li>
+<li><strong>Structurally Classified Slot Tokens:</strong> 8119 (76.0%)</li>
+<li><strong>Honest <code>UNRESOLVED_CORE</code> Tokens:</strong> 2560 (24.0%)</li>
+</ul>
+<hr />
+<h2>2. Within-Line Slot Distribution &amp; Positional Mean (0.000 = Line Start, 1.000 = Line End)</h2>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>Structural Slot</th><th>Token Count</th><th>Corpus Share</th><th>Within-Line Mean Pos</th></tr></thead><tbody><tr><td><code>SIMPLEX_BRIDGE</code></td><td>2977</td><td>27.9%</td><td>0.521</td></tr><tr><td><code>UNRESOLVED_CORE</code></td><td>2560</td><td>24.0%</td><td>0.477</td></tr><tr><td><code>THERMAL_BENCH_OP</code></td><td>1893</td><td>17.7%</td><td>0.491</td></tr><tr><td><code>LIQUID_VEHICLE</code></td><td>1233</td><td>11.5%</td><td>0.501</td></tr><tr><td><code>ZODIAC_BRIDGE</code></td><td>1107</td><td>10.4%</td><td>0.559</td></tr><tr><td><code>MINIM_POSOLOGY</code></td><td>395</td><td>3.7%</td><td>0.458</td></tr><tr><td><code>INCIPIT_GALLOWS</code></td><td>223</td><td>2.1%</td><td>0.000</td></tr><tr><td><code>LINE_FINAL_STATE</code></td><td>220</td><td>2.1%</td><td>1.000</td></tr><tr><td><code>LINE_INITIAL_GALLOWS</code></td><td>71</td><td>0.7%</td><td>0.000</td></tr></tbody></table></div>
+<hr />
+<h2>3. Top 25 Unresolved Interior Tokens (<code>UNRESOLVED_CORE</code>)</h2>
+<div style="overflow-x:auto;"><table class="academic-table"><thead><tr><th>EVA Token</th><th>Recipe Freq</th><th>Morpheme Split (<code>pref/core/suf</code>)</th><th>Herbal Folios</th><th>Pharma Folios</th><th>Zodiac Hits</th></tr></thead><tbody><tr><td><code>okain</code></td><td>74</td><td><code>ok/a/in</code></td><td>11</td><td>3</td><td>0</td></tr><tr><td><code>dain</code></td><td>53</td><td><code>d/a/in</code></td><td>40</td><td>14</td><td>0</td></tr><tr><td><code>okeedy</code></td><td>45</td><td><code>ok/e/edy</code></td><td>11</td><td>2</td><td>0</td></tr><tr><td><code>lkaiin</code></td><td>40</td><td><code>-/lk/aiin</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>qotaiin</code></td><td>39</td><td><code>qo/t/aiin</code></td><td>8</td><td>3</td><td>0</td></tr><tr><td><code>saiin</code></td><td>37</td><td><code>s/a/iin</code></td><td>26</td><td>12</td><td>0</td></tr><tr><td><code>air</code></td><td>32</td><td><code>-/air/-</code></td><td>12</td><td>4</td><td>0</td></tr><tr><td><code>dair</code></td><td>29</td><td><code>d/air/-</code></td><td>28</td><td>8</td><td>0</td></tr><tr><td><code>lkain</code></td><td>29</td><td><code>-/lk/ain</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>dal</code></td><td>27</td><td><code>d/al/-</code></td><td>41</td><td>13</td><td>0</td></tr><tr><td><code>kaiin</code></td><td>27</td><td><code>-/k/aiin</code></td><td>17</td><td>3</td><td>0</td></tr><tr><td><code>qotedy</code></td><td>26</td><td><code>qo/t/edy</code></td><td>9</td><td>0</td><td>0</td></tr><tr><td><code>lkar</code></td><td>21</td><td><code>-/lk/ar</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>l</code></td><td>21</td><td><code>-/l/-</code></td><td>11</td><td>2</td><td>0</td></tr><tr><td><code>qopchedy</code></td><td>21</td><td><code>qo/pch/edy</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>qotal</code></td><td>19</td><td><code>qo/t/al</code></td><td>7</td><td>0</td><td>0</td></tr><tr><td><code>rain</code></td><td>19</td><td><code>-/r/ain</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>odaiin</code></td><td>17</td><td><code>o/d/aiin</code></td><td>21</td><td>5</td><td>0</td></tr><tr><td><code>qodaiin</code></td><td>16</td><td><code>qo/d/aiin</code></td><td>9</td><td>5</td><td>0</td></tr><tr><td><code>keey</code></td><td>15</td><td><code>-/kee/y</code></td><td>12</td><td>5</td><td>0</td></tr><tr><td><code>qoty</code></td><td>13</td><td><code>qo/t/y</code></td><td>19</td><td>2</td><td>0</td></tr><tr><td><code>qoeedy</code></td><td>12</td><td><code>qo/e/edy</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>s</code></td><td>12</td><td><code>-/s/-</code></td><td>64</td><td>21</td><td>0</td></tr><tr><td><code>lshey</code></td><td>11</td><td><code>-/lshe/y</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>taiin</code></td><td>11</td><td><code>-/t/aiin</code></td><td>12</td><td>3</td><td>0</td></tr></tbody></table></div>
+<hr />
+<h2>4. Sample Line-by-Line Interlinear Traces (<code>REC-001</code> through <code>REC-008</code>)</h2>
+<h3>REC-001 (<code>f103r</code>, lines <code>1-4</code>, Posology: 1x Daily (semel in die), Sign: Libra)</h3>
+<ul>
+<li><strong><code>&lt;f103r.1&gt;</code></strong> <code>pchedal.shdy.yteechypchy.otey.ylshey.qoteey.qotal.shedy.yshdal.dain.okol.dal.dy</code></li>
+<li>Slots: <code>pchedal</code>[INCIPIT_GALLOWS] · <code>shdy</code>[THERMAL_BENCH_OP] · <code>yteechypchy</code>[UNRESOLVED_CORE] · <code>otey</code>[ZODIAC_BRIDGE] · <code>ylshey</code>[UNRESOLVED_CORE] · <code>qoteey</code>[SIMPLEX_BRIDGE] · <code>qotal</code>[UNRESOLVED_CORE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>yshdal</code>[UNRESOLVED_CORE] · <code>dain</code>[UNRESOLVED_CORE] · <code>okol</code>[ZODIAC_BRIDGE] · <code>dal</code>[UNRESOLVED_CORE] · <code>dy</code>[ZODIAC_BRIDGE]</li>
+<li><strong><code>&lt;f103r.2&gt;</code></strong> <code>dain.shek.chcphhdy.daloky.opchedy.peshol.chep.ar.otchy.sal.lkeey.sar.ain.ok.chedy</code></li>
+<li>Slots: <code>dain</code>[UNRESOLVED_CORE] · <code>shek</code>[THERMAL_BENCH_OP] · <code>chcphhdy</code>[THERMAL_BENCH_OP] · <code>daloky</code>[UNRESOLVED_CORE] · <code>opchedy</code>[SIMPLEX_BRIDGE] · <code>peshol</code>[UNRESOLVED_CORE] · <code>chep</code>[SIMPLEX_BRIDGE] · <code>ar</code>[ZODIAC_BRIDGE] · <code>otchy</code>[UNRESOLVED_CORE] · <code>sal</code>[ZODIAC_BRIDGE] · <code>lkeey</code>[SIMPLEX_BRIDGE] · <code>sar</code>[ZODIAC_BRIDGE] · <code>ain</code>[MINIM_POSOLOGY] · <code>ok</code>[SIMPLEX_BRIDGE] · <code>chedy</code>[THERMAL_BENCH_OP]</li>
+<li><strong><code>&lt;f103r.3&gt;</code></strong> <code>yshdain.sheek.cheoty.chokal.chedy.chckhy.or.orol.okain.chal.ot.kar.ot.chym</code></li>
+<li>Slots: <code>yshdain</code>[UNRESOLVED_CORE] · <code>sheek</code>[SIMPLEX_BRIDGE] · <code>cheoty</code>[THERMAL_BENCH_OP] · <code>chokal</code>[SIMPLEX_BRIDGE] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>chckhy</code>[THERMAL_BENCH_OP] · <code>or</code>[LIQUID_VEHICLE] · <code>orol</code>[SIMPLEX_BRIDGE] · <code>okain</code>[UNRESOLVED_CORE] · <code>chal</code>[THERMAL_BENCH_OP] · <code>ot</code>[SIMPLEX_BRIDGE] · <code>kar</code>[ZODIAC_BRIDGE] · <code>ot</code>[SIMPLEX_BRIDGE] · <code>chym</code>[THERMAL_BENCH_OP]</li>
+<li><strong><code>&lt;f103r.4&gt;</code></strong> <code>ychedy.qokedy.okedy.qokeey.okey.chdarol.loty.chedar.aly</code></li>
+<li>Slots: <code>ychedy</code>[UNRESOLVED_CORE] · <code>qokedy</code>[LIQUID_VEHICLE] · <code>okedy</code>[ZODIAC_BRIDGE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>okey</code>[ZODIAC_BRIDGE] · <code>chdarol</code>[THERMAL_BENCH_OP] · <code>loty</code>[UNRESOLVED_CORE] · <code>chedar</code>[SIMPLEX_BRIDGE] · <code>aly</code>[SIMPLEX_BRIDGE]</li>
+</ul>
+<h3>REC-002 (<code>f103r</code>, lines <code>5-12</code>, Posology: 2x Daily (bis in die), Sign: Cancer)</h3>
+<ul>
+<li><strong><code>&lt;f103r.5&gt;</code></strong> <code>pocharal.okedar.shedy.oteey.qokey.lkar.sheeky.okalor.shedy.rkar.otan.okdy</code></li>
+<li>Slots: <code>pocharal</code>[INCIPIT_GALLOWS] · <code>okedar</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>oteey</code>[SIMPLEX_BRIDGE] · <code>qokey</code>[LIQUID_VEHICLE] · <code>lkar</code>[UNRESOLVED_CORE] · <code>sheeky</code>[SIMPLEX_BRIDGE] · <code>okalor</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>rkar</code>[UNRESOLVED_CORE] · <code>otan</code>[SIMPLEX_BRIDGE] · <code>okdy</code>[LINE_FINAL_STATE]</li>
+<li><strong><code>&lt;f103r.6&gt;</code></strong> <code>ocheey.dain.shek.okeedy.okey.shedy.qokealdy.shcthy.qotedy.qot.san.am</code></li>
+<li>Slots: <code>ocheey</code>[UNRESOLVED_CORE] · <code>dain</code>[UNRESOLVED_CORE] · <code>shek</code>[THERMAL_BENCH_OP] · <code>okeedy</code>[UNRESOLVED_CORE] · <code>okey</code>[ZODIAC_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>qokealdy</code>[LIQUID_VEHICLE] · <code>shcthy</code>[SIMPLEX_BRIDGE] · <code>qotedy</code>[UNRESOLVED_CORE] · <code>qot</code>[SIMPLEX_BRIDGE] · <code>san</code>[UNRESOLVED_CORE] · <code>am</code>[ZODIAC_BRIDGE]</li>
+<li><strong><code>&lt;f103r.7&gt;</code></strong> <code>sain.chey.she.olshedy.qokeey.okeeody.qoeedy.olshedy</code></li>
+<li>Slots: <code>sain</code>[SIMPLEX_BRIDGE] · <code>chey</code>[THERMAL_BENCH_OP] · <code>she</code>[THERMAL_BENCH_OP] · <code>olshedy</code>[LIQUID_VEHICLE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>okeeody</code>[SIMPLEX_BRIDGE] · <code>qoeedy</code>[UNRESOLVED_CORE] · <code>olshedy</code>[LIQUID_VEHICLE]</li>
+<li><strong><code>&lt;f103r.8&gt;</code></strong> <code>daroal.okey.chedy.okey.rain.okechy.qoisol.qotar.adchey.ofcho.lteody.oral.kechdy.lo</code></li>
+<li>Slots: <code>daroal</code>[UNRESOLVED_CORE] · <code>okey</code>[ZODIAC_BRIDGE] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>okey</code>[ZODIAC_BRIDGE] · <code>rain</code>[UNRESOLVED_CORE] · <code>okechy</code>[UNRESOLVED_CORE] · <code>qoisol</code>[UNRESOLVED_CORE] · <code>qotar</code>[SIMPLEX_BRIDGE] · <code>adchey</code>[UNRESOLVED_CORE] · <code>ofcho</code>[UNRESOLVED_CORE] · <code>lteody</code>[UNRESOLVED_CORE] · <code>oral</code>[SIMPLEX_BRIDGE] · <code>kechdy</code>[SIMPLEX_BRIDGE] · <code>lo</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.9&gt;</code></strong> <code>oteeos.ar.cheal.okeey.shey.lkaiin.shey.lkeor.otain.shedy.otey.l.ledy.okeedaram</code></li>
+<li>Slots: <code>oteeos</code>[UNRESOLVED_CORE] · <code>ar</code>[ZODIAC_BRIDGE] · <code>cheal</code>[SIMPLEX_BRIDGE] · <code>okeey</code>[ZODIAC_BRIDGE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>lkaiin</code>[UNRESOLVED_CORE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>lkeor</code>[UNRESOLVED_CORE] · <code>otain</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>otey</code>[ZODIAC_BRIDGE] · <code>l</code>[UNRESOLVED_CORE] · <code>ledy</code>[UNRESOLVED_CORE] · <code>okeedaram</code>[LINE_FINAL_STATE]</li>
+<li><strong><code>&lt;f103r.10&gt;</code></strong> <code>daiin.ol.oain.okeol.chal.okam.chety.shedy.otaiin.shedy.teolshy.oteedy.sarain</code></li>
+<li>Slots: <code>daiin</code>[MINIM_POSOLOGY] · <code>ol</code>[LIQUID_VEHICLE] · <code>oain</code>[MINIM_POSOLOGY] · <code>okeol</code>[SIMPLEX_BRIDGE] · <code>chal</code>[THERMAL_BENCH_OP] · <code>okam</code>[ZODIAC_BRIDGE] · <code>chety</code>[THERMAL_BENCH_OP] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>otaiin</code>[LIQUID_VEHICLE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>teolshy</code>[UNRESOLVED_CORE] · <code>oteedy</code>[SIMPLEX_BRIDGE] · <code>sarain</code>[UNRESOLVED_CORE]</li>
+<li><strong><code>&lt;f103r.11&gt;</code></strong> <code>dar.oteey.otain.lol.shedy.okain.chey.qorain.shey.otoy.qokeol.key.daikhyky</code></li>
+<li>Slots: <code>dar</code>[ZODIAC_BRIDGE] · <code>oteey</code>[SIMPLEX_BRIDGE] · <code>otain</code>[SIMPLEX_BRIDGE] · <code>lol</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>okain</code>[UNRESOLVED_CORE] · <code>chey</code>[THERMAL_BENCH_OP] · <code>qorain</code>[SIMPLEX_BRIDGE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>otoy</code>[SIMPLEX_BRIDGE] · <code>qokeol</code>[SIMPLEX_BRIDGE] · <code>key</code>[SIMPLEX_BRIDGE] · <code>daikhyky</code>[LINE_FINAL_STATE]</li>
+<li><strong><code>&lt;f103r.12&gt;</code></strong> <code>oain.shey.shckhy.oteey.qokeol.keedy.shar.aiin.otedy</code></li>
+<li>Slots: <code>oain</code>[MINIM_POSOLOGY] · <code>shey</code>[THERMAL_BENCH_OP] · <code>shckhy</code>[SIMPLEX_BRIDGE] · <code>oteey</code>[SIMPLEX_BRIDGE] · <code>qokeol</code>[SIMPLEX_BRIDGE] · <code>keedy</code>[SIMPLEX_BRIDGE] · <code>shar</code>[THERMAL_BENCH_OP] · <code>aiin</code>[MINIM_POSOLOGY] · <code>otedy</code>[ZODIAC_BRIDGE]</li>
+</ul>
+<h3>REC-003 (<code>f103r</code>, lines <code>13-17</code>, Posology: 2x Daily (bis in die), Sign: Pisces (Dark))</h3>
+<ul>
+<li><strong><code>&lt;f103r.13&gt;</code></strong> <code>podar.sheor.qotedy.okeey.qokar.checkhy.qokain.chedy.pchdy.tshdy.dal.kasol</code></li>
+<li>Slots: <code>podar</code>[INCIPIT_GALLOWS] · <code>sheor</code>[THERMAL_BENCH_OP] · <code>qotedy</code>[UNRESOLVED_CORE] · <code>okeey</code>[ZODIAC_BRIDGE] · <code>qokar</code>[LIQUID_VEHICLE] · <code>checkhy</code>[THERMAL_BENCH_OP] · <code>qokain</code>[SIMPLEX_BRIDGE] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>pchdy</code>[SIMPLEX_BRIDGE] · <code>tshdy</code>[SIMPLEX_BRIDGE] · <code>dal</code>[UNRESOLVED_CORE] · <code>kasol</code>[UNRESOLVED_CORE]</li>
+<li><strong><code>&lt;f103r.14&gt;</code></strong> <code>okain.shekain.chedy.qokeechy.qoky.shey.lol.s.aiin.chey.eekain.chcthy.qoky</code></li>
+<li>Slots: <code>okain</code>[UNRESOLVED_CORE] · <code>shekain</code>[THERMAL_BENCH_OP] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>qokeechy</code>[LIQUID_VEHICLE] · <code>qoky</code>[LIQUID_VEHICLE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>lol</code>[SIMPLEX_BRIDGE] · <code>s</code>[UNRESOLVED_CORE] · <code>aiin</code>[MINIM_POSOLOGY] · <code>chey</code>[THERMAL_BENCH_OP] · <code>eekain</code>[UNRESOLVED_CORE] · <code>chcthy</code>[THERMAL_BENCH_OP] · <code>qoky</code>[LIQUID_VEHICLE]</li>
+<li><strong><code>&lt;f103r.15&gt;</code></strong> <code>qotedy.qokeey.shol.qotey.shkain</code></li>
+<li>Slots: <code>qotedy</code>[UNRESOLVED_CORE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>shol</code>[THERMAL_BENCH_OP] · <code>qotey</code>[SIMPLEX_BRIDGE] · <code>shkain</code>[THERMAL_BENCH_OP]</li>
+<li><strong><code>&lt;f103r.16&gt;</code></strong> <code>dshol.sholkar.sedaiin.cheey.rar.okeey.shefhedy.opcheol.oteedy.tchey.shky</code></li>
+<li>Slots: <code>dshol</code>[SIMPLEX_BRIDGE] · <code>sholkar</code>[THERMAL_BENCH_OP] · <code>sedaiin</code>[UNRESOLVED_CORE] · <code>cheey</code>[THERMAL_BENCH_OP] · <code>rar</code>[ZODIAC_BRIDGE] · <code>okeey</code>[ZODIAC_BRIDGE] · <code>shefhedy</code>[THERMAL_BENCH_OP] · <code>opcheol</code>[UNRESOLVED_CORE] · <code>oteedy</code>[SIMPLEX_BRIDGE] · <code>tchey</code>[UNRESOLVED_CORE] · <code>shky</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.17&gt;</code></strong> <code>sar.shey.qokey.keedy.qokeey.chckhy.qokal.oty.or.aiin</code></li>
+<li>Slots: <code>sar</code>[ZODIAC_BRIDGE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>qokey</code>[LIQUID_VEHICLE] · <code>keedy</code>[SIMPLEX_BRIDGE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>chckhy</code>[THERMAL_BENCH_OP] · <code>qokal</code>[LIQUID_VEHICLE] · <code>oty</code>[ZODIAC_BRIDGE] · <code>or</code>[LIQUID_VEHICLE] · <code>aiin</code>[MINIM_POSOLOGY]</li>
+</ul>
+<h3>REC-004 (<code>f103r</code>, lines <code>18-20</code>, Posology: Unspecified, Sign: Cancer)</h3>
+<ul>
+<li><strong><code>&lt;f103r.18&gt;</code></strong> <code>polchedy.qokeol.okain.checthy.oteey.lshedy.okain.qokain.qokalshedy.oteys</code></li>
+<li>Slots: <code>polchedy</code>[INCIPIT_GALLOWS] · <code>qokeol</code>[SIMPLEX_BRIDGE] · <code>okain</code>[UNRESOLVED_CORE] · <code>checthy</code>[SIMPLEX_BRIDGE] · <code>oteey</code>[SIMPLEX_BRIDGE] · <code>lshedy</code>[SIMPLEX_BRIDGE] · <code>okain</code>[UNRESOLVED_CORE] · <code>qokain</code>[SIMPLEX_BRIDGE] · <code>qokalshedy</code>[LIQUID_VEHICLE] · <code>oteys</code>[UNRESOLVED_CORE]</li>
+<li><strong><code>&lt;f103r.19&gt;</code></strong> <code>okaiin.chey.qoy.shey.qokaiin.chedy.qokain.oteol.lkar.okaral.lkldy.lr</code></li>
+<li>Slots: <code>okaiin</code>[ZODIAC_BRIDGE] · <code>chey</code>[THERMAL_BENCH_OP] · <code>qoy</code>[SIMPLEX_BRIDGE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>qokaiin</code>[LIQUID_VEHICLE] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>qokain</code>[SIMPLEX_BRIDGE] · <code>oteol</code>[UNRESOLVED_CORE] · <code>lkar</code>[UNRESOLVED_CORE] · <code>okaral</code>[UNRESOLVED_CORE] · <code>lkldy</code>[UNRESOLVED_CORE] · <code>lr</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.20&gt;</code></strong> <code>ychain.shckhy.qokaiin.shey.qokain.shedy.olor</code></li>
+<li>Slots: <code>ychain</code>[SIMPLEX_BRIDGE] · <code>shckhy</code>[SIMPLEX_BRIDGE] · <code>qokaiin</code>[LIQUID_VEHICLE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>qokain</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>olor</code>[SIMPLEX_BRIDGE]</li>
+</ul>
+<h3>REC-005 (<code>f103r</code>, lines <code>21-23</code>, Posology: 2x Daily (bis in die), Sign: Libra)</h3>
+<ul>
+<li><strong><code>&lt;f103r.21&gt;</code></strong> <code>pcheam.sokedy.dalkar.otal.qokal.chepy.okedy.qoky.pchedy.okaly.qokeedy.lor</code></li>
+<li>Slots: <code>pcheam</code>[INCIPIT_GALLOWS] · <code>sokedy</code>[UNRESOLVED_CORE] · <code>dalkar</code>[UNRESOLVED_CORE] · <code>otal</code>[ZODIAC_BRIDGE] · <code>qokal</code>[LIQUID_VEHICLE] · <code>chepy</code>[SIMPLEX_BRIDGE] · <code>okedy</code>[ZODIAC_BRIDGE] · <code>qoky</code>[LIQUID_VEHICLE] · <code>pchedy</code>[SIMPLEX_BRIDGE] · <code>okaly</code>[SIMPLEX_BRIDGE] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>lor</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.22&gt;</code></strong> <code>dalshy.okain.shckhody.shdal.qokeedy.shedy.qotar.chcthy.chepar.otar.opchy</code></li>
+<li>Slots: <code>dalshy</code>[UNRESOLVED_CORE] · <code>okain</code>[UNRESOLVED_CORE] · <code>shckhody</code>[THERMAL_BENCH_OP] · <code>shdal</code>[THERMAL_BENCH_OP] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>qotar</code>[SIMPLEX_BRIDGE] · <code>chcthy</code>[THERMAL_BENCH_OP] · <code>chepar</code>[SIMPLEX_BRIDGE] · <code>otar</code>[ZODIAC_BRIDGE] · <code>opchy</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.23&gt;</code></strong> <code>daiin.sheckhy.lchedy.chckhy.shol</code></li>
+<li>Slots: <code>daiin</code>[MINIM_POSOLOGY] · <code>sheckhy</code>[SIMPLEX_BRIDGE] · <code>lchedy</code>[SIMPLEX_BRIDGE] · <code>chckhy</code>[THERMAL_BENCH_OP] · <code>shol</code>[THERMAL_BENCH_OP]</li>
+</ul>
+<h3>REC-006 (<code>f103r</code>, lines <code>24-29</code>, Posology: 1x Daily (semel in die), Sign: Cancer)</h3>
+<ul>
+<li><strong><code>&lt;f103r.24&gt;</code></strong> <code>tchoky.okeal.shedy.qokal.oty.opchedy.qotain.shcthy.otey.dain.oteey.oky</code></li>
+<li>Slots: <code>tchoky</code>[INCIPIT_GALLOWS] · <code>okeal</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>qokal</code>[LIQUID_VEHICLE] · <code>oty</code>[ZODIAC_BRIDGE] · <code>opchedy</code>[SIMPLEX_BRIDGE] · <code>qotain</code>[SIMPLEX_BRIDGE] · <code>shcthy</code>[SIMPLEX_BRIDGE] · <code>otey</code>[ZODIAC_BRIDGE] · <code>dain</code>[UNRESOLVED_CORE] · <code>oteey</code>[SIMPLEX_BRIDGE] · <code>oky</code>[ZODIAC_BRIDGE]</li>
+<li><strong><code>&lt;f103r.25&gt;</code></strong> <code>dar.shey.qokain.chckhey.chey.kain.chedal.okeeey.qoodain.okain.oteey.ol</code></li>
+<li>Slots: <code>dar</code>[ZODIAC_BRIDGE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>qokain</code>[SIMPLEX_BRIDGE] · <code>chckhey</code>[SIMPLEX_BRIDGE] · <code>chey</code>[THERMAL_BENCH_OP] · <code>kain</code>[SIMPLEX_BRIDGE] · <code>chedal</code>[SIMPLEX_BRIDGE] · <code>okeeey</code>[SIMPLEX_BRIDGE] · <code>qoodain</code>[UNRESOLVED_CORE] · <code>okain</code>[UNRESOLVED_CORE] · <code>oteey</code>[SIMPLEX_BRIDGE] · <code>ol</code>[LIQUID_VEHICLE]</li>
+<li><strong><code>&lt;f103r.26&gt;</code></strong> <code>oteedy.okeey.qotchy.shey.olcheedar.shey.lotos</code></li>
+<li>Slots: <code>oteedy</code>[SIMPLEX_BRIDGE] · <code>okeey</code>[ZODIAC_BRIDGE] · <code>qotchy</code>[UNRESOLVED_CORE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>olcheedar</code>[LIQUID_VEHICLE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>lotos</code>[UNRESOLVED_CORE]</li>
+<li><strong><code>&lt;f103r.27&gt;</code></strong> <code>qokechy.okeey.qokeey.lkeeody.sheey.qokeey.lkeol.tchey.qokchy.okeey.qokaly</code></li>
+<li>Slots: <code>qokechy</code>[SIMPLEX_BRIDGE] · <code>okeey</code>[ZODIAC_BRIDGE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>lkeeody</code>[UNRESOLVED_CORE] · <code>sheey</code>[THERMAL_BENCH_OP] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>lkeol</code>[SIMPLEX_BRIDGE] · <code>tchey</code>[UNRESOLVED_CORE] · <code>qokchy</code>[LIQUID_VEHICLE] · <code>okeey</code>[ZODIAC_BRIDGE] · <code>qokaly</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.28&gt;</code></strong> <code>deshedy.qokchey.dalkain.okaiin.chedy.qokeey.otain.ain.ol.cheey.lkeedy</code></li>
+<li>Slots: <code>deshedy</code>[UNRESOLVED_CORE] · <code>qokchey</code>[LIQUID_VEHICLE] · <code>dalkain</code>[UNRESOLVED_CORE] · <code>okaiin</code>[ZODIAC_BRIDGE] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>otain</code>[SIMPLEX_BRIDGE] · <code>ain</code>[MINIM_POSOLOGY] · <code>ol</code>[LIQUID_VEHICLE] · <code>cheey</code>[THERMAL_BENCH_OP] · <code>lkeedy</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.29&gt;</code></strong> <code>qokechchy.shokeey.qochey.qokeey.chal.chedy</code></li>
+<li>Slots: <code>qokechchy</code>[LIQUID_VEHICLE] · <code>shokeey</code>[SIMPLEX_BRIDGE] · <code>qochey</code>[UNRESOLVED_CORE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>chal</code>[THERMAL_BENCH_OP] · <code>chedy</code>[THERMAL_BENCH_OP]</li>
+</ul>
+<h3>REC-007 (<code>f103r</code>, lines <code>30-36</code>, Posology: Unspecified, Sign: Leo)</h3>
+<ul>
+<li><strong><code>&lt;f103r.30&gt;</code></strong> <code>pcholkchdy.sheckhy.qokey.okaiin.shedy.chpchy.opchedy.oteeykshy.chdaly</code></li>
+<li>Slots: <code>pcholkchdy</code>[INCIPIT_GALLOWS] · <code>sheckhy</code>[SIMPLEX_BRIDGE] · <code>qokey</code>[LIQUID_VEHICLE] · <code>okaiin</code>[ZODIAC_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>chpchy</code>[THERMAL_BENCH_OP] · <code>opchedy</code>[SIMPLEX_BRIDGE] · <code>oteeykshy</code>[UNRESOLVED_CORE] · <code>chdaly</code>[THERMAL_BENCH_OP]</li>
+<li><strong><code>&lt;f103r.31&gt;</code></strong> <code>soiin.eeol.kaiin.chal.okaiin.shckhy.qokal.shdar.shchdy.okaiin.chty</code></li>
+<li>Slots: <code>soiin</code>[SIMPLEX_BRIDGE] · <code>eeol</code>[UNRESOLVED_CORE] · <code>kaiin</code>[UNRESOLVED_CORE] · <code>chal</code>[THERMAL_BENCH_OP] · <code>okaiin</code>[ZODIAC_BRIDGE] · <code>shckhy</code>[SIMPLEX_BRIDGE] · <code>qokal</code>[LIQUID_VEHICLE] · <code>shdar</code>[THERMAL_BENCH_OP] · <code>shchdy</code>[THERMAL_BENCH_OP] · <code>okaiin</code>[ZODIAC_BRIDGE] · <code>chty</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.32&gt;</code></strong> <code>okeey.shedy.qokedy.qokal.shety.otedy.shcthy.oraiin</code></li>
+<li>Slots: <code>okeey</code>[ZODIAC_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>qokedy</code>[LIQUID_VEHICLE] · <code>qokal</code>[LIQUID_VEHICLE] · <code>shety</code>[SIMPLEX_BRIDGE] · <code>otedy</code>[ZODIAC_BRIDGE] · <code>shcthy</code>[SIMPLEX_BRIDGE] · <code>oraiin</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.33&gt;</code></strong> <code>qokeey.chechy.qokey.shckhy.choldy.qokaly.shedy.yteedy.qotail.seedy</code></li>
+<li>Slots: <code>qokeey</code>[LIQUID_VEHICLE] · <code>chechy</code>[THERMAL_BENCH_OP] · <code>qokey</code>[LIQUID_VEHICLE] · <code>shckhy</code>[SIMPLEX_BRIDGE] · <code>choldy</code>[SIMPLEX_BRIDGE] · <code>qokaly</code>[SIMPLEX_BRIDGE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>yteedy</code>[SIMPLEX_BRIDGE] · <code>qotail</code>[UNRESOLVED_CORE] · <code>seedy</code>[LINE_FINAL_STATE]</li>
+<li><strong><code>&lt;f103r.34&gt;</code></strong> <code>sheod.oshey.cheedalaiin</code></li>
+<li>Slots: <code>sheod</code>[SIMPLEX_BRIDGE] · <code>oshey</code>[UNRESOLVED_CORE] · <code>cheedalaiin</code>[THERMAL_BENCH_OP]</li>
+<li><strong><code>&lt;f103r.35&gt;</code></strong> <code>qokeear.chain.olain.chey.kain.sheol.shedain.qokeedy.ykeedy.lcheg</code></li>
+<li>Slots: <code>qokeear</code>[LIQUID_VEHICLE] · <code>chain</code>[THERMAL_BENCH_OP] · <code>olain</code>[SIMPLEX_BRIDGE] · <code>chey</code>[THERMAL_BENCH_OP] · <code>kain</code>[SIMPLEX_BRIDGE] · <code>sheol</code>[THERMAL_BENCH_OP] · <code>shedain</code>[THERMAL_BENCH_OP] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>ykeedy</code>[SIMPLEX_BRIDGE] · <code>lcheg</code>[UNRESOLVED_CORE]</li>
+<li><strong><code>&lt;f103r.36&gt;</code></strong> <code>okool.chedy.okeedy.qokeedy.qokeey.shdy.otey.qokeey</code></li>
+<li>Slots: <code>okool</code>[UNRESOLVED_CORE] · <code>chedy</code>[THERMAL_BENCH_OP] · <code>okeedy</code>[UNRESOLVED_CORE] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>shdy</code>[THERMAL_BENCH_OP] · <code>otey</code>[ZODIAC_BRIDGE] · <code>qokeey</code>[LIQUID_VEHICLE]</li>
+</ul>
+<h3>REC-008 (<code>f103r</code>, lines <code>37-41</code>, Posology: 2x Daily (bis in die), Sign: Virgo)</h3>
+<ul>
+<li><strong><code>&lt;f103r.37&gt;</code></strong> <code>pchedy.qokeey.qokeodair.qokshy.qokeedy.qokeedy.chsky.shey.shalky</code></li>
+<li>Slots: <code>pchedy</code>[INCIPIT_GALLOWS] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>qokeodair</code>[LIQUID_VEHICLE] · <code>qokshy</code>[SIMPLEX_BRIDGE] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>chsky</code>[THERMAL_BENCH_OP] · <code>shey</code>[THERMAL_BENCH_OP] · <code>shalky</code>[THERMAL_BENCH_OP]</li>
+<li><strong><code>&lt;f103r.38&gt;</code></strong> <code>otechedy.qokain.shcthy.chckhy.lokeedy.checkhy.lokain.shedy.okeey</code></li>
+<li>Slots: <code>otechedy</code>[UNRESOLVED_CORE] · <code>qokain</code>[SIMPLEX_BRIDGE] · <code>shcthy</code>[SIMPLEX_BRIDGE] · <code>chckhy</code>[THERMAL_BENCH_OP] · <code>lokeedy</code>[UNRESOLVED_CORE] · <code>checkhy</code>[THERMAL_BENCH_OP] · <code>lokain</code>[UNRESOLVED_CORE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>okeey</code>[ZODIAC_BRIDGE]</li>
+<li><strong><code>&lt;f103r.39&gt;</code></strong> <code>ykeedy.qokeey.lsheey.qotal.shedy.oteey</code></li>
+<li>Slots: <code>ykeedy</code>[SIMPLEX_BRIDGE] · <code>qokeey</code>[LIQUID_VEHICLE] · <code>lsheey</code>[UNRESOLVED_CORE] · <code>qotal</code>[UNRESOLVED_CORE] · <code>shedy</code>[THERMAL_BENCH_OP] · <code>oteey</code>[SIMPLEX_BRIDGE]</li>
+<li><strong><code>&lt;f103r.40&gt;</code></strong> <code>qokeey.sheeol.shckhy.sheol.shody.ol.aiin.otedy.qoteey.lotar.otam</code></li>
+<li>Slots: <code>qokeey</code>[LIQUID_VEHICLE] · <code>sheeol</code>[SIMPLEX_BRIDGE] · <code>shckhy</code>[SIMPLEX_BRIDGE] · <code>sheol</code>[THERMAL_BENCH_OP] · <code>shody</code>[THERMAL_BENCH_OP] · <code>ol</code>[LIQUID_VEHICLE] · <code>aiin</code>[MINIM_POSOLOGY] · <code>otedy</code>[ZODIAC_BRIDGE] · <code>qoteey</code>[SIMPLEX_BRIDGE] · <code>lotar</code>[UNRESOLVED_CORE] · <code>otam</code>[ZODIAC_BRIDGE]</li>
+<li><strong><code>&lt;f103r.41&gt;</code></strong> <code>cheol.sheeey.qotey.oteeal.oteedy.shetsho.keeos.shey.qokeedy.qokal.dal</code></li>
+<li>Slots: <code>cheol</code>[THERMAL_BENCH_OP] · <code>sheeey</code>[THERMAL_BENCH_OP] · <code>qotey</code>[SIMPLEX_BRIDGE] · <code>oteeal</code>[UNRESOLVED_CORE] · <code>oteedy</code>[SIMPLEX_BRIDGE] · <code>shetsho</code>[THERMAL_BENCH_OP] · <code>keeos</code>[UNRESOLVED_CORE] · <code>shey</code>[THERMAL_BENCH_OP] · <code>qokeedy</code>[LIQUID_VEHICLE] · <code>qokal</code>[LIQUID_VEHICLE] · <code>dal</code>[UNRESOLVED_CORE]</li>
+</ul>
+<hr />
+<h2>Academic References &amp; Codicological Bibliography</h2>
+<ul>
+<li><strong>Beinecke Library</strong>: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404&ndash;1438). <em>Voynich Manuscript</em> [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046</li>
+<li><strong>Hodgins, G. W. L.</strong> (2011). <em>Radiocarbon Dating of the Voynich Manuscript Parchment</em>. NSF Arizona AMS Laboratory, University of Arizona &amp; Yale University Beinecke Library.</li>
+<li><strong>McCrone Associates</strong>. (2009). <em>Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408</em>. McCrone Research Institute Report to Yale University Library.</li>
+<li><strong>Casey, T. L.</strong> (2026). <em>The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408</em> (Independent Researcher: Tammy Lou Casey). https://voynich.ozark-oracle.com</li>
+<li><strong>Palmer, R.</strong> (1985). Medical botany in northern Italy in the Renaissance. <em>Journal of the Royal Society of Medicine</em>, 78(2), 149&ndash;157. https://doi.org/10.1177/014107688507800216</li>
+<li><strong>Steneck, N. H.</strong> (1974). <em>Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein</em>. University of Notre Dame Press.</li>
+<li><strong>K&ouml;hler, F. E.</strong> (1887). <em>K&ouml;hler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erl&auml;uterndem Texte</em>. Gera-Untermhaus.</li>
+<li><strong>Segre, A.</strong> (1998). <em>Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993</em>. Franco Maria Ricci.</li>
+<li><strong>Zandbergen, R.</strong> (2017). <em>Analysis of Currier Hand A and B Segregation in MS 408</em>. Voynich Information Portal.</li>
+</ul>
+
+        </article>
+    </main>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+</body>
+</html>

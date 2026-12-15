@@ -267,24 +267,25 @@ main.standalone-page-container,
 .mv-hdr-nav-row {
     width: 100%;
     max-width: none;
-    padding: 0 clamp(0.65rem, 1.5vw, 1.5rem);
+    padding: 0.1rem clamp(0.65rem, 1.5vw, 1.5rem);
     min-height: 36px;
     background: var(--vellum-plate);
     display: flex;
-    align-items: stretch;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.12rem 0.5rem;
     position: relative;
 }
 
 .mv-hdr-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: stretch;
-    gap: clamp(0.15rem, 0.6vw, 0.45rem);
+    gap: 0.1rem clamp(0.15rem, 0.6vw, 0.45rem);
     flex: 1 1 auto;
     min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow-x: visible;
 }
 
 .mv-hdr-nav::-webkit-scrollbar {
@@ -293,16 +294,16 @@ main.standalone-page-container,
 
 .mv-hdr-link {
     font-family: 'Cinzel', Georgia, serif;
-    font-size: clamp(0.64rem, 0.72vw, 0.74rem);
+    font-size: clamp(0.60rem, 0.65vw, 0.70rem);
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    padding: 0.44rem clamp(0.36rem, 0.6vw, 0.64rem);
+    padding: 0.42rem clamp(0.28rem, 0.44vw, 0.48rem);
     border-bottom: 2px solid transparent;
     transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
@@ -366,7 +367,8 @@ main.standalone-page-container,
 }
 
 #mvHeaderDropdownMenu,
-#mvLabsDropdownMenu {
+#mvLabsDropdownMenu,
+#mvArchiveDropdownMenu {
     display: none;
     position: absolute;
     right: 0;
@@ -384,9 +386,29 @@ main.standalone-page-container,
     width: 310px;
 }
 
+#mvArchiveDropdownMenu {
+    width: min(380px, 92vw);
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
 #mvHeaderDropdownMenu.open,
-#mvLabsDropdownMenu.open {
+#mvLabsDropdownMenu.open,
+#mvArchiveDropdownMenu.open {
     display: block;
+}
+
+.mv-hdr-drop-group {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rubric);
+    background: var(--vellum-inset);
+    border-top: 1px solid var(--vellum-border);
+    border-bottom: 1px solid var(--vellum-border);
+    padding: 0.35rem 0.95rem;
 }
 
 .mv-hdr-labs-btn {
@@ -664,6 +686,7 @@ select, input[type="text"], input[type="search"], textarea {
 
 #articleContentContainer,
 #voyRecipesGrid > div,
+#voyDossierContent > div > div,
 #voyDossierIndex > div,
 #voyDossierDetail,
 main.standalone-page-container > article,
@@ -673,6 +696,101 @@ table {
     background: var(--vellum-plate) !important;
     color: var(--ink) !important;
     border-color: var(--vellum-border) !important;
+}
+
+main h1,
+article h1,
+#articleContentContainer h1,
+#voyDossierContent h1,
+.paper-container h1 {
+    display: block !important;
+    color: var(--rubric) !important;
+}
+
+.nav-tab-btn {
+    background: var(--vellum-plate) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--vellum-border-strong) !important;
+}
+
+.nav-tab-btn.active {
+    background: var(--rubric) !important;
+    color: #FAF6EE !important;
+    border-color: var(--rubric) !important;
+}
+
+.botanical-card {
+    background: var(--vellum-plate) !important;
+    border: 1px solid var(--vellum-border-strong) !important;
+}
+
+.botanical-card-header {
+    background: var(--vellum-inset) !important;
+    color: var(--rubric) !important;
+    border-bottom: 1px solid var(--vellum-border) !important;
+    font-family: 'Cinzel', Georgia, serif !important;
+    font-weight: 700 !important;
+}
+
+.dossier-pill.identified {
+    color: var(--verdigris) !important;
+    background: var(--verdigris-soft) !important;
+    border: 1px solid var(--verdigris) !important;
+}
+
+.dossier-pill.pending {
+    color: var(--ochre) !important;
+    background: var(--ochre-soft) !important;
+    border: 1px solid var(--ochre) !important;
+}
+
+main [style*="color:#fef08a"],
+main [style*="color: #fef08a"],
+main [style*="color:#fde68a"],
+main [style*="color: #fde68a"] {
+    color: var(--rubric) !important;
+}
+
+main [style*="color:#38bdf8"],
+main [style*="color: #38bdf8"] {
+    color: var(--azurite) !important;
+}
+
+main code {
+    background: var(--vellum-inset) !important;
+    color: var(--rubric) !important;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+}
+
+.academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.9rem 0;
+    font-size: 0.92rem;
+    background: var(--vellum-plate) !important;
+    border: 1px solid var(--vellum-border-strong) !important;
+}
+
+.academic-table th {
+    background: var(--vellum-inset) !important;
+    color: var(--rubric) !important;
+    font-family: 'Cinzel', Georgia, serif !important;
+    font-size: 0.78rem;
+    padding: 0.55rem 0.75rem !important;
+    border: 1px solid var(--vellum-border-strong) !important;
+    text-align: left;
+}
+
+.academic-table td {
+    padding: 0.5rem 0.75rem !important;
+    border: 1px solid var(--vellum-border) !important;
+    color: var(--ink) !important;
+    vertical-align: top;
+}
+
+.academic-table tbody tr:nth-child(even) td {
+    background: rgba(232, 222, 201, 0.28) !important;
 }
 
 table th {
@@ -806,6 +924,9 @@ table td {
     }
     .mv-hdr-nav {
         display: none;
+        flex-wrap: nowrap;
+        max-height: 75vh;
+        overflow-y: auto;
         position: absolute;
         left: 0;
         right: 0;
@@ -920,11 +1041,17 @@ table td {
     overflow: hidden;
 }
 
-.bestiary-card[data-cat="creatures"] { border-top: 3px solid var(--rubric); }
-.bestiary-card[data-cat="zodiac"] { border-top: 3px solid var(--azurite); }
+.bestiary-card[data-cat="creatures"],
+.bestiary-card[data-cat="devil"] { border-top: 3px solid var(--rubric); }
+.bestiary-card[data-cat="zodiac"],
+.bestiary-card[data-cat="beast"] { border-top: 3px solid var(--azurite); }
 .bestiary-card[data-cat="celestial"] { border-top: 3px solid var(--ochre); }
-.bestiary-card[data-cat="balneo"] { border-top: 3px solid var(--verdigris); }
-.bestiary-card[data-cat="architecture"] { border-top: 3px solid var(--cochineal); }
+.bestiary-card[data-cat="balneo"],
+.bestiary-card[data-cat="lady"] { border-top: 3px solid var(--verdigris); }
+.bestiary-card[data-cat="botanical"] { border-top: 3px solid var(--verdigris); }
+.bestiary-card[data-cat="architecture"],
+.bestiary-card[data-cat="figure"],
+.bestiary-card[data-cat="archival"] { border-top: 3px solid var(--cochineal); }
 
 .bestiary-stage {
     position: relative;
@@ -934,6 +1061,94 @@ table td {
     overflow: hidden;
     border-bottom: 1px solid var(--vellum-border);
     cursor: pointer;
+}
+
+.bestiary-stage--cel {
+    aspect-ratio: 4 / 3;
+    background: radial-gradient(circle at 50% 52%, #332B22 0%, #1A1612 78%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bestiary-cel-idle {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.bestiary-stage--cel:hover .bestiary-cel-idle {
+    transform: scale(1.04);
+}
+
+.bestiary-cel-viewport {
+    width: 176px;
+    height: 176px;
+    overflow: hidden;
+    display: none;
+}
+
+.bestiary-cel-strip {
+    width: 400%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+    display: block;
+}
+
+@keyframes mvCelStrip4 {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-100%); }
+}
+
+.bestiary-card.is-animated .bestiary-stage--cel .bestiary-cel-idle,
+.bestiary-grid.animate-all .bestiary-stage--cel .bestiary-cel-idle,
+.bestiary-stage--cel:hover .bestiary-cel-idle {
+    display: none;
+}
+
+.bestiary-card.is-animated .bestiary-stage--cel .bestiary-cel-viewport,
+.bestiary-grid.animate-all .bestiary-stage--cel .bestiary-cel-viewport,
+.bestiary-stage--cel:hover .bestiary-cel-viewport {
+    display: block;
+}
+
+.bestiary-card.is-animated .bestiary-cel-strip,
+.bestiary-grid.animate-all .bestiary-cel-strip,
+.bestiary-stage--cel:hover .bestiary-cel-strip {
+    animation: mvCelStrip4 0.56s steps(4) infinite;
+}
+
+.bestiary-price-pill {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.16rem 0.45rem;
+    border-radius: 3px;
+    background: rgba(248, 243, 232, 0.94);
+    color: var(--rubric);
+    border: 1px solid rgba(139, 38, 29, 0.45);
+}
+
+.bestiary-btn-primary {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.36rem 0.72rem;
+    border-radius: 3px;
+    border: 1px solid #6E1C15;
+    background: var(--rubric);
+    color: #FAF6EE;
+    cursor: pointer;
+    flex: 1 1 auto;
+}
+
+.bestiary-btn-primary:hover {
+    background: #A33025;
 }
 
 .bestiary-stage-img {
@@ -1846,6 +2061,7 @@ table td {
     }
     #mvMobileMenuBtn,
     .mv-hdr-labs-btn,
+    .mv-hdr-cart-btn,
     #mvSceneToggleBtn,
     .mv-hdr-support-btn {
         font-size: 0.61rem;
@@ -1853,7 +2069,8 @@ table td {
         margin: 0;
     }
     #mvHeaderDropdownMenu,
-    #mvLabsDropdownMenu {
+    #mvLabsDropdownMenu,
+    #mvArchiveDropdownMenu {
         position: fixed;
         left: 8px;
         right: 8px;
@@ -2148,8 +2365,8 @@ main.intro-shell,
 .intro-workflow-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem;
-    margin-bottom: 1.65rem;
+    gap: 1.5rem;
+    margin-bottom: 0.9rem;
 }
 
 @media (max-width: 900px) {
@@ -2159,6 +2376,7 @@ main.intro-shell,
 }
 
 .intro-step-card {
+    position: relative;
     background: var(--vellum-plate);
     border: 1px solid var(--vellum-border);
     border-top: 3px solid var(--azurite);
@@ -2168,6 +2386,29 @@ main.intro-shell,
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
+}
+
+@media (min-width: 901px) {
+    .intro-step-card:not(:last-child)::after {
+        content: "\2192";
+        position: absolute;
+        right: -1.18rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--rubric);
+        background: var(--vellum);
+        border: 1px solid var(--vellum-border-strong);
+        border-radius: 50%;
+        width: 1.55rem;
+        height: 1.55rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+    }
 }
 
 .intro-step-thumb {
@@ -2189,11 +2430,43 @@ main.intro-shell,
 }
 
 .intro-step-num {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     color: var(--verdigris);
+}
+
+.intro-step-badge {
+    background: var(--rubric);
+    color: #FAF6EE;
+    padding: 0.14rem 0.5rem;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.intro-step-action {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+.intro-workflow-example {
+    background: var(--vellum-inset);
+    border: 1px solid var(--vellum-border-strong);
+    border-left: 3px solid var(--ochre);
+    border-radius: 4px;
+    padding: 0.72rem 1rem;
+    margin-bottom: 1.65rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--ink);
 }
 
 .intro-step-card h3 {

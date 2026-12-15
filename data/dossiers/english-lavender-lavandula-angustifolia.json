@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 6,
   "arkansas_notes": "Can grow in Arkansas but challenging. Hates humidity. Needs excellent drainage. Northern Arkansas (zone 6b) better than south.",
   "usda_zones": "5-9 (marginal in Arkansas)",
-  "harvest_times": "June-July (just before full bloom)"
+  "harvest_times": "June-July (just before full bloom)",
+  "folio_key": "f40v",
+  "folio_image": "assets/images/40v.svg",
+  "folio_svg": "assets/images/40v.svg",
+  "plant_image": "assets/botanical/f40v_plant.jpg",
+  "root_image": "assets/botanical/f40v_root.jpg"
 }

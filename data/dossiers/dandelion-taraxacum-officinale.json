@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 1,
   "arkansas_notes": null,
   "usda_zones": null,
-  "harvest_times": null
+  "harvest_times": null,
+  "folio_key": "f10r",
+  "folio_image": "assets/images/10r.svg",
+  "folio_svg": "assets/images/10r.svg",
+  "plant_image": "assets/botanical/f10r_plant.jpg",
+  "root_image": "assets/botanical/f10r_root.jpg"
 }

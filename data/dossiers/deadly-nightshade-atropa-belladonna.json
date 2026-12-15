@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 0,
   "arkansas_notes": "Not found in Arkansas. DEADLY - do not cultivate.",
   "usda_zones": "Not present in Arkansas wild",
-  "harvest_times": "Not applicable (DEADLY)"
+  "harvest_times": "Not applicable (DEADLY)",
+  "folio_key": "f1r",
+  "folio_image": "assets/images/1r.svg",
+  "folio_svg": "assets/images/1r.svg",
+  "plant_image": "assets/botanical/f1r_plant.jpg",
+  "root_image": "assets/botanical/f1r_root.jpg"
 }

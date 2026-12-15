@@ -1,0 +1,4052 @@
+{
+  "creator": "Tammy Lou Casey",
+  "edition": "The Mechanical Voynich \u00b7 Sovereign Static Edition",
+  "checkout_config": {
+    "mode": "stripe_worker",
+    "stripe_checkout_endpoint": "/api/checkout",
+    "pricing_status": "estimated_retail_pending_trade_cost_sheet",
+    "currency": "USD",
+    "digital_delivery": "cloudflare_r2_signed_url",
+    "pod_fulfillment": "two_api_gelato_local_and_contrado_uk",
+    "standard_merch_hub": "regional_local_hubs",
+    "contrado_hub": "london_uk",
+    "route_preview_endpoint": "/api/v1/oracle_checkout/voynich/route-preview",
+    "waitlist_endpoint": "/api/checkout/voynich/waitlist",
+    "eu_uk_iso": [
+      "AT",
+      "BE",
+      "BG",
+      "CH",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK",
+      "UK"
+    ],
+    "contrado_atelier_skus": [
+      {
+        "sku": "mv-yardage-f93r-sunflower-repeat",
+        "variant_id": "contrado_fabric_yardage",
+        "folio_key": "f93r",
+        "title": "f93r Voynich Sunflower Single-Motif Repeat Yardage",
+        "price_cents": 5400,
+        "size": "1m Cotton-Linen (228gsm)",
+        "substrates": "Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide) | Lino 100% Linen (143 gsm, 136 cm wide)",
+        "spec": "Tiled 2400x2400 px (8x8 in @ 300 DPI) single-specimen f93r repeat printed to order in London, UK.",
+        "preview_image": "assets/plants_anim/f93r.gif",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-yardage-f78r-bathers-repeat",
+        "variant_id": "contrado_fabric_yardage",
+        "folio_key": "f78r",
+        "title": "f78r Quire 13 Nymph Single-Motif Repeat Yardage",
+        "price_cents": 6800,
+        "size": "1m 100% Linen (143gsm)",
+        "substrates": "Lino 100% Linen (143 gsm, 136 cm wide) | Cotton-Linen Union (228 gsm)",
+        "spec": "Tiled 2400x2400 px (8x8 in @ 300 DPI) painted Quire 13 figure repeat printed to order in London, UK.",
+        "preview_image": "assets/cels/f78r_lady_pouring_idle.png",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-banner-rosettes-gatefold-linen",
+        "variant_id": "contrado_flax_linen_banner",
+        "folio_key": "f85v-86r",
+        "title": "f85v-f86r Nine-Rosette Vector Foldout Woven Wall Hanging",
+        "price_cents": 9400,
+        "size": "70x100cm",
+        "substrates": "Woven Panama / Dorchester Linen-Look Wall Hanging with Metal Rods",
+        "spec": "Resolution-independent SVG foldout map printed to order in London, UK on woven wall hanging fabric.",
+        "preview_image": "assets/images/85v_and_86r_(foldout).svg",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-yardage-f25v-dragon-repeat",
+        "variant_id": "contrado_fabric_yardage",
+        "folio_key": "f25v",
+        "title": "f25v Leaf-Chewing Dragon Single-Motif Repeat Yardage",
+        "price_cents": 5400,
+        "size": "1m Cotton-Linen (228gsm)",
+        "substrates": "Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide) | Lino 100% Linen (143 gsm)",
+        "spec": "Tiled 2400x2400 px (8x8 in @ 300 DPI) f25v dragon motif repeat printed to order in London, UK.",
+        "preview_image": "assets/cels/f25v_dragon_idle.png",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-necktie-f93r-sunflower-silk",
+        "variant_id": "contrado_silk_necktie",
+        "folio_key": "f93r",
+        "title": "f93r Voynich Sunflower 100% Silk Satin Necktie",
+        "price_cents": 12800,
+        "size": "Standard Single-Side (58.5x3.7 in)",
+        "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+        "spec": "Handmade to order in London, UK with the 2400x2400 px f93r giant heliotrope sunflower motif on real silk satin.",
+        "preview_image": "assets/mockups/f93r_sunflower_necktie.webp",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-necktie-f25v-dragon-silk",
+        "variant_id": "contrado_silk_necktie",
+        "folio_key": "f25v",
+        "title": "f25v Leaf-Chewing Dragon 100% Silk Satin Necktie",
+        "price_cents": 12800,
+        "size": "Standard Single-Side (58.5x3.7 in)",
+        "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+        "spec": "Handmade to order in London, UK with the 2400x2400 px f25v illuminated dragon print on real silk satin.",
+        "preview_image": "assets/mockups/f25v_necktie.webp",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-necktie-codex-gigas-devil-silk",
+        "variant_id": "contrado_silk_necktie",
+        "folio_key": "f290r",
+        "title": "Codex Gigas f.290r Horned Devil 100% Silk Satin Necktie",
+        "price_cents": 12800,
+        "size": "Standard Single-Side (58.5x3.7 in)",
+        "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+        "spec": "Handmade to order in London, UK with the 2400x2400 px Codex Gigas devil specimen on real silk satin.",
+        "preview_image": "assets/mockups/codex_gigas_devil_necktie.webp",
+        "fulfillment": "contrado_helix_uk"
+      },
+      {
+        "sku": "mv-necktie-f78r-nymph-silk",
+        "variant_id": "contrado_silk_necktie",
+        "folio_key": "f78r",
+        "title": "f78r Crowned Bath Queen 100% Silk Satin Necktie",
+        "price_cents": 12800,
+        "size": "Standard Single-Side (58.5x3.7 in)",
+        "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+        "spec": "Handmade to order in London, UK with the 2400x2400 px Quire 13 crowned maiden motif on real silk satin.",
+        "preview_image": "assets/mockups/f78r_lady_crowned_necktie.webp",
+        "fulfillment": "contrado_helix_uk"
+      }
+    ],
+    "excluded_platforms": [
+      "etsy",
+      "lemon_squeezy"
+    ]
+  },
+  "asset_count": 84,
+  "curated_count": 16,
+  "tee_palette": {
+    "cream": {
+      "label": "Natural Parchment",
+      "hex": "#EFE6D4",
+      "is_dark": false
+    },
+    "black": {
+      "label": "Obsidian Black",
+      "hex": "#1D1E22",
+      "is_dark": true
+    },
+    "forest": {
+      "label": "Herbal Forest",
+      "hex": "#253D31",
+      "is_dark": true
+    },
+    "burgundy": {
+      "label": "Oxblood Rubric",
+      "hex": "#5C2024",
+      "is_dark": true
+    }
+  },
+  "tee_size_guide": [
+    {
+      "size": "S",
+      "chest_in": "34-37",
+      "length_in": "28"
+    },
+    {
+      "size": "M",
+      "chest_in": "38-41",
+      "length_in": "29"
+    },
+    {
+      "size": "L",
+      "chest_in": "42-45",
+      "length_in": "30"
+    },
+    {
+      "size": "XL",
+      "chest_in": "46-49",
+      "length_in": "31"
+    },
+    {
+      "size": "2XL",
+      "chest_in": "50-53",
+      "length_in": "32"
+    }
+  ],
+  "bundles": [
+    {
+      "sku": "mv-bundle-84-complete",
+      "title": "Complete 84-Asset Voynich & Codex Gigas Print + Animation Master Pack",
+      "subtitle": "All 84 illuminated characters & plants: 168 PNGs at 300 DPI + 84 transparent GIFs + 336 HD frames + 84 sprite strips",
+      "category": "bundle",
+      "price_cents": 4900,
+      "preview_image": "assets/cels/codex_gigas_devil_idle.png",
+      "preview_anim": "assets/plants_anim/f93r.gif",
+      "asset_count": 84,
+      "formats": [
+        "168 x 300 DPI Transparent PNGs (2400x2400 Hero + 3600x900 Mug Wrap)",
+        "84 x 256x256 Transparent Animated GIFs",
+        "336 x Native-Res HD Cutout Frames",
+        "84 x 1024x256 Sprite Strips + Commercial POD License"
+      ],
+      "stripe_payment_link": "",
+      "fulfillment": "digital_r2"
+    },
+    {
+      "sku": "mv-bundle-botanical-43",
+      "title": "43 Animated Voynich Botanicals Master Pack (f1v-f93r)",
+      "subtitle": "Every animated MS 408 herbal specimen: 86 PNGs at 300 DPI + 43 looping GIFs + 172 HD frames",
+      "category": "bundle",
+      "price_cents": 2900,
+      "preview_image": "assets/plants_anim/f93r.gif",
+      "preview_anim": "assets/plants_anim/f93r.gif",
+      "asset_count": 43,
+      "formats": [
+        "86 x 300 DPI Transparent PNGs (Hero + 4-Frame Wrap)",
+        "43 x 256x256 Looping Transparent GIFs",
+        "172 x Tight-Cropped HD Botanical Frames"
+      ],
+      "stripe_payment_link": "",
+      "fulfillment": "digital_r2"
+    },
+    {
+      "sku": "mv-bundle-bestiary-41",
+      "title": "41 Voynich Beasts, Codex Devils, Maidens & Sun/Moon Faces Pack",
+      "subtitle": "All 19 beasts & devils, 16 bathing/zodiac maidens, 4 celestial faces, and 2 marginal figures",
+      "category": "bundle",
+      "price_cents": 2900,
+      "preview_image": "assets/cels/f25v_dragon_idle.png",
+      "preview_anim": "",
+      "asset_count": 41,
+      "formats": [
+        "82 x 300 DPI Transparent PNGs (Hero + 4-Frame Wrap)",
+        "41 x 256x256 Looping Transparent GIFs",
+        "164 x Native-Res HD Character Frames"
+      ],
+      "stripe_payment_link": "",
+      "fulfillment": "digital_r2"
+    }
+  ],
+  "contrado_atelier_skus": [
+    {
+      "sku": "mv-yardage-f93r-sunflower-repeat",
+      "variant_id": "contrado_fabric_yardage",
+      "folio_key": "f93r",
+      "title": "f93r Voynich Sunflower Single-Motif Repeat Yardage",
+      "price_cents": 5400,
+      "size": "1m Cotton-Linen (228gsm)",
+      "substrates": "Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide) | Lino 100% Linen (143 gsm, 136 cm wide)",
+      "spec": "Tiled 2400x2400 px (8x8 in @ 300 DPI) single-specimen f93r repeat printed to order in London, UK.",
+      "preview_image": "assets/plants_anim/f93r.gif",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-yardage-f78r-bathers-repeat",
+      "variant_id": "contrado_fabric_yardage",
+      "folio_key": "f78r",
+      "title": "f78r Quire 13 Nymph Single-Motif Repeat Yardage",
+      "price_cents": 6800,
+      "size": "1m 100% Linen (143gsm)",
+      "substrates": "Lino 100% Linen (143 gsm, 136 cm wide) | Cotton-Linen Union (228 gsm)",
+      "spec": "Tiled 2400x2400 px (8x8 in @ 300 DPI) painted Quire 13 figure repeat printed to order in London, UK.",
+      "preview_image": "assets/cels/f78r_lady_pouring_idle.png",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-banner-rosettes-gatefold-linen",
+      "variant_id": "contrado_flax_linen_banner",
+      "folio_key": "f85v-86r",
+      "title": "f85v-f86r Nine-Rosette Vector Foldout Woven Wall Hanging",
+      "price_cents": 9400,
+      "size": "70x100cm",
+      "substrates": "Woven Panama / Dorchester Linen-Look Wall Hanging with Metal Rods",
+      "spec": "Resolution-independent SVG foldout map printed to order in London, UK on woven wall hanging fabric.",
+      "preview_image": "assets/images/85v_and_86r_(foldout).svg",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-yardage-f25v-dragon-repeat",
+      "variant_id": "contrado_fabric_yardage",
+      "folio_key": "f25v",
+      "title": "f25v Leaf-Chewing Dragon Single-Motif Repeat Yardage",
+      "price_cents": 5400,
+      "size": "1m Cotton-Linen (228gsm)",
+      "substrates": "Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide) | Lino 100% Linen (143 gsm)",
+      "spec": "Tiled 2400x2400 px (8x8 in @ 300 DPI) f25v dragon motif repeat printed to order in London, UK.",
+      "preview_image": "assets/cels/f25v_dragon_idle.png",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-necktie-f93r-sunflower-silk",
+      "variant_id": "contrado_silk_necktie",
+      "folio_key": "f93r",
+      "title": "f93r Voynich Sunflower 100% Silk Satin Necktie",
+      "price_cents": 12800,
+      "size": "Standard Single-Side (58.5x3.7 in)",
+      "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+      "spec": "Handmade to order in London, UK with the 2400x2400 px f93r giant heliotrope sunflower motif on real silk satin.",
+      "preview_image": "assets/mockups/f93r_sunflower_necktie.webp",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-necktie-f25v-dragon-silk",
+      "variant_id": "contrado_silk_necktie",
+      "folio_key": "f25v",
+      "title": "f25v Leaf-Chewing Dragon 100% Silk Satin Necktie",
+      "price_cents": 12800,
+      "size": "Standard Single-Side (58.5x3.7 in)",
+      "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+      "spec": "Handmade to order in London, UK with the 2400x2400 px f25v illuminated dragon print on real silk satin.",
+      "preview_image": "assets/mockups/f25v_necktie.webp",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-necktie-codex-gigas-devil-silk",
+      "variant_id": "contrado_silk_necktie",
+      "folio_key": "f290r",
+      "title": "Codex Gigas f.290r Horned Devil 100% Silk Satin Necktie",
+      "price_cents": 12800,
+      "size": "Standard Single-Side (58.5x3.7 in)",
+      "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+      "spec": "Handmade to order in London, UK with the 2400x2400 px Codex Gigas devil specimen on real silk satin.",
+      "preview_image": "assets/mockups/codex_gigas_devil_necktie.webp",
+      "fulfillment": "contrado_helix_uk"
+    },
+    {
+      "sku": "mv-necktie-f78r-nymph-silk",
+      "variant_id": "contrado_silk_necktie",
+      "folio_key": "f78r",
+      "title": "f78r Crowned Bath Queen 100% Silk Satin Necktie",
+      "price_cents": 12800,
+      "size": "Standard Single-Side (58.5x3.7 in)",
+      "substrates": "100% Real Silk Satin (58.5 in x 3.7 in) \u00b7 Built-in Recovery Loop",
+      "spec": "Handmade to order in London, UK with the 2400x2400 px Quire 13 crowned maiden motif on real silk satin.",
+      "preview_image": "assets/mockups/f78r_lady_crowned_necktie.webp",
+      "fulfillment": "contrado_helix_uk"
+    }
+  ],
+  "curated_merch": [
+    {
+      "id": "f25v",
+      "sku_prefix": "mv-f25v",
+      "folio_key": "f25v",
+      "category": "beast",
+      "title": "Leaf-Chewing Dragon",
+      "folio": "Beinecke MS 408 f25v",
+      "tagline": "Beinecke MS 408 f25v Leaf-Chewing Dragon",
+      "preview_image": "assets/cels/f25v_dragon_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f25v_tee_cream.webp",
+        "black": "assets/mockups/f25v_tee_black.webp",
+        "forest": "assets/mockups/f25v_tee_forest.webp",
+        "burgundy": "assets/mockups/f25v_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f25v_mug.webp",
+      "sticker_mockup": "assets/mockups/f25v_sticker.webp",
+      "necktie_mockup": "assets/mockups/f25v_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f73r",
+      "sku_prefix": "mv-f73r",
+      "folio_key": "f73r",
+      "category": "beast",
+      "title": "Scorpio Spiky Lizard",
+      "folio": "Beinecke MS 408 f73r",
+      "tagline": "Beinecke MS 408 f73r Scorpio Spiky Lizard",
+      "preview_image": "assets/cels/f73r_lizard_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f73r_tee_cream.webp",
+        "black": "assets/mockups/f73r_tee_black.webp",
+        "forest": "assets/mockups/f73r_tee_forest.webp",
+        "burgundy": "assets/mockups/f73r_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f73r_mug.webp",
+      "sticker_mockup": "assets/mockups/f73r_sticker.webp",
+      "necktie_mockup": "assets/mockups/f73r_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f116v",
+      "sku_prefix": "mv-f116v",
+      "folio_key": "f116v",
+      "category": "beast",
+      "title": "Michiton Horned Goat",
+      "folio": "Beinecke MS 408 f116v",
+      "tagline": "Beinecke MS 408 f116v Michiton Horned Goat",
+      "preview_image": "assets/cels/f116v_goat_idle.png",
+      "tee_colors": [
+        "cream",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f116v_tee_cream.webp",
+        "forest": "assets/mockups/f116v_tee_forest.webp",
+        "burgundy": "assets/mockups/f116v_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f116v_mug.webp",
+      "sticker_mockup": "assets/mockups/f116v_sticker.webp",
+      "necktie_mockup": "assets/mockups/f116v_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f73v",
+      "sku_prefix": "mv-f73v",
+      "folio_key": "f73v",
+      "category": "beast",
+      "title": "Sagittarius Crossbowman",
+      "folio": "Beinecke MS 408 f73v",
+      "tagline": "Beinecke MS 408 f73v Sagittarius Crossbowman",
+      "preview_image": "assets/cels/f73v_archer_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "burgundy",
+        "forest"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f73v_tee_cream.webp",
+        "black": "assets/mockups/f73v_tee_black.webp",
+        "burgundy": "assets/mockups/f73v_tee_burgundy.webp",
+        "forest": "assets/mockups/f73v_tee_forest.webp"
+      },
+      "mug_mockup": "assets/mockups/f73v_mug.webp",
+      "sticker_mockup": "assets/mockups/f73v_sticker.webp",
+      "necktie_mockup": "assets/mockups/f73v_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f79v_mermaid",
+      "sku_prefix": "mv-f79v-mermaid",
+      "folio_key": "f79v",
+      "category": "beast",
+      "title": "Spotted-Tail Pool Mermaid",
+      "folio": "Beinecke MS 408 f79v",
+      "tagline": "Beinecke MS 408 f79v Pool Mermaid",
+      "preview_image": "assets/cels/f79v_mermaid_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f79v_mermaid_tee_cream.webp",
+        "black": "assets/mockups/f79v_mermaid_tee_black.webp",
+        "forest": "assets/mockups/f79v_mermaid_tee_forest.webp",
+        "burgundy": "assets/mockups/f79v_mermaid_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f79v_mermaid_mug.webp",
+      "sticker_mockup": "assets/mockups/f79v_mermaid_sticker.webp",
+      "necktie_mockup": "assets/mockups/f79v_mermaid_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "codex_gigas_devil",
+      "sku_prefix": "mv-codex-gigas-devil",
+      "folio_key": "codex",
+      "category": "devil",
+      "title": "Codex Gigas Horned Devil",
+      "folio": "Codex Gigas f. 290r (c. 1230, National Library of Sweden)",
+      "tagline": "f. 290r Codex Gigas Horned Devil",
+      "preview_image": "assets/cels/codex_gigas_devil_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "burgundy",
+        "forest"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/codex_gigas_devil_tee_cream.webp",
+        "black": "assets/mockups/codex_gigas_devil_tee_black.webp",
+        "burgundy": "assets/mockups/codex_gigas_devil_tee_burgundy.webp",
+        "forest": "assets/mockups/codex_gigas_devil_tee_forest.webp"
+      },
+      "mug_mockup": "assets/mockups/codex_gigas_devil_mug.webp",
+      "sticker_mockup": "assets/mockups/codex_gigas_devil_sticker.webp",
+      "necktie_mockup": "assets/mockups/codex_gigas_devil_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f25v_black_devil",
+      "sku_prefix": "mv-f25v-black-devil",
+      "folio_key": "f25v",
+      "category": "devil",
+      "title": "Obsidian Black Voynich Devil-Dragon",
+      "folio": "Beinecke MS 408 f25v (Dark Obsidian Variant)",
+      "tagline": "Beinecke MS 408 f25v Obsidian Devil-Dragon",
+      "preview_image": "assets/cels/f25v_black_devil_idle.png",
+      "tee_colors": [
+        "cream",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f25v_black_devil_tee_cream.webp",
+        "forest": "assets/mockups/f25v_black_devil_tee_forest.webp",
+        "burgundy": "assets/mockups/f25v_black_devil_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f25v_black_devil_mug.webp",
+      "sticker_mockup": "assets/mockups/f25v_black_devil_sticker.webp",
+      "necktie_mockup": "assets/mockups/f25v_black_devil_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f33v_sunflower",
+      "sku_prefix": "mv-f33v-sunflower",
+      "folio_key": "f33v",
+      "category": "botanical",
+      "title": "Double Starburst Sunflower",
+      "folio": "Beinecke MS 408 f33v",
+      "tagline": "Beinecke MS 408 f33v Double Starburst Sunflower",
+      "preview_image": "assets/plants_anim/f33v.gif",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f33v_sunflower_tee_cream.webp",
+        "black": "assets/mockups/f33v_sunflower_tee_black.webp",
+        "forest": "assets/mockups/f33v_sunflower_tee_forest.webp",
+        "burgundy": "assets/mockups/f33v_sunflower_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f33v_sunflower_mug.webp",
+      "sticker_mockup": "assets/mockups/f33v_sunflower_sticker.webp",
+      "necktie_mockup": "assets/mockups/f33v_sunflower_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f78r_lady_crowned",
+      "sku_prefix": "mv-f78r-lady-crowned",
+      "folio_key": "f78r",
+      "category": "lady",
+      "title": "Crowned Bath Queen",
+      "folio": "Beinecke MS 408 f78r/f82v",
+      "tagline": "Beinecke MS 408 f78r Crowned Bath Queen",
+      "preview_image": "assets/cels/f78r_lady_crowned_idle.png",
+      "tee_colors": [
+        "cream",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f78r_lady_crowned_tee_cream.webp",
+        "forest": "assets/mockups/f78r_lady_crowned_tee_forest.webp",
+        "burgundy": "assets/mockups/f78r_lady_crowned_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f78r_lady_crowned_mug.webp",
+      "sticker_mockup": "assets/mockups/f78r_lady_crowned_sticker.webp",
+      "necktie_mockup": "assets/mockups/f78r_lady_crowned_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f84v_lady_sunring",
+      "sku_prefix": "mv-f84v-lady-sunring",
+      "folio_key": "f84v",
+      "category": "lady",
+      "title": "Solar Cross-Medallion Maiden",
+      "folio": "Beinecke MS 408 f84v",
+      "tagline": "Beinecke MS 408 f84v Solar Cross-Medallion Maiden",
+      "preview_image": "assets/cels/f84v_lady_sunring_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "burgundy",
+        "forest"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f84v_lady_sunring_tee_cream.webp",
+        "black": "assets/mockups/f84v_lady_sunring_tee_black.webp",
+        "burgundy": "assets/mockups/f84v_lady_sunring_tee_burgundy.webp",
+        "forest": "assets/mockups/f84v_lady_sunring_tee_forest.webp"
+      },
+      "mug_mockup": "assets/mockups/f84v_lady_sunring_mug.webp",
+      "sticker_mockup": "assets/mockups/f84v_lady_sunring_sticker.webp",
+      "necktie_mockup": "assets/mockups/f84v_lady_sunring_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f67r_sun_face",
+      "sku_prefix": "mv-f67r-sun-face",
+      "folio_key": "f67r",
+      "category": "celestial",
+      "title": "Anthropomorphic Solar Face Medallion",
+      "folio": "Beinecke MS 408 f67r",
+      "tagline": "Beinecke MS 408 f67r Anthropomorphic Sun Face",
+      "preview_image": "assets/cels/f67r_sun_face_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "burgundy",
+        "forest"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f67r_sun_face_tee_cream.webp",
+        "black": "assets/mockups/f67r_sun_face_tee_black.webp",
+        "burgundy": "assets/mockups/f67r_sun_face_tee_burgundy.webp",
+        "forest": "assets/mockups/f67r_sun_face_tee_forest.webp"
+      },
+      "mug_mockup": "assets/mockups/f67r_sun_face_mug.webp",
+      "sticker_mockup": "assets/mockups/f67r_sun_face_sticker.webp",
+      "necktie_mockup": "assets/mockups/f67r_sun_face_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f68v_crescent_moon",
+      "sku_prefix": "mv-f68v-crescent-moon",
+      "folio_key": "f68v",
+      "category": "celestial",
+      "title": "Profiled Crescent Moon Face",
+      "folio": "Beinecke MS 408 f68v",
+      "tagline": "Beinecke MS 408 f68v Crescent Moon Face",
+      "preview_image": "assets/cels/f68v_crescent_moon_idle.png",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f68v_crescent_moon_tee_cream.webp",
+        "black": "assets/mockups/f68v_crescent_moon_tee_black.webp",
+        "forest": "assets/mockups/f68v_crescent_moon_tee_forest.webp",
+        "burgundy": "assets/mockups/f68v_crescent_moon_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f68v_crescent_moon_mug.webp",
+      "sticker_mockup": "assets/mockups/f68v_crescent_moon_sticker.webp",
+      "necktie_mockup": "assets/mockups/f68v_crescent_moon_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f6v_mandrake",
+      "sku_prefix": "mv-f6v-mandrake",
+      "folio_key": "f6v",
+      "category": "botanical",
+      "title": "Mandrake / Spiky Blue-Green Thistle Globes",
+      "folio": "Beinecke MS 408 f6v",
+      "tagline": "Beinecke MS 408 f6v Mandrake Thistle & Root",
+      "preview_image": "assets/plants_anim/f6v.gif",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f6v_mandrake_tee_cream.webp",
+        "black": "assets/mockups/f6v_mandrake_tee_black.webp",
+        "forest": "assets/mockups/f6v_mandrake_tee_forest.webp",
+        "burgundy": "assets/mockups/f6v_mandrake_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f6v_mandrake_mug.webp",
+      "sticker_mockup": "assets/mockups/f6v_mandrake_sticker.webp",
+      "necktie_mockup": "assets/mockups/f6v_mandrake_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f13r_nettle",
+      "sku_prefix": "mv-f13r-nettle",
+      "folio_key": "f13r",
+      "category": "botanical",
+      "title": "Nettle / Red Pot-Root & Spiky Cone Crown",
+      "folio": "Beinecke MS 408 f13r",
+      "tagline": "Beinecke MS 408 f13r Nettle Red Pot-Root",
+      "preview_image": "assets/plants_anim/f13r.gif",
+      "tee_colors": [
+        "cream",
+        "black",
+        "burgundy",
+        "forest"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f13r_nettle_tee_cream.webp",
+        "black": "assets/mockups/f13r_nettle_tee_black.webp",
+        "burgundy": "assets/mockups/f13r_nettle_tee_burgundy.webp",
+        "forest": "assets/mockups/f13r_nettle_tee_forest.webp"
+      },
+      "mug_mockup": "assets/mockups/f13r_nettle_mug.webp",
+      "sticker_mockup": "assets/mockups/f13r_nettle_sticker.webp",
+      "necktie_mockup": "assets/mockups/f13r_nettle_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f14r_chicory",
+      "sku_prefix": "mv-f14r-chicory",
+      "folio_key": "f14r",
+      "category": "botanical",
+      "title": "Chicory / Striped Serpent-Root & Crimson Stars",
+      "folio": "Beinecke MS 408 f14r",
+      "tagline": "Beinecke MS 408 f14r Chicory Serpent-Root",
+      "preview_image": "assets/plants_anim/f14r.gif",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f14r_chicory_tee_cream.webp",
+        "black": "assets/mockups/f14r_chicory_tee_black.webp",
+        "forest": "assets/mockups/f14r_chicory_tee_forest.webp",
+        "burgundy": "assets/mockups/f14r_chicory_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f14r_chicory_mug.webp",
+      "sticker_mockup": "assets/mockups/f14r_chicory_sticker.webp",
+      "necktie_mockup": "assets/mockups/f14r_chicory_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    },
+    {
+      "id": "f93r_sunflower",
+      "sku_prefix": "mv-f93r-sunflower",
+      "folio_key": "f93r",
+      "category": "botanical",
+      "title": "Giant Sunflower / Heliotrope Dome & 4 Leaf Pairs",
+      "folio": "Beinecke MS 408 f93r",
+      "tagline": "Beinecke MS 408 f93r Giant Heliotrope Sunflower",
+      "preview_image": "assets/plants_anim/f93r.gif",
+      "tee_colors": [
+        "cream",
+        "black",
+        "forest",
+        "burgundy"
+      ],
+      "tee_mockups": {
+        "cream": "assets/mockups/f93r_sunflower_tee_cream.webp",
+        "black": "assets/mockups/f93r_sunflower_tee_black.webp",
+        "forest": "assets/mockups/f93r_sunflower_tee_forest.webp",
+        "burgundy": "assets/mockups/f93r_sunflower_tee_burgundy.webp"
+      },
+      "mug_mockup": "assets/mockups/f93r_sunflower_mug.webp",
+      "sticker_mockup": "assets/mockups/f93r_sunflower_sticker.webp",
+      "necktie_mockup": "assets/mockups/f93r_sunflower_necktie.webp",
+      "tee_price_cents": 2600,
+      "mug_price_cents": 1800,
+      "sticker_price_cents": 1200,
+      "necktie_price_cents": 12800,
+      "digital_price_cents": 450,
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      }
+    }
+  ],
+  "variant_templates": [
+    {
+      "variant_id": "pod_tee",
+      "short_tab_label": "Unisex Tee ($26)",
+      "label": "Unisex Tee (Chest Print)",
+      "tier": "standard",
+      "price_cents": 2600,
+      "fulfillment": "gelato_local_hub",
+      "needs_size": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "default_size": "M",
+      "size_prices_cents": {
+        "S": 2600,
+        "M": 2600,
+        "L": 2600,
+        "XL": 2600,
+        "2XL": 2600
+      },
+      "spec": "2400x2400 px (8x8 in at 300 DPI) transparent chest motif; printed to order via regional fulfillment hub; shipping & taxes calculated at checkout."
+    },
+    {
+      "variant_id": "pod_mug",
+      "short_tab_label": "11oz Mug ($18)",
+      "label": "11oz 4-Frame Ceramic Mug Wrap",
+      "tier": "standard",
+      "price_cents": 1800,
+      "fulfillment": "gelato_local_hub",
+      "needs_size": false,
+      "sizes": [],
+      "default_size": "",
+      "size_prices_cents": {},
+      "spec": "3600x900 px (12x3 in at 300 DPI) 4-frame ceramic wrap; printed to order via regional fulfillment hub; shipping & taxes calculated at checkout."
+    },
+    {
+      "variant_id": "pod_sticker",
+      "short_tab_label": "Sticker ($12)",
+      "label": "Die-Cut Matte Vinyl Sticker",
+      "tier": "standard",
+      "price_cents": 1200,
+      "fulfillment": "gelato_local_hub",
+      "needs_size": false,
+      "sizes": [],
+      "default_size": "",
+      "size_prices_cents": {},
+      "spec": "2400x2400 px contour-cut vinyl decal; printed to order via regional fulfillment hub; shipping & taxes calculated at checkout."
+    },
+    {
+      "variant_id": "contrado_flax_linen_banner",
+      "short_tab_label": "Woven Wall Hanging ($68+)",
+      "label": "Woven Fabric Wall Hanging",
+      "tier": "contrado",
+      "price_cents": 6800,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "50x70cm",
+        "70x100cm"
+      ],
+      "default_size": "50x70cm",
+      "size_prices_cents": {
+        "50x70cm": 6800,
+        "70x100cm": 9400
+      },
+      "spec": "Printed to order in London, UK on woven Panama / Dorchester linen-look fabric with metal hanging rod fixtures."
+    },
+    {
+      "variant_id": "contrado_silk_scarf",
+      "short_tab_label": "Real Silk Scarf ($58+)",
+      "label": "100% Real Silk Square Scarf",
+      "tier": "contrado",
+      "price_cents": 5800,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "50x50cm Kerchief",
+        "90x90cm Square"
+      ],
+      "default_size": "50x50cm Kerchief",
+      "size_prices_cents": {
+        "50x50cm Kerchief": 5800,
+        "90x90cm Square": 8800
+      },
+      "spec": "Printed to order in London, UK on natural silk (satin or twill weave) with machine baby-hem edge; centered 2400x2400 px motif."
+    },
+    {
+      "variant_id": "contrado_silk_necktie",
+      "short_tab_label": "Real Silk Tie ($128+)",
+      "label": "100% Real Silk Satin Necktie",
+      "tier": "contrado",
+      "price_cents": 12800,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "Standard Single-Side (58.5x3.7 in)",
+        "Dual-Sided Print (58.5x3.7 in)"
+      ],
+      "default_size": "Standard Single-Side (58.5x3.7 in)",
+      "size_prices_cents": {
+        "Standard Single-Side (58.5x3.7 in)": 12800,
+        "Dual-Sided Print (58.5x3.7 in)": 14800
+      },
+      "spec": "Handmade to order in London, UK on 100% real silk satin (58.5 in length x 3.7 in widest blade) with built-in keeper recovery loop and 2400x2400 px archival specimen print."
+    },
+    {
+      "variant_id": "contrado_fabric_yardage",
+      "short_tab_label": "Custom Fabric Bolt ($54+)",
+      "label": "Custom Tiled Fabric Bolt (Cotton-Linen / 100% Linen)",
+      "tier": "contrado",
+      "price_cents": 5400,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "1m Cotton-Linen (228gsm)",
+        "1m 100% Linen (143gsm)",
+        "2m Cotton-Linen (228gsm)"
+      ],
+      "default_size": "1m Cotton-Linen (228gsm)",
+      "size_prices_cents": {
+        "1m Cotton-Linen (228gsm)": 5400,
+        "1m 100% Linen (143gsm)": 6800,
+        "2m Cotton-Linen (228gsm)": 10200
+      },
+      "spec": "Printed to order in London, UK on Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide) or Lino 100% Linen (143 gsm, 136 cm wide) using tiled 8x8 in (300 DPI) motifs."
+    },
+    {
+      "variant_id": "contrado_journal_pouch",
+      "short_tab_label": "Journal & Pouch ($32+)",
+      "label": "Handbound A5 Satin Journal or Soft Velvet Zip Pouch",
+      "tier": "contrado",
+      "price_cents": 3600,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "A5 Hardcover Journal (80pp)",
+        "Soft Velvet Zip Pouch",
+        "Journal + Pouch Set"
+      ],
+      "default_size": "A5 Hardcover Journal (80pp)",
+      "size_prices_cents": {
+        "A5 Hardcover Journal (80pp)": 3600,
+        "Soft Velvet Zip Pouch": 3200,
+        "Journal + Pouch Set": 6200
+      },
+      "spec": "Printed to order in London, UK: handbound A5 journal (satin fabric cover, metal corner caps, 80 ivory pages / 160 sides) or short-pile soft velvet zip pouch."
+    },
+    {
+      "variant_id": "contrado_fine_art_print",
+      "short_tab_label": "Fine-Art Paper ($44+)",
+      "label": "Archival Matte Fine-Art Paper Print",
+      "tier": "contrado",
+      "price_cents": 4400,
+      "fulfillment": "contrado_helix_uk",
+      "needs_size": true,
+      "sizes": [
+        "8x10 in (300 DPI)",
+        "12x16 in (Matte Bordered)",
+        "18x24 in (Matte Bordered)"
+      ],
+      "default_size": "8x10 in (300 DPI)",
+      "size_prices_cents": {
+        "8x10 in (300 DPI)": 4400,
+        "12x16 in (Matte Bordered)": 6400,
+        "18x24 in (Matte Bordered)": 8900
+      },
+      "spec": "Printed to order in London, UK on acid- and lignin-free matte fine-art paper (310 gsm textured or 189 gsm smooth); centered 2400x2400 px plate."
+    },
+    {
+      "variant_id": "digital_single",
+      "short_tab_label": "Digital 300-DPI ($4.50)",
+      "label": "Digital 300-DPI + GIF Pack",
+      "tier": "digital",
+      "price_cents": 450,
+      "fulfillment": "digital_r2",
+      "needs_size": false,
+      "sizes": [],
+      "default_size": "",
+      "size_prices_cents": {},
+      "spec": "2400x2400 & 3600x900 PNGs + 256x256 looping GIF + 4 cutout frames."
+    }
+  ],
+  "items": [
+    {
+      "id": "f25v",
+      "sku_prefix": "mv-f25v",
+      "contrado_sku_prefix": "MV-CNTR-F25V",
+      "folio_key": "f25v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Leaf-Chewing Dragon",
+      "folio": "Beinecke MS 408 f25v",
+      "preview_image": "assets/cels/f25v_dragon_idle.png",
+      "idle_image": "assets/cels/f25v_dragon_idle.png",
+      "cel_strip": "assets/cels/f25v_dragon_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f25v_tee_cream.webp",
+          "black": "assets/mockups/f25v_tee_black.webp",
+          "forest": "assets/mockups/f25v_tee_forest.webp",
+          "burgundy": "assets/mockups/f25v_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f25v_mug.webp",
+        "sticker_mockup": "assets/mockups/f25v_sticker.webp",
+        "necktie_mockup": "assets/mockups/f25v_necktie.webp",
+        "tagline": "Beinecke MS 408 f25v Leaf-Chewing Dragon"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f73r",
+      "sku_prefix": "mv-f73r",
+      "contrado_sku_prefix": "MV-CNTR-F73R",
+      "folio_key": "f73r",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Scorpio Spiky Lizard",
+      "folio": "Beinecke MS 408 f73r",
+      "preview_image": "assets/cels/f73r_lizard_idle.png",
+      "idle_image": "assets/cels/f73r_lizard_idle.png",
+      "cel_strip": "assets/cels/f73r_lizard_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f73r_tee_cream.webp",
+          "black": "assets/mockups/f73r_tee_black.webp",
+          "forest": "assets/mockups/f73r_tee_forest.webp",
+          "burgundy": "assets/mockups/f73r_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f73r_mug.webp",
+        "sticker_mockup": "assets/mockups/f73r_sticker.webp",
+        "necktie_mockup": "assets/mockups/f73r_necktie.webp",
+        "tagline": "Beinecke MS 408 f73r Scorpio Spiky Lizard"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f116v",
+      "sku_prefix": "mv-f116v",
+      "contrado_sku_prefix": "MV-CNTR-F116V",
+      "folio_key": "f116v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Michiton Horned Goat",
+      "folio": "Beinecke MS 408 f116v",
+      "preview_image": "assets/cels/f116v_goat_idle.png",
+      "idle_image": "assets/cels/f116v_goat_idle.png",
+      "cel_strip": "assets/cels/f116v_goat_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f116v_tee_cream.webp",
+          "forest": "assets/mockups/f116v_tee_forest.webp",
+          "burgundy": "assets/mockups/f116v_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f116v_mug.webp",
+        "sticker_mockup": "assets/mockups/f116v_sticker.webp",
+        "necktie_mockup": "assets/mockups/f116v_necktie.webp",
+        "tagline": "Beinecke MS 408 f116v Michiton Horned Goat"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f73v",
+      "sku_prefix": "mv-f73v",
+      "contrado_sku_prefix": "MV-CNTR-F73V",
+      "folio_key": "f73v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Sagittarius Crossbowman",
+      "folio": "Beinecke MS 408 f73v",
+      "preview_image": "assets/cels/f73v_archer_idle.png",
+      "idle_image": "assets/cels/f73v_archer_idle.png",
+      "cel_strip": "assets/cels/f73v_archer_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "burgundy",
+          "forest"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f73v_tee_cream.webp",
+          "black": "assets/mockups/f73v_tee_black.webp",
+          "burgundy": "assets/mockups/f73v_tee_burgundy.webp",
+          "forest": "assets/mockups/f73v_tee_forest.webp"
+        },
+        "mug_mockup": "assets/mockups/f73v_mug.webp",
+        "sticker_mockup": "assets/mockups/f73v_sticker.webp",
+        "necktie_mockup": "assets/mockups/f73v_necktie.webp",
+        "tagline": "Beinecke MS 408 f73v Sagittarius Crossbowman"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f79v_mermaid",
+      "sku_prefix": "mv-f79v-mermaid",
+      "contrado_sku_prefix": "MV-CNTR-F79V-MERMAID",
+      "folio_key": "f79v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Spotted-Tail Pool Mermaid",
+      "folio": "Beinecke MS 408 f79v",
+      "preview_image": "assets/cels/f79v_mermaid_idle.png",
+      "idle_image": "assets/cels/f79v_mermaid_idle.png",
+      "cel_strip": "assets/cels/f79v_mermaid_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f79v_mermaid_tee_cream.webp",
+          "black": "assets/mockups/f79v_mermaid_tee_black.webp",
+          "forest": "assets/mockups/f79v_mermaid_tee_forest.webp",
+          "burgundy": "assets/mockups/f79v_mermaid_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f79v_mermaid_mug.webp",
+        "sticker_mockup": "assets/mockups/f79v_mermaid_sticker.webp",
+        "necktie_mockup": "assets/mockups/f79v_mermaid_necktie.webp",
+        "tagline": "Beinecke MS 408 f79v Pool Mermaid"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f79v_fox",
+      "sku_prefix": "mv-f79v-fox",
+      "contrado_sku_prefix": "MV-CNTR-F79V-FOX",
+      "folio_key": "f79v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Spotted Pool Fox",
+      "folio": "Beinecke MS 408 f79v",
+      "preview_image": "assets/cels/f79v_fox_idle.png",
+      "idle_image": "assets/cels/f79v_fox_idle.png",
+      "cel_strip": "assets/cels/f79v_fox_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f79v_hound",
+      "sku_prefix": "mv-f79v-hound",
+      "contrado_sku_prefix": "MV-CNTR-F79V-HOUND",
+      "folio_key": "f79v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Curled-Tail Tan Hound",
+      "folio": "Beinecke MS 408 f79v",
+      "preview_image": "assets/cels/f79v_hound_idle.png",
+      "idle_image": "assets/cels/f79v_hound_idle.png",
+      "cel_strip": "assets/cels/f79v_hound_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f79v_redbeast",
+      "sku_prefix": "mv-f79v-redbeast",
+      "contrado_sku_prefix": "MV-CNTR-F79V-REDBEAST",
+      "folio_key": "f79v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Crimson Pool Badger",
+      "folio": "Beinecke MS 408 f79v",
+      "preview_image": "assets/cels/f79v_redbeast_idle.png",
+      "idle_image": "assets/cels/f79v_redbeast_idle.png",
+      "cel_strip": "assets/cels/f79v_redbeast_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f80v_cloudbadger",
+      "sku_prefix": "mv-f80v-cloudbadger",
+      "contrado_sku_prefix": "MV-CNTR-F80V-CLOUDBADGER",
+      "folio_key": "f80v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Striped Cloud Badger",
+      "folio": "Beinecke MS 408 f80v",
+      "preview_image": "assets/cels/f80v_cloudbadger_idle.png",
+      "idle_image": "assets/cels/f80v_cloudbadger_idle.png",
+      "cel_strip": "assets/cels/f80v_cloudbadger_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f70v1_greenram",
+      "sku_prefix": "mv-f70v1-greenram",
+      "contrado_sku_prefix": "MV-CNTR-F70V1-GREENRAM",
+      "folio_key": "f70v1",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Aries Green-Backed Ram",
+      "folio": "Beinecke MS 408 f70v1",
+      "preview_image": "assets/cels/f70v1_greenram_idle.png",
+      "idle_image": "assets/cels/f70v1_greenram_idle.png",
+      "cel_strip": "assets/cels/f70v1_greenram_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f71r_whiteram",
+      "sku_prefix": "mv-f71r-whiteram",
+      "contrado_sku_prefix": "MV-CNTR-F71R-WHITERAM",
+      "folio_key": "f71r",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Aries Cream Grazing Ram",
+      "folio": "Beinecke MS 408 f71r",
+      "preview_image": "assets/cels/f71r_whiteram_idle.png",
+      "idle_image": "assets/cels/f71r_whiteram_idle.png",
+      "cel_strip": "assets/cels/f71r_whiteram_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f71v_pinkbull",
+      "sku_prefix": "mv-f71v-pinkbull",
+      "contrado_sku_prefix": "MV-CNTR-F71V-PINKBULL",
+      "folio_key": "f71v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Taurus Pale Rose Bull",
+      "folio": "Beinecke MS 408 f71v",
+      "preview_image": "assets/cels/f71v_pinkbull_idle.png",
+      "idle_image": "assets/cels/f71v_pinkbull_idle.png",
+      "cel_strip": "assets/cels/f71v_pinkbull_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f72r1_redbull",
+      "sku_prefix": "mv-f72r1-redbull",
+      "contrado_sku_prefix": "MV-CNTR-F72R1-REDBULL",
+      "folio_key": "f72r1",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Taurus Deep-Crimson Bull",
+      "folio": "Beinecke MS 408 f72r1",
+      "preview_image": "assets/cels/f72r1_redbull_idle.png",
+      "idle_image": "assets/cels/f72r1_redbull_idle.png",
+      "cel_strip": "assets/cels/f72r1_redbull_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f72r3_crayfish",
+      "sku_prefix": "mv-f72r3-crayfish",
+      "contrado_sku_prefix": "MV-CNTR-F72R3-CRAYFISH",
+      "folio_key": "f72r3",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Cancer Crimson Crayfish",
+      "folio": "Beinecke MS 408 f72r3",
+      "preview_image": "assets/cels/f72r3_crayfish_idle.png",
+      "idle_image": "assets/cels/f72r3_crayfish_idle.png",
+      "cel_strip": "assets/cels/f72r3_crayfish_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f70v2_pisces",
+      "sku_prefix": "mv-f70v2-pisces",
+      "contrado_sku_prefix": "MV-CNTR-F70V2-PISCES",
+      "folio_key": "f70v2",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Pisces Tied Silver-Blue Fish",
+      "folio": "Beinecke MS 408 f70v2",
+      "preview_image": "assets/cels/f70v2_pisces_idle.png",
+      "idle_image": "assets/cels/f70v2_pisces_idle.png",
+      "cel_strip": "assets/cels/f70v2_pisces_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f72v3_leolion",
+      "sku_prefix": "mv-f72v3-leolion",
+      "contrado_sku_prefix": "MV-CNTR-F72V3-LEOLION",
+      "folio_key": "f72v3",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Leo Tufted-Tail Lion",
+      "folio": "Beinecke MS 408 f72v3",
+      "preview_image": "assets/cels/f72v3_leolion_idle.png",
+      "idle_image": "assets/cels/f72v3_leolion_idle.png",
+      "cel_strip": "assets/cels/f72v3_leolion_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "codex_gigas_devil",
+      "sku_prefix": "mv-codex-gigas-devil",
+      "contrado_sku_prefix": "MV-CNTR-CODEX-GIGAS-DEVIL",
+      "folio_key": "codex",
+      "category": "devil",
+      "category_label": "Codex Devils & Monsters (2)",
+      "title": "Codex Gigas Horned Devil",
+      "folio": "Codex Gigas f. 290r (c. 1230, National Library of Sweden)",
+      "preview_image": "assets/cels/codex_gigas_devil_idle.png",
+      "idle_image": "assets/cels/codex_gigas_devil_idle.png",
+      "cel_strip": "assets/cels/codex_gigas_devil_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "burgundy",
+          "forest"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/codex_gigas_devil_tee_cream.webp",
+          "black": "assets/mockups/codex_gigas_devil_tee_black.webp",
+          "burgundy": "assets/mockups/codex_gigas_devil_tee_burgundy.webp",
+          "forest": "assets/mockups/codex_gigas_devil_tee_forest.webp"
+        },
+        "mug_mockup": "assets/mockups/codex_gigas_devil_mug.webp",
+        "sticker_mockup": "assets/mockups/codex_gigas_devil_sticker.webp",
+        "necktie_mockup": "assets/mockups/codex_gigas_devil_necktie.webp",
+        "tagline": "f. 290r Codex Gigas Horned Devil"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f25v_black_devil",
+      "sku_prefix": "mv-f25v-black-devil",
+      "contrado_sku_prefix": "MV-CNTR-F25V-BLACK-DEVIL",
+      "folio_key": "f25v",
+      "category": "devil",
+      "category_label": "Codex Devils & Monsters (2)",
+      "title": "Obsidian Black Voynich Devil-Dragon",
+      "folio": "Beinecke MS 408 f25v (Dark Obsidian Variant)",
+      "preview_image": "assets/cels/f25v_black_devil_idle.png",
+      "idle_image": "assets/cels/f25v_black_devil_idle.png",
+      "cel_strip": "assets/cels/f25v_black_devil_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f25v_black_devil_tee_cream.webp",
+          "forest": "assets/mockups/f25v_black_devil_tee_forest.webp",
+          "burgundy": "assets/mockups/f25v_black_devil_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f25v_black_devil_mug.webp",
+        "sticker_mockup": "assets/mockups/f25v_black_devil_sticker.webp",
+        "necktie_mockup": "assets/mockups/f25v_black_devil_necktie.webp",
+        "tagline": "Beinecke MS 408 f25v Obsidian Devil-Dragon"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f33v_sunflower",
+      "sku_prefix": "mv-f33v-sunflower",
+      "contrado_sku_prefix": "MV-CNTR-F33V-SUNFLOWER",
+      "folio_key": "f33v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Double Starburst Sunflower",
+      "folio": "Beinecke MS 408 f33v",
+      "preview_image": "assets/plants_anim/f33v.gif",
+      "idle_image": "assets/cels/f33v_sunflower_idle.png",
+      "cel_strip": "assets/cels/f33v_sunflower_cel.png",
+      "anim_gif": "assets/plants_anim/f33v.gif",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f33v_sunflower_tee_cream.webp",
+          "black": "assets/mockups/f33v_sunflower_tee_black.webp",
+          "forest": "assets/mockups/f33v_sunflower_tee_forest.webp",
+          "burgundy": "assets/mockups/f33v_sunflower_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f33v_sunflower_mug.webp",
+        "sticker_mockup": "assets/mockups/f33v_sunflower_sticker.webp",
+        "necktie_mockup": "assets/mockups/f33v_sunflower_necktie.webp",
+        "tagline": "Beinecke MS 408 f33v Double Starburst Sunflower"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f2v_bluebulb",
+      "sku_prefix": "mv-f2v-bluebulb",
+      "contrado_sku_prefix": "MV-CNTR-F2V-BLUEBULB",
+      "folio_key": "f2v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Green Pad-Leaf & Lily Bell",
+      "folio": "Beinecke MS 408 f2v",
+      "preview_image": "assets/plants_anim/f2v.gif",
+      "idle_image": "assets/cels/f2v_bluebulb_idle.png",
+      "cel_strip": "assets/cels/f2v_bluebulb_cel.png",
+      "anim_gif": "assets/plants_anim/f2v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f9v_violet",
+      "sku_prefix": "mv-f9v-violet",
+      "contrado_sku_prefix": "MV-CNTR-F9V-VIOLET",
+      "folio_key": "f9v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Four-Bloom Blue Violet",
+      "folio": "Beinecke MS 408 f9v",
+      "preview_image": "assets/plants_anim/f9v.gif",
+      "idle_image": "assets/cels/f9v_violet_idle.png",
+      "cel_strip": "assets/cels/f9v_violet_cel.png",
+      "anim_gif": "assets/plants_anim/f9v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f1v_henbane",
+      "sku_prefix": "mv-f1v-henbane",
+      "contrado_sku_prefix": "MV-CNTR-F1V-HENBANE",
+      "folio_key": "f1v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Half-Tint Leaf & Acorn Crown",
+      "folio": "Beinecke MS 408 f1v",
+      "preview_image": "assets/plants_anim/f1v.gif",
+      "idle_image": "assets/cels/f1v_henbane_idle.png",
+      "cel_strip": "assets/cels/f1v_henbane_cel.png",
+      "anim_gif": "assets/plants_anim/f1v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f25v_snakeweed",
+      "sku_prefix": "mv-f25v-snakeweed",
+      "contrado_sku_prefix": "MV-CNTR-F25V-SNAKEWEED",
+      "folio_key": "f25v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Eleven-Leaf Starburst Crown",
+      "folio": "Beinecke MS 408 f25v",
+      "preview_image": "assets/plants_anim/f25v.gif",
+      "idle_image": "assets/cels/f25v_snakeweed_idle.png",
+      "cel_strip": "assets/cels/f25v_snakeweed_cel.png",
+      "anim_gif": "assets/plants_anim/f25v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f26v_weirdplant",
+      "sku_prefix": "mv-f26v-weirdplant",
+      "contrado_sku_prefix": "MV-CNTR-F26V-WEIRDPLANT",
+      "folio_key": "f26v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Fern-Arm Blue Bell & Tangled-Knot Root",
+      "folio": "Beinecke MS 408 f26v",
+      "preview_image": "assets/plants_anim/f26v.gif",
+      "idle_image": "assets/cels/f26v_weirdplant_idle.png",
+      "cel_strip": "assets/cels/f26v_weirdplant_cel.png",
+      "anim_gif": "assets/plants_anim/f26v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f38v_iris",
+      "sku_prefix": "mv-f38v-iris",
+      "contrado_sku_prefix": "MV-CNTR-F38V-IRIS",
+      "folio_key": "f38v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Diamond-Scale Tower & Blue Rosette",
+      "folio": "Beinecke MS 408 f38v",
+      "preview_image": "assets/plants_anim/f38v.gif",
+      "idle_image": "assets/cels/f38v_iris_idle.png",
+      "cel_strip": "assets/cels/f38v_iris_cel.png",
+      "anim_gif": "assets/plants_anim/f38v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f41v_weirdroot",
+      "sku_prefix": "mv-f41v-weirdroot",
+      "contrado_sku_prefix": "MV-CNTR-F41V-WEIRDROOT",
+      "folio_key": "f41v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Double Crimson-Radish & Dotted Umbel",
+      "folio": "Beinecke MS 408 f41v",
+      "preview_image": "assets/plants_anim/f41v.gif",
+      "idle_image": "assets/cels/f41v_weirdroot_idle.png",
+      "cel_strip": "assets/cels/f41v_weirdroot_cel.png",
+      "anim_gif": "assets/plants_anim/f41v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f51v_weirdplant",
+      "sku_prefix": "mv-f51v-weirdplant",
+      "contrado_sku_prefix": "MV-CNTR-F51V-WEIRDPLANT",
+      "folio_key": "f51v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Serpentine Coiled-Leaf & Blue Raceme",
+      "folio": "Beinecke MS 408 f51v",
+      "preview_image": "assets/plants_anim/f51v.gif",
+      "idle_image": "assets/cels/f51v_weirdplant_idle.png",
+      "cel_strip": "assets/cels/f51v_weirdplant_cel.png",
+      "anim_gif": "assets/plants_anim/f51v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f65r_redblossom",
+      "sku_prefix": "mv-f65r-redblossom",
+      "contrado_sku_prefix": "MV-CNTR-F65R-REDBLOSSOM",
+      "folio_key": "f65r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Star-Umbel & Crimson Rosary-Bead Root",
+      "folio": "Beinecke MS 408 f65r",
+      "preview_image": "assets/plants_anim/f65r.gif",
+      "idle_image": "assets/cels/f65r_redblossom_idle.png",
+      "cel_strip": "assets/cels/f65r_redblossom_cel.png",
+      "anim_gif": "assets/plants_anim/f65r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f78r_lady_pouring",
+      "sku_prefix": "mv-f78r-lady-pouring",
+      "contrado_sku_prefix": "MV-CNTR-F78R-LADY-POURING",
+      "folio_key": "f78r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Mineral Bath Pouring Lady",
+      "folio": "Beinecke MS 408 f78r",
+      "preview_image": "assets/cels/f78r_lady_pouring_idle.png",
+      "idle_image": "assets/cels/f78r_lady_pouring_idle.png",
+      "cel_strip": "assets/cels/f78r_lady_pouring_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f78r_lady_crowned",
+      "sku_prefix": "mv-f78r-lady-crowned",
+      "contrado_sku_prefix": "MV-CNTR-F78R-LADY-CROWNED",
+      "folio_key": "f78r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Crowned Bath Queen",
+      "folio": "Beinecke MS 408 f78r/f82v",
+      "preview_image": "assets/cels/f78r_lady_crowned_idle.png",
+      "idle_image": "assets/cels/f78r_lady_crowned_idle.png",
+      "cel_strip": "assets/cels/f78r_lady_crowned_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f78r_lady_crowned_tee_cream.webp",
+          "forest": "assets/mockups/f78r_lady_crowned_tee_forest.webp",
+          "burgundy": "assets/mockups/f78r_lady_crowned_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f78r_lady_crowned_mug.webp",
+        "sticker_mockup": "assets/mockups/f78r_lady_crowned_sticker.webp",
+        "necktie_mockup": "assets/mockups/f78r_lady_crowned_necktie.webp",
+        "tagline": "Beinecke MS 408 f78r Crowned Bath Queen"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f78r_lady_longhair",
+      "sku_prefix": "mv-f78r-lady-longhair",
+      "contrado_sku_prefix": "MV-CNTR-F78R-LADY-LONGHAIR",
+      "folio_key": "f78r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Flowing-Tresses Bathing Lady",
+      "folio": "Beinecke MS 408 f78r",
+      "preview_image": "assets/cels/f78r_lady_longhair_idle.png",
+      "idle_image": "assets/cels/f78r_lady_longhair_idle.png",
+      "cel_strip": "assets/cels/f78r_lady_longhair_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f75r_lady_fountain",
+      "sku_prefix": "mv-f75r-lady-fountain",
+      "contrado_sku_prefix": "MV-CNTR-F75R-LADY-FOUNTAIN",
+      "folio_key": "f75r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Emerald Fountain-Tub Lady",
+      "folio": "Beinecke MS 408 f75r",
+      "preview_image": "assets/cels/f75r_lady_fountain_idle.png",
+      "idle_image": "assets/cels/f75r_lady_fountain_idle.png",
+      "cel_strip": "assets/cels/f75r_lady_fountain_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f84v_lady_sunring",
+      "sku_prefix": "mv-f84v-lady-sunring",
+      "contrado_sku_prefix": "MV-CNTR-F84V-LADY-SUNRING",
+      "folio_key": "f84v",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Solar Cross-Medallion Maiden",
+      "folio": "Beinecke MS 408 f84v",
+      "preview_image": "assets/cels/f84v_lady_sunring_idle.png",
+      "idle_image": "assets/cels/f84v_lady_sunring_idle.png",
+      "cel_strip": "assets/cels/f84v_lady_sunring_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "burgundy",
+          "forest"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f84v_lady_sunring_tee_cream.webp",
+          "black": "assets/mockups/f84v_lady_sunring_tee_black.webp",
+          "burgundy": "assets/mockups/f84v_lady_sunring_tee_burgundy.webp",
+          "forest": "assets/mockups/f84v_lady_sunring_tee_forest.webp"
+        },
+        "mug_mockup": "assets/mockups/f84v_lady_sunring_mug.webp",
+        "sticker_mockup": "assets/mockups/f84v_lady_sunring_sticker.webp",
+        "necktie_mockup": "assets/mockups/f84v_lady_sunring_necktie.webp",
+        "tagline": "Beinecke MS 408 f84v Solar Cross-Medallion Maiden"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f70v1_lady_barrel",
+      "sku_prefix": "mv-f70v1-lady-barrel",
+      "contrado_sku_prefix": "MV-CNTR-F70V1-LADY-BARREL",
+      "folio_key": "f70v1",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Aries Clothed Barrel Maiden",
+      "folio": "Beinecke MS 408 f70v1/f71r",
+      "preview_image": "assets/cels/f70v1_lady_barrel_idle.png",
+      "idle_image": "assets/cels/f70v1_lady_barrel_idle.png",
+      "cel_strip": "assets/cels/f70v1_lady_barrel_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f72r2_gemini_twins",
+      "sku_prefix": "mv-f72r2-gemini-twins",
+      "contrado_sku_prefix": "MV-CNTR-F72R2-GEMINI-TWINS",
+      "folio_key": "f72r2",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Gemini Twin Maidens",
+      "folio": "Beinecke MS 408 f72r2",
+      "preview_image": "assets/cels/f72r2_gemini_twins_idle.png",
+      "idle_image": "assets/cels/f72r2_gemini_twins_idle.png",
+      "cel_strip": "assets/cels/f72r2_gemini_twins_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f72v2_virgo_maiden",
+      "sku_prefix": "mv-f72v2-virgo-maiden",
+      "contrado_sku_prefix": "MV-CNTR-F72V2-VIRGO-MAIDEN",
+      "folio_key": "f72v2",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Virgo Zodiac Maiden",
+      "folio": "Beinecke MS 408 f72v2",
+      "preview_image": "assets/cels/f72v2_virgo_maiden_idle.png",
+      "idle_image": "assets/cels/f72v2_virgo_maiden_idle.png",
+      "cel_strip": "assets/cels/f72v2_virgo_maiden_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f72v1_libra_maiden",
+      "sku_prefix": "mv-f72v1-libra-maiden",
+      "contrado_sku_prefix": "MV-CNTR-F72V1-LIBRA-MAIDEN",
+      "folio_key": "f72v1",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Libra Balance-Scales Maiden",
+      "folio": "Beinecke MS 408 f72v1",
+      "preview_image": "assets/cels/f72v1_libra_maiden_idle.png",
+      "idle_image": "assets/cels/f72v1_libra_maiden_idle.png",
+      "cel_strip": "assets/cels/f72v1_libra_maiden_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f73r_lady_starbearer",
+      "sku_prefix": "mv-f73r-lady-starbearer",
+      "contrado_sku_prefix": "MV-CNTR-F73R-LADY-STARBEARER",
+      "folio_key": "f73r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Zodiac Star-Bearing Maiden",
+      "folio": "Beinecke MS 408 f73r",
+      "preview_image": "assets/cels/f73r_lady_starbearer_idle.png",
+      "idle_image": "assets/cels/f73r_lady_starbearer_idle.png",
+      "cel_strip": "assets/cels/f73r_lady_starbearer_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f79v_whitehound",
+      "sku_prefix": "mv-f79v-whitehound",
+      "contrado_sku_prefix": "MV-CNTR-F79V-WHITEHOUND",
+      "folio_key": "f79v",
+      "category": "beast",
+      "category_label": "Zodiac & Bestiary Creatures (17)",
+      "title": "Pool Pale White Hound",
+      "folio": "Beinecke MS 408 f79v",
+      "preview_image": "assets/cels/f79v_whitehound_idle.png",
+      "idle_image": "assets/cels/f79v_whitehound_idle.png",
+      "cel_strip": "assets/cels/f79v_whitehound_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f66r_margin_figure",
+      "sku_prefix": "mv-f66r-margin-figure",
+      "contrado_sku_prefix": "MV-CNTR-F66R-MARGIN-FIGURE",
+      "folio_key": "f66r",
+      "category": "figure",
+      "category_label": "Marginalia Figures (2)",
+      "title": "Standing Cipher Marginal Figure",
+      "folio": "Beinecke MS 408 f66r",
+      "preview_image": "assets/cels/f66r_margin_figure_idle.png",
+      "idle_image": "assets/cels/f66r_margin_figure_idle.png",
+      "cel_strip": "assets/cels/f66r_margin_figure_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f116v_tiny_figure",
+      "sku_prefix": "mv-f116v-tiny-figure",
+      "contrado_sku_prefix": "MV-CNTR-F116V-TINY-FIGURE",
+      "folio_key": "f116v",
+      "category": "figure",
+      "category_label": "Marginalia Figures (2)",
+      "title": "Michiton Diminutive Marginal Figure",
+      "folio": "Beinecke MS 408 f116v",
+      "preview_image": "assets/cels/f116v_tiny_figure_idle.png",
+      "idle_image": "assets/cels/f116v_tiny_figure_idle.png",
+      "cel_strip": "assets/cels/f116v_tiny_figure_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f80r_lady_cross",
+      "sku_prefix": "mv-f80r-lady-cross",
+      "contrado_sku_prefix": "MV-CNTR-F80R-LADY-CROSS",
+      "folio_key": "f80r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Cross & Vessel Maiden",
+      "folio": "Beinecke MS 408 f80r",
+      "preview_image": "assets/cels/f80r_lady_cross_idle.png",
+      "idle_image": "assets/cels/f80r_lady_cross_idle.png",
+      "cel_strip": "assets/cels/f80r_lady_cross_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f77v_lady_conduit",
+      "sku_prefix": "mv-f77v-lady-conduit",
+      "contrado_sku_prefix": "MV-CNTR-F77V-LADY-CONDUIT",
+      "folio_key": "f77v",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Conduit-Holding Pool Lady",
+      "folio": "Beinecke MS 408 f77v/f81v",
+      "preview_image": "assets/cels/f77v_lady_conduit_idle.png",
+      "idle_image": "assets/cels/f77v_lady_conduit_idle.png",
+      "cel_strip": "assets/cels/f77v_lady_conduit_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f79r_lady_rainbow",
+      "sku_prefix": "mv-f79r-lady-rainbow",
+      "contrado_sku_prefix": "MV-CNTR-F79R-LADY-RAINBOW",
+      "folio_key": "f79r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Cloud-Tub & Rainbow Lady",
+      "folio": "Beinecke MS 408 f79r/f80v",
+      "preview_image": "assets/cels/f79r_lady_rainbow_idle.png",
+      "idle_image": "assets/cels/f79r_lady_rainbow_idle.png",
+      "cel_strip": "assets/cels/f79r_lady_rainbow_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f82r_ladies_chain",
+      "sku_prefix": "mv-f82r-ladies-chain",
+      "contrado_sku_prefix": "MV-CNTR-F82R-LADIES-CHAIN",
+      "folio_key": "f82r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Hand-Holding Wading Ladies Trio",
+      "folio": "Beinecke MS 408 f82r/f83r",
+      "preview_image": "assets/cels/f82r_ladies_chain_idle.png",
+      "idle_image": "assets/cels/f82r_ladies_chain_idle.png",
+      "cel_strip": "assets/cels/f82r_ladies_chain_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f78r_lady_reclining",
+      "sku_prefix": "mv-f78r-lady-reclining",
+      "contrado_sku_prefix": "MV-CNTR-F78R-LADY-RECLINING",
+      "folio_key": "f78r",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Reclining Emerald Pool Nymph",
+      "folio": "Beinecke MS 408 f78r",
+      "preview_image": "assets/cels/f78r_lady_reclining_idle.png",
+      "idle_image": "assets/cels/f78r_lady_reclining_idle.png",
+      "cel_strip": "assets/cels/f78r_lady_reclining_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f76v_lady_headdress",
+      "sku_prefix": "mv-f76v-lady-headdress",
+      "contrado_sku_prefix": "MV-CNTR-F76V-LADY-HEADDRESS",
+      "folio_key": "f76v",
+      "category": "lady",
+      "category_label": "Balneological & Zodiac Maidens (16)",
+      "title": "Northern Italian Headdress Lady",
+      "folio": "Beinecke MS 408 f76v/f78v",
+      "preview_image": "assets/cels/f76v_lady_headdress_idle.png",
+      "idle_image": "assets/cels/f76v_lady_headdress_idle.png",
+      "cel_strip": "assets/cels/f76v_lady_headdress_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f67r_sun_face",
+      "sku_prefix": "mv-f67r-sun-face",
+      "contrado_sku_prefix": "MV-CNTR-F67R-SUN-FACE",
+      "folio_key": "f67r",
+      "category": "celestial",
+      "category_label": "Living Sun & Moon Faces (4)",
+      "title": "Anthropomorphic Solar Face Medallion",
+      "folio": "Beinecke MS 408 f67r",
+      "preview_image": "assets/cels/f67r_sun_face_idle.png",
+      "idle_image": "assets/cels/f67r_sun_face_idle.png",
+      "cel_strip": "assets/cels/f67r_sun_face_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "burgundy",
+          "forest"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f67r_sun_face_tee_cream.webp",
+          "black": "assets/mockups/f67r_sun_face_tee_black.webp",
+          "burgundy": "assets/mockups/f67r_sun_face_tee_burgundy.webp",
+          "forest": "assets/mockups/f67r_sun_face_tee_forest.webp"
+        },
+        "mug_mockup": "assets/mockups/f67r_sun_face_mug.webp",
+        "sticker_mockup": "assets/mockups/f67r_sun_face_sticker.webp",
+        "necktie_mockup": "assets/mockups/f67r_sun_face_necktie.webp",
+        "tagline": "Beinecke MS 408 f67r Anthropomorphic Sun Face"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f68r_smiling_sun",
+      "sku_prefix": "mv-f68r-smiling-sun",
+      "contrado_sku_prefix": "MV-CNTR-F68R-SMILING-SUN",
+      "folio_key": "f68r",
+      "category": "celestial",
+      "category_label": "Living Sun & Moon Faces (4)",
+      "title": "Smiling Sun Face & Starry Ring",
+      "folio": "Beinecke MS 408 f68r",
+      "preview_image": "assets/cels/f68r_smiling_sun_idle.png",
+      "idle_image": "assets/cels/f68r_smiling_sun_idle.png",
+      "cel_strip": "assets/cels/f68r_smiling_sun_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f68v_crescent_moon",
+      "sku_prefix": "mv-f68v-crescent-moon",
+      "contrado_sku_prefix": "MV-CNTR-F68V-CRESCENT-MOON",
+      "folio_key": "f68v",
+      "category": "celestial",
+      "category_label": "Living Sun & Moon Faces (4)",
+      "title": "Profiled Crescent Moon Face",
+      "folio": "Beinecke MS 408 f68v",
+      "preview_image": "assets/cels/f68v_crescent_moon_idle.png",
+      "idle_image": "assets/cels/f68v_crescent_moon_idle.png",
+      "cel_strip": "assets/cels/f68v_crescent_moon_cel.png",
+      "anim_gif": "",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f68v_crescent_moon_tee_cream.webp",
+          "black": "assets/mockups/f68v_crescent_moon_tee_black.webp",
+          "forest": "assets/mockups/f68v_crescent_moon_tee_forest.webp",
+          "burgundy": "assets/mockups/f68v_crescent_moon_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f68v_crescent_moon_mug.webp",
+        "sticker_mockup": "assets/mockups/f68v_crescent_moon_sticker.webp",
+        "necktie_mockup": "assets/mockups/f68v_crescent_moon_necktie.webp",
+        "tagline": "Beinecke MS 408 f68v Crescent Moon Face"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f82r_sun_conduit",
+      "sku_prefix": "mv-f82r-sun-conduit",
+      "contrado_sku_prefix": "MV-CNTR-F82R-SUN-CONDUIT",
+      "folio_key": "f82r",
+      "category": "celestial",
+      "category_label": "Living Sun & Moon Faces (4)",
+      "title": "Radiant Sun-Face Mineral Conduit",
+      "folio": "Beinecke MS 408 f82r",
+      "preview_image": "assets/cels/f82r_sun_conduit_idle.png",
+      "idle_image": "assets/cels/f82r_sun_conduit_idle.png",
+      "cel_strip": "assets/cels/f82r_sun_conduit_cel.png",
+      "anim_gif": "",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f2r_wormwood",
+      "sku_prefix": "mv-f2r-wormwood",
+      "contrado_sku_prefix": "MV-CNTR-F2R-WORMWOOD",
+      "folio_key": "f2r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Wormwood / Thistle-Crown & Coiled Root",
+      "folio": "Beinecke MS 408 f2r",
+      "preview_image": "assets/plants_anim/f2r.gif",
+      "idle_image": "assets/cels/f2r_wormwood_idle.png",
+      "cel_strip": "assets/cels/f2r_wormwood_cel.png",
+      "anim_gif": "assets/plants_anim/f2r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f3r_plantain",
+      "sku_prefix": "mv-f3r-plantain",
+      "contrado_sku_prefix": "MV-CNTR-F3R-PLANTAIN",
+      "folio_key": "f3r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Plantain / Two-Tone Striped Blade Stack",
+      "folio": "Beinecke MS 408 f3r",
+      "preview_image": "assets/plants_anim/f3r.gif",
+      "idle_image": "assets/cels/f3r_plantain_idle.png",
+      "cel_strip": "assets/cels/f3r_plantain_cel.png",
+      "anim_gif": "assets/plants_anim/f3r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f3v_peony",
+      "sku_prefix": "mv-f3v-peony",
+      "contrado_sku_prefix": "MV-CNTR-F3V-PEONY",
+      "folio_key": "f3v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Peony / Blue-Cup Bloom & Segmented Rhizome",
+      "folio": "Beinecke MS 408 f3v",
+      "preview_image": "assets/plants_anim/f3v.gif",
+      "idle_image": "assets/cels/f3v_peony_idle.png",
+      "cel_strip": "assets/cels/f3v_peony_cel.png",
+      "anim_gif": "assets/plants_anim/f3v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f4r_ladysmantle",
+      "sku_prefix": "mv-f4r-ladysmantle",
+      "contrado_sku_prefix": "MV-CNTR-F4R-LADYSMANTLE",
+      "folio_key": "f4r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Lady's Mantle / Red-and-Green Sprig Spray",
+      "folio": "Beinecke MS 408 f4r",
+      "preview_image": "assets/plants_anim/f4r.gif",
+      "idle_image": "assets/cels/f4r_ladysmantle_idle.png",
+      "cel_strip": "assets/cels/f4r_ladysmantle_cel.png",
+      "anim_gif": "assets/plants_anim/f4r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f4v_centaury",
+      "sku_prefix": "mv-f4v-centaury",
+      "contrado_sku_prefix": "MV-CNTR-F4V-CENTAURY",
+      "folio_key": "f4v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Centaury / Blue Bell & Crescent-Leaf Stalk",
+      "folio": "Beinecke MS 408 f4v",
+      "preview_image": "assets/plants_anim/f4v.gif",
+      "idle_image": "assets/cels/f4v_centaury_idle.png",
+      "cel_strip": "assets/cels/f4v_centaury_cel.png",
+      "anim_gif": "assets/plants_anim/f4v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f5r_celandine",
+      "sku_prefix": "mv-f5r-celandine",
+      "contrado_sku_prefix": "MV-CNTR-F5R-CELANDINE",
+      "folio_key": "f5r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Greater Celandine / Twin Crescent-Leaf Hood",
+      "folio": "Beinecke MS 408 f5r",
+      "preview_image": "assets/plants_anim/f5r.gif",
+      "idle_image": "assets/cels/f5r_celandine_idle.png",
+      "cel_strip": "assets/cels/f5r_celandine_cel.png",
+      "anim_gif": "assets/plants_anim/f5r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f5v_hellebore",
+      "sku_prefix": "mv-f5v-hellebore",
+      "contrado_sku_prefix": "MV-CNTR-F5V-HELLEBORE",
+      "folio_key": "f5v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Black Hellebore / Crimson-Star Woodland Herb",
+      "folio": "Beinecke MS 408 f5v",
+      "preview_image": "assets/plants_anim/f5v.gif",
+      "idle_image": "assets/cels/f5v_hellebore_idle.png",
+      "cel_strip": "assets/cels/f5v_hellebore_cel.png",
+      "anim_gif": "assets/plants_anim/f5v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f6r_monkshood",
+      "sku_prefix": "mv-f6r-monkshood",
+      "contrado_sku_prefix": "MV-CNTR-F6R-MONKSHOOD",
+      "folio_key": "f6r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Monkshood / Red-Lipped Urn Buds & Bulb",
+      "folio": "Beinecke MS 408 f6r",
+      "preview_image": "assets/plants_anim/f6r.gif",
+      "idle_image": "assets/cels/f6r_monkshood_idle.png",
+      "cel_strip": "assets/cels/f6r_monkshood_cel.png",
+      "anim_gif": "assets/plants_anim/f6r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f6v_mandrake",
+      "sku_prefix": "mv-f6v-mandrake",
+      "contrado_sku_prefix": "MV-CNTR-F6V-MANDRAKE",
+      "folio_key": "f6v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Mandrake / Spiky Blue-Green Thistle Globes",
+      "folio": "Beinecke MS 408 f6v",
+      "preview_image": "assets/plants_anim/f6v.gif",
+      "idle_image": "assets/cels/f6v_mandrake_idle.png",
+      "cel_strip": "assets/cels/f6v_mandrake_cel.png",
+      "anim_gif": "assets/plants_anim/f6v.gif",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f6v_mandrake_tee_cream.webp",
+          "black": "assets/mockups/f6v_mandrake_tee_black.webp",
+          "forest": "assets/mockups/f6v_mandrake_tee_forest.webp",
+          "burgundy": "assets/mockups/f6v_mandrake_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f6v_mandrake_mug.webp",
+        "sticker_mockup": "assets/mockups/f6v_mandrake_sticker.webp",
+        "necktie_mockup": "assets/mockups/f6v_mandrake_necktie.webp",
+        "tagline": "Beinecke MS 408 f6v Mandrake Thistle & Root"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f7r_comfrey",
+      "sku_prefix": "mv-f7r-comfrey",
+      "contrado_sku_prefix": "MV-CNTR-F7R-COMFREY",
+      "folio_key": "f7r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Comfrey / Seven-Ray Starburst & Red Root",
+      "folio": "Beinecke MS 408 f7r",
+      "preview_image": "assets/plants_anim/f7r.gif",
+      "idle_image": "assets/cels/f7r_comfrey_idle.png",
+      "cel_strip": "assets/cels/f7r_comfrey_cel.png",
+      "anim_gif": "assets/plants_anim/f7r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f7v_solomonsseal",
+      "sku_prefix": "mv-f7v-solomonsseal",
+      "contrado_sku_prefix": "MV-CNTR-F7V-SOLOMONSSEAL",
+      "folio_key": "f7v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Solomon's Seal / Crimson-Drop Crown & Rosette",
+      "folio": "Beinecke MS 408 f7v",
+      "preview_image": "assets/plants_anim/f7v.gif",
+      "idle_image": "assets/cels/f7v_solomonsseal_idle.png",
+      "cel_strip": "assets/cels/f7v_solomonsseal_cel.png",
+      "anim_gif": "assets/plants_anim/f7v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f8r_stjohnswort",
+      "sku_prefix": "mv-f8r-stjohnswort",
+      "contrado_sku_prefix": "MV-CNTR-F8R-STJOHNSWORT",
+      "folio_key": "f8r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "St. John's Wort / Broad Leaf Crown & Lacy Root",
+      "folio": "Beinecke MS 408 f8r",
+      "preview_image": "assets/plants_anim/f8r.gif",
+      "idle_image": "assets/cels/f8r_stjohnswort_idle.png",
+      "cel_strip": "assets/cels/f8r_stjohnswort_cel.png",
+      "anim_gif": "assets/plants_anim/f8r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f8v_bladdercampion",
+      "sku_prefix": "mv-f8v-bladdercampion",
+      "contrado_sku_prefix": "MV-CNTR-F8V-BLADDERCAMPION",
+      "folio_key": "f8v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Bladder Campion / Oval-Leaf & Red-Bud Stem",
+      "folio": "Beinecke MS 408 f8v",
+      "preview_image": "assets/plants_anim/f8v.gif",
+      "idle_image": "assets/cels/f8v_bladdercampion_idle.png",
+      "cel_strip": "assets/cels/f8v_bladdercampion_cel.png",
+      "anim_gif": "assets/plants_anim/f8v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f9r_sage",
+      "sku_prefix": "mv-f9r-sage",
+      "contrado_sku_prefix": "MV-CNTR-F9R-SAGE",
+      "folio_key": "f9r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Sage / Red-Stemmed Lobed Bush & Claw Root",
+      "folio": "Beinecke MS 408 f9r",
+      "preview_image": "assets/plants_anim/f9r.gif",
+      "idle_image": "assets/cels/f9r_sage_idle.png",
+      "cel_strip": "assets/cels/f9r_sage_cel.png",
+      "anim_gif": "assets/plants_anim/f9r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f10r_dandelion",
+      "sku_prefix": "mv-f10r-dandelion",
+      "contrado_sku_prefix": "MV-CNTR-F10R-DANDELION",
+      "folio_key": "f10r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Dandelion / Twin Scarlet-Egg Root & Blue Blooms",
+      "folio": "Beinecke MS 408 f10r",
+      "preview_image": "assets/plants_anim/f10r.gif",
+      "idle_image": "assets/cels/f10r_dandelion_idle.png",
+      "cel_strip": "assets/cels/f10r_dandelion_cel.png",
+      "anim_gif": "assets/plants_anim/f10r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f10v_asarabacca",
+      "sku_prefix": "mv-f10v-asarabacca",
+      "contrado_sku_prefix": "MV-CNTR-F10V-ASARABACCA",
+      "folio_key": "f10v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Asarabacca / Twin Blue-Hood Bells & Wavy Leaves",
+      "folio": "Beinecke MS 408 f10v",
+      "preview_image": "assets/plants_anim/f10v.gif",
+      "idle_image": "assets/cels/f10v_asarabacca_idle.png",
+      "cel_strip": "assets/cels/f10v_asarabacca_cel.png",
+      "anim_gif": "assets/plants_anim/f10v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f11r_sorrel",
+      "sku_prefix": "mv-f11r-sorrel",
+      "contrado_sku_prefix": "MV-CNTR-F11R-SORREL",
+      "folio_key": "f11r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Sorrel / Blue-Florets Canopy Treelet",
+      "folio": "Beinecke MS 408 f11r",
+      "preview_image": "assets/plants_anim/f11r.gif",
+      "idle_image": "assets/cels/f11r_sorrel_idle.png",
+      "cel_strip": "assets/cels/f11r_sorrel_cel.png",
+      "anim_gif": "assets/plants_anim/f11r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f13r_nettle",
+      "sku_prefix": "mv-f13r-nettle",
+      "contrado_sku_prefix": "MV-CNTR-F13R-NETTLE",
+      "folio_key": "f13r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Nettle / Red Pot-Root & Spiky Cone Crown",
+      "folio": "Beinecke MS 408 f13r",
+      "preview_image": "assets/plants_anim/f13r.gif",
+      "idle_image": "assets/cels/f13r_nettle_idle.png",
+      "cel_strip": "assets/cels/f13r_nettle_cel.png",
+      "anim_gif": "assets/plants_anim/f13r.gif",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "burgundy",
+          "forest"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f13r_nettle_tee_cream.webp",
+          "black": "assets/mockups/f13r_nettle_tee_black.webp",
+          "burgundy": "assets/mockups/f13r_nettle_tee_burgundy.webp",
+          "forest": "assets/mockups/f13r_nettle_tee_forest.webp"
+        },
+        "mug_mockup": "assets/mockups/f13r_nettle_mug.webp",
+        "sticker_mockup": "assets/mockups/f13r_nettle_sticker.webp",
+        "necktie_mockup": "assets/mockups/f13r_nettle_necktie.webp",
+        "tagline": "Beinecke MS 408 f13r Nettle Red Pot-Root"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f13v_bryony",
+      "sku_prefix": "mv-f13v-bryony",
+      "contrado_sku_prefix": "MV-CNTR-F13V-BRYONY",
+      "folio_key": "f13v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "White Bryony / Stacked Discs & Blue Trumpets",
+      "folio": "Beinecke MS 408 f13v",
+      "preview_image": "assets/plants_anim/f13v.gif",
+      "idle_image": "assets/cels/f13v_bryony_idle.png",
+      "cel_strip": "assets/cels/f13v_bryony_cel.png",
+      "anim_gif": "assets/plants_anim/f13v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f14r_chicory",
+      "sku_prefix": "mv-f14r-chicory",
+      "contrado_sku_prefix": "MV-CNTR-F14R-CHICORY",
+      "folio_key": "f14r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Chicory / Striped Serpent-Root & Crimson Stars",
+      "folio": "Beinecke MS 408 f14r",
+      "preview_image": "assets/plants_anim/f14r.gif",
+      "idle_image": "assets/cels/f14r_chicory_idle.png",
+      "cel_strip": "assets/cels/f14r_chicory_cel.png",
+      "anim_gif": "assets/plants_anim/f14r.gif",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f14r_chicory_tee_cream.webp",
+          "black": "assets/mockups/f14r_chicory_tee_black.webp",
+          "forest": "assets/mockups/f14r_chicory_tee_forest.webp",
+          "burgundy": "assets/mockups/f14r_chicory_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f14r_chicory_mug.webp",
+        "sticker_mockup": "assets/mockups/f14r_chicory_sticker.webp",
+        "necktie_mockup": "assets/mockups/f14r_chicory_necktie.webp",
+        "tagline": "Beinecke MS 408 f14r Chicory Serpent-Root"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f14v_vervain",
+      "sku_prefix": "mv-f14v-vervain",
+      "contrado_sku_prefix": "MV-CNTR-F14V-VERVAIN",
+      "folio_key": "f14v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Vervain / Split-Wing Leaves & Five Berry Pods",
+      "folio": "Beinecke MS 408 f14v",
+      "preview_image": "assets/plants_anim/f14v.gif",
+      "idle_image": "assets/cels/f14v_vervain_idle.png",
+      "cel_strip": "assets/cels/f14v_vervain_cel.png",
+      "anim_gif": "assets/plants_anim/f14v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f15r_elecampane",
+      "sku_prefix": "mv-f15r-elecampane",
+      "contrado_sku_prefix": "MV-CNTR-F15R-ELECAMPANE",
+      "folio_key": "f15r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Elecampane / Diamond Ochre Leaves & Star Daisy",
+      "folio": "Beinecke MS 408 f15r",
+      "preview_image": "assets/plants_anim/f15r.gif",
+      "idle_image": "assets/cels/f15r_elecampane_idle.png",
+      "cel_strip": "assets/cels/f15r_elecampane_cel.png",
+      "anim_gif": "assets/plants_anim/f15r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f15v_juniper",
+      "sku_prefix": "mv-f15v-juniper",
+      "contrado_sku_prefix": "MV-CNTR-F15V-JUNIPER",
+      "folio_key": "f15v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Juniper / Berry-Cluster Shrub",
+      "folio": "Beinecke MS 408 f15v",
+      "preview_image": "assets/plants_anim/f15v.gif",
+      "idle_image": "assets/cels/f15v_juniper_idle.png",
+      "cel_strip": "assets/cels/f15v_juniper_cel.png",
+      "anim_gif": "assets/plants_anim/f15v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f16r_birthwort",
+      "sku_prefix": "mv-f16r-birthwort",
+      "contrado_sku_prefix": "MV-CNTR-F16R-BIRTHWORT",
+      "folio_key": "f16r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Birthwort / Spotted Leaf & Blue Bell",
+      "folio": "Beinecke MS 408 f16r",
+      "preview_image": "assets/plants_anim/f16r.gif",
+      "idle_image": "assets/cels/f16r_birthwort_idle.png",
+      "cel_strip": "assets/cels/f16r_birthwort_cel.png",
+      "anim_gif": "assets/plants_anim/f16r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f16v_fennel",
+      "sku_prefix": "mv-f16v-fennel",
+      "contrado_sku_prefix": "MV-CNTR-F16V-FENNEL",
+      "folio_key": "f16v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Fennel / Sun-Wheel Umbel & Feathery Plumes",
+      "folio": "Beinecke MS 408 f16v",
+      "preview_image": "assets/plants_anim/f16v.gif",
+      "idle_image": "assets/cels/f16v_fennel_idle.png",
+      "cel_strip": "assets/cels/f16v_fennel_cel.png",
+      "anim_gif": "assets/plants_anim/f16v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f17v_valerian",
+      "sku_prefix": "mv-f17v-valerian",
+      "contrado_sku_prefix": "MV-CNTR-F17V-VALERIAN",
+      "folio_key": "f17v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Valerian / Red-Root Rosette & Bell Flowers",
+      "folio": "Beinecke MS 408 f17v",
+      "preview_image": "assets/plants_anim/f17v.gif",
+      "idle_image": "assets/cels/f17v_valerian_idle.png",
+      "cel_strip": "assets/cels/f17v_valerian_cel.png",
+      "anim_gif": "assets/plants_anim/f17v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f18r_marigold",
+      "sku_prefix": "mv-f18r-marigold",
+      "contrado_sku_prefix": "MV-CNTR-F18R-MARIGOLD",
+      "folio_key": "f18r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Marigold / Celestial Starry Crown & Red Root",
+      "folio": "Beinecke MS 408 f18r",
+      "preview_image": "assets/plants_anim/f18r.gif",
+      "idle_image": "assets/cels/f18r_marigold_idle.png",
+      "cel_strip": "assets/cels/f18r_marigold_cel.png",
+      "anim_gif": "assets/plants_anim/f18r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f18v_mallow",
+      "sku_prefix": "mv-f18v-mallow",
+      "contrado_sku_prefix": "MV-CNTR-F18V-MALLOW",
+      "folio_key": "f18v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Mallow / Serrated Lobed Leaves & Budding Crown",
+      "folio": "Beinecke MS 408 f18v",
+      "preview_image": "assets/plants_anim/f18v.gif",
+      "idle_image": "assets/cels/f18v_mallow_idle.png",
+      "cel_strip": "assets/cels/f18v_mallow_cel.png",
+      "anim_gif": "assets/plants_anim/f18v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f19r_agrimony",
+      "sku_prefix": "mv-f19r-agrimony",
+      "contrado_sku_prefix": "MV-CNTR-F19R-AGRIMONY",
+      "folio_key": "f19r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Agrimony / Tentacle Root & Blue Bellflower",
+      "folio": "Beinecke MS 408 f19r",
+      "preview_image": "assets/plants_anim/f19r.gif",
+      "idle_image": "assets/cels/f19r_agrimony_idle.png",
+      "cel_strip": "assets/cels/f19r_agrimony_cel.png",
+      "anim_gif": "assets/plants_anim/f19r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f19v_dogrose",
+      "sku_prefix": "mv-f19v-dogrose",
+      "contrado_sku_prefix": "MV-CNTR-F19V-DOGROSE",
+      "folio_key": "f19v",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Dog Rose / Serrated Green Bush & Pink Buds",
+      "folio": "Beinecke MS 408 f19v",
+      "preview_image": "assets/plants_anim/f19v.gif",
+      "idle_image": "assets/cels/f19v_dogrose_idle.png",
+      "cel_strip": "assets/cels/f19v_dogrose_cel.png",
+      "anim_gif": "assets/plants_anim/f19v.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f20r_yarrow",
+      "sku_prefix": "mv-f20r-yarrow",
+      "contrado_sku_prefix": "MV-CNTR-F20R-YARROW",
+      "folio_key": "f20r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Yarrow / Coin-Leaf Woody Shrub",
+      "folio": "Beinecke MS 408 f20r",
+      "preview_image": "assets/plants_anim/f20r.gif",
+      "idle_image": "assets/cels/f20r_yarrow_idle.png",
+      "cel_strip": "assets/cels/f20r_yarrow_cel.png",
+      "anim_gif": "assets/plants_anim/f20r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f25r_coriander",
+      "sku_prefix": "mv-f25r-coriander",
+      "contrado_sku_prefix": "MV-CNTR-F25R-CORIANDER",
+      "folio_key": "f25r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Coriander / Twin Bells, Berries & Comb Root",
+      "folio": "Beinecke MS 408 f25r",
+      "preview_image": "assets/plants_anim/f25r.gif",
+      "idle_image": "assets/cels/f25r_coriander_idle.png",
+      "cel_strip": "assets/cels/f25r_coriander_cel.png",
+      "anim_gif": "assets/plants_anim/f25r.gif",
+      "mockups": {},
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    },
+    {
+      "id": "f93r_sunflower",
+      "sku_prefix": "mv-f93r-sunflower",
+      "contrado_sku_prefix": "MV-CNTR-F93R-SUNFLOWER",
+      "folio_key": "f93r",
+      "category": "botanical",
+      "category_label": "Illuminated Botanicals (43)",
+      "title": "Giant Sunflower / Heliotrope Dome & 4 Leaf Pairs",
+      "folio": "Beinecke MS 408 f93r",
+      "preview_image": "assets/plants_anim/f93r.gif",
+      "idle_image": "assets/cels/f93r_sunflower_idle.png",
+      "cel_strip": "assets/cels/f93r_sunflower_cel.png",
+      "anim_gif": "assets/plants_anim/f93r.gif",
+      "mockups": {
+        "tee_colors": [
+          "cream",
+          "black",
+          "forest",
+          "burgundy"
+        ],
+        "tee_mockups": {
+          "cream": "assets/mockups/f93r_sunflower_tee_cream.webp",
+          "black": "assets/mockups/f93r_sunflower_tee_black.webp",
+          "forest": "assets/mockups/f93r_sunflower_tee_forest.webp",
+          "burgundy": "assets/mockups/f93r_sunflower_tee_burgundy.webp"
+        },
+        "mug_mockup": "assets/mockups/f93r_sunflower_mug.webp",
+        "sticker_mockup": "assets/mockups/f93r_sunflower_sticker.webp",
+        "necktie_mockup": "assets/mockups/f93r_sunflower_necktie.webp",
+        "tagline": "Beinecke MS 408 f93r Giant Heliotrope Sunflower"
+      },
+      "gelato_product_uids": {
+        "pod_tee": "apparel_tee_unisex_crewneck",
+        "pod_mug": "mug_ceramic_11oz",
+        "pod_sticker": "sticker_die_cut_matte"
+      },
+      "stripe_payment_links": {
+        "digital_single": "",
+        "pod_mug": "",
+        "pod_tee": "",
+        "pod_sticker": "",
+        "contrado_flax_linen_banner": "",
+        "contrado_silk_scarf": "",
+        "contrado_silk_necktie": "",
+        "contrado_fabric_yardage": "",
+        "contrado_journal_pouch": "",
+        "contrado_fine_art_print": ""
+      }
+    }
+  ]
+}

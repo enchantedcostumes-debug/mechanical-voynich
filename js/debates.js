@@ -140,6 +140,51 @@
             currier: 'Separates subject genres cleanly (A vs B)',
             currierCls: 'verified',
             verdict: 'Treats 294 recurring anchor tokens (78 full triads) as operational coordinates binding celestial timing, botanical simples, and 223 compounded recipes.'
+        },
+        {
+            group: 'hoax',
+            name: 'Timm & Schinner (2020) Self-Citation Generator (AX-44 & AX-46)',
+            zipf: 'Matches',
+            zipfCls: 'verified',
+            h2: 'Falsified (3.218 vs 2.168 bits/char)',
+            h2Cls: 'falsified',
+            wordlen: 'Partial (+0.1042 Len_r1)',
+            wordlenCls: 'partial',
+            position: 'Falsified (0.86x y->q; 0.94x open gallows)',
+            positionCls: 'falsified',
+            currier: 'Falsified by LOFO/LOQO & stripping (Core MI climbs 1.79 -> 2.91)',
+            currierCls: 'falsified',
+            verdict: 'Local echo (1.88x lag-1, q=0.0001) accounts for half of Len_r1, yet stripping all W=20 d_L<=1 self-citations raises Core MI from 1.7869 to 2.9143 bits; scores 5/10 vs MS 408 10/10.'
+        },
+        {
+            group: 'natural',
+            name: 'Unencoded Abjad / Natural Prose Control (Hebrew & English, AX-46)',
+            zipf: 'Matches',
+            zipfCls: 'verified',
+            h2: 'Falsified (3.608 Hebrew / 3.205 English vs 2.168)',
+            h2Cls: 'falsified',
+            wordlen: 'Falsified (-0.1347 English; +0.0523 Hebrew)',
+            wordlenCls: 'falsified',
+            position: 'Falsified (4.4% Hebrew 4-slot; 1.13x open gallows)',
+            positionCls: 'falsified',
+            currier: 'Core MI 8.62 (Hebrew) vs 1.79 MS 408',
+            currierCls: 'falsified',
+            verdict: 'Benchmarked on 42,000-token controls: Hebrew Abjad scores 4/10 (2/5 LA) and English prose/abjad score 3/10 (1/5 LA), vs MS 408 10/10 (5/5 LA).'
+        },
+        {
+            group: 'codicology',
+            name: 'Late Arbitrary "Heavy Painter" Hypothesis (AX-41 & AX-42)',
+            zipf: 'N/A (Pigment)',
+            zipfCls: 'partial',
+            h2: 'Unimodal Sarle BC < 0.44 (Non-binary)',
+            h2Cls: 'falsified',
+            wordlen: 'Sheet match q = 0.0013 (Pre-binding)',
+            wordlenCls: 'falsified',
+            position: 'Tracks Davis 5 Scribes (eta^2 = 0.2486, q = 0.0005)',
+            positionCls: 'falsified',
+            currier: 'Paint-over-ink 73.17% in text bands',
+            currierCls: 'verified',
+            verdict: 'Refuted as a binary late overpainter across 176 SVGs: pigment metrics are unimodal (Sarle BC 0.2969-0.4316) and track original conjugate sheets and scribal workshops.'
         }
     ];
 
@@ -154,7 +199,13 @@
         { file: 'data/reverse_index.json', name: 'reverse_index.json', kb: '111.3 KB', desc: 'Reverse concordance mapping individual folios back to shared anchor tokens.' },
         { file: 'VOYNICH_ZODIAC_STAR_CENSUS.json', name: 'VOYNICH_ZODIAC_STAR_CENSUS.json', kb: '11.6 KB', desc: 'Astronomical star counts, nymph counts, and zodiac wheel structure census.' },
         { file: 'data/folio_images.json', name: 'folio_images.json', kb: '19.5 KB', desc: 'Canonical Yale Beinecke Library IIIF URLs for every surviving folio.' },
-        { file: 'data/articles_data.json', name: 'articles_data.json', kb: '349.9 KB', desc: 'Complete compiled monograph chapters and empirical investigation papers.' }
+        { file: 'data/articles_data.json', name: 'articles_data.json', kb: '349.9 KB', desc: 'Complete compiled monograph chapters and empirical investigation papers.' },
+        { file: 'data/research_json/VOYNICH_BATCH5A_OVERPAINTING_AUDIT.json', name: 'VOYNICH_BATCH5A_OVERPAINTING_AUDIT.json', kb: 'Batch 5A', desc: '176-SVG physical overpainting, mirror-transfer control, Sarle BC unimodality, and conjugate-sheet chronology (AX-41 to AX-43).' },
+        { file: 'data/research_json/VOYNICH_BATCH5B_DEEP_MECHANISMS.json', name: 'VOYNICH_BATCH5B_DEEP_MECHANISMS.json', kb: 'Batch 5B', desc: 'LOFO/LOQO grammar vs Timm-Schinner, 53 Kober triplets, 10-invariant benchmark, <-> obstacle reflex, 26 weirdo @codes, and quire TSP (AX-44 to AX-48).' },
+        { file: 'data/research_json/VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX.json', name: 'VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX.json', kb: 'Batch 5C', desc: '123 Herbal organ geometry correlations, 210-bather Q13 micro-pose audit, 201 SVGs, and 18/18 quire closure (AX-49 to AX-51).' },
+        { file: 'data/research_json/zodiac_micro_census_complete_12.json', name: 'zodiac_micro_census_complete_12.json', kb: '12/12 Zodiac', desc: 'Complete 12/12 Zodiac panel census including Yale IIIF gatefolds f70v2, f72v2, and f72v3.' },
+        { file: 'data/research_json/pharma_visual_census_complete_20.json', name: 'pharma_visual_census_complete_20.json', kb: '20/20 Pharma', desc: 'Complete 20/20 Pharmaceutical jar, lid, and root-row census including Yale IIIF gatefold f102v2.' },
+        { file: 'data/research_json/q13_micro_pose_census.json', name: 'q13_micro_pose_census.json', kb: '210 Bathers', desc: 'Full 20/20 Q13 Balneological visual census tracking 210 bathers by posture, facing, and props.' }
     ];
 
     var state = {

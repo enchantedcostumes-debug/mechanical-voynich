@@ -1,0 +1,1824 @@
+{
+  "metadata": {
+    "independent_researcher": "Tammy Lou Casey",
+    "rng_seed": 408,
+    "perm_trials": 10000,
+    "iiif_manifest_url": "https://collections.library.yale.edu/manifests/2002046",
+    "iiif_gatefolds_fetched": 6
+  },
+  "module1_botanical_geometry": {
+    "herbal_svgs_measured": 123,
+    "q01_q08_count": 118,
+    "q17_count": 5,
+    "feature_means": {
+      "botanical_area_pct": "22.1573",
+      "connected_organ_components": "25.1789",
+      "serration_perimeter_complexity": "82.1257",
+      "bilateral_mirror_symmetry_r": "0.1036",
+      "vertical_center_of_mass": "0.5695",
+      "aspect_h_over_w": "1.4380",
+      "upper_floral_share": "0.2228",
+      "mid_foliage_share": "0.3847",
+      "lower_root_share": "0.3925",
+      "ink_boundary_to_fill_ratio": "0.3639"
+    },
+    "global_tests_count": 280,
+    "global_fdr_le_005_count": 6,
+    "currier_ab_anova": [
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "aspect_h_over_w",
+        "eta_squared": "0.0818",
+        "p_value": "0.0020",
+        "_raw_p": 0.001999800019998,
+        "_eta2": 0.08176476913155184,
+        "group_means": {
+          "currier_a": "1.4488",
+          "currier_b": "1.4073"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0195",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0700",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "upper_floral_share",
+        "eta_squared": "0.0703",
+        "p_value": "0.0039",
+        "_raw_p": 0.0038996100389961006,
+        "_eta2": 0.07026675039711479,
+        "group_means": {
+          "currier_a": "0.2368",
+          "currier_b": "0.1772"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0195",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.1073",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "vertical_center_of_mass",
+        "eta_squared": "0.0604",
+        "p_value": "0.0069",
+        "_raw_p": 0.006899310068993101,
+        "_eta2": 0.06038800766879898,
+        "group_means": {
+          "currier_a": "0.5613",
+          "currier_b": "0.5968"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0230",
+        "passes_bonferroni": false,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.1252",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "botanical_area_pct",
+        "eta_squared": "0.0466",
+        "p_value": "0.0157",
+        "_raw_p": 0.0156984301569843,
+        "_eta2": 0.046589192791485184,
+        "group_means": {
+          "currier_a": "21.3289",
+          "currier_b": "24.2467"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0392",
+        "passes_bonferroni": false,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.1680",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "lower_root_share",
+        "eta_squared": "0.0179",
+        "p_value": "0.1439",
+        "_raw_p": 0.14388561143885611,
+        "_eta2": 0.017928745805399156,
+        "group_means": {
+          "currier_a": "0.3853",
+          "currier_b": "0.4178"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.2878",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.5444",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "mid_foliage_share",
+        "eta_squared": "0.0127",
+        "p_value": "0.2170",
+        "_raw_p": 0.21697830216978303,
+        "_eta2": 0.012673597852170052,
+        "group_means": {
+          "currier_a": "0.3778",
+          "currier_b": "0.4049"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.3616",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.6665",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "connected_organ_components",
+        "eta_squared": "0.0083",
+        "p_value": "0.3161",
+        "_raw_p": 0.3160683931606839,
+        "_eta2": 0.00830708071820321,
+        "group_means": {
+          "currier_a": "25.8352",
+          "currier_b": "23.4194"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4384",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7375",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "bilateral_mirror_symmetry_r",
+        "eta_squared": "0.0070",
+        "p_value": "0.3595",
+        "_raw_p": 0.3594640535946405,
+        "_eta2": 0.006995307955872683,
+        "group_means": {
+          "currier_a": "0.1101",
+          "currier_b": "0.0869"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4384",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7813",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "serration_perimeter_complexity",
+        "eta_squared": "0.0061",
+        "p_value": "0.3946",
+        "_raw_p": 0.3945605439456054,
+        "_eta2": 0.006089743164197511,
+        "group_means": {
+          "currier_a": "79.9744",
+          "currier_b": "85.8051"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4384",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7917",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_currier_ab",
+        "feature": "ink_boundary_to_fill_ratio",
+        "eta_squared": "0.0022",
+        "p_value": "0.6055",
+        "_raw_p": 0.6055394460553944,
+        "_eta2": 0.002242243719835899,
+        "group_means": {
+          "currier_a": "0.3663",
+          "currier_b": "0.3550"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.6055",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8617",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "davis_scribes_anova": [
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "upper_floral_share",
+        "eta_squared": "0.1330",
+        "p_value": "0.0018",
+        "_raw_p": 0.0017998200179982,
+        "_eta2": 0.13303616211100594,
+        "group_means": {
+          "scribe1": "0.2390",
+          "scribe2": "0.1374",
+          "scribe3": "0.1591",
+          "scribe5": "0.2086"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0145",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0700",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "vertical_center_of_mass",
+        "eta_squared": "0.1137",
+        "p_value": "0.0029",
+        "_raw_p": 0.0028997100289971,
+        "_eta2": 0.1137142974298552,
+        "group_means": {
+          "scribe1": "0.5600",
+          "scribe2": "0.6163",
+          "scribe3": "0.6310",
+          "scribe5": "0.5756"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0145",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0902",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "aspect_h_over_w",
+        "eta_squared": "0.0908",
+        "p_value": "0.0138",
+        "_raw_p": 0.013798620137986202,
+        "_eta2": 0.09084751362490222,
+        "group_means": {
+          "scribe1": "1.4492",
+          "scribe2": "1.4167",
+          "scribe3": "1.4189",
+          "scribe5": "1.3895"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0460",
+        "passes_bonferroni": false,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.1680",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "bilateral_mirror_symmetry_r",
+        "eta_squared": "0.0781",
+        "p_value": "0.0212",
+        "_raw_p": 0.0211978802119788,
+        "_eta2": 0.0780771498186355,
+        "group_means": {
+          "scribe1": "0.1108",
+          "scribe2": "0.1051",
+          "scribe3": "0.2283",
+          "scribe5": "0.0106"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0530",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.1997",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "botanical_area_pct",
+        "eta_squared": "0.0595",
+        "p_value": "0.0671",
+        "_raw_p": 0.0670932906709329,
+        "_eta2": 0.059462719250333695,
+        "group_means": {
+          "scribe1": "21.5912",
+          "scribe2": "25.0841",
+          "scribe3": "18.1481",
+          "scribe5": "23.8850"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1342",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.3479",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "lower_root_share",
+        "eta_squared": "0.0440",
+        "p_value": "0.1508",
+        "_raw_p": 0.15078492150784922,
+        "_eta2": 0.0439744054956238,
+        "group_means": {
+          "scribe1": "0.3835",
+          "scribe2": "0.4345",
+          "scribe3": "0.4825",
+          "scribe5": "0.3943"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.2513",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.5540",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "mid_foliage_share",
+        "eta_squared": "0.0288",
+        "p_value": "0.3260",
+        "_raw_p": 0.32596740325967405,
+        "_eta2": 0.02884708422786574,
+        "group_means": {
+          "scribe1": "0.3775",
+          "scribe2": "0.4281",
+          "scribe3": "0.3584",
+          "scribe5": "0.3971"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4657",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7543",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "serration_perimeter_complexity",
+        "eta_squared": "0.0201",
+        "p_value": "0.4911",
+        "_raw_p": 0.49105089491050896,
+        "_eta2": 0.020084386978024935,
+        "group_means": {
+          "scribe1": "80.8360",
+          "scribe2": "90.3223",
+          "scribe3": "97.5151",
+          "scribe5": "74.5508"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.5875",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8603",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "ink_boundary_to_fill_ratio",
+        "eta_squared": "0.0158",
+        "p_value": "0.5752",
+        "_raw_p": 0.5752424757524247,
+        "_eta2": 0.015833832575963647,
+        "group_means": {
+          "scribe1": "0.3667",
+          "scribe2": "0.3513",
+          "scribe3": "0.4321",
+          "scribe5": "0.3449"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.5875",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8610",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_davis_scribes",
+        "feature": "connected_organ_components",
+        "eta_squared": "0.0162",
+        "p_value": "0.5875",
+        "_raw_p": 0.5875412458754125,
+        "_eta2": 0.016151236308576303,
+        "group_means": {
+          "scribe1": "26.0217",
+          "scribe2": "23.8125",
+          "scribe3": "18.0000",
+          "scribe5": "24.1000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.5875",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8610",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "cl0_cl3_anova": [
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "botanical_area_pct",
+        "eta_squared": "0.0987",
+        "p_value": "0.0335",
+        "_raw_p": 0.0334966503349665,
+        "_eta2": 0.09870506682227152,
+        "group_means": {
+          "CL0": "23.3758",
+          "CL1": "20.0798",
+          "CL2": "20.8513",
+          "CL3": "15.5296"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1920",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.2535",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "serration_perimeter_complexity",
+        "eta_squared": "0.0944",
+        "p_value": "0.0388",
+        "_raw_p": 0.0387961203879612,
+        "_eta2": 0.09441416053587748,
+        "group_means": {
+          "CL0": "82.2132",
+          "CL1": "90.9604",
+          "CL2": "67.5681",
+          "CL3": "70.6430"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1920",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.2716",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "ink_boundary_to_fill_ratio",
+        "eta_squared": "0.0864",
+        "p_value": "0.0576",
+        "_raw_p": 0.0575942405759424,
+        "_eta2": 0.08635754092630843,
+        "group_means": {
+          "CL0": "0.3465",
+          "CL1": "0.3939",
+          "CL2": "0.3453",
+          "CL3": "0.4803"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1920",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.3242",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "aspect_h_over_w",
+        "eta_squared": "0.0700",
+        "p_value": "0.1034",
+        "_raw_p": 0.10338966103389662,
+        "_eta2": 0.06999180164007518,
+        "group_means": {
+          "CL0": "1.4703",
+          "CL1": "1.4354",
+          "CL2": "1.4495",
+          "CL3": "1.3951"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.2585",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.4321",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "connected_organ_components",
+        "eta_squared": "0.0494",
+        "p_value": "0.2325",
+        "_raw_p": 0.23247675232476753,
+        "_eta2": 0.04938719779947458,
+        "group_means": {
+          "CL0": "25.5385",
+          "CL1": "27.5200",
+          "CL2": "25.6667",
+          "CL3": "14.5000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4262",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.6781",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "vertical_center_of_mass",
+        "eta_squared": "0.0440",
+        "p_value": "0.2912",
+        "_raw_p": 0.29117088291170884,
+        "_eta2": 0.04402616544376486,
+        "group_means": {
+          "CL0": "0.5780",
+          "CL1": "0.5624",
+          "CL2": "0.5480",
+          "CL3": "0.5518"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4262",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7277",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "bilateral_mirror_symmetry_r",
+        "eta_squared": "0.0424",
+        "p_value": "0.2984",
+        "_raw_p": 0.2983701629837016,
+        "_eta2": 0.04240290104587928,
+        "group_means": {
+          "CL0": "0.1141",
+          "CL1": "0.0766",
+          "CL2": "0.1313",
+          "CL3": "0.0643"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4262",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7277",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "lower_root_share",
+        "eta_squared": "0.0262",
+        "p_value": "0.5212",
+        "_raw_p": 0.5212478752124787,
+        "_eta2": 0.02619566841908799,
+        "group_means": {
+          "CL0": "0.4028",
+          "CL1": "0.3963",
+          "CL2": "0.3649",
+          "CL3": "0.3853"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.6516",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8603",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "upper_floral_share",
+        "eta_squared": "0.0204",
+        "p_value": "0.6336",
+        "_raw_p": 0.6336366363363664,
+        "_eta2": 0.020388419043927013,
+        "group_means": {
+          "CL0": "0.2156",
+          "CL1": "0.2438",
+          "CL2": "0.2470",
+          "CL3": "0.2383"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.7040",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8696",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_cl0_cl3",
+        "feature": "mid_foliage_share",
+        "eta_squared": "0.0116",
+        "p_value": "0.8042",
+        "_raw_p": 0.8042195780421958,
+        "_eta2": 0.011602766045066576,
+        "group_means": {
+          "CL0": "0.3816",
+          "CL1": "0.3599",
+          "CL2": "0.3881",
+          "CL3": "0.3765"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.8042",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9464",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "top_core_correlations": [
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "aspect_h_over_w",
+        "text_feature": "core:or",
+        "spearman_rho": "+0.3456",
+        "abs_rho": 0.3456227946794379,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0125",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0140",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "vertical_center_of_mass",
+        "text_feature": "core:t",
+        "spearman_rho": "+0.3674",
+        "abs_rho": 0.36735801272649254,
+        "p_value": "0.0002",
+        "_raw_p": 0.00019998000199980003,
+        "track_fdr_q": "0.0125",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0140",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "aspect_h_over_w",
+        "text_feature": "core:ch",
+        "spearman_rho": "+0.3452",
+        "abs_rho": 0.34524421150864937,
+        "p_value": "0.0002",
+        "_raw_p": 0.00019998000199980003,
+        "track_fdr_q": "0.0125",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0140",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "upper_floral_share",
+        "text_feature": "core:t",
+        "spearman_rho": "-0.3671",
+        "abs_rho": 0.36710789718561554,
+        "p_value": "0.0002",
+        "_raw_p": 0.00019998000199980003,
+        "track_fdr_q": "0.0125",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0140",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "upper_floral_share",
+        "text_feature": "core:o",
+        "spearman_rho": "+0.3119",
+        "abs_rho": 0.3119323303979588,
+        "p_value": "0.0004",
+        "_raw_p": 0.00039996000399960006,
+        "track_fdr_q": "0.0200",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0224",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "lower_root_share",
+        "text_feature": "core:t",
+        "spearman_rho": "+0.3203",
+        "abs_rho": 0.32030380850384615,
+        "p_value": "0.0006",
+        "_raw_p": 0.0005999400059994001,
+        "track_fdr_q": "0.0250",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0280",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "vertical_center_of_mass",
+        "text_feature": "core:k",
+        "spearman_rho": "+0.2560",
+        "abs_rho": 0.25602556768396717,
+        "p_value": "0.0043",
+        "_raw_p": 0.004299570042995701,
+        "track_fdr_q": "0.1437",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.1073",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "aspect_h_over_w",
+        "text_feature": "core:ek",
+        "spearman_rho": "-0.2526",
+        "abs_rho": 0.25263687636749893,
+        "p_value": "0.0046",
+        "_raw_p": 0.0045995400459954,
+        "track_fdr_q": "0.1437",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.1073",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "upper_floral_share",
+        "text_feature": "core:k",
+        "spearman_rho": "-0.2436",
+        "abs_rho": 0.24358403640931384,
+        "p_value": "0.0067",
+        "_raw_p": 0.0066993300669933005,
+        "track_fdr_q": "0.1583",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.1252",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "upper_floral_share",
+        "text_feature": "core:ol",
+        "spearman_rho": "+0.2458",
+        "abs_rho": 0.24577166596809452,
+        "p_value": "0.0069",
+        "_raw_p": 0.006899310068993101,
+        "track_fdr_q": "0.1583",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.1252",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "vertical_center_of_mass",
+        "text_feature": "core:che",
+        "spearman_rho": "-0.2375",
+        "abs_rho": 0.2374754103082188,
+        "p_value": "0.0075",
+        "_raw_p": 0.007499250074992501,
+        "track_fdr_q": "0.1583",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.1252",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "herbal_geom_vs_top25_cores",
+        "visual_or_axis": "botanical_area_pct",
+        "text_feature": "core:od",
+        "spearman_rho": "-0.2418",
+        "abs_rho": 0.24183703981728238,
+        "p_value": "0.0076",
+        "_raw_p": 0.007599240075992401,
+        "track_fdr_q": "0.1583",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.1252",
+        "passes_global_fdr_005": false
+      }
+    ]
+  },
+  "module2_q13_micro_poses": {
+    "q13_folios_inspected": 20,
+    "illustrated_folios": 19,
+    "total_bathers": 210,
+    "corpus_pose_totals": {
+      "standing_full": 9,
+      "waist_immersed": 189,
+      "reclining_or_swimming": 12,
+      "facing_left": 96,
+      "facing_right": 96,
+      "facing_front": 18,
+      "arms_raised_or_reaching": 67,
+      "holding_hands_chain": 55,
+      "holding_pipe_or_object": 35,
+      "belly_prominent": 129,
+      "hair_long_flowing": 156,
+      "crowned_or_veiled": 18,
+      "animal_or_hybrid_figures": 6
+    },
+    "global_tests_count": 288,
+    "global_fdr_le_005_count": 0,
+    "recto_vs_verso_pose_anova": [
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "holding_hands_share",
+        "eta_squared": "0.1371",
+        "p_value": "0.1160",
+        "_raw_p": 0.11598840115988401,
+        "_eta2": 0.1371263317576156,
+        "group_means": {
+          "recto": "0.3115",
+          "verso": "0.1154"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.5547",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "hair_flowing_share",
+        "eta_squared": "0.0802",
+        "p_value": "0.2611",
+        "_raw_p": 0.26107389261073893,
+        "_eta2": 0.08020334884337094,
+        "group_means": {
+          "recto": "0.7094",
+          "verso": "0.7582"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.6835",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "arms_raised_share",
+        "eta_squared": "0.0549",
+        "p_value": "0.3353",
+        "_raw_p": 0.33526647335266474,
+        "_eta2": 0.05487601650272008,
+        "group_means": {
+          "recto": "0.3644",
+          "verso": "0.4894"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.7787",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "facing_front_share",
+        "eta_squared": "0.0385",
+        "p_value": "0.4227",
+        "_raw_p": 0.4226577342265773,
+        "_eta2": 0.038506698735825975,
+        "group_means": {
+          "recto": "0.0850",
+          "verso": "0.0567"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.8459",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "crowned_share",
+        "eta_squared": "0.0144",
+        "p_value": "0.6094",
+        "_raw_p": 0.6094390560943905,
+        "_eta2": 0.014382023554028605,
+        "group_means": {
+          "recto": "0.0759",
+          "verso": "0.0575"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9267",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "holding_prop_share",
+        "eta_squared": "0.0115",
+        "p_value": "0.6660",
+        "_raw_p": 0.666033396660334,
+        "_eta2": 0.01147236530388204,
+        "group_means": {
+          "recto": "0.2497",
+          "verso": "0.3119"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9267",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "standing_share",
+        "eta_squared": "0.0028",
+        "p_value": "0.7273",
+        "_raw_p": 0.7273272672732727,
+        "_eta2": 0.002800810761009769,
+        "group_means": {
+          "recto": "0.0530",
+          "verso": "0.0400"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9475",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "facing_left_share",
+        "eta_squared": "0.0070",
+        "p_value": "0.7359",
+        "_raw_p": 0.7359264073592641,
+        "_eta2": 0.006953848099576364,
+        "group_means": {
+          "recto": "0.4213",
+          "verso": "0.4396"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9475",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "belly_prominent_share",
+        "eta_squared": "0.0063",
+        "p_value": "0.7525",
+        "_raw_p": 0.7525247475252475,
+        "_eta2": 0.006257529045086104,
+        "group_means": {
+          "recto": "0.6330",
+          "verso": "0.6204"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9475",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "waist_immersed_share",
+        "eta_squared": "0.0016",
+        "p_value": "0.8672",
+        "_raw_p": 0.8672132786721328,
+        "_eta2": 0.0015540328694066369,
+        "group_means": {
+          "recto": "0.8634",
+          "verso": "0.8759"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9900",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "facing_right_share",
+        "eta_squared": "0.0015",
+        "p_value": "0.8869",
+        "_raw_p": 0.8869113088691131,
+        "_eta2": 0.0015037260516519075,
+        "group_means": {
+          "recto": "0.4937",
+          "verso": "0.5037"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.9675",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.9900",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_pose_recto_vs_verso",
+        "feature": "reclining_swim_share",
+        "eta_squared": "0.0000",
+        "p_value": "1.0000",
+        "_raw_p": 1.0,
+        "_eta2": 3.848693276648613e-06,
+        "group_means": {
+          "recto": "0.0836",
+          "verso": "0.0841"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "1.0000",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "1.0000",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "top_micropose_text_correlations": [
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_prop_share",
+        "text_feature": "core:k",
+        "spearman_rho": "-0.6691",
+        "abs_rho": 0.6691236379054636,
+        "p_value": "0.0020",
+        "_raw_p": 0.001999800019998,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_prop_share",
+        "text_feature": "ch_sh_rate",
+        "spearman_rho": "+0.6709",
+        "abs_rho": 0.6709055916681946,
+        "p_value": "0.0021",
+        "_raw_p": 0.0020997900209979003,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_hands_share",
+        "text_feature": "yq_seam_rate",
+        "spearman_rho": "-0.6708",
+        "abs_rho": 0.6708005801983707,
+        "p_value": "0.0030",
+        "_raw_p": 0.0029997000299970002,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_hands_share",
+        "text_feature": "core:lch",
+        "spearman_rho": "-0.6337",
+        "abs_rho": 0.6337106173273587,
+        "p_value": "0.0054",
+        "_raw_p": 0.0053994600539946005,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_hands_share",
+        "text_feature": "core:k",
+        "spearman_rho": "+0.6106",
+        "abs_rho": 0.6106472673001475,
+        "p_value": "0.0058",
+        "_raw_p": 0.0057994200579942,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "facing_left_share",
+        "text_feature": "yq_seam_rate",
+        "spearman_rho": "-0.6123",
+        "abs_rho": 0.6123407435008866,
+        "p_value": "0.0059",
+        "_raw_p": 0.0058994100589941,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_hands_share",
+        "text_feature": "core:y",
+        "spearman_rho": "+0.6125",
+        "abs_rho": 0.61247009496373,
+        "p_value": "0.0066",
+        "_raw_p": 0.0065993400659934,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "facing_right_share",
+        "text_feature": "balneo54_op_rate",
+        "spearman_rho": "-0.5986",
+        "abs_rho": 0.5985952600991589,
+        "p_value": "0.0075",
+        "_raw_p": 0.007499250074992501,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "arms_raised_share",
+        "text_feature": "core:y",
+        "spearman_rho": "-0.5909",
+        "abs_rho": 0.590869411221095,
+        "p_value": "0.0081",
+        "_raw_p": 0.008099190080991902,
+        "track_fdr_q": "0.2484",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2592",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_hands_share",
+        "text_feature": "qo_rate",
+        "spearman_rho": "-0.6015",
+        "abs_rho": 0.6015331289822348,
+        "p_value": "0.0091",
+        "_raw_p": 0.009099090090990901,
+        "track_fdr_q": "0.2511",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2621",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "waist_immersed_share",
+        "text_feature": "core:a",
+        "spearman_rho": "-0.5656",
+        "abs_rho": 0.5655934749316565,
+        "p_value": "0.0130",
+        "_raw_p": 0.012998700129987,
+        "track_fdr_q": "0.2741",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2861",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "holding_prop_share",
+        "text_feature": "qo_rate",
+        "spearman_rho": "+0.5604",
+        "abs_rho": 0.560424458378877,
+        "p_value": "0.0141",
+        "_raw_p": 0.014098590140985901,
+        "track_fdr_q": "0.2741",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2861",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "waist_immersed_share",
+        "text_feature": "core:al",
+        "spearman_rho": "+0.5628",
+        "abs_rho": 0.5628073001782984,
+        "p_value": "0.0142",
+        "_raw_p": 0.014198580141985802,
+        "track_fdr_q": "0.2741",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2861",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "standing_share",
+        "text_feature": "core:ol",
+        "spearman_rho": "-0.5433",
+        "abs_rho": 0.5432925902911714,
+        "p_value": "0.0148",
+        "_raw_p": 0.014798520147985201,
+        "track_fdr_q": "0.2741",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2861",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "q13_micropose_vs_text",
+        "visual_or_axis": "hair_flowing_share",
+        "text_feature": "qo_rate",
+        "spearman_rho": "-0.5555",
+        "abs_rho": 0.5554939228991633,
+        "p_value": "0.0149",
+        "_raw_p": 0.014898510148985102,
+        "track_fdr_q": "0.2741",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.2861",
+        "passes_global_fdr_005": false
+      }
+    ]
+  },
+  "module3_complete_closure": {
+    "local_manuscript_svgs_total": 201,
+    "local_single_folio_svgs": 183,
+    "local_foldout_svgs": 18,
+    "binding_cover_svgs_excluded_from_text": 9,
+    "foldout_svg_measurements": [
+      {
+        "svg_filename": "100v_and_101r.svg",
+        "quire": "Q19",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5008",
+        "ink_brown_oxidation": "0.0920",
+        "ink_excess_brown": "-0.0335",
+        "paint_coverage_pct": "15.58",
+        "mean_paint_sat": "0.3044"
+      },
+      {
+        "svg_filename": "101v_(part).svg",
+        "quire": "Q19",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5248",
+        "ink_brown_oxidation": "0.1055",
+        "ink_excess_brown": "-0.0396",
+        "paint_coverage_pct": "17.69",
+        "mean_paint_sat": "0.3614"
+      },
+      {
+        "svg_filename": "101v_(part)_and_102r.svg",
+        "quire": "Q19",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5026",
+        "ink_brown_oxidation": "0.0924",
+        "ink_excess_brown": "-0.0370",
+        "paint_coverage_pct": "13.87",
+        "mean_paint_sat": "0.3405"
+      },
+      {
+        "svg_filename": "102v_(part).svg",
+        "quire": "Q19",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5430",
+        "ink_brown_oxidation": "0.1322",
+        "ink_excess_brown": "-0.0090",
+        "paint_coverage_pct": "20.75",
+        "mean_paint_sat": "0.3608"
+      },
+      {
+        "svg_filename": "69v_and_70r.svg",
+        "quire": "Q10",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5383",
+        "ink_brown_oxidation": "0.0563",
+        "ink_excess_brown": "-0.0848",
+        "paint_coverage_pct": "6.40",
+        "mean_paint_sat": "0.3037"
+      },
+      {
+        "svg_filename": "70v_(part).svg",
+        "quire": "Q10",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5660",
+        "ink_brown_oxidation": "0.1734",
+        "ink_excess_brown": "+0.0165",
+        "paint_coverage_pct": "13.03",
+        "mean_paint_sat": "0.3577"
+      },
+      {
+        "svg_filename": "71v_and_72r.svg",
+        "quire": "Q11",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.4774",
+        "ink_brown_oxidation": "0.1112",
+        "ink_excess_brown": "-0.0496",
+        "paint_coverage_pct": "4.96",
+        "mean_paint_sat": "0.3224"
+      },
+      {
+        "svg_filename": "72v_(part).svg",
+        "quire": "Q11",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5352",
+        "ink_brown_oxidation": "0.1761",
+        "ink_excess_brown": "+0.0036",
+        "paint_coverage_pct": "13.62",
+        "mean_paint_sat": "0.3732"
+      },
+      {
+        "svg_filename": "85r_(part)_(part_of_85-86_foldout).svg",
+        "quire": "Q14",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5964",
+        "ink_brown_oxidation": "0.1394",
+        "ink_excess_brown": "-0.0057",
+        "paint_coverage_pct": "8.59",
+        "mean_paint_sat": "0.3376"
+      },
+      {
+        "svg_filename": "85r_(part)_86v_(part)_(part_of_85-86_foldout).svg",
+        "quire": "Q14",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5563",
+        "ink_brown_oxidation": "0.1168",
+        "ink_excess_brown": "-0.0244",
+        "paint_coverage_pct": "13.87",
+        "mean_paint_sat": "0.3242"
+      },
+      {
+        "svg_filename": "85v_and_86r_(foldout).svg",
+        "quire": "Q14",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5620",
+        "ink_brown_oxidation": "0.0780",
+        "ink_excess_brown": "-0.0436",
+        "paint_coverage_pct": "10.82",
+        "mean_paint_sat": "0.3071"
+      },
+      {
+        "svg_filename": "86v_(part)_(part_of_85-86_foldout).svg",
+        "quire": "Q14",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5782",
+        "ink_brown_oxidation": "0.1399",
+        "ink_excess_brown": "-0.0130",
+        "paint_coverage_pct": "11.43",
+        "mean_paint_sat": "0.3390"
+      },
+      {
+        "svg_filename": "88v_and_89r.svg",
+        "quire": "Q15",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5400",
+        "ink_brown_oxidation": "0.0978",
+        "ink_excess_brown": "-0.0355",
+        "paint_coverage_pct": "14.36",
+        "mean_paint_sat": "0.3267"
+      },
+      {
+        "svg_filename": "89v_(part).svg",
+        "quire": "Q15",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5590",
+        "ink_brown_oxidation": "0.0962",
+        "ink_excess_brown": "-0.0489",
+        "paint_coverage_pct": "15.96",
+        "mean_paint_sat": "0.3380"
+      },
+      {
+        "svg_filename": "89v_(part)_and_90r.svg",
+        "quire": "Q15",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5411",
+        "ink_brown_oxidation": "0.0895",
+        "ink_excess_brown": "-0.0399",
+        "paint_coverage_pct": "13.69",
+        "mean_paint_sat": "0.3256"
+      },
+      {
+        "svg_filename": "90v_(part).svg",
+        "quire": "Q15",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5850",
+        "ink_brown_oxidation": "0.1085",
+        "ink_excess_brown": "-0.0327",
+        "paint_coverage_pct": "14.52",
+        "mean_paint_sat": "0.3552"
+      },
+      {
+        "svg_filename": "94v_and_95r.svg",
+        "quire": "Q17",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5177",
+        "ink_brown_oxidation": "0.1113",
+        "ink_excess_brown": "-0.0181",
+        "paint_coverage_pct": "20.73",
+        "mean_paint_sat": "0.3254"
+      },
+      {
+        "svg_filename": "95v_(part).svg",
+        "quire": "Q17",
+        "ink_valid": true,
+        "paint_valid": true,
+        "ink_luminance_mean": "0.5905",
+        "ink_brown_oxidation": "0.1116",
+        "ink_excess_brown": "-0.0295",
+        "paint_coverage_pct": "12.25",
+        "mean_paint_sat": "0.3425"
+      }
+    ],
+    "iiif_gatefolds_downloaded": 6,
+    "iiif_gatefold_measurements": [
+      {
+        "filename": "01_70v_part.jpg",
+        "label": "70v (part)",
+        "sha256_prefix": "b37f2eca0fe08752",
+        "width": 1400,
+        "height": 1339,
+        "ink_luminance_mean": "0.6015",
+        "ink_brown_oxidation": "0.1361",
+        "paint_coverage_pct": "9.25"
+      },
+      {
+        "filename": "02_70v_part.jpg",
+        "label": "70v (part)",
+        "sha256_prefix": "efeacb809c4f73da",
+        "width": 1400,
+        "height": 1739,
+        "ink_luminance_mean": "0.5663",
+        "ink_brown_oxidation": "0.1721",
+        "paint_coverage_pct": "12.98"
+      },
+      {
+        "filename": "03_72v_part.jpg",
+        "label": "72v (part)",
+        "sha256_prefix": "b13a89566aa17c54",
+        "width": 1400,
+        "height": 888,
+        "ink_luminance_mean": "0.5768",
+        "ink_brown_oxidation": "0.1522",
+        "paint_coverage_pct": "3.75"
+      },
+      {
+        "filename": "04_72v_part.jpg",
+        "label": "72v (part)",
+        "sha256_prefix": "770ffe18ac81fa34",
+        "width": 1400,
+        "height": 1745,
+        "ink_luminance_mean": "0.5322",
+        "ink_brown_oxidation": "0.1761",
+        "paint_coverage_pct": "13.71"
+      },
+      {
+        "filename": "05_102v_part.jpg",
+        "label": "102v (part)",
+        "sha256_prefix": "9d5dde0e10a10dbc",
+        "width": 1400,
+        "height": 1782,
+        "ink_luminance_mean": "0.5173",
+        "ink_brown_oxidation": "0.1107",
+        "paint_coverage_pct": "18.11"
+      },
+      {
+        "filename": "06_102v_part.jpg",
+        "label": "102v (part)",
+        "sha256_prefix": "742683df9bc238f6",
+        "width": 1400,
+        "height": 1823,
+        "ink_luminance_mean": "0.5423",
+        "ink_brown_oxidation": "0.1312",
+        "paint_coverage_pct": "20.88"
+      }
+    ],
+    "pharma_complete_20_verified": 20,
+    "pharma_complete_20_spearman_top": [
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "jar_count",
+        "text_feature": "total_tokens",
+        "spearman_rho": "+0.7061",
+        "abs_rho": 0.7061487878987625,
+        "p_value": "0.0009",
+        "_raw_p": 0.0008999100089991,
+        "track_fdr_q": "0.0126",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "tiered_lids",
+        "text_feature": "dense_prose_lines",
+        "spearman_rho": "+0.7136",
+        "abs_rho": 0.7136380748172433,
+        "p_value": "0.0009",
+        "_raw_p": 0.0008999100089991,
+        "track_fdr_q": "0.0126",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "jar_count",
+        "text_feature": "dense_prose_lines",
+        "spearman_rho": "+0.6841",
+        "abs_rho": 0.6840737554703157,
+        "p_value": "0.0012",
+        "_raw_p": 0.0011998800119988001,
+        "track_fdr_q": "0.0126",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "striped_or_banded_jars",
+        "text_feature": "dense_prose_lines",
+        "spearman_rho": "+0.6866",
+        "abs_rho": 0.6865843760534163,
+        "p_value": "0.0014",
+        "_raw_p": 0.0013998600139986002,
+        "track_fdr_q": "0.0126",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "striped_or_banded_jars",
+        "text_feature": "total_tokens",
+        "spearman_rho": "+0.6628",
+        "abs_rho": 0.6628195133268486,
+        "p_value": "0.0023",
+        "_raw_p": 0.0022997700229977,
+        "track_fdr_q": "0.0166",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "root_rows",
+        "text_feature": "short_label_rate",
+        "spearman_rho": "+0.6149",
+        "abs_rho": 0.6149494060149161,
+        "p_value": "0.0044",
+        "_raw_p": 0.004399560043995601,
+        "track_fdr_q": "0.0264",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "striped_or_banded_jars",
+        "text_feature": "ot_ok_rate",
+        "spearman_rho": "+0.6095",
+        "abs_rho": 0.609480191544333,
+        "p_value": "0.0056",
+        "_raw_p": 0.005599440055994401,
+        "track_fdr_q": "0.0276",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true
+      },
+      {
+        "track": "pharma_complete_20",
+        "visual_or_axis": "tall_jars",
+        "text_feature": "dense_prose_lines",
+        "spearman_rho": "+0.5908",
+        "abs_rho": 0.590788243504474,
+        "p_value": "0.0063",
+        "_raw_p": 0.006299370062993701,
+        "track_fdr_q": "0.0276",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true
+      }
+    ],
+    "pharma_complete_20_quire_anova": [
+      {
+        "track": "pharma_complete20_quires",
+        "feature": "short_jars",
+        "eta_squared": "0.4241",
+        "p_value": "0.0047",
+        "_raw_p": 0.0046995300469953,
+        "_eta2": 0.42408376963350797,
+        "group_means": {
+          "Q15_PHARMA": "0.4000",
+          "Q19_PHARMA": "2.2000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0282",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true
+      },
+      {
+        "track": "pharma_complete20_quires",
+        "feature": "root_rows",
+        "eta_squared": "0.2596",
+        "p_value": "0.0412",
+        "_raw_p": 0.041195880411958805,
+        "_eta2": 0.2596006144393241,
+        "group_means": {
+          "Q15_PHARMA": "1.7000",
+          "Q19_PHARMA": "3.0000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1236",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "pharma_complete20_quires",
+        "feature": "tiered_lids",
+        "eta_squared": "0.1506",
+        "p_value": "0.1258",
+        "_raw_p": 0.1257874212578742,
+        "_eta2": 0.15060240963855417,
+        "group_means": {
+          "Q15_PHARMA": "1.7000",
+          "Q19_PHARMA": "0.7000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1667",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "pharma_complete20_quires",
+        "feature": "jar_count",
+        "eta_squared": "0.1506",
+        "p_value": "0.1316",
+        "_raw_p": 0.13158684131586842,
+        "_eta2": 0.15060240963855426,
+        "group_means": {
+          "Q15_PHARMA": "1.7000",
+          "Q19_PHARMA": "2.7000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1667",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "pharma_complete20_quires",
+        "feature": "tall_jars",
+        "eta_squared": "0.1345",
+        "p_value": "0.1658",
+        "_raw_p": 0.16578342165783422,
+        "_eta2": 0.13445378151260506,
+        "group_means": {
+          "Q15_PHARMA": "1.3000",
+          "Q19_PHARMA": "0.5000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1667",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "pharma_complete20_quires",
+        "feature": "striped_or_banded_jars",
+        "eta_squared": "0.1309",
+        "p_value": "0.1667",
+        "_raw_p": 0.16668333166683333,
+        "_eta2": 0.13085621970920838,
+        "group_means": {
+          "Q15_PHARMA": "1.5000",
+          "Q19_PHARMA": "2.4000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1667",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      }
+    ],
+    "zodiac_complete_12_verified": 12,
+    "zodiac_complete_12_tub_anova": [
+      {
+        "track": "zodiac_complete12_tub_class",
+        "feature": "ot_ok_rate",
+        "eta_squared": "0.5225",
+        "p_value": "0.0369",
+        "_raw_p": 0.036896310368963105,
+        "_eta2": 0.5224512271865707,
+        "group_means": {
+          "bare_no_tub": "0.3201",
+          "mixed": "0.4067",
+          "red_dominant": "0.4567"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1476",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "zodiac_complete12_tub_class",
+        "feature": "final_y_rate",
+        "eta_squared": "0.4133",
+        "p_value": "0.0853",
+        "_raw_p": 0.0852914708529147,
+        "_eta2": 0.41327001091799603,
+        "group_means": {
+          "bare_no_tub": "0.4505",
+          "mixed": "0.3240",
+          "red_dominant": "0.3717"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1706",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "zodiac_complete12_tub_class",
+        "feature": "mean_token_len",
+        "eta_squared": "0.2957",
+        "p_value": "0.2049",
+        "_raw_p": 0.20487951204879512,
+        "_eta2": 0.2956780341601426,
+        "group_means": {
+          "bare_no_tub": "5.4092",
+          "mixed": "5.1580",
+          "red_dominant": "5.1228"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.2732",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      },
+      {
+        "track": "zodiac_complete12_tub_class",
+        "feature": "token_count",
+        "eta_squared": "0.1064",
+        "p_value": "0.6385",
+        "_raw_p": 0.6385361463853615,
+        "_eta2": 0.10644626208316645,
+        "group_means": {
+          "bare_no_tub": "115.3333",
+          "mixed": "110.0000",
+          "red_dominant": "95.0000"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.6385",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false
+      }
+    ],
+    "surviving_quires_with_ink_and_paint": 18,
+    "q13_q14_q15_closed_seams": [
+      {
+        "seam": "Q13 -> Q14",
+        "lex_cos": "0.2752",
+        "ink_cos": "-0.0838",
+        "paint_cos": "-0.0071",
+        "combined": "0.4099"
+      },
+      {
+        "seam": "Q14 -> Q15",
+        "lex_cos": "0.1583",
+        "ink_cos": "+0.3984",
+        "paint_cos": "+0.2478",
+        "combined": "0.4938"
+      }
+    ],
+    "complete_18_quire_perm_tests": [
+      {
+        "metric": "lex",
+        "obs_current_18_quires": "+0.2514",
+        "null_perm_mean": "+0.1875",
+        "p_value": "0.0002",
+        "_raw_p": 0.00019998000199980003,
+        "fdr_q": "0.0008"
+      },
+      {
+        "metric": "ink",
+        "obs_current_18_quires": "+0.2732",
+        "null_perm_mean": "-0.0352",
+        "p_value": "0.0035",
+        "_raw_p": 0.0034996500349965005,
+        "fdr_q": "0.0047"
+      },
+      {
+        "metric": "paint",
+        "obs_current_18_quires": "+0.1220",
+        "null_perm_mean": "-0.0542",
+        "p_value": "0.0867",
+        "_raw_p": 0.0866913308669133,
+        "fdr_q": "0.0867"
+      },
+      {
+        "metric": "comb",
+        "obs_current_18_quires": "+0.4830",
+        "null_perm_mean": "+0.3806",
+        "p_value": "0.0023",
+        "_raw_p": 0.0022997700229977,
+        "fdr_q": "0.0046"
+      }
+    ]
+  }
+}

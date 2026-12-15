@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "independent_researcher": "Tammy Lou Casey",
+    "source": "Local Beinecke MS 408 SVGs (19 panels) + Yale Beinecke IIIF 2002046 06_102v_part.jpg (102v2) — 20/20 complete",
+    "note": "100% visually verified across all 20 surviving Pharmaceutical EVA folios/panels (Rule P40)"
+  },
+  "folios": {
+    "87r": {"visually_verified_local": true, "has_jars": false, "jar_count": 0, "tall_jars": 0, "short_jars": 0, "tiered_lids": 0, "striped_or_banded_jars": 0, "root_rows": 0, "dominant_glaze": "uncolored"},
+    "87v": {"visually_verified_local": true, "has_jars": false, "jar_count": 0, "tall_jars": 0, "short_jars": 0, "tiered_lids": 0, "striped_or_banded_jars": 0, "root_rows": 0, "dominant_glaze": "uncolored"},
+    "88r": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 3, "short_jars": 0, "tiered_lids": 3, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "red_and_green"},
+    "88v": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 3, "short_jars": 0, "tiered_lids": 3, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "red_and_green"},
+    "89r1": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 2, "short_jars": 1, "tiered_lids": 3, "striped_or_banded_jars": 1, "root_rows": 3, "dominant_glaze": "red"},
+    "89r2": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 1, "short_jars": 2, "tiered_lids": 3, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "green_and_red"},
+    "89v1": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 2, "short_jars": 1, "tiered_lids": 3, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "blue_and_green"},
+    "89v2": {"visually_verified_local": true, "has_jars": true, "jar_count": 2, "tall_jars": 2, "short_jars": 0, "tiered_lids": 2, "striped_or_banded_jars": 2, "root_rows": 2, "dominant_glaze": "blue_and_green"},
+    "90r1": {"visually_verified_local": true, "has_jars": false, "jar_count": 0, "tall_jars": 0, "short_jars": 0, "tiered_lids": 0, "striped_or_banded_jars": 0, "root_rows": 0, "dominant_glaze": "uncolored"},
+    "90r2": {"visually_verified_local": true, "has_jars": false, "jar_count": 0, "tall_jars": 0, "short_jars": 0, "tiered_lids": 0, "striped_or_banded_jars": 0, "root_rows": 0, "dominant_glaze": "uncolored"},
+    "99r": {"visually_verified_local": true, "has_jars": true, "jar_count": 4, "tall_jars": 0, "short_jars": 4, "tiered_lids": 1, "striped_or_banded_jars": 3, "root_rows": 4, "dominant_glaze": "red"},
+    "99v": {"visually_verified_local": true, "has_jars": true, "jar_count": 4, "tall_jars": 1, "short_jars": 3, "tiered_lids": 2, "striped_or_banded_jars": 4, "root_rows": 4, "dominant_glaze": "red"},
+    "100r": {"visually_verified_local": true, "has_jars": true, "jar_count": 2, "tall_jars": 0, "short_jars": 2, "tiered_lids": 0, "striped_or_banded_jars": 1, "root_rows": 3, "dominant_glaze": "red"},
+    "100v": {"visually_verified_local": true, "has_jars": true, "jar_count": 1, "tall_jars": 0, "short_jars": 1, "tiered_lids": 0, "striped_or_banded_jars": 1, "root_rows": 3, "dominant_glaze": "red_and_blue"},
+    "101r": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 0, "short_jars": 3, "tiered_lids": 0, "striped_or_banded_jars": 2, "root_rows": 3, "dominant_glaze": "blue"},
+    "101v": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 0, "short_jars": 3, "tiered_lids": 0, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "red_and_blue"},
+    "102r1": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 0, "short_jars": 3, "tiered_lids": 0, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "red"},
+    "102r2": {"visually_verified_local": true, "has_jars": true, "jar_count": 3, "tall_jars": 0, "short_jars": 3, "tiered_lids": 0, "striped_or_banded_jars": 3, "root_rows": 3, "dominant_glaze": "red_and_green"},
+    "102v1": {"visually_verified_local": true, "has_jars": true, "jar_count": 2, "tall_jars": 2, "short_jars": 0, "tiered_lids": 2, "striped_or_banded_jars": 2, "root_rows": 2, "dominant_glaze": "red_and_blue"},
+    "102v2": {"visually_verified_local": true, "visually_verified_iiif": true, "has_jars": true, "jar_count": 2, "tall_jars": 2, "short_jars": 0, "tiered_lids": 2, "striped_or_banded_jars": 2, "root_rows": 2, "dominant_glaze": "red_and_blue", "iiif_file": "06_102v_part.jpg"}
+  }
+}
+

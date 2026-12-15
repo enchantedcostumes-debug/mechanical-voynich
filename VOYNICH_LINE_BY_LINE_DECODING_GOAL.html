@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOYNICH MS 408: LINE-BY-LINE STRUCTURAL DECODING GOAL &amp; ROADMAP · The Mechanical Voynich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
+</head>
+<body>
+    <div id="mvHeaderMount" data-active-nav="monograph"></div>
+    <main class="standalone-page-container">
+        <article class="paper-container" style="padding:2rem 2.4rem; border-radius:12px; border:1px solid var(--vellum-border-strong);">
+<h1>VOYNICH MS 408: LINE-BY-LINE STRUCTURAL DECODING GOAL &amp; ROADMAP</h1>
+<p><strong>Author:</strong> Tammy Lou Casey <strong>Repository Domain:</strong> <code>services/voynich/research/</code> <strong>Axiom Floor:</strong> <code>AX-01</code> through <code>AX-10</code> (<a href="VOYNICH_EPISTEMOLOGICAL_AXIOMS_AND_THEORIES.html">VOYNICH_EPISTEMOLOGICAL_AXIOMS_AND_THEORIES.md</a>)</p>
+<hr />
+<h2>1. Strategic Goal Statement</h2>
+<p>Advance Beinecke MS 408 analysis from <strong>paragraph-level clinical exegesis</strong> (<code>223</code> recipe reconstructions and folio botanical profiles) to <strong>verified, line-by-line interlinear slot parsing</strong> across all <code>5,215</code> manuscript lines—starting with the <code>1,083</code>-line Recipe corpus (<code>f103r</code>–<code>f116v</code>)—while enforcing strict zero-fabrication controls (Rule P40) and holding any phonetic or natural-language decipherment claim to pre-registered statistical falsification (<code>AX-01</code>–<code>AX-10</code>).</p>
+<hr />
+<h2>2. Empirical Baseline (Why Literal Line-by-Line Prose Translation Is Blocked Today)</h2>
+<ol>
+<li><strong>Near-Zero Token-to-Token Prose Syntax (<code>&lt;1%</code> Entropy):</strong> Neighboring token identity predicts the next token by <code>&lt;1%</code> of token entropy (<code>arXiv:2608.17096</code>), whereas line boundaries carry steep positional constraints (<code>AX-07</code>: line-initial gallows <code>&gt;4x</code> baseline, terminal <code>-y</code>/<code>-m</code>/<code>-am</code>, zero cross-line hyphenation).</li>
+<li><strong>Low Character Entropy &amp; High Singleton Ratio:</strong> Conditional entropy (<code>h2 ≈ 2.0–2.4</code> bits/char) sits near half of medieval European languages (<code>~4.0</code> bits), and <code>70%</code> of word types are singletons (<code>AX-06</code>).</li>
+<li><strong>Falsified Label/Crib Anchors (<code>AX-08</code>–<code>AX-10</code>):</strong></li>
+</ol>
+<ul>
+<li>Formalized Oocephalus Test (<code>n = 32</code>, <code>10,000</code> permutations): pharmaceutical jar labels do not recur on matching herbal folios above chance (<code>Z = +0.631</code>, <code>p = 0.3517</code>).</li>
+<li>Organ Label Benchmark: <code>93.3%</code> (<code>139/149</code>) of pharma labels are unique words with no correlation to drawn plant parts (<code>chi2 = 8.42</code>, <code>p = 0.751</code>).</li>
+<li>Zodiac Concordance: star labels (<code>otal</code>, <code>okaly</code>) repeat across incompatible signs.</li>
+</ul>
+<ol>
+<li><strong>Word-Boundary Segmentation Noise:</strong> Physical coordinate clustering (<code>arXiv:2608.17096</code>, <code>AUC = 0.905</code>) shows transcriber-flagged uncertain spaces behave like word-internal glyph gaps.</li>
+</ol>
+<hr />
+<h2>3. Five-Milestone Execution Plan</h2>
+<h3>Milestone 1: Interlinear Slot-by-Slot Recipe Parser (<code>f103r</code>–<code>f116v</code>) — <em>Completed Baseline</em></h3>
+<ul>
+<li><strong>Implementation:</strong> [build_interlinear_recipe_parser.py](build_interlinear_recipe_parser.py) &amp; sentinel [test_interlinear_recipe_parser.py](test_interlinear_recipe_parser.py).</li>
+<li><strong>Outputs:</strong> <code>dist/VOYNICH_RECIPE_INTERLINEAR_PARSED.json</code> and <a href="VOYNICH_RECIPE_INTERLINEAR_REPORT.html">VOYNICH_RECIPE_INTERLINEAR_REPORT.md</a>.</li>
+<li><strong>Measured Empirical Baseline:</strong> Across <code>223</code> recipes (<code>1,083</code> lines, <code>10,679</code> tokens), deterministic slot tagging resolves <strong><code>8,119</code> tokens (<code>76.0%</code>)</strong>: <code>SIMPLEX_BRIDGE</code> (<code>2,977</code>, <code>27.9%</code>), <code>THERMAL_BENCH_OP</code> (<code>1,893</code>, <code>17.7%</code>), <code>LIQUID_VEHICLE</code> (<code>1,233</code>, <code>11.5%</code>), <code>ZODIAC_BRIDGE</code> (<code>1,107</code>, <code>10.4%</code>), <code>MINIM_POSOLOGY</code> (<code>395</code>, <code>3.7%</code>), <code>INCIPIT_GALLOWS</code> (<code>223</code>, <code>2.1%</code>), <code>LINE_FINAL_STATE</code> (<code>220</code>, <code>2.1%</code>), and <code>LINE_INITIAL_GALLOWS</code> (<code>71</code>, <code>0.7%</code>). The remaining <strong><code>2,560</code> tokens (<code>24.0%</code>)</strong> remain honestly tagged <code>UNRESOLVED_CORE</code> without fabricated glosses.</li>
+<li><strong>Key Discovery in <code>UNRESOLVED_CORE</code>:</strong> Top unresolved tokens decompose into two concrete clusters: (a) prefixed minim/closure variants (<code>okain</code> 74x, <code>dain</code> 53x, <code>okeedy</code> 45x, <code>qotaiin</code> 39x, <code>saiin</code> 37x, <code>kaiin</code> 27x, <code>qotedy</code> 26x) and (b) <strong>Currier B recipe-exclusive <code>lk-</code> tokens</strong> (<code>lkaiin</code> 40x, <code>lkain</code> 29x, <code>lkar</code> 21x, <code>lshey</code> 11x) with <strong>0 occurrences</strong> in Herbal (<code>f1r</code>–<code>f66v</code>) or Pharma (<code>f87r</code>–<code>f102v</code>).</li>
+<li><strong>Exit Gate:</strong> <code>223/223</code> recipes parsed line-by-line; within-line positional ordering measured with exact <code>fractions.Fraction</code>; zero fabricated glosses.</li>
+</ul>
+<h3>Milestone 2: Physical Glyph-Gap Token Boundary Normalization</h3>
+<ul>
+<li><strong>Problem:</strong> Naive <code>.</code>-splitting of EVA transcriptions inherits uncertain word-space splits.</li>
+<li><strong>Action:</strong> Merge narrow uncertain glyph gaps using physical image coordinate spacing before running morpheme decomposition across <code>voynich_full_text_new.txt</code>.</li>
+<li><strong>Exit Gate:</strong> Re-measure <code>h2</code>, singleton ratio, and <code>UNRESOLVED_CORE</code> vocabulary collapse after merging word-internal splits.</li>
+</ul>
+<h3>Milestone 3: Behavioral Clustering of <code>UNRESOLVED_CORE</code> &amp; <code>470</code> Bridge Tokens — <em>Completed Empirical Scan</em></h3>
+<ul>
+<li><strong>Constraint (<code>AX-05</code>):</strong> Strictly partition <strong>Currier A</strong> (<code>Herbal</code>/<code>Zodiac</code>) from <strong>Currier B</strong> (<code>Balneo</code>/<code>Recipes</code>)—never fit one unified lexicon across the <code>82.9%</code> vocabulary disjunction.</li>
+<li><strong>Implementation:</strong> [build_recipe_behavioral_clusters.py](build_recipe_behavioral_clusters.py) &amp; sentinel [test_recipe_behavioral_clusters.py](test_recipe_behavioral_clusters.py).</li>
+<li><strong>Outputs:</strong> <code>dist/VOYNICH_RECIPE_BEHAVIORAL_CLUSTERS.json</code> and <a href="VOYNICH_RECIPE_BEHAVIORAL_CLUSTERS.html">VOYNICH_RECIPE_BEHAVIORAL_CLUSTERS.md</a>.</li>
+<li><strong>Measured Results:</strong> All <code>2,560</code> <code>UNRESOLVED_CORE</code> occurrences (<code>1,310</code> unique types) are partitioned into <code>76</code> clustered types (<code>freq &gt;= 5</code>) covering <strong><code>1,042</code> tokens (<code>40.7%</code>)</strong> and <code>1,234</code> long-tail types (<code>1,518</code> tokens, <code>59.3%</code>):</li>
+<li><code>PREFIXED_MINIM_VARIANT</code>: <code>14</code> types / <code>331</code> tokens (<code>12.9%</code>) — e.g. <code>okain</code> (<code>74x</code>, <code>85.1%</code> Currier B), <code>dain</code> (<code>53x</code>, <code>p_zone = 0.0010</code>), <code>saiin</code> (<code>37x</code>, <code>25/37</code> at <code>LINE_START</code>, <code>p_zone = 0.0010</code>), <code>qotaiin</code> (<code>39x</code>).</li>
+<li><code>SHORT_PARTICLE_OPERAND</code>: <code>14</code> types / <code>165</code> tokens (<code>6.4%</code>) — e.g. <code>dal</code> (<code>27x</code>, mean pos <code>0.698</code>, <code>p_zone = 0.0020</code>), <code>s</code> (<code>12x</code>, <code>8/12</code> immediately preceding <code>MINIM_POSOLOGY</code>, evidencing <code>.</code>-split word fragmentation).</li>
+<li><code>CURRIER_B_LK_OPERATOR</code>: <code>11</code> types / <code>147</code> tokens (<code>5.7%</code>) — <code>lkaiin</code> (<code>40x</code>), <code>lkain</code> (<code>29x</code>), <code>lkar</code> (<code>21x</code>), <code>lky</code> (<code>11x</code>), plus <code>lsh-</code>/<code>lch-</code> relatives (<code>lshey</code> <code>11x</code>, <code>lcheey</code> <code>10x</code>), all with <strong><code>0</code> occurrences</strong> in Herbal (<code>f1r</code>–<code>f66v</code>) and Pharma (<code>f87r</code>–<code>f102v</code>).</li>
+<li><code>PREFIXED_CLOSURE_EDY</code>: <code>10</code> types / <code>146</code> tokens (<code>5.7%</code>) — <code>okeedy</code> (<code>45x</code>), <code>qotedy</code> (<code>26x</code>), <code>qopchedy</code> (<code>21x</code>), <code>qoeedy</code> (<code>12x</code>).</li>
+<li><code>OTHER_CURRIER_B_CORE</code>: <code>27</code> types / <code>253</code> tokens (<code>9.9%</code>) — e.g. <code>dair</code> (<code>29x</code>, <code>p_zone = 0.0010</code>), <code>okeeo</code> (<code>10x</code>, <code>p_formula = 0.0040</code>).</li>
+<li><strong>Exit Gate:</strong> <code>2,560</code> <code>UNRESOLVED_CORE</code> tokens conserved; contextual signatures measured with <code>1,000</code>-trial seeded permutation nulls.</li>
+</ul>
+<h3>Milestone 4: Blind Greyscale Botanical Inter-Rater Anchor (<code>Phase 0</code>)</h3>
+<ul>
+<li><strong>Constraint:</strong> Resolve plant identity drift before linking herbal folio names to text bridges.</li>
+<li><strong>Action:</strong> Panel <code>N &gt;= 5</code> independent botanists on greyscale-only herbal images (<code>f1r</code>–<code>f66v</code>, removing later overpainting artifacts) with provenance controls, computing Krippendorff's <code>alpha</code>.</li>
+<li><strong>Exit Gate:</strong> Require <code>alpha &gt;= 0.4</code> at species level before any lexical plant-name hypothesis proceeds.</li>
+</ul>
+<h3>Milestone 5: Pre-Registered Held-Out Permutation Validation (Plaintext Gate)</h3>
+<ul>
+<li><strong>Action:</strong> Any proposed phonetic, dialectal (e.g., Occitan/Northern Italian), or operational translation key must pre-register its target vocabulary and distance metric, clear <code>AX-01</code>–<code>AX-10</code>, and beat <code>&gt;= 10^5</code> refit permutations on held-out lines (<code>p &lt; 10^-3</code>).</li>
+</ul>
+<hr />
+<h2>Academic References &amp; Codicological Bibliography</h2>
+<ul>
+<li><strong>Beinecke Library</strong>: Yale University Beinecke Rare Book and Manuscript Library. (c. 1404&ndash;1438). <em>Voynich Manuscript</em> [Digital Facsimile MS 408]. Yale University Digital Collections. https://collections.library.yale.edu/catalog/2002046</li>
+<li><strong>Hodgins, G. W. L.</strong> (2011). <em>Radiocarbon Dating of the Voynich Manuscript Parchment</em>. NSF Arizona AMS Laboratory, University of Arizona &amp; Yale University Beinecke Library.</li>
+<li><strong>McCrone Associates</strong>. (2009). <em>Microanalytic Pigment, Fiber, and Ink Characterization of Beinecke MS 408</em>. McCrone Research Institute Report to Yale University Library.</li>
+<li><strong>Casey, T. L.</strong> (2026). <em>The Mechanical Voynich: Interactive SVG Concordance Atlas and Iatromathematical Exegesis of Beinecke MS 408</em> (Independent Researcher: Tammy Lou Casey). https://voynich.ozark-oracle.com</li>
+<li><strong>Palmer, R.</strong> (1985). Medical botany in northern Italy in the Renaissance. <em>Journal of the Royal Society of Medicine</em>, 78(2), 149&ndash;157. https://doi.org/10.1177/014107688507800216</li>
+<li><strong>Steneck, N. H.</strong> (1974). <em>Science and Creation in the Middle Ages: The Art and Mind of Henry of Langenstein</em>. University of Notre Dame Press.</li>
+<li><strong>K&ouml;hler, F. E.</strong> (1887). <em>K&ouml;hler's Medizinal-Pflanzen in naturgetreuen Abbildungen mit kurz erl&auml;uterndem Texte</em>. Gera-Untermhaus.</li>
+<li><strong>Segre, A.</strong> (1998). <em>Il Trattato de Herbis dell'Erbario Estense: Codice Modena Lat. 993</em>. Franco Maria Ricci.</li>
+<li><strong>Zandbergen, R.</strong> (2017). <em>Analysis of Currier Hand A and B Segregation in MS 408</em>. Voynich Information Portal.</li>
+</ul>
+
+        </article>
+    </main>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+</body>
+</html>

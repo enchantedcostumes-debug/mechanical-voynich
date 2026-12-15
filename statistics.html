@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
 </head>
 <body>
     <div id="mvHeaderMount" data-active-nav="statistics"></div>
@@ -200,16 +200,166 @@
             </article>
         </section>
 
+        <section class="stats-section" aria-label="Batch 5B 10-Invariant Benchmark, Self-Citation Stripping &amp; Kober Triplets">
+            <article class="stats-card stats-accent-rubric">
+                <div class="stats-card-head">
+                    <h2>10-Invariant Comparative Benchmark &amp; Self-Citation Stripping (AX-44 &ndash; AX-46)</h2>
+                    <span class="stats-pill stats-pill-rubric">MS 408: 10/10 (5/5 Language-Agnostic)</span>
+                </div>
+                <p class="stats-card-lead">
+                    Evaluated on identical <span class="stats-mono">5,207</span>-line geometry (<span class="stats-mono">37,025</span> running tokens; <span class="stats-mono">RNG_SEED=408</span>, <span class="stats-mono">10,000</span> permutations), <strong>Beinecke MS 408</strong> clears all 10 structural invariants (<span class="stats-mono">5/5</span> language-agnostic). Same-folio local echo (<span class="stats-mono">d_L &le; 1</span>) runs at <span class="stats-mono">1.88x</span> at lag 1 (<span class="stats-mono">q = 0.0001</span>), explaining roughly half of <span class="stats-mono">Len_r1</span> (<span class="stats-mono">+0.1399 &rarr; +0.0714</span>), yet stripping every <span class="stats-mono">W=20</span> <span class="stats-mono">d_L &le; 1</span> self-citation raises <span class="stats-mono">Core MI</span> from <span class="stats-mono">1.7869</span> to <span class="stats-mono">2.9143</span> bits. Cross-folio (<span class="stats-mono">LOFO</span>, <span class="stats-mono">q = 0.0002</span>) and cross-quire (<span class="stats-mono">LOQO</span>, <span class="stats-mono">q = 0.0002</span>) prediction persists across Currier A, B, and Scribes 1&ndash;4.
+                </p>
+                <div style="overflow-x:auto; margin-top:0.75rem;">
+                    <table class="academic-table">
+                        <thead>
+                            <tr>
+                                <th>Model / Baseline</th>
+                                <th>Class</th>
+                                <th>10-Invariant Score</th>
+                                <th>5-LA Score</th>
+                                <th>h2 (bits)</th>
+                                <th>Sing %</th>
+                                <th>4-Slot %</th>
+                                <th>y &rarr; q</th>
+                                <th>Len_r1</th>
+                                <th>Open Gallows</th>
+                                <th>Core MI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>MS_408_OBSERVED</strong></td>
+                                <td>Primary Corpus</td>
+                                <td><strong>10/10</strong></td>
+                                <td><strong>5/5</strong></td>
+                                <td>2.168</td>
+                                <td>71.1%</td>
+                                <td>85.6%</td>
+                                <td>1.77x</td>
+                                <td>+0.1399</td>
+                                <td>7.83x</td>
+                                <td>1.7869</td>
+                            </tr>
+                            <tr>
+                                <td>GEN_MODEL_5_CONSOLIDATED</td>
+                                <td>Two-Layer Generator</td>
+                                <td><strong>9/10</strong></td>
+                                <td>4/5</td>
+                                <td>2.361</td>
+                                <td>67.9%</td>
+                                <td>84.4%</td>
+                                <td>1.54x</td>
+                                <td>+0.0743</td>
+                                <td>7.86x</td>
+                                <td>1.9281</td>
+                            </tr>
+                            <tr>
+                                <td>GEN_MODEL_6_LEN_COUPLED</td>
+                                <td>Two-Layer Generator</td>
+                                <td>8/10</td>
+                                <td>4/5</td>
+                                <td>2.315</td>
+                                <td>67.6%</td>
+                                <td>84.5%</td>
+                                <td>1.31x</td>
+                                <td>+0.0722</td>
+                                <td>7.35x</td>
+                                <td>1.9486</td>
+                            </tr>
+                            <tr>
+                                <td>GEN_TIMM_SCHINNER_SELF_CITATION</td>
+                                <td>Published Hoax (2020)</td>
+                                <td>5/10</td>
+                                <td>4/5</td>
+                                <td>3.218</td>
+                                <td>82.0%</td>
+                                <td>45.7%</td>
+                                <td>0.86x</td>
+                                <td>+0.1042</td>
+                                <td>0.94x</td>
+                                <td>5.9869</td>
+                            </tr>
+                            <tr>
+                                <td>NATLANG_HEBREW_ABJAD</td>
+                                <td>Natural Control (42k)</td>
+                                <td>4/10</td>
+                                <td>2/5</td>
+                                <td>3.608</td>
+                                <td>61.6%</td>
+                                <td>4.4%</td>
+                                <td>1.51x</td>
+                                <td>+0.0523</td>
+                                <td>1.13x</td>
+                                <td>8.6226</td>
+                            </tr>
+                            <tr>
+                                <td>GEN_RUGG_CARDAN_GRILLE</td>
+                                <td>Published Grille (2004)</td>
+                                <td>3/10</td>
+                                <td>2/5</td>
+                                <td>2.066</td>
+                                <td>0.0%</td>
+                                <td>93.4%</td>
+                                <td>0.98x</td>
+                                <td>-0.0229</td>
+                                <td>1.11x</td>
+                                <td>0.3332</td>
+                            </tr>
+                            <tr>
+                                <td>NATLANG_ENGLISH_PROSE / ABJAD</td>
+                                <td>Natural Controls (42k)</td>
+                                <td>3/10</td>
+                                <td>1/5</td>
+                                <td>3.205 / 3.042</td>
+                                <td>42.9% / 41.2%</td>
+                                <td>16.4% / 37.5%</td>
+                                <td>2.12x / 1.47x</td>
+                                <td>-0.1347 / -0.0832</td>
+                                <td>1.21x</td>
+                                <td>3.5757 / 2.7697</td>
+                            </tr>
+                            <tr>
+                                <td>VERBOSE_HOMOPHONIC_TABLE</td>
+                                <td>Homophonic Cipher</td>
+                                <td>3/10</td>
+                                <td>1/5</td>
+                                <td>1.979</td>
+                                <td>0.0%</td>
+                                <td>86.7%</td>
+                                <td>1.03x</td>
+                                <td>+0.0033</td>
+                                <td>1.80x</td>
+                                <td>0.0197</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin:0.85rem 0 0; font-size:0.93rem; color:var(--ink);">
+                    <strong>AX-45 Kober Paradigms &amp; Recipe Numeral Null:</strong> Unsupervised <span class="stats-mono">(L, R)</span> context mining extracts <strong>53 complete Kober inflection grids</strong> (<span class="stats-mono">&ge; 3 &times; &ge; 3</span> cells, <span class="stats-mono">Same-Core cosine 0.3652 &gt; Same-Suffix 0.3085</span>, contrast <span class="stats-mono">q = 0.0003</span>), while <span class="stats-mono">RECIPE_STARS</span> yields <strong>0 isolated closed-set numeral/dosage classes</strong> (<span class="stats-mono">FDR q = 1.0000</span> across substitution clusters).
+                    Inspect the full report in <a href="VOYNICH_BATCH5B_DEEP_MECHANISMS_REPORT.html" style="color:var(--rubric); font-weight:700;">Batch 5B Report</a> or download <a href="data/research_json/VOYNICH_BATCH5B_DEEP_MECHANISMS.json" download="VOYNICH_BATCH5B_DEEP_MECHANISMS.json" style="color:var(--azurite); font-weight:700;">VOYNICH_BATCH5B_DEEP_MECHANISMS.json</a>.
+                </p>
+            </article>
+        </section>
+
         <section class="stats-section">
             <article class="stats-card stats-accent-azurite">
                 <div class="stats-card-head">
                     <h2>Verified Literature &amp; Archival References</h2>
-                    <span class="stats-pill stats-pill-azurite">5 Primary Citations</span>
+                    <span class="stats-pill stats-pill-azurite">8 Primary Citations</span>
                 </div>
                 <ol class="stats-ref-list">
                     <li>
                         <strong>Yale Beinecke Rare Book &amp; Manuscript Library</strong>. Beinecke MS 408 Digital Facsimile &amp; Catalog Record.
                         <a href="https://collections.library.yale.edu/catalog/2002046" target="_blank" rel="noopener">https://collections.library.yale.edu/catalog/2002046</a>
+                    </li>
+                    <li>
+                        <strong>Kober, A. E. (1946)</strong>. Inflection in Linear Class B: I &mdash; Declension. <em>American Journal of Archaeology</em>, 50(2), 268&ndash;276.
+                    </li>
+                    <li>
+                        <strong>Rugg, G. (2004)</strong>. An elegant hoax? A possible solution to the Voynich manuscript. <em>Cryptologia</em>, 28(1), 31&ndash;46.
+                    </li>
+                    <li>
+                        <strong>Timm, T., &amp; Schinner, A. (2020)</strong>. A possible generating algorithm of the Voynich manuscript. <em>Cryptologia</em>, 44(1), 1&ndash;19.
                     </li>
                     <li>
                         <strong>Greshko, M. A. (2025)</strong>. The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext. <em>Cryptologia</em>.
@@ -232,8 +382,8 @@
         </section>
     </main>
 
-    <script src="js/voynich_header.js?v=20261130f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130f"></script>
-    <script src="js/statistics.js"></script>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+    <script src="js/statistics.js?v=20261208b"></script>
 </body>
 </html>

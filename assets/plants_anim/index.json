@@ -1,0 +1,306 @@
+{
+  "count": 43,
+  "plants": {
+    "f33v": {
+      "id": "f33v_sunflower",
+      "title": "Double Starburst Sunflower",
+      "folio": "Beinecke MS 408 f33v",
+      "gif": "assets/plants_anim/f33v.gif",
+      "cel_strip": "assets/cels/f33v_sunflower_cel.png"
+    },
+    "f2v": {
+      "id": "f2v_bluebulb",
+      "title": "Green Pad-Leaf & Lily Bell",
+      "folio": "Beinecke MS 408 f2v",
+      "gif": "assets/plants_anim/f2v.gif",
+      "cel_strip": "assets/cels/f2v_bluebulb_cel.png"
+    },
+    "f9v": {
+      "id": "f9v_violet",
+      "title": "Four-Bloom Blue Violet",
+      "folio": "Beinecke MS 408 f9v",
+      "gif": "assets/plants_anim/f9v.gif",
+      "cel_strip": "assets/cels/f9v_violet_cel.png"
+    },
+    "f1v": {
+      "id": "f1v_henbane",
+      "title": "Half-Tint Leaf & Acorn Crown",
+      "folio": "Beinecke MS 408 f1v",
+      "gif": "assets/plants_anim/f1v.gif",
+      "cel_strip": "assets/cels/f1v_henbane_cel.png"
+    },
+    "f25v": {
+      "id": "f25v_snakeweed",
+      "title": "Eleven-Leaf Starburst Crown",
+      "folio": "Beinecke MS 408 f25v",
+      "gif": "assets/plants_anim/f25v.gif",
+      "cel_strip": "assets/cels/f25v_snakeweed_cel.png"
+    },
+    "f26v": {
+      "id": "f26v_weirdplant",
+      "title": "Fern-Arm Blue Bell & Tangled-Knot Root",
+      "folio": "Beinecke MS 408 f26v",
+      "gif": "assets/plants_anim/f26v.gif",
+      "cel_strip": "assets/cels/f26v_weirdplant_cel.png"
+    },
+    "f38v": {
+      "id": "f38v_iris",
+      "title": "Diamond-Scale Tower & Blue Rosette",
+      "folio": "Beinecke MS 408 f38v",
+      "gif": "assets/plants_anim/f38v.gif",
+      "cel_strip": "assets/cels/f38v_iris_cel.png"
+    },
+    "f41v": {
+      "id": "f41v_weirdroot",
+      "title": "Double Crimson-Radish & Dotted Umbel",
+      "folio": "Beinecke MS 408 f41v",
+      "gif": "assets/plants_anim/f41v.gif",
+      "cel_strip": "assets/cels/f41v_weirdroot_cel.png"
+    },
+    "f51v": {
+      "id": "f51v_weirdplant",
+      "title": "Serpentine Coiled-Leaf & Blue Raceme",
+      "folio": "Beinecke MS 408 f51v",
+      "gif": "assets/plants_anim/f51v.gif",
+      "cel_strip": "assets/cels/f51v_weirdplant_cel.png"
+    },
+    "f65r": {
+      "id": "f65r_redblossom",
+      "title": "Star-Umbel & Crimson Rosary-Bead Root",
+      "folio": "Beinecke MS 408 f65r",
+      "gif": "assets/plants_anim/f65r.gif",
+      "cel_strip": "assets/cels/f65r_redblossom_cel.png"
+    },
+    "f2r": {
+      "id": "f2r_wormwood",
+      "title": "Wormwood / Thistle-Crown & Coiled Root",
+      "folio": "Beinecke MS 408 f2r",
+      "gif": "assets/plants_anim/f2r.gif",
+      "cel_strip": "assets/cels/f2r_wormwood_cel.png"
+    },
+    "f3r": {
+      "id": "f3r_plantain",
+      "title": "Plantain / Two-Tone Striped Blade Stack",
+      "folio": "Beinecke MS 408 f3r",
+      "gif": "assets/plants_anim/f3r.gif",
+      "cel_strip": "assets/cels/f3r_plantain_cel.png"
+    },
+    "f3v": {
+      "id": "f3v_peony",
+      "title": "Peony / Blue-Cup Bloom & Segmented Rhizome",
+      "folio": "Beinecke MS 408 f3v",
+      "gif": "assets/plants_anim/f3v.gif",
+      "cel_strip": "assets/cels/f3v_peony_cel.png"
+    },
+    "f4r": {
+      "id": "f4r_ladysmantle",
+      "title": "Lady's Mantle / Red-and-Green Sprig Spray",
+      "folio": "Beinecke MS 408 f4r",
+      "gif": "assets/plants_anim/f4r.gif",
+      "cel_strip": "assets/cels/f4r_ladysmantle_cel.png"
+    },
+    "f4v": {
+      "id": "f4v_centaury",
+      "title": "Centaury / Blue Bell & Crescent-Leaf Stalk",
+      "folio": "Beinecke MS 408 f4v",
+      "gif": "assets/plants_anim/f4v.gif",
+      "cel_strip": "assets/cels/f4v_centaury_cel.png"
+    },
+    "f5r": {
+      "id": "f5r_celandine",
+      "title": "Greater Celandine / Twin Crescent-Leaf Hood",
+      "folio": "Beinecke MS 408 f5r",
+      "gif": "assets/plants_anim/f5r.gif",
+      "cel_strip": "assets/cels/f5r_celandine_cel.png"
+    },
+    "f5v": {
+      "id": "f5v_hellebore",
+      "title": "Black Hellebore / Crimson-Star Woodland Herb",
+      "folio": "Beinecke MS 408 f5v",
+      "gif": "assets/plants_anim/f5v.gif",
+      "cel_strip": "assets/cels/f5v_hellebore_cel.png"
+    },
+    "f6r": {
+      "id": "f6r_monkshood",
+      "title": "Monkshood / Red-Lipped Urn Buds & Bulb",
+      "folio": "Beinecke MS 408 f6r",
+      "gif": "assets/plants_anim/f6r.gif",
+      "cel_strip": "assets/cels/f6r_monkshood_cel.png"
+    },
+    "f6v": {
+      "id": "f6v_mandrake",
+      "title": "Mandrake / Spiky Blue-Green Thistle Globes",
+      "folio": "Beinecke MS 408 f6v",
+      "gif": "assets/plants_anim/f6v.gif",
+      "cel_strip": "assets/cels/f6v_mandrake_cel.png"
+    },
+    "f7r": {
+      "id": "f7r_comfrey",
+      "title": "Comfrey / Seven-Ray Starburst & Red Root",
+      "folio": "Beinecke MS 408 f7r",
+      "gif": "assets/plants_anim/f7r.gif",
+      "cel_strip": "assets/cels/f7r_comfrey_cel.png"
+    },
+    "f7v": {
+      "id": "f7v_solomonsseal",
+      "title": "Solomon's Seal / Crimson-Drop Crown & Rosette",
+      "folio": "Beinecke MS 408 f7v",
+      "gif": "assets/plants_anim/f7v.gif",
+      "cel_strip": "assets/cels/f7v_solomonsseal_cel.png"
+    },
+    "f8r": {
+      "id": "f8r_stjohnswort",
+      "title": "St. John's Wort / Broad Leaf Crown & Lacy Root",
+      "folio": "Beinecke MS 408 f8r",
+      "gif": "assets/plants_anim/f8r.gif",
+      "cel_strip": "assets/cels/f8r_stjohnswort_cel.png"
+    },
+    "f8v": {
+      "id": "f8v_bladdercampion",
+      "title": "Bladder Campion / Oval-Leaf & Red-Bud Stem",
+      "folio": "Beinecke MS 408 f8v",
+      "gif": "assets/plants_anim/f8v.gif",
+      "cel_strip": "assets/cels/f8v_bladdercampion_cel.png"
+    },
+    "f9r": {
+      "id": "f9r_sage",
+      "title": "Sage / Red-Stemmed Lobed Bush & Claw Root",
+      "folio": "Beinecke MS 408 f9r",
+      "gif": "assets/plants_anim/f9r.gif",
+      "cel_strip": "assets/cels/f9r_sage_cel.png"
+    },
+    "f10r": {
+      "id": "f10r_dandelion",
+      "title": "Dandelion / Twin Scarlet-Egg Root & Blue Blooms",
+      "folio": "Beinecke MS 408 f10r",
+      "gif": "assets/plants_anim/f10r.gif",
+      "cel_strip": "assets/cels/f10r_dandelion_cel.png"
+    },
+    "f10v": {
+      "id": "f10v_asarabacca",
+      "title": "Asarabacca / Twin Blue-Hood Bells & Wavy Leaves",
+      "folio": "Beinecke MS 408 f10v",
+      "gif": "assets/plants_anim/f10v.gif",
+      "cel_strip": "assets/cels/f10v_asarabacca_cel.png"
+    },
+    "f11r": {
+      "id": "f11r_sorrel",
+      "title": "Sorrel / Blue-Florets Canopy Treelet",
+      "folio": "Beinecke MS 408 f11r",
+      "gif": "assets/plants_anim/f11r.gif",
+      "cel_strip": "assets/cels/f11r_sorrel_cel.png"
+    },
+    "f13r": {
+      "id": "f13r_nettle",
+      "title": "Nettle / Red Pot-Root & Spiky Cone Crown",
+      "folio": "Beinecke MS 408 f13r",
+      "gif": "assets/plants_anim/f13r.gif",
+      "cel_strip": "assets/cels/f13r_nettle_cel.png"
+    },
+    "f13v": {
+      "id": "f13v_bryony",
+      "title": "White Bryony / Stacked Discs & Blue Trumpets",
+      "folio": "Beinecke MS 408 f13v",
+      "gif": "assets/plants_anim/f13v.gif",
+      "cel_strip": "assets/cels/f13v_bryony_cel.png"
+    },
+    "f14r": {
+      "id": "f14r_chicory",
+      "title": "Chicory / Striped Serpent-Root & Crimson Stars",
+      "folio": "Beinecke MS 408 f14r",
+      "gif": "assets/plants_anim/f14r.gif",
+      "cel_strip": "assets/cels/f14r_chicory_cel.png"
+    },
+    "f14v": {
+      "id": "f14v_vervain",
+      "title": "Vervain / Split-Wing Leaves & Five Berry Pods",
+      "folio": "Beinecke MS 408 f14v",
+      "gif": "assets/plants_anim/f14v.gif",
+      "cel_strip": "assets/cels/f14v_vervain_cel.png"
+    },
+    "f15r": {
+      "id": "f15r_elecampane",
+      "title": "Elecampane / Diamond Ochre Leaves & Star Daisy",
+      "folio": "Beinecke MS 408 f15r",
+      "gif": "assets/plants_anim/f15r.gif",
+      "cel_strip": "assets/cels/f15r_elecampane_cel.png"
+    },
+    "f15v": {
+      "id": "f15v_juniper",
+      "title": "Juniper / Berry-Cluster Shrub",
+      "folio": "Beinecke MS 408 f15v",
+      "gif": "assets/plants_anim/f15v.gif",
+      "cel_strip": "assets/cels/f15v_juniper_cel.png"
+    },
+    "f16r": {
+      "id": "f16r_birthwort",
+      "title": "Birthwort / Spotted Leaf & Blue Bell",
+      "folio": "Beinecke MS 408 f16r",
+      "gif": "assets/plants_anim/f16r.gif",
+      "cel_strip": "assets/cels/f16r_birthwort_cel.png"
+    },
+    "f16v": {
+      "id": "f16v_fennel",
+      "title": "Fennel / Sun-Wheel Umbel & Feathery Plumes",
+      "folio": "Beinecke MS 408 f16v",
+      "gif": "assets/plants_anim/f16v.gif",
+      "cel_strip": "assets/cels/f16v_fennel_cel.png"
+    },
+    "f17v": {
+      "id": "f17v_valerian",
+      "title": "Valerian / Red-Root Rosette & Bell Flowers",
+      "folio": "Beinecke MS 408 f17v",
+      "gif": "assets/plants_anim/f17v.gif",
+      "cel_strip": "assets/cels/f17v_valerian_cel.png"
+    },
+    "f18r": {
+      "id": "f18r_marigold",
+      "title": "Marigold / Celestial Starry Crown & Red Root",
+      "folio": "Beinecke MS 408 f18r",
+      "gif": "assets/plants_anim/f18r.gif",
+      "cel_strip": "assets/cels/f18r_marigold_cel.png"
+    },
+    "f18v": {
+      "id": "f18v_mallow",
+      "title": "Mallow / Serrated Lobed Leaves & Budding Crown",
+      "folio": "Beinecke MS 408 f18v",
+      "gif": "assets/plants_anim/f18v.gif",
+      "cel_strip": "assets/cels/f18v_mallow_cel.png"
+    },
+    "f19r": {
+      "id": "f19r_agrimony",
+      "title": "Agrimony / Tentacle Root & Blue Bellflower",
+      "folio": "Beinecke MS 408 f19r",
+      "gif": "assets/plants_anim/f19r.gif",
+      "cel_strip": "assets/cels/f19r_agrimony_cel.png"
+    },
+    "f19v": {
+      "id": "f19v_dogrose",
+      "title": "Dog Rose / Serrated Green Bush & Pink Buds",
+      "folio": "Beinecke MS 408 f19v",
+      "gif": "assets/plants_anim/f19v.gif",
+      "cel_strip": "assets/cels/f19v_dogrose_cel.png"
+    },
+    "f20r": {
+      "id": "f20r_yarrow",
+      "title": "Yarrow / Coin-Leaf Woody Shrub",
+      "folio": "Beinecke MS 408 f20r",
+      "gif": "assets/plants_anim/f20r.gif",
+      "cel_strip": "assets/cels/f20r_yarrow_cel.png"
+    },
+    "f25r": {
+      "id": "f25r_coriander",
+      "title": "Coriander / Twin Bells, Berries & Comb Root",
+      "folio": "Beinecke MS 408 f25r",
+      "gif": "assets/plants_anim/f25r.gif",
+      "cel_strip": "assets/cels/f25r_coriander_cel.png"
+    },
+    "f93r": {
+      "id": "f93r_sunflower",
+      "title": "Giant Sunflower / Heliotrope Dome & 4 Leaf Pairs",
+      "folio": "Beinecke MS 408 f93r",
+      "gif": "assets/plants_anim/f93r.gif",
+      "cel_strip": "assets/cels/f93r_sunflower_cel.png"
+    }
+  }
+}

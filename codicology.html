@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/atlas.css">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261130f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261208b">
 </head>
 <body>
     <div id="mvHeaderMount" data-active-nav="codicology"></div>
@@ -172,6 +172,40 @@
             </div>
         </section>
 
+        <section id="sec-quire-continuity" class="codic-section">
+            <div class="codic-card codic-accent-verdigris">
+                <h2 class="codic-card-title">III-B. 18/18 Quire Continuity &amp; Pre-Binding Paint Chronology (AX-41, AX-42, AX-48 &amp; AX-51)</h2>
+                <p class="codic-card-lead">
+                    Quantitative physical reconstruction joining <strong>all 18 surviving quires</strong> (Q01&ndash;Q15, Q17, Q19&ndash;Q20, including <strong>Q14 Rosettes</strong> via Yale IIIF gates &amp; local SVGs) alongside <strong>176-SVG pigment assays</strong> proving paint followed sheet assembly and scribal workshops rather than a binary late overpainter.
+                </p>
+                <div class="codic-telemetry-strip">
+                    <div class="codic-stat-box">
+                        <div class="codic-stat-k">18-Quire Combined Continuity</div>
+                        <div class="codic-stat-v">+0.4830 (q = 0.0046)</div>
+                        <div class="codic-stat-note">Null perm mean +0.3806; lexical continuity q = 0.0008, AX-27 ink continuity q = 0.0047.</div>
+                    </div>
+                    <div class="codic-stat-box">
+                        <div class="codic-stat-k">Herbal Q01&ndash;Q08 Optimal TSP</div>
+                        <div class="codic-stat-v">+0.5664 &rarr; +0.6238</div>
+                        <div class="codic-stat-note">Held-Karp path: Q08&rarr;Q06&rarr;Q07&rarr;Q05&rarr;Q02&rarr;Q04&rarr;Q03&rarr;Q01; sharp paint regime shift Q01&ndash;Q04 vs Q04&ndash;Q07.</div>
+                    </div>
+                    <div class="codic-stat-box">
+                        <div class="codic-stat-k">Rebinding Seams Exposed</div>
+                        <div class="codic-stat-v">Q08&rarr;09 &middot; Q12&rarr;13 &middot; Q14&rarr;15</div>
+                        <div class="codic-stat-note">Discontinuity troughs at Q08&rarr;Q09 (0.1471), Q12&rarr;Q13 (0.2277), and Q14&rarr;Q15 (lex 0.1583).</div>
+                    </div>
+                    <div class="codic-stat-box">
+                        <div class="codic-stat-k">Conjugate Sheet Paint Match</div>
+                        <div class="codic-stat-v">q = 0.0013 (AX-42)</div>
+                        <div class="codic-stat-note">Pre-binding bifolio sheets align tighter than bound spreads; Davis 5 Scribes eta^2 = 0.2486 (q = 0.0005).</div>
+                    </div>
+                </div>
+                <p style="margin:0.85rem 0 0; font-size:0.93rem; color:var(--ink);">
+                    Full physical assays: <a href="VOYNICH_BATCH5A_OVERPAINTING_AUDIT_REPORT.html" style="color:var(--rubric); font-weight:700;">Batch 5A Overpainting Audit</a>, <a href="VOYNICH_BATCH5B_DEEP_MECHANISMS_REPORT.html" style="color:var(--rubric); font-weight:700;">Batch 5B Quire TSP Report</a>, and raw datasets <a href="data/research_json/VOYNICH_BATCH5A_OVERPAINTING_AUDIT.json" download="VOYNICH_BATCH5A_OVERPAINTING_AUDIT.json" style="color:var(--azurite); font-weight:700;">Batch 5A JSON</a> / <a href="data/research_json/VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX.json" download="VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX.json" style="color:var(--azurite); font-weight:700;">Batch 5C JSON</a>.
+                </p>
+            </div>
+        </section>
+
         <section id="sec-references" class="codic-section">
             <div class="codic-card codic-accent-ochre">
                 <h2 class="codic-card-title">IV. Verified Archival &amp; Codicological References</h2>
@@ -189,8 +223,8 @@
         </section>
     </main>
 
-    <script src="js/voynich_header.js?v=20261130f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261130f"></script>
-    <script src="js/codicology.js"></script>
+    <script src="js/voynich_header.js?v=20261208b"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261208b"></script>
+    <script src="js/codicology.js?v=20261208b"></script>
 </body>
 </html>

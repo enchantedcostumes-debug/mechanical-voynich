@@ -1,301 +1,98 @@
-/* THE MECHANICAL VOYNICH - SECTION VIII: MARGINALIA & BESTIARY INVENTORY */
+/* THE MECHANICAL VOYNICH - SECTION VIII: 84-EDITION BESTIARY, ANIMATED PLATES & STOREFRONT */
 (function () {
     'use strict';
 
-    var PLATES = [
-        {
-            id: 'f25v',
-            folio: 'f25v',
-            folioKey: '25v',
-            localSvg: '25v.svg',
-            category: 'creatures',
-            catLabel: 'Creature / Marginalia',
-            title: 'The Leaf-Chewing Dragon ("Devil Guy")',
-            animClass: 'anim-dragon',
-            fx: '72%',
-            fy: '78%',
-            fscale: '2.15',
-            desc: 'Small quadruped reptilian/horned beast biting the lower-right Bistorta leaf. Rendered in the same iron-gall ink and ochre-verdigris palette as the botanical stem.'
-        },
-        {
-            id: 'f73r',
-            folio: 'f73r',
-            folioKey: '73r',
-            localSvg: '73r.svg',
-            category: 'zodiac',
-            catLabel: 'Zodiac Medallion · Scorpio',
-            title: 'Scorpio Spiky Lizard-Dragon',
-            animClass: 'anim-dragon',
-            fx: '50%',
-            fy: '52%',
-            fscale: '2.0',
-            desc: 'Central Scorpio medallion drawn as a four-legged spiky lizard/dragon with a curled tail and arched neck.'
-        },
-        {
-            id: 'f73v',
-            folio: 'f73v',
-            folioKey: '73v',
-            localSvg: '73v.svg',
-            category: 'zodiac',
-            catLabel: 'Zodiac Medallion · Sagittarius',
-            title: 'Northern Italian Crossbowman',
-            animClass: 'anim-archer',
-            fx: '50%',
-            fy: '50%',
-            fscale: '2.05',
-            desc: 'Sagittarius represented as an archer wearing a belted tunic and pointed hat aiming a bow or crossbow — a key 15th-century Northern Italian iconographic clue.'
-        },
-        {
-            id: 'f116v',
-            folio: 'f116v',
-            folioKey: '116v',
-            localSvg: '116v.svg',
-            category: 'creatures',
-            catLabel: 'Closing Folio Marginalia',
-            title: 'Goat Sketch, Tiny Figure & Michiton Script',
-            animClass: 'anim-marginalia',
-            fx: '38%',
-            fy: '34%',
-            fscale: '1.75',
-            desc: 'Final folio carrying three closing European-script lines ("michiton oladabas...") beside a rough four-legged horned animal and a diminutive human figure.'
-        },
-        {
-            id: 'f66r',
-            folio: 'f66r',
-            folioKey: '66r',
-            localSvg: '66r.svg',
-            category: 'creatures',
-            catLabel: 'Marginal Figure & Key',
-            title: 'Standing Nude Figure & Vertical Key Column',
-            animClass: 'anim-marginalia',
-            fx: '20%',
-            fy: '34%',
-            fscale: '1.85',
-            desc: 'Left margin hosts a small standing human figure near a column of single isolated glyphs indexing paragraphs.'
-        },
+    var SCHOLARLY_NOTES = {
+        codex_gigas_devil: 'Comparative full-length horned devil from Codex Gigas f. 290r (c. 1230, National Library of Sweden), paired as medieval demonological comparandum.',
+        f25v: 'Small quadruped reptilian dragon biting the lower-right Bistorta leaf on Beinecke MS 408 f25v in matching iron-gall ink and ochre-verdigris wash.',
+        f25v_black_devil: 'Dark-obsidian colorway extraction of the f25v horned dragon paired with iron-gall outline contrast.',
+        f73r: 'Central Scorpio medallion drawn as a four-legged spiky lizard with curled tail and arched neck on f73r.',
+        f73v: 'Sagittarius represented as an archer wearing a belted tunic and pointed hat aiming a bow or crossbow on f73v.',
+        f116v: 'Final folio carrying three closing European-script lines ("michiton oladabas...") beside a rough horned goat and diminutive figure.',
+        f66r: 'Left margin hosts a small standing human figure beside a vertical index column of single isolated glyphs.',
+        f70v1: 'Green-backed horned ram grazing beside "abril", ringed by 15 clothed barrel nymphs (5 inner + 10 outer).',
+        f70v2: 'Two scaled fish joined by a cord inside the opening Pisces zodiac medallion ring ("marz").',
+        f71r: 'Cream horned ram with verdigris sprig ringed by concentric bands of 15 clothed barrel nymphs.',
+        f71v: 'Opening Taurus panel featuring the pale rose-ochre horned bull chewing a leaf tuft inside a 15-nymph wheel.',
+        f72r1: 'Vermilion-crimson Taurus bull holding a green herb tuft inside the f71v-f72r Zodiac foldout.',
+        f72r2: 'Paired Gemini figures standing side-by-side inside the f71v-f72r Zodiac foldout ring.',
+        f72r3: 'Crimson Cancer crustaceans anchoring the far-right foldout wheel on f71v-f72r.',
+        f72v1: 'Libra balance-scales maiden positioned inside the bare-nymph outer Zodiac wheel on f72v1.',
+        f72v2: 'Virgo maiden positioned inside the f72v2 Zodiac outer foldout ring with 30 unclad bathers.',
+        f72v3: 'Golden-ochre tufted-tail Leo lion anchoring the left outer gatefold panel of f72v.',
+        f75r: 'Green and amber mineral streams cascading from ribbed vaults into crowded bath basins on f75r.',
+        f78r: 'Primary masthead plate depicting bathing figures beneath green mineral conduits on f78r.',
+        f79v: 'Emerald pool basin hosting a speckled-tail mermaid alongside four distinct quadrupeds (spotted fox, white hound, curled pup, crimson badger).',
+        f80r: 'Iconographic bathers carrying crosses and vessels along connected Quire 13 fluid channels on f80r.',
+        f80v: 'Hunched striped ochre badger-like beast perched on a scalloped wave/cloud in the left margin of f80v.',
+        f82r: 'Smiling radiant solar face feeding curved mineral channels above wading ring-bearers on f82r.',
+        f84v: 'Solar cross-medallion maiden integrated within the closing Quire 13 balneological leaf f84v.',
+        f67r: 'Central golden solar face surrounded by radiating spokes, stars, and radial bands of Voynichese labels.',
+        f67v: 'Multi-rayed solar hub paired with dark lunar quadrants and concentric script rings.',
+        f68r: 'Smiling solar face centered inside an octagonal/circular star-field astronomical wheel.',
+        f68v: 'Profiled lunar crescent face anchoring four cardinal star-field quadrants.',
+        f17r: 'Faint Latin-script trial words inscribed along the upper parchment edge above the herbal illustration.',
+        f49v: 'Vertical marginal key sequence of 26 isolated glyphs indexing justified text paragraphs.',
+        'f85v-86r': 'Six-panel monumental foldout joining nine cosmic rosettes with swallowtail Ghibelline battlements, towers, and aqueduct tubes.'
+    };
+
+    var COMPOSITE_FOLIO_MAP = {
+        '69v': { folioKey: '69v and 70r', localSvg: '69v_and_70r.svg' },
+        '70r': { folioKey: '69v and 70r', localSvg: '69v_and_70r.svg' },
+        '70v': { folioKey: '70v (part)', localSvg: '70v_(part).svg' },
+        '70v1': { folioKey: '70v (part)', localSvg: '70v_(part).svg' },
+        '70v2': { folioKey: '70v (part)', localSvg: '70v_(part).svg' },
+        '71v': { folioKey: '71v and 72r', localSvg: '71v_and_72r.svg' },
+        '72r': { folioKey: '71v and 72r', localSvg: '71v_and_72r.svg' },
+        '72r1': { folioKey: '71v and 72r', localSvg: '71v_and_72r.svg' },
+        '72r2': { folioKey: '71v and 72r', localSvg: '71v_and_72r.svg' },
+        '72r3': { folioKey: '71v and 72r', localSvg: '71v_and_72r.svg' },
+        '72v': { folioKey: '72v (part)', localSvg: '72v_(part).svg' },
+        '72v1': { folioKey: '72v (part)', localSvg: '72v_(part).svg' },
+        '72v2': { folioKey: '72v (part)', localSvg: '72v_(part).svg' },
+        '72v3': { folioKey: '72v (part)', localSvg: '72v_(part).svg' },
+        '85v-86r': { folioKey: '85v and 86r (foldout)', localSvg: '85v_and_86r_(foldout).svg' }
+    };
+
+    var ARCHIVAL_FINDING_AIDS = [
         {
             id: 'f49v',
-            folio: 'f49v',
-            folioKey: '49v',
-            localSvg: '49v.svg',
-            category: 'creatures',
-            catLabel: 'Cipher Key Column',
-            title: 'Twenty-Six Isolated Marginal Key Symbols',
-            animClass: 'anim-marginalia',
+            folio_key: 'f49v',
+            category: 'archival',
+            category_label: 'Cipher Key Column',
+            title: 'Twenty-Six Isolated Marginal Key Symbols (f49v)',
+            folio: 'Beinecke MS 408 f49v',
             fx: '18%',
             fy: '50%',
             fscale: '1.75',
-            desc: 'Vertical marginal alphabet/key sequence running down the outer gutter beside densely justified blocks of text.'
+            animClass: 'anim-marginalia',
+            localSvg: '49v.svg'
         },
         {
             id: 'f17r',
-            folio: 'f17r',
-            folioKey: '17r',
-            localSvg: '17r.svg',
-            category: 'creatures',
-            catLabel: 'Marginalia Note',
-            title: 'Upper-Margin Fifteenth-Century Script Note',
-            animClass: 'anim-marginalia',
+            folio_key: 'f17r',
+            category: 'archival',
+            category_label: 'Marginalia Note',
+            title: 'Upper-Margin Fifteenth-Century Script Note (f17r)',
+            folio: 'Beinecke MS 408 f17r',
             fx: '45%',
             fy: '16%',
             fscale: '1.95',
-            desc: 'Faint Latin-script trial words inscribed along the upper parchment edge above the herbal illustration.'
-        },
-        {
-            id: 'f67r',
-            folio: 'f67r',
-            folioKey: '67r',
-            localSvg: '67r.svg',
-            category: 'celestial',
-            catLabel: 'Astronomical Wheel',
-            title: 'Anthropomorphic Solar Face Medallion',
-            animClass: 'anim-solar',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.65',
-            desc: 'Central golden sun face surrounded by radiating spokes, stars, and radial bands of Voynich astrological labels.'
-        },
-        {
-            id: 'f67v',
-            folio: 'f67v',
-            folioKey: '67v',
-            localSvg: '67v.svg',
-            category: 'celestial',
-            catLabel: 'Astronomical Diagram',
-            title: 'Watching Sun & Lunar Eclipse Rosettes',
-            animClass: 'anim-solar',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.6',
-            desc: 'Multi-rayed solar hub paired with dark lunar quadrants and ring labels.'
-        },
-        {
-            id: 'f68r',
-            folio: 'f68r',
-            folioKey: '68r',
-            localSvg: '68r.svg',
-            category: 'celestial',
-            catLabel: 'Cosmological Diagram',
-            title: 'Smiling Sun Face & Starry Sector Wheel',
-            animClass: 'anim-solar',
-            fx: '48%',
-            fy: '48%',
-            fscale: '1.65',
-            desc: 'Humanoid facial features centered inside an octagonal/circular star-field schematic.'
-        },
-        {
-            id: 'f68v',
-            folio: 'f68v',
-            folioKey: '68v',
-            localSvg: '68v.svg',
-            category: 'celestial',
-            catLabel: 'Astronomical / Pleiades Wheel',
-            title: 'Crescent Moon Face & Radial Sectors',
-            animClass: 'anim-solar',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.6',
-            desc: 'Profiled lunar crescent face anchors four cardinal star wedges across the folio.'
-        },
-        {
-            id: 'f70v2',
-            folio: 'f70v2',
-            folioKey: '70v (part)',
-            localSvg: '70v_(part).svg',
-            category: 'zodiac',
-            catLabel: 'Zodiac Medallion · Pisces',
-            title: 'Twin Tethered Fish (Pisces)',
-            animClass: 'anim-zodiac',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.55',
-            desc: 'Two fish joined at the mouth by a cord inside the opening zodiac medallion ring surrounded by nymphs in barrels.'
-        },
-        {
-            id: 'f71r',
-            folio: 'f71r',
-            folioKey: '71r',
-            localSvg: '71r.svg',
-            category: 'zodiac',
-            catLabel: 'Zodiac Medallion · Aries',
-            title: 'Grazing Ram Medallion (Aries)',
-            animClass: 'anim-zodiac',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.55',
-            desc: 'Central horned ram ringed by concentric bands of thirty stars and thirty marginal female figures.'
-        },
-        {
-            id: 'f71v-72r',
-            folio: 'f71v-72r',
-            folioKey: '71v and 72r',
-            localSvg: '71v_and_72r.svg',
-            category: 'zodiac',
-            catLabel: 'Zodiac Foldout · Taurus, Gemini, Cancer',
-            title: 'Bulls, Embracing Twins & Twin Crayfish',
-            animClass: 'anim-zodiac',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.45',
-            desc: 'Unfolding bifolio uniting Taurus bulls, intertwined Gemini twins holding hands, and Cancer twin crayfish.'
-        },
-        {
-            id: 'f72v',
-            folio: 'f72v',
-            folioKey: '72v (part)',
-            localSvg: '72v_(part).svg',
-            category: 'zodiac',
-            catLabel: 'Zodiac Sequence · Leo, Virgo, Libra',
-            title: 'Tufted-Tail Lion, Maiden & Balance Scales',
-            animClass: 'anim-zodiac',
-            fx: '50%',
-            fy: '50%',
-            fscale: '1.5',
-            desc: 'Successive medallions depicting the Leo lion, Virgo figure, and paired Libra scale bearers.'
-        },
-        {
-            id: 'f75r',
-            folio: 'f75r',
-            folioKey: '75r',
-            localSvg: '75r.svg',
-            category: 'balneo',
-            catLabel: 'Balneological Plumbwork',
-            title: 'Fountain Jets & Receiving Nymphs',
-            animClass: 'anim-balneo',
-            fx: '50%',
-            fy: '55%',
-            fscale: '1.6',
-            desc: 'Green and amber mineral streams cascading from ribbed vaults into crowded basins of bathers.'
-        },
-        {
-            id: 'f78r',
-            folio: 'f78r',
-            folioKey: '78r',
-            localSvg: '78r.svg',
-            category: 'balneo',
-            catLabel: 'Balneological Header Source',
-            title: 'Green-Pool Bathers & Conduit Pipes',
-            animClass: 'anim-balneo',
-            fx: '50%',
-            fy: '25%',
-            fscale: '1.7',
-            desc: 'Original source illustration of the site masthead banner: interlocking figures wading in an emerald bath under vertical streams.'
-        },
-        {
-            id: 'f79v',
-            folio: 'f79v',
-            folioKey: '79v',
-            localSvg: '79v.svg',
-            category: 'balneo',
-            catLabel: 'Balneological Role Figures',
-            title: 'Crowned & Star-Bearing Bathers',
-            animClass: 'anim-balneo',
-            fx: '50%',
-            fy: '55%',
-            fscale: '1.6',
-            desc: 'Marked bathers wearing headpieces or extending small rings, stars, and vessels across the basin hierarchy.'
-        },
-        {
-            id: 'f80r',
-            folio: 'f80r',
-            folioKey: '80r',
-            localSvg: '80r.svg',
-            category: 'balneo',
-            catLabel: 'Balneological Role Figures',
-            title: 'Cross-Bearing & Vessel-Holding Figures',
-            animClass: 'anim-balneo',
-            fx: '48%',
-            fy: '52%',
-            fscale: '1.6',
-            desc: 'Distinctive iconographic attributes (small crosses and hand-held containers) embedded along fluid channels.'
-        },
-        {
-            id: 'f82r',
-            folio: 'f82r',
-            folioKey: '82r',
-            localSvg: '82r.svg',
-            category: 'balneo',
-            catLabel: 'Solar-Balneo Synthesis',
-            title: 'Radiant Sun-Face Conduit & Ring-Bearer',
-            animClass: 'anim-solar',
-            fx: '50%',
-            fy: '52%',
-            fscale: '1.65',
-            desc: 'Rare union of astronomical emblem and balneology: a smiling radiant sun face presiding above lower tub bathers.'
+            animClass: 'anim-marginalia',
+            localSvg: '17r.svg'
         },
         {
             id: 'f85v-86r',
-            folio: 'f85v-86r',
-            folioKey: '85v and 86r (foldout)',
-            localSvg: '85v_and_86r_(foldout).svg',
-            category: 'architecture',
-            catLabel: 'Cosmological Nine-Rosette Foldout',
-            title: 'Ghibelline Swallowtail Castles & Conduits',
-            animClass: 'anim-rosette',
+            folio_key: 'f85v-86r',
+            category: 'archival',
+            category_label: 'Nine-Rosette Foldout',
+            title: 'Ghibelline Swallowtail Castles & Conduits (f85v-f86r)',
+            folio: 'Beinecke MS 408 f85v-f86r',
             fx: '50%',
             fy: '50%',
             fscale: '1.45',
-            desc: 'Six-panel monumental foldout joining nine cosmic rosettes with swallowtail Ghibelline battlements, towers, volcanoes, and aqueduct tubes.'
+            animClass: 'anim-rosette',
+            localSvg: '85v_and_86r_(foldout).svg'
         }
     ];
 
@@ -304,19 +101,234 @@
         query: '',
         animateAll: false,
         animatedIds: {},
+        catalog: null,
+        items: [],
+        bundles: [],
+        contradoSkus: [],
+        activeStudioId: 'f25v',
         modalPlate: null,
         modalMode: 'facsimile'
     };
 
+    function esc(s) {
+        var d = document.createElement('div');
+        d.textContent = s == null ? '' : String(s);
+        return d.innerHTML;
+    }
+
+    function fmtMoney(cents) {
+        return '$' + (Math.max(0, Number(cents) || 0) / 100).toFixed(2);
+    }
+
+    function resolveFolioInfo(item) {
+        if (item.id === 'codex_gigas_devil') return null;
+        if (item.localSvg) return { folioKey: item.folio_key.replace(/^f/, ''), localSvg: item.localSvg };
+        var clean = String(item.folio_key || '').toLowerCase().replace(/^f/, '').trim();
+        if (!clean) return null;
+        if (COMPOSITE_FOLIO_MAP[clean]) return COMPOSITE_FOLIO_MAP[clean];
+        return { folioKey: clean, localSvg: clean + '.svg' };
+    }
+
     function getPlateImageUrl(plate, mode) {
+        if (!plate || !plate.localSvg) return '';
         if (mode === 'svg') {
             return 'assets/images/' + plate.localSvg;
         }
         var fi = window.FOLIO_IMAGES || {};
-        if (fi[plate.folioKey]) {
+        if (plate.folioKey && fi[plate.folioKey]) {
             return fi[plate.folioKey];
         }
         return 'assets/images/' + plate.localSvg;
+    }
+
+    function loadCatalogData() {
+        if (window.MV_CART && typeof window.MV_CART.getCatalog === 'function') {
+            return window.MV_CART.getCatalog();
+        }
+        return fetch('data/shop_catalog.json').then(function (r) {
+            if (!r.ok) throw new Error('Catalog HTTP ' + r.status);
+            return r.json();
+        });
+    }
+
+    function getItemNote(item) {
+        return SCHOLARLY_NOTES[item.id] || SCHOLARLY_NOTES[item.folio_key] || (item.folio + ' — ' + item.category_label + '. Available as unisex apparel, 4-frame curved mug wrap, vinyl sticker, and 300-DPI animation pack.');
+    }
+
+    function updateStudioSelection(assetId, shouldScroll) {
+        var found = state.items.filter(function (it) { return it.id === assetId; })[0];
+        if (!found) return;
+        state.activeStudioId = found.id;
+        if (window._mvBestiaryCelCtrl && typeof window._mvBestiaryCelCtrl.setCharacter === 'function') {
+            window._mvBestiaryCelCtrl.setCharacter(found.id);
+        }
+        var sel = document.getElementById('mvStudioCelSelect');
+        if (sel && sel.value !== found.id) sel.value = found.id;
+        var castBtns = document.querySelectorAll('[data-cel-char]');
+        for (var i = 0; i < castBtns.length; i++) {
+            castBtns[i].classList.toggle('active', castBtns[i].getAttribute('data-cel-char') === found.id);
+        }
+        var refImg = document.getElementById('mvStudioRefImg');
+        var refTitle = document.getElementById('mvStudioRefTitle');
+        var refDesc = document.getElementById('mvStudioRefDesc');
+        if (refImg) {
+            refImg.src = found.idle_image || found.preview_image;
+            refImg.alt = found.title;
+        }
+        if (refTitle) refTitle.textContent = found.title + ' (' + found.folio_key + ')';
+        if (refDesc) refDesc.textContent = getItemNote(found);
+        var fBtn = document.getElementById('mvStudioInspectF25v');
+        if (fBtn) {
+            fBtn.style.display = resolveFolioInfo(found) ? '' : 'none';
+        }
+        if (shouldScroll) {
+            var card = document.getElementById('mvDragonStudioCard');
+            if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function openProductOptions(assetId, preferredMode) {
+        if (window.MV_CART && typeof window.MV_CART.openProductModal === 'function') {
+            window.MV_CART.openProductModal(assetId, preferredMode);
+        }
+    }
+
+    function updateBestiaryGeoReadout() {
+        var cSel = document.getElementById('mvBestiaryCountrySelect');
+        var vSel = document.getElementById('mvBestiaryVariantSelect');
+        var out = document.getElementById('mvBestiaryGeoReadout');
+        if (!cSel || !vSel || !out) return;
+        var cc = cSel.value || 'US';
+        var vid = vSel.value || 'contrado_flax_linen_banner';
+        var euSet = {
+            GB: 1, UK: 1, IE: 1, FR: 1, DE: 1, IT: 1, ES: 1, NL: 1, BE: 1, PT: 1,
+            AT: 1, PL: 1, SE: 1, DK: 1, FI: 1, NO: 1, CH: 1, CZ: 1, GR: 1, HU: 1, RO: 1, BG: 1
+        };
+        var contradoGlobal = {
+            contrado_flax_linen_banner: 1,
+            contrado_silk_scarf: 1,
+            contrado_silk_necktie: 1,
+            contrado_fabric_yardage: 1,
+            contrado_journal_pouch: 1,
+            contrado_fine_art_print: 1
+        };
+        if (vid === 'digital_single') {
+            out.textContent = 'Shipping (' + cc + '): Delivered online after checkout (no physical shipment).';
+            return;
+        }
+        if (contradoGlobal[vid]) {
+            if (cc === 'GB' || cc === 'UK') {
+                out.textContent = 'Shipping (' + cc + '): Produced to order in London, UK · Domestic UK courier delivery.';
+                return;
+            }
+            if (euSet[cc]) {
+                out.textContent = 'Shipping (' + cc + '): Produced to order in London, UK · Ships to EU via tracked courier (EU import VAT/duties apply unless prepaid at checkout).';
+                return;
+            }
+            out.textContent = 'Shipping (' + cc + '): Produced to order in London, UK · Ships via tracked international courier (import duties/taxes depend on destination rules).';
+            return;
+        }
+        if (cc === 'GB' || cc === 'UK') {
+            out.textContent = 'Shipping (' + cc + '): Routed to UK regional print fulfillment · Domestic UK courier delivery.';
+            return;
+        }
+        if (euSet[cc]) {
+            out.textContent = 'Shipping (' + cc + '): Routed to European regional print fulfillment · Intra-EU courier delivery (local VAT calculated at checkout).';
+            return;
+        }
+        if (cc === 'US' || cc === 'CA' || cc === 'MX') {
+            out.textContent = 'Shipping (' + cc + '): Routed to North American regional print fulfillment (shipping & applicable state/local tax calculated at checkout).';
+            return;
+        }
+        out.textContent = 'Shipping (' + cc + '): Routed to regional print fulfillment (shipping & destination taxes calculated at checkout).';
+    }
+
+    function renderContradoAtelier() {
+        var grid = document.getElementById('bestiaryContradoGrid');
+        if (!grid || !state.contradoSkus.length) return;
+        grid.innerHTML = state.contradoSkus.map(function (cSku, idx) {
+            return [
+                '<article style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:0.95rem; display:flex; flex-direction:column;">',
+                '  <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:0.55rem;">',
+                '    <img src="' + esc(cSku.preview_image) + '" alt="' + esc(cSku.title) + '" loading="lazy" style="width:82px; height:82px; object-fit:contain; background:#1E1914; border-radius:4px; flex-shrink:0;">',
+                '    <div>',
+                '      <div style="font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#7A4B16; font-weight:700; text-transform:uppercase;">Artisan Textile &amp; Print Edition &middot; ' + esc(cSku.folio_key) + '</div>',
+                '      <div style="font-family:Cinzel,serif; font-weight:700; color:var(--rubric); font-size:0.95rem;">' + esc(cSku.title) + '</div>',
+                '      <div style="font-size:1.02rem; font-weight:700; color:var(--verdigris); margin-top:0.15rem;">' + fmtMoney(cSku.price_cents) + '</div>',
+                '    </div>',
+                '  </div>',
+                '  <div style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:var(--azurite); margin-bottom:0.35rem;">' + esc(cSku.substrates || '') + '</div>',
+                '  <p style="font-size:0.84rem; color:var(--ink-muted); margin:0 0 0.75rem; flex:1;">' + esc(cSku.spec || '') + '</p>',
+                '  <button type="button" class="bestiary-btn-primary" data-contrado-sku-idx="' + idx + '" style="background:#7A4B16; border-color:#5A350C; padding:0.48rem 0.85rem; font-size:0.78rem;">Add to Cart &mdash; ' + fmtMoney(cSku.price_cents) + '</button>',
+                '</article>'
+            ].join('');
+        }).join('');
+
+        var cBtns = grid.querySelectorAll('[data-contrado-sku-idx]');
+        for (var i = 0; i < cBtns.length; i++) {
+            cBtns[i].addEventListener('click', function () {
+                var sObj = state.contradoSkus[Number(this.getAttribute('data-contrado-sku-idx'))];
+                if (!sObj || !window.MV_CART) return;
+                window.MV_CART.addItem({
+                    sku: sObj.sku,
+                    folio_key: sObj.folio_key,
+                    title: sObj.title,
+                    variant_id: sObj.variant_id,
+                    variant_label: 'Artisan Textile Edition',
+                    size: sObj.size || '',
+                    unit_price_cents: sObj.price_cents,
+                    qty: 1,
+                    preview_image: sObj.preview_image,
+                    fulfillment: 'contrado_helix_uk',
+                    contrado_sku: sObj.sku
+                });
+                window.MV_CART.openDrawer();
+            });
+        }
+    }
+
+    function renderBundles() {
+        var sec = document.getElementById('bestiaryBundlesSection');
+        if (!sec || !state.bundles.length) return;
+        var grid = document.getElementById('bestiaryBundlesGrid');
+        if (!grid) return;
+        grid.innerHTML = state.bundles.map(function (b, idx) {
+            var feats = (b.formats || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+            return [
+                '<article style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--rubric); border-radius:4px; padding:1rem; display:flex; flex-direction:column;">',
+                '  <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:0.6rem;">',
+                '    <img src="' + esc(b.preview_image) + '" alt="' + esc(b.title) + '" style="width:72px; height:72px; object-fit:contain; background:#1E1914; border-radius:4px; flex-shrink:0;">',
+                '    <div>',
+                '      <div style="font-family:Cinzel,serif; font-weight:700; color:var(--rubric); font-size:0.96rem;">' + esc(b.title) + '</div>',
+                '      <div style="font-size:1.05rem; font-weight:700; color:var(--verdigris); margin-top:0.2rem;">' + fmtMoney(b.price_cents) + '</div>',
+                '    </div>',
+                '  </div>',
+                '  <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 0.45rem;">' + esc(b.subtitle) + '</p>',
+                '  <ul style="margin:0 0 0.85rem; padding-left:1.1rem; font-size:0.84rem; color:var(--ink); flex:1;">' + feats + '</ul>',
+                '  <button type="button" class="bestiary-btn-primary" data-bestiary-bundle="' + idx + '" style="padding:0.55rem 0.9rem; font-size:0.8rem;">Add Master Pack to Cart &mdash; ' + fmtMoney(b.price_cents) + '</button>',
+                '</article>'
+            ].join('');
+        }).join('');
+
+        var bBtns = grid.querySelectorAll('[data-bestiary-bundle]');
+        for (var i = 0; i < bBtns.length; i++) {
+            bBtns[i].addEventListener('click', function () {
+                var b = state.bundles[Number(this.getAttribute('data-bestiary-bundle'))];
+                if (!b || !window.MV_CART) return;
+                window.MV_CART.addItem({
+                    sku: b.sku,
+                    title: b.title,
+                    variant_id: 'bundle',
+                    variant_label: b.asset_count + '-Asset Commercial Bundle',
+                    unit_price_cents: b.price_cents,
+                    qty: 1,
+                    preview_image: b.preview_image,
+                    fulfillment: b.fulfillment || 'digital_r2',
+                    stripe_payment_link: b.stripe_payment_link || ''
+                });
+                window.MV_CART.openDrawer();
+            });
+        }
     }
 
     function renderGrid() {
@@ -325,66 +337,115 @@
         grid.classList.toggle('animate-all', state.animateAll);
 
         var q = (state.query || '').trim().toLowerCase();
-        var filtered = PLATES.filter(function (p) {
-            if (state.cat !== 'all' && p.category !== state.cat) return false;
-            if (!q) return true;
-            return (
-                p.folio.toLowerCase().indexOf(q) !== -1 ||
-                p.title.toLowerCase().indexOf(q) !== -1 ||
-                p.catLabel.toLowerCase().indexOf(q) !== -1 ||
-                p.desc.toLowerCase().indexOf(q) !== -1
-            );
-        });
+        var filtered = [];
+
+        if (state.cat === 'figure_keys') {
+            filtered = state.items.filter(function (it) { return it.category === 'figure'; }).concat(ARCHIVAL_FINDING_AIDS);
+        } else if (state.cat === 'curated') {
+            filtered = state.items.filter(function (it) {
+                return Boolean(it.mockups && it.mockups.tee_mockups && Object.keys(it.mockups.tee_mockups).length);
+            });
+        } else if (state.cat === 'all') {
+            filtered = q ? state.items.concat(ARCHIVAL_FINDING_AIDS) : state.items.slice();
+        } else {
+            filtered = state.items.filter(function (it) { return it.category === state.cat; });
+        }
+
+        if (q) {
+            filtered = filtered.filter(function (it) {
+                var hay = [it.id, it.folio_key, it.folio, it.title, it.category_label, getItemNote(it)].join(' ').toLowerCase();
+                return hay.indexOf(q) !== -1;
+            });
+        }
 
         var countEl = document.getElementById('bestiaryCountBadge');
         if (countEl) {
-            countEl.textContent = filtered.length + ' of ' + PLATES.length + ' Non-Botanical Plates';
+            countEl.textContent = filtered.length + ' of ' + state.items.length + ' Painted Editions';
         }
 
         if (!filtered.length) {
-            grid.innerHTML = '<div style="padding:2rem; color:var(--ink-muted); border:1px solid var(--vellum-border); background:var(--vellum-plate);">No matching non-botanical characters found.</div>';
+            grid.innerHTML = '<div style="padding:2rem; color:var(--ink-muted); border:1px solid var(--vellum-border); background:var(--vellum-plate);">No matching Bestiary or archival plates found.</div>';
             return;
         }
 
         grid.innerHTML = '';
-        filtered.forEach(function (plate) {
-            var isCardAnim = Boolean(state.animatedIds[plate.id]);
+        filtered.forEach(function (item) {
+            var isArchival = item.category === 'archival';
+            var isCardAnim = Boolean(state.animatedIds[item.id]);
+            var folioInfo = resolveFolioInfo(item);
             var card = document.createElement('article');
             card.className = 'bestiary-card' + (isCardAnim ? ' is-animated' : '');
-            card.setAttribute('data-cat', plate.category);
+            card.setAttribute('data-cat', item.category);
 
             var stage = document.createElement('div');
-            stage.className = 'bestiary-stage';
-            stage.title = 'Click to inspect full Beinecke plate';
-            stage.addEventListener('click', function () {
-                openPlateModal(plate);
-            });
+            stage.className = isArchival ? 'bestiary-stage' : 'bestiary-stage bestiary-stage--cel';
 
-            var img = document.createElement('img');
-            img.className = 'bestiary-stage-img ' + plate.animClass;
-            img.alt = plate.title + ' (' + plate.folio + ')';
-            img.loading = 'lazy';
-            img.style.setProperty('--fx', plate.fx);
-            img.style.setProperty('--fy', plate.fy);
-            img.style.setProperty('--fscale', plate.fscale);
-            img.src = getPlateImageUrl(plate, 'facsimile');
-            img.addEventListener('error', function () {
-                if (img.getAttribute('data-fallback-applied')) return;
-                img.setAttribute('data-fallback-applied', '1');
-                img.src = 'assets/images/' + plate.localSvg;
-            });
+            if (isArchival) {
+                stage.title = 'Inspect full MS 408 folio plate';
+                stage.addEventListener('click', function () {
+                    openPlateModal({
+                        id: item.id,
+                        folio: item.folio_key,
+                        folioKey: folioInfo ? folioInfo.folioKey : item.folio_key,
+                        localSvg: item.localSvg,
+                        title: item.title,
+                        catLabel: item.category_label,
+                        desc: getItemNote(item)
+                    });
+                });
+                var aImg = document.createElement('img');
+                aImg.className = 'bestiary-stage-img ' + (item.animClass || 'anim-marginalia');
+                aImg.alt = item.title;
+                aImg.loading = 'lazy';
+                aImg.style.setProperty('--fx', item.fx || '50%');
+                aImg.style.setProperty('--fy', item.fy || '50%');
+                aImg.style.setProperty('--fscale', item.fscale || '1.5');
+                aImg.src = getPlateImageUrl({ folioKey: folioInfo ? folioInfo.folioKey : '', localSvg: item.localSvg }, 'facsimile');
+                aImg.addEventListener('error', function () {
+                    if (aImg.getAttribute('data-fallback-applied')) return;
+                    aImg.setAttribute('data-fallback-applied', '1');
+                    aImg.src = 'assets/images/' + item.localSvg;
+                });
+                var ring = document.createElement('div');
+                ring.className = 'bestiary-kinetic-ring';
+                ring.style.setProperty('--fx', item.fx || '50%');
+                ring.style.setProperty('--fy', item.fy || '50%');
+                stage.appendChild(aImg);
+                stage.appendChild(ring);
+            } else {
+                stage.title = 'Click for Tees, Mugs, Woven Wall Hangings, Real Silk, Fine-Art Paper & 300-DPI options';
+                stage.addEventListener('click', function () {
+                    openProductOptions(item.id);
+                });
+                var idleImg = document.createElement('img');
+                idleImg.className = 'bestiary-cel-idle';
+                idleImg.alt = item.title + ' (' + item.folio_key + ')';
+                idleImg.loading = 'lazy';
+                idleImg.src = item.idle_image || item.preview_image;
+                stage.appendChild(idleImg);
 
-            var ring = document.createElement('div');
-            ring.className = 'bestiary-kinetic-ring';
-            ring.style.setProperty('--fx', plate.fx);
-            ring.style.setProperty('--fy', plate.fy);
+                if (item.cel_strip) {
+                    var vp = document.createElement('div');
+                    vp.className = 'bestiary-cel-viewport';
+                    var stripImg = document.createElement('img');
+                    stripImg.className = 'bestiary-cel-strip';
+                    stripImg.alt = item.title + ' 4-frame cel strip';
+                    stripImg.loading = 'lazy';
+                    stripImg.src = item.cel_strip;
+                    vp.appendChild(stripImg);
+                    stage.appendChild(vp);
+                }
+
+                var pricePill = document.createElement('span');
+                pricePill.className = 'bestiary-price-pill';
+                var hasMerch = Boolean(item.mockups && item.mockups.tee_mockups && Object.keys(item.mockups.tee_mockups).length);
+                pricePill.textContent = hasMerch ? 'Merch · Flax Linen · Silk · $4.50+' : 'Tee · Silk · Linen · Print · $4.50+';
+                stage.appendChild(pricePill);
+            }
 
             var badge = document.createElement('span');
             badge.className = 'bestiary-stage-badge';
-            badge.textContent = plate.folio;
-
-            stage.appendChild(img);
-            stage.appendChild(ring);
+            badge.textContent = item.folio_key;
             stage.appendChild(badge);
 
             var body = document.createElement('div');
@@ -392,38 +453,68 @@
 
             var metaRow = document.createElement('div');
             metaRow.className = 'bestiary-meta-row';
-            metaRow.textContent = plate.catLabel;
+            metaRow.textContent = item.category_label || item.category;
 
             var titleEl = document.createElement('h3');
             titleEl.className = 'bestiary-card-title';
-            titleEl.textContent = plate.title;
+            titleEl.textContent = item.title;
 
             var descEl = document.createElement('p');
             descEl.className = 'bestiary-card-desc';
-            descEl.textContent = plate.desc;
+            descEl.textContent = getItemNote(item);
 
             var actions = document.createElement('div');
             actions.className = 'bestiary-actions';
+            actions.style.flexWrap = 'wrap';
 
-            var animBtn = document.createElement('button');
-            animBtn.type = 'button';
-            animBtn.className = 'bestiary-btn-sm' + ((state.animateAll || isCardAnim) ? ' is-active' : '');
-            animBtn.textContent = (state.animateAll || isCardAnim) ? 'Kinetic Active' : 'Animate Plate';
-            animBtn.addEventListener('click', function () {
-                state.animatedIds[plate.id] = !state.animatedIds[plate.id];
-                renderGrid();
-            });
+            if (!isArchival) {
+                var optBtn = document.createElement('button');
+                optBtn.type = 'button';
+                optBtn.className = 'bestiary-btn-primary';
+                optBtn.textContent = 'Options & Cart ($4.50+)';
+                optBtn.addEventListener('click', function () {
+                    openProductOptions(item.id);
+                });
+                actions.appendChild(optBtn);
 
-            var inspectBtn = document.createElement('button');
-            inspectBtn.type = 'button';
-            inspectBtn.className = 'bestiary-btn-sm';
-            inspectBtn.textContent = 'Inspect Full Folio';
-            inspectBtn.addEventListener('click', function () {
-                openPlateModal(plate);
-            });
+                var animBtn = document.createElement('button');
+                animBtn.type = 'button';
+                animBtn.className = 'bestiary-btn-sm' + ((state.animateAll || isCardAnim) ? ' is-active' : '');
+                animBtn.textContent = (state.animateAll || isCardAnim) ? 'Pause' : 'Animate';
+                animBtn.addEventListener('click', function () {
+                    state.animatedIds[item.id] = !state.animatedIds[item.id];
+                    renderGrid();
+                });
+                actions.appendChild(animBtn);
 
-            actions.appendChild(animBtn);
-            actions.appendChild(inspectBtn);
+                var studioBtn = document.createElement('button');
+                studioBtn.type = 'button';
+                studioBtn.className = 'bestiary-btn-sm';
+                studioBtn.textContent = '2D Studio';
+                studioBtn.addEventListener('click', function () {
+                    updateStudioSelection(item.id, true);
+                });
+                actions.appendChild(studioBtn);
+            }
+
+            if (folioInfo) {
+                var inspectBtn = document.createElement('button');
+                inspectBtn.type = 'button';
+                inspectBtn.className = 'bestiary-btn-sm';
+                inspectBtn.textContent = isArchival ? 'Inspect Full Folio' : 'MS 408 Folio';
+                inspectBtn.addEventListener('click', function () {
+                    openPlateModal({
+                        id: item.id,
+                        folio: item.folio_key,
+                        folioKey: folioInfo.folioKey,
+                        localSvg: folioInfo.localSvg,
+                        title: item.title,
+                        catLabel: item.category_label || item.folio,
+                        desc: getItemNote(item)
+                    });
+                });
+                actions.appendChild(inspectBtn);
+            }
 
             body.appendChild(metaRow);
             body.appendChild(titleEl);
@@ -466,6 +557,17 @@
     }
 
     function initBestiary() {
+        var params = new URLSearchParams(window.location.search);
+        var noticeEl = document.getElementById('bestiaryCheckoutNotice');
+        if (noticeEl && params.get('status') === 'success') {
+            noticeEl.innerHTML = '<div style="background:#ECF7F0; border:1px solid #2B5942; color:#2B5942; border-radius:4px; padding:0.8rem 1rem; margin:1rem 0; font-weight:600;">Checkout complete. Your Stripe receipt, digital download link, and shipment tracking details will arrive by email.</div>';
+        }
+        if (params.get('q')) {
+            state.query = params.get('q');
+            var sIn = document.getElementById('bestiarySearchInput');
+            if (sIn) sIn.value = state.query;
+        }
+
         var filterBtns = document.querySelectorAll('[data-bestiary-cat]');
         for (var i = 0; i < filterBtns.length; i++) {
             filterBtns[i].addEventListener('click', function (ev) {
@@ -492,7 +594,7 @@
             animAllBtn.addEventListener('click', function () {
                 state.animateAll = !state.animateAll;
                 animAllBtn.classList.toggle('is-active', state.animateAll);
-                animAllBtn.textContent = state.animateAll ? 'Pause All Animations' : 'Animate All Plates';
+                animAllBtn.textContent = state.animateAll ? 'Pause All Animations' : 'Animate All 84 Editions';
                 renderGrid();
             });
         }
@@ -510,9 +612,7 @@
             });
         }
         if (closeBtn && modal) {
-            closeBtn.addEventListener('click', function () {
-                modal.classList.remove('open');
-            });
+            closeBtn.addEventListener('click', function () { modal.classList.remove('open'); });
         }
         if (modal) {
             modal.addEventListener('click', function (ev) {
@@ -526,9 +626,7 @@
             });
         }
         document.addEventListener('keydown', function (ev) {
-            if (ev.key === 'Escape' && modal) {
-                modal.classList.remove('open');
-            }
+            if (ev.key === 'Escape' && modal) modal.classList.remove('open');
         });
 
         var celCanvas = document.getElementById('mvDragonCelCanvas');
@@ -537,6 +635,7 @@
         var studioCtrl = null;
         if (celCanvas && window.Voynich2D && typeof window.Voynich2D.mountDragonCelStudio === 'function') {
             celCtrl = window.Voynich2D.mountDragonCelStudio(celCanvas);
+            window._mvBestiaryCelCtrl = celCtrl;
         }
         if (studioCanvas && window.Voynich3D && typeof window.Voynich3D.mountDragonStudio === 'function') {
             studioCtrl = window.Voynich3D.mountDragonStudio(studioCanvas);
@@ -560,14 +659,14 @@
         var castBtns = document.querySelectorAll('[data-cel-char]');
         for (var cb = 0; cb < castBtns.length; cb++) {
             castBtns[cb].addEventListener('click', function (ev) {
-                var btn = ev.currentTarget;
-                var cid = btn.getAttribute('data-cel-char') || 'f25v';
-                for (var k = 0; k < castBtns.length; k++) {
-                    castBtns[k].classList.toggle('active', castBtns[k] === btn);
-                }
-                if (celCtrl) {
-                    celCtrl.setCharacter(cid);
-                }
+                var cid = ev.currentTarget.getAttribute('data-cel-char') || 'f25v';
+                updateStudioSelection(cid, false);
+            });
+        }
+        var celSelect = document.getElementById('mvStudioCelSelect');
+        if (celSelect) {
+            celSelect.addEventListener('change', function () {
+                updateStudioSelection(celSelect.value, false);
             });
         }
         var celActBtns = document.querySelectorAll('[data-cel-action]');
@@ -584,9 +683,7 @@
                         celActBtns[k].classList.toggle('active', celActBtns[k] === btn);
                     }
                 }
-                if (celCtrl) {
-                    celCtrl.setMode(act);
-                }
+                if (celCtrl) celCtrl.setMode(act);
             });
         }
         var actionBtns = document.querySelectorAll('[data-studio-action]');
@@ -597,9 +694,7 @@
                 for (var k = 0; k < actionBtns.length; k++) {
                     actionBtns[k].classList.toggle('active', actionBtns[k] === btn);
                 }
-                if (studioCtrl) {
-                    studioCtrl.setAction(act);
-                }
+                if (studioCtrl) studioCtrl.setAction(act);
             });
         }
         var modeBtns = document.querySelectorAll('[data-studio-mode]');
@@ -610,24 +705,72 @@
                 for (var k = 0; k < modeBtns.length; k++) {
                     modeBtns[k].classList.toggle('active', modeBtns[k] === btn);
                 }
-                if (studioCtrl) {
-                    studioCtrl.setShadingMode(mode);
-                }
+                if (studioCtrl) studioCtrl.setShadingMode(mode);
             });
         }
         var refBtn = document.getElementById('mvStudioInspectF25v');
         if (refBtn) {
             refBtn.addEventListener('click', function () {
-                for (var p = 0; p < PLATES.length; p++) {
-                    if (PLATES[p].id === 'f25v') {
-                        openPlateModal(PLATES[p]);
-                        break;
-                    }
-                }
+                var curItem = state.items.filter(function (it) { return it.id === state.activeStudioId; })[0];
+                if (!curItem) return;
+                var fInfo = resolveFolioInfo(curItem);
+                if (!fInfo) return;
+                openPlateModal({
+                    id: curItem.id,
+                    folio: curItem.folio_key,
+                    folioKey: fInfo.folioKey,
+                    localSvg: fInfo.localSvg,
+                    title: curItem.title,
+                    catLabel: curItem.category_label || curItem.folio,
+                    desc: getItemNote(curItem)
+                });
+            });
+        }
+        var orderStudioBtn = document.getElementById('mvStudioOrderBtn');
+        if (orderStudioBtn) {
+            orderStudioBtn.addEventListener('click', function () {
+                openProductOptions(state.activeStudioId || 'f25v');
             });
         }
 
-        renderGrid();
+        loadCatalogData().then(function (cat) {
+            state.catalog = cat || {};
+            state.items = (cat && cat.items) || [];
+            state.bundles = (cat && cat.bundles) || [];
+            state.contradoSkus = (cat && cat.contrado_atelier_skus) || [];
+            if (celSelect && state.items.length) {
+                celSelect.innerHTML = state.items.map(function (it) {
+                    return '<option value="' + esc(it.id) + '">' + esc(it.folio_key + ' · ' + it.title) + '</option>';
+                }).join('');
+                celSelect.value = state.activeStudioId;
+            }
+            var geoCountrySel = document.getElementById('mvBestiaryCountrySelect');
+            var geoVarSel = document.getElementById('mvBestiaryVariantSelect');
+            if (geoCountrySel) {
+                if (window.MV_CART && typeof window.MV_CART.getShipCountry === 'function') {
+                    geoCountrySel.value = window.MV_CART.getShipCountry();
+                }
+                geoCountrySel.addEventListener('change', function () {
+                    if (window.MV_CART && typeof window.MV_CART.setShipCountry === 'function') {
+                        window.MV_CART.setShipCountry(this.value);
+                    }
+                    updateBestiaryGeoReadout();
+                });
+            }
+            if (geoVarSel) {
+                geoVarSel.addEventListener('change', updateBestiaryGeoReadout);
+            }
+            updateBestiaryGeoReadout();
+            updateStudioSelection(state.activeStudioId, false);
+            renderContradoAtelier();
+            renderBundles();
+            renderGrid();
+        }).catch(function (err) {
+            var gridEl = document.getElementById('bestiaryGrid');
+            if (gridEl) {
+                gridEl.innerHTML = '<div style="padding:2rem; color:var(--rubric);">Unable to load 84 Bestiary editions: ' + esc(err && err.message ? err.message : String(err)) + '</div>';
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

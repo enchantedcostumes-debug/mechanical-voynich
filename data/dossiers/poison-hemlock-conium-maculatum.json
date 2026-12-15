@@ -31,5 +31,10 @@
   "hyatt_mentions_count": 0,
   "arkansas_notes": "POISON HEMLOCK - DEADLY - found along Arkansas roadsides. Looks like Queen Anne's Lace. Purple-spotted stems. AVOID.",
   "usda_zones": "Found in Arkansas along roads",
-  "harvest_times": "NEVER - DEADLY POISON"
+  "harvest_times": "NEVER - DEADLY POISON",
+  "folio_key": "f29r",
+  "folio_image": "assets/images/29r.svg",
+  "folio_svg": "assets/images/29r.svg",
+  "plant_image": "assets/botanical/f29r_plant.jpg",
+  "root_image": "assets/botanical/f29r_root.jpg"
 }

@@ -1,0 +1,1164 @@
+{
+  "metadata": {
+    "independent_researcher": "Tammy Lou Casey",
+    "rng_seed": 408,
+    "perm_trials": 10000,
+    "single_folio_svgs": 176,
+    "network_downloads": 0
+  },
+  "module1_mirror_transfer": {
+    "total_svgs_loaded": 176,
+    "cohorts": [
+      {
+        "cohort": "SAME_LEAF_SHOW_THROUGH_CONTROL",
+        "n_pairs": 85,
+        "metrics": {
+          "ink_mirror_r": {
+            "obs_mean_r": "+0.2043",
+            "null_mean_r": "+0.1127",
+            "excess_r": "+0.0916",
+            "p_value": "0.0001",
+            "_raw_p": 9.999000099990002e-05,
+            "fdr_q": "0.0008"
+          },
+          "heavy_to_faint_mirror_r": {
+            "obs_mean_r": "+0.1135",
+            "null_mean_r": "+0.1338",
+            "excess_r": "-0.0203",
+            "p_value": "1.0000",
+            "_raw_p": 1.0,
+            "fdr_q": "1.0000"
+          },
+          "heavy_to_faint_same_hue_r": {
+            "obs_mean_r": "+0.0517",
+            "null_mean_r": "+0.0554",
+            "excess_r": "-0.0037",
+            "p_value": "0.9883",
+            "_raw_p": 0.9883011698830118,
+            "fdr_q": "1.0000"
+          },
+          "heavy_to_heavy_mirror_r": {
+            "obs_mean_r": "+0.5247",
+            "null_mean_r": "+0.4775",
+            "excess_r": "+0.0472",
+            "p_value": "0.0001",
+            "_raw_p": 9.999000099990002e-05,
+            "fdr_q": "0.0008"
+          }
+        }
+      },
+      {
+        "cohort": "FACING_SPREAD_ALL",
+        "n_pairs": 78,
+        "metrics": {
+          "ink_mirror_r": {
+            "obs_mean_r": "+0.1245",
+            "null_mean_r": "+0.1097",
+            "excess_r": "+0.0148",
+            "p_value": "0.1427",
+            "_raw_p": 0.1426857314268573,
+            "fdr_q": "0.2854"
+          },
+          "heavy_to_faint_mirror_r": {
+            "obs_mean_r": "+0.1377",
+            "null_mean_r": "+0.1338",
+            "excess_r": "+0.0039",
+            "p_value": "0.2859",
+            "_raw_p": 0.28587141285871415,
+            "fdr_q": "0.4806"
+          },
+          "heavy_to_faint_same_hue_r": {
+            "obs_mean_r": "+0.0576",
+            "null_mean_r": "+0.0563",
+            "excess_r": "+0.0013",
+            "p_value": "0.3004",
+            "_raw_p": 0.3003699630036996,
+            "fdr_q": "0.4806"
+          },
+          "heavy_to_heavy_mirror_r": {
+            "obs_mean_r": "+0.4993",
+            "null_mean_r": "+0.4730",
+            "excess_r": "+0.0263",
+            "p_value": "0.0151",
+            "_raw_p": 0.0150984901509849,
+            "fdr_q": "0.0604"
+          }
+        }
+      },
+      {
+        "cohort": "FACING_WITHIN_QUIRE",
+        "n_pairs": 71,
+        "metrics": {
+          "ink_mirror_r": {
+            "obs_mean_r": "+0.1302",
+            "null_mean_r": "+0.1085",
+            "excess_r": "+0.0218",
+            "p_value": "0.0673",
+            "_raw_p": 0.06729327067293271,
+            "fdr_q": "0.1538"
+          },
+          "heavy_to_faint_mirror_r": {
+            "obs_mean_r": "+0.1343",
+            "null_mean_r": "+0.1354",
+            "excess_r": "-0.0011",
+            "p_value": "0.5604",
+            "_raw_p": 0.5604439556044396,
+            "fdr_q": "0.7473"
+          },
+          "heavy_to_faint_same_hue_r": {
+            "obs_mean_r": "+0.0561",
+            "null_mean_r": "+0.0565",
+            "excess_r": "-0.0004",
+            "p_value": "0.5577",
+            "_raw_p": 0.5577442255774423,
+            "fdr_q": "0.7473"
+          },
+          "heavy_to_heavy_mirror_r": {
+            "obs_mean_r": "+0.5117",
+            "null_mean_r": "+0.4763",
+            "excess_r": "+0.0354",
+            "p_value": "0.0023",
+            "_raw_p": 0.0022997700229977,
+            "fdr_q": "0.0123"
+          }
+        }
+      },
+      {
+        "cohort": "FACING_CROSS_QUIRE",
+        "n_pairs": 7,
+        "metrics": {
+          "ink_mirror_r": {
+            "obs_mean_r": "+0.0665",
+            "null_mean_r": "+0.1251",
+            "excess_r": "-0.0586",
+            "p_value": "0.9041",
+            "_raw_p": 0.9041095890410958,
+            "fdr_q": "1.0000"
+          },
+          "heavy_to_faint_mirror_r": {
+            "obs_mean_r": "+0.1717",
+            "null_mean_r": "+0.1164",
+            "excess_r": "+0.0553",
+            "p_value": "0.0214",
+            "_raw_p": 0.021397860213978603,
+            "fdr_q": "0.0629"
+          },
+          "heavy_to_faint_same_hue_r": {
+            "obs_mean_r": "+0.0724",
+            "null_mean_r": "+0.0540",
+            "excess_r": "+0.0184",
+            "p_value": "0.0236",
+            "_raw_p": 0.0235976402359764,
+            "fdr_q": "0.0629"
+          },
+          "heavy_to_heavy_mirror_r": {
+            "obs_mean_r": "+0.3731",
+            "null_mean_r": "+0.4431",
+            "excess_r": "-0.0700",
+            "p_value": "0.9405",
+            "_raw_p": 0.9405059494050595,
+            "fdr_q": "1.0000"
+          }
+        }
+      }
+    ],
+    "top_facing_transfer_spreads": [
+      {
+        "spread": "107v <-> 108r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.3472",
+        "heavy_to_faint_same_hue_r": "+0.1155",
+        "ink_mirror_r": "+0.2208",
+        "_sort_r": 0.34716353185523885
+      },
+      {
+        "spread": "104v <-> 105r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.3312",
+        "heavy_to_faint_same_hue_r": "+0.1102",
+        "ink_mirror_r": "+0.1162",
+        "_sort_r": 0.33118518134135067
+      },
+      {
+        "spread": "103v <-> 104r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.3054",
+        "heavy_to_faint_same_hue_r": "+0.1009",
+        "ink_mirror_r": "+0.0443",
+        "_sort_r": 0.3053558631575255
+      },
+      {
+        "spread": "22v <-> 23r",
+        "cross_quire": false,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.3045",
+        "heavy_to_faint_same_hue_r": "+0.1151",
+        "ink_mirror_r": "-0.0202",
+        "_sort_r": 0.30448103260533815
+      },
+      {
+        "spread": "111v <-> 112r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.2876",
+        "heavy_to_faint_same_hue_r": "+0.0960",
+        "ink_mirror_r": "+0.3184",
+        "_sort_r": 0.2875691760839709
+      },
+      {
+        "spread": "53v <-> 54r",
+        "cross_quire": false,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.2863",
+        "heavy_to_faint_same_hue_r": "+0.0971",
+        "ink_mirror_r": "+0.1645",
+        "_sort_r": 0.2862898686988603
+      },
+      {
+        "spread": "5v <-> 6r",
+        "cross_quire": false,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.2723",
+        "heavy_to_faint_same_hue_r": "+0.0842",
+        "ink_mirror_r": "+0.0135",
+        "_sort_r": 0.27233732518170717
+      },
+      {
+        "spread": "8v <-> 9r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.2717",
+        "heavy_to_faint_same_hue_r": "+0.1011",
+        "ink_mirror_r": "+0.1017",
+        "_sort_r": 0.27171449924121466
+      },
+      {
+        "spread": "115v <-> 116r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.2547",
+        "heavy_to_faint_same_hue_r": "+0.0849",
+        "ink_mirror_r": "+0.0703",
+        "_sort_r": 0.2546932473947118
+      },
+      {
+        "spread": "113v <-> 114r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.2439",
+        "heavy_to_faint_same_hue_r": "+0.0814",
+        "ink_mirror_r": "+0.1103",
+        "_sort_r": 0.24385430478606548
+      },
+      {
+        "spread": "20v <-> 21r",
+        "cross_quire": false,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.2394",
+        "heavy_to_faint_same_hue_r": "+0.0800",
+        "ink_mirror_r": "+0.3389",
+        "_sort_r": 0.23935176106248354
+      },
+      {
+        "spread": "114v <-> 115r",
+        "cross_quire": false,
+        "section_a": "RECIPE_STARS",
+        "section_b": "RECIPE_STARS",
+        "heavy_to_faint_mirror_r": "+0.2379",
+        "heavy_to_faint_same_hue_r": "+0.0793",
+        "ink_mirror_r": "+0.3010",
+        "_sort_r": 0.2378745958958517
+      }
+    ],
+    "cross_quire_boundaries": [
+      {
+        "spread": "8v <-> 9r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.2717",
+        "heavy_to_faint_same_hue_r": "+0.1011",
+        "ink_mirror_r": "+0.1017",
+        "_sort_r": 0.27171449924121466
+      },
+      {
+        "spread": "16v <-> 17r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.1593",
+        "heavy_to_faint_same_hue_r": "+0.0604",
+        "ink_mirror_r": "-0.0313",
+        "_sort_r": 0.15934252260530304
+      },
+      {
+        "spread": "24v <-> 25r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.1440",
+        "heavy_to_faint_same_hue_r": "+0.0949",
+        "ink_mirror_r": "+0.0426",
+        "_sort_r": 0.1439606835501685
+      },
+      {
+        "spread": "32v <-> 33r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.2174",
+        "heavy_to_faint_same_hue_r": "+0.0763",
+        "ink_mirror_r": "+0.1185",
+        "_sort_r": 0.21743949477188848
+      },
+      {
+        "spread": "40v <-> 41r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.1289",
+        "heavy_to_faint_same_hue_r": "+0.0392",
+        "ink_mirror_r": "+0.0993",
+        "_sort_r": 0.12890895043996653
+      },
+      {
+        "spread": "48v <-> 49r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.1467",
+        "heavy_to_faint_same_hue_r": "+0.0699",
+        "ink_mirror_r": "+0.0652",
+        "_sort_r": 0.14671834925736751
+      },
+      {
+        "spread": "56v <-> 57r",
+        "cross_quire": true,
+        "section_a": "HERBAL",
+        "section_b": "HERBAL",
+        "heavy_to_faint_mirror_r": "+0.1335",
+        "heavy_to_faint_same_hue_r": "+0.0649",
+        "ink_mirror_r": "+0.0696",
+        "_sort_r": 0.13347771463108848
+      }
+    ],
+    "global_tests_count": 16,
+    "global_fdr_le_005_count": 3
+  },
+  "module2_chronology_and_bimodality": {
+    "herbal_folios": 118,
+    "all_folios": 176,
+    "bimodality_audit": [
+      {
+        "metric": "paint_over_ink_frac",
+        "mean": "0.5781",
+        "std": "0.1920",
+        "min": "0.1375",
+        "max": "0.9836",
+        "sarle_bc": "0.4316",
+        "is_bimodal_gt_0555": false
+      },
+      {
+        "metric": "mean_paint_sat",
+        "mean": "0.3323",
+        "std": "0.0275",
+        "min": "0.2758",
+        "max": "0.4138",
+        "sarle_bc": "0.3540",
+        "is_bimodal_gt_0555": false
+      },
+      {
+        "metric": "mean_paint_darkness",
+        "mean": "0.1479",
+        "std": "0.0358",
+        "min": "0.0661",
+        "max": "0.2190",
+        "sarle_bc": "0.4193",
+        "is_bimodal_gt_0555": false
+      },
+      {
+        "metric": "paint_coverage_pct",
+        "mean": "16.4257",
+        "std": "5.3934",
+        "min": "5.0043",
+        "max": "34.5536",
+        "sarle_bc": "0.2969",
+        "is_bimodal_gt_0555": false
+      },
+      {
+        "metric": "paint_halo_spill_ratio",
+        "mean": "0.6184",
+        "std": "0.2199",
+        "min": "0.1147",
+        "max": "1.1695",
+        "sarle_bc": "0.3834",
+        "is_bimodal_gt_0555": false
+      }
+    ],
+    "concordance_chronology": [
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SHEET_SIDE",
+        "n_pairs": 58,
+        "metric": "paint_over_ink_frac",
+        "obs_abs_diff": "0.2170",
+        "null_abs_diff": "0.2220",
+        "similarity_gain": "+0.0050",
+        "p_more_similar_than_null": "0.3731",
+        "_raw_p": 0.37306269373062695,
+        "global_fdr_q": "0.4042",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SHEET_SIDE",
+        "n_pairs": 58,
+        "metric": "mean_paint_sat",
+        "obs_abs_diff": "0.0303",
+        "null_abs_diff": "0.0312",
+        "similarity_gain": "+0.0009",
+        "p_more_similar_than_null": "0.3300",
+        "_raw_p": 0.32996700329967005,
+        "global_fdr_q": "0.3730",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SHEET_SIDE",
+        "n_pairs": 58,
+        "metric": "mean_paint_darkness",
+        "obs_abs_diff": "0.0360",
+        "null_abs_diff": "0.0416",
+        "similarity_gain": "+0.0056",
+        "p_more_similar_than_null": "0.0384",
+        "_raw_p": 0.038396160383961604,
+        "global_fdr_q": "0.0768",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SHEET_SIDE",
+        "n_pairs": 58,
+        "metric": "paint_coverage_pct",
+        "obs_abs_diff": "4.9016",
+        "null_abs_diff": "6.0273",
+        "similarity_gain": "+1.1257",
+        "p_more_similar_than_null": "0.0063",
+        "_raw_p": 0.006299370062993701,
+        "global_fdr_q": "0.0182",
+        "passes_global_fdr_005": true
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SIDE_RV",
+        "n_pairs": 58,
+        "metric": "paint_over_ink_frac",
+        "obs_abs_diff": "0.1936",
+        "null_abs_diff": "0.2218",
+        "similarity_gain": "+0.0283",
+        "p_more_similar_than_null": "0.0481",
+        "_raw_p": 0.048095190480951906,
+        "global_fdr_q": "0.0834",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SIDE_RV",
+        "n_pairs": 58,
+        "metric": "mean_paint_sat",
+        "obs_abs_diff": "0.0282",
+        "null_abs_diff": "0.0312",
+        "similarity_gain": "+0.0031",
+        "p_more_similar_than_null": "0.0773",
+        "_raw_p": 0.07729227077292271,
+        "global_fdr_q": "0.1256",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SIDE_RV",
+        "n_pairs": 58,
+        "metric": "mean_paint_darkness",
+        "obs_abs_diff": "0.0294",
+        "null_abs_diff": "0.0415",
+        "similarity_gain": "+0.0121",
+        "p_more_similar_than_null": "0.0002",
+        "_raw_p": 0.00019998000199980003,
+        "global_fdr_q": "0.0017",
+        "passes_global_fdr_005": true
+      },
+      {
+        "cohort": "PREBIND_CONJUGATE_SAME_SIDE_RV",
+        "n_pairs": 58,
+        "metric": "paint_coverage_pct",
+        "obs_abs_diff": "4.0426",
+        "null_abs_diff": "6.0160",
+        "similarity_gain": "+1.9733",
+        "p_more_similar_than_null": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "global_fdr_q": "0.0013",
+        "passes_global_fdr_005": true
+      },
+      {
+        "cohort": "POSTBIND_FACING_SPREAD_Nv_N1r",
+        "n_pairs": 56,
+        "metric": "paint_over_ink_frac",
+        "obs_abs_diff": "0.2068",
+        "null_abs_diff": "0.2261",
+        "similarity_gain": "+0.0193",
+        "p_more_similar_than_null": "0.1071",
+        "_raw_p": 0.1070892910708929,
+        "global_fdr_q": "0.1638",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "POSTBIND_FACING_SPREAD_Nv_N1r",
+        "n_pairs": 56,
+        "metric": "mean_paint_sat",
+        "obs_abs_diff": "0.0296",
+        "null_abs_diff": "0.0297",
+        "similarity_gain": "+0.0001",
+        "p_more_similar_than_null": "0.4731",
+        "_raw_p": 0.47305269473052697,
+        "global_fdr_q": "0.4731",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "POSTBIND_FACING_SPREAD_Nv_N1r",
+        "n_pairs": 56,
+        "metric": "mean_paint_darkness",
+        "obs_abs_diff": "0.0350",
+        "null_abs_diff": "0.0432",
+        "similarity_gain": "+0.0082",
+        "p_more_similar_than_null": "0.0035",
+        "_raw_p": 0.0034996500349965005,
+        "global_fdr_q": "0.0141",
+        "passes_global_fdr_005": true
+      },
+      {
+        "cohort": "POSTBIND_FACING_SPREAD_Nv_N1r",
+        "n_pairs": 56,
+        "metric": "paint_coverage_pct",
+        "obs_abs_diff": "5.1363",
+        "null_abs_diff": "6.2335",
+        "similarity_gain": "+1.0972",
+        "p_more_similar_than_null": "0.0053",
+        "_raw_p": 0.0052994700529947,
+        "global_fdr_q": "0.0172",
+        "passes_global_fdr_005": true
+      },
+      {
+        "cohort": "SAME_LEAF_Nr_Nv",
+        "n_pairs": 59,
+        "metric": "paint_over_ink_frac",
+        "obs_abs_diff": "0.2020",
+        "null_abs_diff": "0.2288",
+        "similarity_gain": "+0.0268",
+        "p_more_similar_than_null": "0.0443",
+        "_raw_p": 0.044295570442955706,
+        "global_fdr_q": "0.0823",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "SAME_LEAF_Nr_Nv",
+        "n_pairs": 59,
+        "metric": "mean_paint_sat",
+        "obs_abs_diff": "0.0302",
+        "null_abs_diff": "0.0318",
+        "similarity_gain": "+0.0016",
+        "p_more_similar_than_null": "0.2194",
+        "_raw_p": 0.21937806219378062,
+        "global_fdr_q": "0.2593",
+        "passes_global_fdr_005": false
+      },
+      {
+        "cohort": "SAME_LEAF_Nr_Nv",
+        "n_pairs": 59,
+        "metric": "mean_paint_darkness",
+        "obs_abs_diff": "0.0352",
+        "null_abs_diff": "0.0428",
+        "similarity_gain": "+0.0076",
+        "p_more_similar_than_null": "0.0036",
+        "_raw_p": 0.0035996400359964,
+        "global_fdr_q": "0.0141",
+        "passes_global_fdr_005": true
+      },
+      {
+        "cohort": "SAME_LEAF_Nr_Nv",
+        "n_pairs": 59,
+        "metric": "paint_coverage_pct",
+        "obs_abs_diff": "5.1025",
+        "null_abs_diff": "6.2168",
+        "similarity_gain": "+1.1144",
+        "p_more_similar_than_null": "0.0038",
+        "_raw_p": 0.0037996200379962005,
+        "global_fdr_q": "0.0141",
+        "passes_global_fdr_005": true
+      }
+    ],
+    "herbal_ab_paint_anova": [
+      {
+        "track": "paint_style_herbal_A_vs_B",
+        "feature": "mean_paint_darkness",
+        "eta_squared": "0.0675",
+        "p_value": "0.0129",
+        "_raw_p": 0.012898710128987101,
+        "_eta2": 0.06747406221542093,
+        "group_means": {
+          "currier_a": "0.1426",
+          "currier_b": "0.1642",
+          "unclassified": "0.1444"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0645",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.0305",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "paint_style_herbal_A_vs_B",
+        "feature": "paint_coverage_pct",
+        "eta_squared": "0.0568",
+        "p_value": "0.0357",
+        "_raw_p": 0.03569643035696431,
+        "_eta2": 0.056778171453709246,
+        "group_means": {
+          "currier_a": "15.6827",
+          "currier_b": "18.6712",
+          "unclassified": "16.6928"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0892",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.0768",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "paint_style_herbal_A_vs_B",
+        "feature": "paint_over_ink_frac",
+        "eta_squared": "0.0352",
+        "p_value": "0.1270",
+        "_raw_p": 0.126987301269873,
+        "_eta2": 0.03518267578221385,
+        "group_means": {
+          "currier_a": "0.5632",
+          "currier_b": "0.6312",
+          "unclassified": "0.3509"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1931",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.1745",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "paint_style_herbal_A_vs_B",
+        "feature": "paint_halo_spill_ratio",
+        "eta_squared": "0.0332",
+        "p_value": "0.1545",
+        "_raw_p": 0.15448455154484553,
+        "_eta2": 0.03321989322563496,
+        "group_means": {
+          "currier_a": "0.6018",
+          "currier_b": "0.6774",
+          "unclassified": "0.3648"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1931",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.2008",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "paint_style_herbal_A_vs_B",
+        "feature": "mean_paint_sat",
+        "eta_squared": "0.0148",
+        "p_value": "0.4100",
+        "_raw_p": 0.40995900409959,
+        "_eta2": 0.014759088348338353,
+        "group_means": {
+          "currier_a": "0.3317",
+          "currier_b": "0.3328",
+          "unclassified": "0.3680"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.4100",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.4264",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "davis_5scribes_paint_anova": [
+      {
+        "track": "paint_style_davis_5_scribes",
+        "feature": "paint_coverage_pct",
+        "eta_squared": "0.2486",
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "_eta2": 0.24861142353141083,
+        "group_means": {
+          "scribe1": "15.9063",
+          "scribe2": "17.3280",
+          "scribe3": "9.1650",
+          "scribe4": "9.2994",
+          "scribe5": "17.2255"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0005",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0013",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "paint_style_davis_5_scribes",
+        "feature": "mean_paint_sat",
+        "eta_squared": "0.1034",
+        "p_value": "0.0012",
+        "_raw_p": 0.0011998800119988001,
+        "_eta2": 0.10338082970714715,
+        "group_means": {
+          "scribe1": "0.3339",
+          "scribe2": "0.3263",
+          "scribe3": "0.3102",
+          "scribe4": "0.3385",
+          "scribe5": "0.3349"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0030",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0078",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "paint_style_davis_5_scribes",
+        "feature": "paint_halo_spill_ratio",
+        "eta_squared": "0.0749",
+        "p_value": "0.0092",
+        "_raw_p": 0.0091990800919908,
+        "_eta2": 0.07493092829527921,
+        "group_means": {
+          "scribe1": "0.5959",
+          "scribe2": "0.6015",
+          "scribe3": "0.4792",
+          "scribe4": "0.8464",
+          "scribe5": "0.5852"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0153",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0239",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "paint_style_davis_5_scribes",
+        "feature": "mean_paint_darkness",
+        "eta_squared": "0.0417",
+        "p_value": "0.1275",
+        "_raw_p": 0.1274872512748725,
+        "_eta2": 0.04172475734390384,
+        "group_means": {
+          "scribe1": "0.1398",
+          "scribe2": "0.1347",
+          "scribe3": "0.1280",
+          "scribe4": "0.1328",
+          "scribe5": "0.1612"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1594",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.1745",
+        "passes_global_fdr_005": false
+      },
+      {
+        "track": "paint_style_davis_5_scribes",
+        "feature": "paint_over_ink_frac",
+        "eta_squared": "0.0356",
+        "p_value": "0.1853",
+        "_raw_p": 0.1852814718528147,
+        "_eta2": 0.03558872294804971,
+        "group_means": {
+          "scribe1": "0.5515",
+          "scribe2": "0.5448",
+          "scribe3": "0.5025",
+          "scribe4": "0.7476",
+          "scribe5": "0.5481"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.1853",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.2294",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "global_tests_count": 26,
+    "global_fdr_le_005_count": 11
+  },
+  "module3_text_encroachment": {
+    "folios_measured": 138,
+    "section_counts": {
+      "HERBAL_A": 89,
+      "HERBAL_B": 29,
+      "BALNEOLOGICAL": 20
+    },
+    "mean_text_band_paint_over_ink_pct": "73.17%",
+    "mean_whole_paint_over_ink_pct": "55.55%",
+    "section_anova": [
+      {
+        "track": "encroachment_by_section",
+        "feature": "text_band_paint_over_ink_pct",
+        "eta_squared": "0.2037",
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "_eta2": 0.20365522446600423,
+        "group_means": {
+          "BALNEOLOGICAL": "53.9031",
+          "HERBAL_A": "76.0823",
+          "HERBAL_B": "77.5034"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0003",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "encroachment_by_section",
+        "feature": "paint_over_ink_frac",
+        "eta_squared": "0.1058",
+        "p_value": "0.0006",
+        "_raw_p": 0.0005999400059994001,
+        "_eta2": 0.10582159356513676,
+        "group_means": {
+          "BALNEOLOGICAL": "0.4223",
+          "HERBAL_A": "0.5608",
+          "HERBAL_B": "0.6312"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.0009",
+        "passes_bonferroni": true,
+        "passes_fdr_005": true,
+        "global_fdr_q": "0.0009",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "encroachment_by_section",
+        "feature": "text_band_heavy_paint_pct",
+        "eta_squared": "0.0230",
+        "p_value": "0.2073",
+        "_raw_p": 0.20727927207279273,
+        "_eta2": 0.02297035227515428,
+        "group_means": {
+          "BALNEOLOGICAL": "18.6778",
+          "HERBAL_A": "19.1324",
+          "HERBAL_B": "21.1672"
+        },
+        "folio_drift_rho": null,
+        "track_fdr_q": "0.2073",
+        "passes_bonferroni": false,
+        "passes_fdr_005": false,
+        "global_fdr_q": "0.2073",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "spearman_permutations": [
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "paint_coverage_pct",
+        "text_feature": "text_band_paint_over_ink_pct",
+        "spearman_rho": "+0.4501",
+        "abs_rho": 0.45008259349304497,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "paint_coverage_pct",
+        "text_feature": "text_band_heavy_paint_pct",
+        "spearman_rho": "+0.7127",
+        "abs_rho": 0.7126693965713788,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "paint_coverage_pct",
+        "text_feature": "paint_over_ink_frac",
+        "spearman_rho": "+0.6902",
+        "abs_rho": 0.690196203782056,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mean_paint_darkness",
+        "text_feature": "text_band_paint_over_ink_pct",
+        "spearman_rho": "+0.4722",
+        "abs_rho": 0.47215112708310036,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mean_paint_darkness",
+        "text_feature": "paint_over_ink_frac",
+        "spearman_rho": "+0.7402",
+        "abs_rho": 0.7402354853660712,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mid_art_heavy_paint_pct",
+        "text_feature": "text_band_paint_over_ink_pct",
+        "spearman_rho": "+0.4012",
+        "abs_rho": 0.4012498030772462,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mid_art_heavy_paint_pct",
+        "text_feature": "text_band_heavy_paint_pct",
+        "spearman_rho": "+0.4119",
+        "abs_rho": 0.4119258702844137,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mid_art_heavy_paint_pct",
+        "text_feature": "paint_over_ink_frac",
+        "spearman_rho": "+0.7156",
+        "abs_rho": 0.7156092961238756,
+        "p_value": "0.0001",
+        "_raw_p": 9.999000099990002e-05,
+        "track_fdr_q": "0.0001",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0002",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mean_paint_sat",
+        "text_feature": "paint_over_ink_frac",
+        "spearman_rho": "+0.2604",
+        "abs_rho": 0.26035585368582304,
+        "p_value": "0.0019",
+        "_raw_p": 0.0018998100189981002,
+        "track_fdr_q": "0.0024",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0025",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mean_paint_sat",
+        "text_feature": "text_band_paint_over_ink_pct",
+        "spearman_rho": "+0.2585",
+        "abs_rho": 0.2584927931980027,
+        "p_value": "0.0020",
+        "_raw_p": 0.001999800019998,
+        "track_fdr_q": "0.0024",
+        "passes_bonferroni": true,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0025",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mean_paint_darkness",
+        "text_feature": "text_band_heavy_paint_pct",
+        "spearman_rho": "+0.1794",
+        "abs_rho": 0.179426880583759,
+        "p_value": "0.0354",
+        "_raw_p": 0.035396460353964605,
+        "track_fdr_q": "0.0386",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": true,
+        "global_fdr_q": "0.0408",
+        "passes_global_fdr_005": true
+      },
+      {
+        "track": "heaviness_vs_text_encroachment",
+        "visual_or_axis": "mean_paint_sat",
+        "text_feature": "text_band_heavy_paint_pct",
+        "spearman_rho": "+0.1570",
+        "abs_rho": 0.1569833945601375,
+        "p_value": "0.0654",
+        "_raw_p": 0.0653934606539346,
+        "track_fdr_q": "0.0654",
+        "passes_bonferroni": false,
+        "passes_track_fdr_005": false,
+        "global_fdr_q": "0.0701",
+        "passes_global_fdr_005": false
+      }
+    ],
+    "top_encroached_folios": [
+      {
+        "folio": "58v",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "98.53",
+        "text_band_heavy_paint_pct": "13.95",
+        "paint_over_ink_pct": "98.36",
+        "mean_paint_sat": "0.3540",
+        "_sort_enc": 98.53463587921847
+      },
+      {
+        "folio": "30v",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "98.37",
+        "text_band_heavy_paint_pct": "16.49",
+        "paint_over_ink_pct": "93.85",
+        "mean_paint_sat": "0.3868",
+        "_sort_enc": 98.37099316868103
+      },
+      {
+        "folio": "25r",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "97.47",
+        "text_band_heavy_paint_pct": "14.88",
+        "paint_over_ink_pct": "85.58",
+        "mean_paint_sat": "0.2769",
+        "_sort_enc": 97.46835443037975
+      },
+      {
+        "folio": "2r",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "97.02",
+        "text_band_heavy_paint_pct": "25.57",
+        "paint_over_ink_pct": "61.76",
+        "mean_paint_sat": "0.3327",
+        "_sort_enc": 97.01789264413519
+      },
+      {
+        "folio": "57v",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "96.59",
+        "text_band_heavy_paint_pct": "16.58",
+        "paint_over_ink_pct": "92.48",
+        "mean_paint_sat": "0.3395",
+        "_sort_enc": 96.59318637274549
+      },
+      {
+        "folio": "13r",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "96.16",
+        "text_band_heavy_paint_pct": "24.47",
+        "paint_over_ink_pct": "74.58",
+        "mean_paint_sat": "0.3615",
+        "_sort_enc": 96.15957130098244
+      },
+      {
+        "folio": "15v",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "95.82",
+        "text_band_heavy_paint_pct": "20.26",
+        "paint_over_ink_pct": "77.50",
+        "mean_paint_sat": "0.3144",
+        "_sort_enc": 95.82278481012658
+      },
+      {
+        "folio": "31r",
+        "section": "HERBAL_B",
+        "text_band_paint_over_ink_pct": "95.04",
+        "text_band_heavy_paint_pct": "29.28",
+        "paint_over_ink_pct": "80.45",
+        "mean_paint_sat": "0.3270",
+        "_sort_enc": 95.04305329299511
+      },
+      {
+        "folio": "14v",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "93.50",
+        "text_band_heavy_paint_pct": "21.61",
+        "paint_over_ink_pct": "46.13",
+        "mean_paint_sat": "0.3351",
+        "_sort_enc": 93.49532710280374
+      },
+      {
+        "folio": "28v",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "93.49",
+        "text_band_heavy_paint_pct": "12.32",
+        "paint_over_ink_pct": "63.14",
+        "mean_paint_sat": "0.3481",
+        "_sort_enc": 93.48837209302326
+      },
+      {
+        "folio": "58r",
+        "section": "HERBAL_A",
+        "text_band_paint_over_ink_pct": "93.47",
+        "text_band_heavy_paint_pct": "5.16",
+        "paint_over_ink_pct": "85.08",
+        "mean_paint_sat": "0.3243",
+        "_sort_enc": 93.46733668341709
+      },
+      {
+        "folio": "66v",
+        "section": "HERBAL_B",
+        "text_band_paint_over_ink_pct": "93.36",
+        "text_band_heavy_paint_pct": "24.62",
+        "paint_over_ink_pct": "62.02",
+        "mean_paint_sat": "0.3709",
+        "_sort_enc": 93.36032388663968
+      }
+    ],
+    "global_tests_count": 15,
+    "global_fdr_le_005_count": 13
+  }
+}
