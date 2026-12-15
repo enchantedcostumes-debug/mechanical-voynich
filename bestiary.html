@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bestiary, 84 Painted Editions &amp; Storefront Â· The Mechanical Voynich</title>
+    <title>Bestiary, 84 Painted Editions &amp; Storefront &middot; The Mechanical Voynich</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/atlas.css">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261215e">
+    <link rel="stylesheet" href="css/atlas.css?v=20261215f">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261215f">
 </head>
 <body>
-    <div id="mvHeaderMount" data-active-nav="bestiary"></div>
+    <div id="mvHeaderMount" data-active-nav="bestiary" data-mv-ver="20261215f"></div>
 
     <main class="standalone-page-container">
         <div class="standalone-hero">
@@ -51,7 +51,7 @@
                         <select id="mvStudioCelSelect" aria-label="Select any of 84 painted cels" style="max-width:340px; width:100%; padding:0.32rem 0.5rem; font-size:0.78rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); color:var(--ink);"></select>
                     </div>
                     <div class="mv-studio-controls">
-                        <button type="button" class="mv-studio-btn active" data-cel-action="walk">Walk Cycle (8 fps)</button>
+                        <button type="button" class="mv-studio-btn active" data-cel-action="walk">Walk Cycle (3.2 fps)</button>
                         <button type="button" class="mv-studio-btn" data-cel-action="chomp">Pause / Pose</button>
                         <button type="button" class="mv-studio-btn" data-cel-action="step">Step Frame (+1)</button>
                     </div>
@@ -73,7 +73,7 @@
             <div class="mv-studio-meta">
                 <h2 style="margin:0; font-size:1.15rem; color:var(--verdigris);">Traditional 2-D Watercolor Cel &amp; Iron-Gall Ink Cast (All 84 Editions)</h2>
                 <p style="margin:0; font-size:0.98rem; color:var(--ink-muted);">
-                    Every hand-painted 4-frame cel strip steps cleanly at 8 fps on the stage. Select any of the 84 characters, devils, bathers, or animated botanicals below to audition its animation or click through to choose Unisex Tees, 11oz wrap mugs, stickers, woven wall hangings, 100% real silk scarves, Cotton-Linen / 100% Linen bolts, satin A5 journals, matte fine-art paper prints, or 300-DPI downloads.
+                    Every hand-painted 4-frame cel strip steps at a calm 3.2 fps manuscript pace while all storefront product cards below display still archival plates. Select any of the 84 characters, devils, bathers, or animated botanicals below to audition its animation or click through to choose Unisex Tees, 11oz wrap mugs, stickers, woven wall hangings, 100% real silk scarves, Cotton-Linen / 100% Linen bolts, satin A5 journals, matte fine-art paper prints, or 300-DPI downloads.
                 </p>
                 <div class="mv-studio-ref">
                     <img id="mvStudioRefImg" src="assets/cels/f25v_dragon_idle.png" alt="Selected Bestiary Edition Reference">
@@ -103,8 +103,26 @@
             </div>
             <div class="bestiary-controls-right">
                 <input type="text" id="bestiarySearchInput" class="bestiary-search-input" placeholder="Search 84 folios, dragon, devil, maiden, botanical...">
-                <button type="button" id="bestiaryAnimateAllBtn" class="bestiary-animate-all-btn">Animate All 84 Editions</button>
             </div>
+        </section>
+
+        <section id="bestiaryAcademicGiftBar" style="margin:0.85rem 0 1.25rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-left:4px solid var(--rubric); border-radius:4px; padding:0.9rem 1.05rem;" aria-label="Academic, Faculty &amp; Scholarly Gifts by Discipline">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+                <div>
+                    <div style="font-family:'Cinzel', serif; font-size:0.98rem; font-weight:700; color:var(--rubric);">Academic, Faculty &amp; Scholarly Gifts &mdash; Browse by Discipline</div>
+                    <div style="font-size:0.84rem; color:var(--ink-muted);">Curated year-round gifts for professors, thesis advisors, dissertation defenses, birthdays, and sabbaticals ($12&ndash;$148, printed to order).</div>
+                </div>
+                <a href="shop.html?tab=gifts" class="bestiary-btn-sm" style="text-decoration:none; font-weight:700; color:var(--azurite);">Open Full Gift Guide &rarr;</a>
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;" id="bestiaryDeptPills">
+                <button type="button" class="btn-filter active" data-academic-dept="all">All Disciplines</button>
+                <button type="button" class="btn-filter" data-academic-dept="crypto_math">Math, CS &amp; Cryptology</button>
+                <button type="button" class="btn-filter" data-academic-dept="botany_med">Botany, Pharmacy &amp; Medicine</button>
+                <button type="button" class="btn-filter" data-academic-dept="history_classics">Medieval History &amp; Rare Books</button>
+                <button type="button" class="btn-filter" data-academic-dept="astro_physics">Astronomy &amp; Physics</button>
+                <button type="button" class="btn-filter" data-academic-dept="under_40">Advisor &amp; Office Gifts Under $40</button>
+            </div>
+            <div id="bestiaryAcademicGiftShelf" style="margin-top:0.75rem;"></div>
         </section>
 
         <section class="bestiary-grid" id="bestiaryGrid" aria-label="Voynich 84 painted editions and bestiary plates"></section>
@@ -132,6 +150,8 @@
                         <option value="contrado_fabric_yardage" selected>Custom Fabric Bolt (Cotton-Linen / 100% Linen) ($54+)</option>
                         <option value="contrado_silk_necktie">100% Real Silk Satin Necktie ($128+)</option>
                         <option value="contrado_silk_scarf">100% Real Silk Square Scarf ($58+)</option>
+                        <option value="contrado_silk_pocket_square">100% Real Silk Pocket Square ($34)</option>
+                        <option value="contrado_desk_mat">Archival Study Desk Blotter Mat ($44+)</option>
                         <option value="contrado_flax_linen_banner">Woven Fabric Wall Hanging ($68+)</option>
                         <option value="contrado_journal_pouch">Handbound Satin Journal / Soft Velvet Pouch ($32+)</option>
                         <option value="contrado_fine_art_print">Archival Matte Fine-Art Paper Print ($44+)</option>
@@ -210,10 +230,10 @@
         </div>
     </div>
 
-    <script src="data/folio_images.js?v=20261215e"></script>
-    <script src="js/voynich_header.js?v=20261215e"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261215e"></script>
-    <script src="js/voynich_cart.js?v=20261215e"></script>
-    <script src="js/bestiary.js?v=20261215e"></script>
+    <script src="data/folio_images.js?v=20261215f"></script>
+    <script src="js/voynich_header.js?v=20261215f"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261215f"></script>
+    <script src="js/voynich_cart.js?v=20261215f"></script>
+    <script src="js/bestiary.js?v=20261215f"></script>
 </body>
 </html>
