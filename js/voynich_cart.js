@@ -3,10 +3,11 @@
     'use strict';
     if (window.MV_CART) return;
 
+    var MV_BASE_PREFIX = (typeof window !== 'undefined' && window.location && String(window.location.pathname || '').indexOf('/p/') !== -1) ? '../' : '';
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215l';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215l';
+    var CATALOG_URL = MV_BASE_PREFIX + 'data/shop_catalog.json' + '?v=20261215l';
+    var GERMPLASM_URL = MV_BASE_PREFIX + 'data/voynich_germplasm_links.json' + '?v=20261215l';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;
@@ -35,8 +36,30 @@
         contrado_fabric_yardage: 1,
         contrado_journal_pouch: 1,
         contrado_desk_mat: 1,
-        contrado_fine_art_print: 1
+        contrado_fine_art_print: 1,
+        physical_sample_swatch: 1
     };
+    var SWATCH_ELIGIBLE_MODES = {
+        jacquard_woven_throw: 1,
+        woven_area_rug: 1,
+        contrado_flax_linen_banner: 1,
+        custom_wallpaper: 1,
+        contrado_fabric_yardage: 1
+    };
+    var FEED_CODE_BY_VARIANT = {
+        contrado_fine_art_print: 'prt',
+        contrado_silk_necktie: 'tie',
+        contrado_silk_scarf: 'scf',
+        contrado_silk_pocket_square: 'psq',
+        contrado_flax_linen_banner: 'hng',
+        jacquard_woven_throw: 'thr',
+        woven_area_rug: 'rug',
+        custom_wallpaper: 'wlp',
+        contrado_fabric_yardage: 'fab',
+        contrado_journal_pouch: 'jrn',
+        contrado_desk_mat: 'dsk'
+    };
+    var SWATCH_CODE_KEY = 'mv_swatch_credit_code_v1';
     var DUAL_LAYOUT_MODES = {
         contrado_flax_linen_banner: 1,
         jacquard_woven_throw: 1,
@@ -74,6 +97,14 @@
     function resolveGeoFulfillment(variantId, countryCode) {
         var vid = String(variantId || 'pod_tee').trim().toLowerCase();
         var cc = String(countryCode || getShipCountry()).trim().toUpperCase();
+        if (vid === 'physical_sample_swatch') {
+            return {
+                provider: 'contrado_helix_uk',
+                badge: 'Sample Swatch (Free Ship + $18 Credit)',
+                color: '#2B5942',
+                note: 'Dispatched free with automatic $18 credit toward full-size throw, rug, bolt, or wallpaper.'
+            };
+        }
         if (vid === 'digital_single' || vid === 'bundle') {
             return {
                 provider: 'cloudflare_r2_digital',
@@ -142,6 +173,13 @@
         var d = document.createElement('div');
         d.textContent = s == null ? '' : String(s);
         return d.innerHTML;
+    }
+
+    function resolveRelAsset(src) {
+        var s = String(src || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\/|^\//i.test(s) || s.indexOf('../') === 0 || s.indexOf('data:') === 0) return s;
+        return MV_BASE_PREFIX + s;
     }
 
     function fmtMoney(cents) {
@@ -501,7 +539,7 @@
             if (it.size) metaParts.push(esc(it.size));
             return [
                 '<div class="mv-cart-row">',
-                '  <img class="mv-cart-thumb" src="' + esc(it.preview_image || 'assets/cels/f93r_sunflower_idle.png') + '" alt="' + esc(it.title) + '">',
+                '  <img class="mv-cart-thumb" src="' + esc(resolveRelAsset(it.preview_image || 'assets/cels/f93r_sunflower_idle.png')) + '" alt="' + esc(it.title) + '">',
                 '  <div style="min-width:0;">',
                 '    <div style="font-family:Cinzel,serif; font-size:0.88rem; font-weight:700; color:#8B261D; line-height:1.25;">' + esc(it.title) + '</div>',
                 '    <div style="font-size:0.82rem; color:#584C3E; margin:0.15rem 0;">' + metaParts.join(' &middot; ') + '</div>',
@@ -648,17 +686,34 @@
         if (hasRegionalPod) routeSummaryParts.push('Regional Print Fulfillment');
         if (hasDigital) routeSummaryParts.push('Digital Download');
 
+        var hasSwatchInCart = studioItems.some(function (it) { return it.variant_id === 'physical_sample_swatch'; });
+        var hasEligibleFullInCart = studioItems.some(function (it) {
+            return it.variant_id !== 'physical_sample_swatch' && (Number(it.unit_price_cents) || 0) >= 5400;
+        });
+        var savedSwatchCode = '';
+        try { savedSwatchCode = String(window.localStorage.getItem(SWATCH_CODE_KEY) || '').trim(); } catch (e) {}
+        var swatchBundleDiscountCents = (hasSwatchInCart && hasEligibleFullInCart) ? 1800 : 0;
+        var netSubtotalCents = Math.max(0, subtotalCents - swatchBundleDiscountCents);
+
         if (studioItems.length > 0) {
-            var shipNote = 'Studio Dispatch (' + shipCountry + '): ' + routeSummaryParts.join(' + ') + (partnerItems.length ? ' · External herb/seed items are checked out directly at the partner links above.' : ' (shipping & destination taxes calculated at checkout).');
+            var shipNote = 'Studio Dispatch (' + shipCountry + '): ' + routeSummaryParts.join(' + ') + (netSubtotalCents >= 18000 ? ' · Qualifies for FREE tracked shipping ($180+).' : ' · Consolidated tracked courier calculated at Stripe checkout.') + (partnerItems.length ? ' External herb/seed items are checked out directly at the partner links above.' : '');
+            var discountHtml = swatchBundleDiscountCents
+                ? '<div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#2B5942; font-weight:700; margin-bottom:0.25rem;"><span>$18 Sample Swatch Bundle Credit</span><span>&minus;$18.00 USD</span></div>'
+                : '';
+            var swatchCodeHtml = hasEligibleFullInCart && !hasSwatchInCart
+                ? ('<div style="margin-bottom:0.5rem; display:flex; gap:0.35rem; align-items:center;"><input type="text" id="mvCartSwatchCodeInp" value="' + esc(savedSwatchCode) + '" placeholder="Have a Swatch Credit Code (SW18-...)? " style="flex:1; padding:0.3rem 0.45rem; font-size:0.75rem; border:1px solid rgba(110,92,69,0.42); border-radius:3px; background:#FFFDF9;"></div>')
+                : '';
             foot.innerHTML = [
+                discountHtml,
                 '<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">',
                 '  <span style="font-size:0.95rem;">Studio Subtotal</span>',
-                '  <strong style="font-family:Cinzel,serif; font-size:1.15rem; color:#8B261D;">' + fmtMoney(subtotalCents) + ' USD</strong>',
+                '  <strong style="font-family:Cinzel,serif; font-size:1.15rem; color:#8B261D;">' + fmtMoney(netSubtotalCents) + ' USD</strong>',
                 '</div>',
+                swatchCodeHtml,
                 '<div style="font-size:0.78rem; color:#584C3E; margin-bottom:0.65rem; line-height:1.35;">' + esc(shipNote) + '</div>',
                 '<button type="button" class="mv-cart-primary" id="mvCartCheckoutBtn">Checkout Studio Items with Stripe &rarr;</button>',
                 '<div style="display:flex; justify-content:space-between; margin-top:0.5rem;">',
-                '  <a href="bestiary.html" style="font-size:0.82rem; color:#24476B; text-decoration:none; font-weight:600;">Continue Browsing</a>',
+                '  <a href="' + MV_BASE_PREFIX + 'bestiary.html" style="font-size:0.82rem; color:#24476B; text-decoration:none; font-weight:600;">Continue Browsing</a>',
                 '  <button type="button" class="mv-cart-secondary" id="mvCartClearBtn">Clear All</button>',
                 '</div>'
             ].join('');
@@ -727,6 +782,12 @@
 
         var clearAllBtn = document.getElementById('mvCartClearBtn');
         if (clearAllBtn) clearAllBtn.addEventListener('click', clearCart);
+        var swCodeInp = document.getElementById('mvCartSwatchCodeInp');
+        if (swCodeInp) {
+            swCodeInp.addEventListener('input', function () {
+                try { window.localStorage.setItem(SWATCH_CODE_KEY, String(this.value || '').trim()); } catch (e) {}
+            });
+        }
         var checkoutBtn = document.getElementById('mvCartCheckoutBtn');
         if (checkoutBtn) checkoutBtn.addEventListener('click', runCheckout);
         updateBadges();
@@ -926,11 +987,14 @@
             if (endpointList.length) {
                 btn.disabled = true;
                 btn.textContent = 'Preparing Checkout...';
+                var swatchCodeVal = '';
+                try { swatchCodeVal = String(window.localStorage.getItem(SWATCH_CODE_KEY) || '').trim(); } catch (e) {}
                 var ckRes = await postJsonWithFallback(endpointList, {
                     items: routedItems,
                     shipping_country: shipCountry,
+                    swatch_credit_code: swatchCodeVal,
                     currency: cfg.currency || 'USD',
-                    success_url: window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'bestiary.html?status=success',
+                    success_url: window.location.origin + window.location.pathname.replace(/\/p\/[^/]*$/, '/').replace(/[^/]*$/, '') + 'bestiary.html?status=success',
                     cancel_url: window.location.href
                 });
                 if (ckRes.ok && ckRes.payload && ckRes.payload.checkout_url) {
@@ -1946,6 +2010,66 @@
                 return cwMap[lookupKey] || cwMap[vid] || recMap[lookupKey] || recMap[vid] || fallback;
             }
 
+            function resolveAtelierSceneImage(rec, vid, cw) {
+                var pCode = String(rec.pattern_code || '00').toLowerCase().replace(/[^a-z0-9]+/g, '');
+                var code = FEED_CODE_BY_VARIANT[vid] || 'FRM';
+                var cwKey = (cw && cw.key) ? String(cw.key).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 18).replace(/-$/, '') : 'std';
+                if (!rec.is_atelier_fabric) {
+                    var spSlug = String(rec.sku || '').replace(/^mv-/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                    return 'assets/scenes/mv-sp-' + spSlug + '.webp';
+                }
+                return 'assets/scenes/mv-' + pCode + '-' + code.toLowerCase() + '-' + cwKey + '.webp';
+            }
+
+            function openPatternRulerModal(tileUrl, titleText, vid) {
+                var old = document.getElementById('mvRulerZoomModal');
+                if (old && old.parentNode) old.parentNode.removeChild(old);
+                var wrap = document.createElement('div');
+                wrap.id = 'mvRulerZoomModal';
+                wrap.style.cssText = 'position:fixed;inset:0;background:rgba(17,19,24,0.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1rem;';
+                var nTiles = 3;
+                var unitIn = vid === 'custom_wallpaper' ? 24 : 4.2;
+                function paintRuler() {
+                    var spanIn = unitIn * nTiles;
+                    var spanCm = (spanIn * 2.54).toFixed(2);
+                    var ticks = [];
+                    for (var tk = 0; tk <= nTiles; tk++) {
+                        ticks.push('<span>' + (unitIn * tk).toFixed(1) + ' in (' + (unitIn * tk * 2.54).toFixed(1) + ' cm)</span>');
+                    }
+                    wrap.innerHTML = [
+                        '<div style="background:#F8F3E8;color:#261F18;border:2px solid #8B261D;border-radius:6px;max-width:640px;width:100%;padding:1rem;">',
+                        '  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">',
+                        '    <div><div style="font-family:JetBrains Mono,monospace;font-size:0.72rem;color:#7A4B16;font-weight:700;">300-DPI SCALE &amp; TILE REPEAT RULER</div><div style="font-family:Cinzel,serif;font-weight:700;color:#8B261D;font-size:1.05rem;">' + esc(titleText) + '</div></div>',
+                        '    <button type="button" id="mvRulerCloseBtn" class="mv-cart-secondary">Close</button>',
+                        '  </div>',
+                        '  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;margin-bottom:0.55rem;">',
+                        '    <button type="button" class="btn-filter' + (nTiles === 1 ? ' active' : '') + '" data-mv-rgrid="1">1x1 Single Tile</button>',
+                        '    <button type="button" class="btn-filter' + (nTiles === 2 ? ' active' : '') + '" data-mv-rgrid="2">2x2 Repeat</button>',
+                        '    <button type="button" class="btn-filter' + (nTiles === 3 ? ' active' : '') + '" data-mv-rgrid="3">3x3 Scale Grid</button>',
+                        '    <span style="margin-left:auto;font-family:JetBrains Mono,monospace;font-size:0.76rem;color:#24476B;font-weight:700;">' + spanIn.toFixed(1) + ' in &times; ' + spanIn.toFixed(1) + ' in (' + spanCm + ' cm)</span>',
+                        '  </div>',
+                        '  <div style="display:flex;justify-content:space-between;font-family:JetBrains Mono,monospace;font-size:0.69rem;color:#7A4B16;border-bottom:2px solid #8B261D;padding-bottom:0.2rem;margin-bottom:0.35rem;">' + ticks.join('') + '</div>',
+                        '  <div style="width:100%;aspect-ratio:1/1;max-height:400px;border:1px solid rgba(110,92,69,0.5);background-color:#111318;background-image:url(' + JSON.stringify(tileUrl) + ');background-repeat:repeat;background-size:' + (100 / nTiles).toFixed(2) + '% ' + (100 / nTiles).toFixed(2) + '%;"></div>',
+                        '</div>'
+                    ].join('');
+                    wrap.querySelector('#mvRulerCloseBtn').addEventListener('click', function () {
+                        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+                    });
+                    var gBtns = wrap.querySelectorAll('[data-mv-rgrid]');
+                    for (var gi = 0; gi < gBtns.length; gi++) {
+                        gBtns[gi].addEventListener('click', function () {
+                            nTiles = Number(this.getAttribute('data-mv-rgrid')) || 3;
+                            paintRuler();
+                        });
+                    }
+                }
+                wrap.addEventListener('click', function (ev) {
+                    if (ev.target === wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+                });
+                paintRuler();
+                document.body.appendChild(wrap);
+            }
+
             function buildAtelierProductCardsHtml(tabCfg) {
                 var vid = tabCfg.variantId;
                 var tpl = tplById[vid] || {};
@@ -1991,10 +2115,17 @@
                             }).join('') + '</select>')
                         : '';
                     var fitMode = cardVid === 'contrado_fabric_yardage' ? 'cover' : 'contain';
+                    var swBtnHtml = SWATCH_ELIGIBLE_MODES[cardVid]
+                        ? '<button type="button" class="mv-cart-secondary mv-fab-swatch" style="margin-top:0.35rem; width:100%; font-size:0.75rem; border-color:#2B5942; color:#2B5942; font-weight:700;">Order $18 Sample Swatch (Free Ship + $18 Credit)</button>'
+                        : '';
                     return [
                         '<article data-atelier-card="' + cIdx + '" style="background:var(--vellum-plate,#F8F3E8); border:1px solid var(--vellum-border-strong,rgba(110,92,69,0.38)); border-top:3px solid #7A4B16; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
-                        '  <div style="background:#111318; border-bottom:1px solid rgba(110,92,69,0.2);">',
+                        '  <div style="background:#111318; border-bottom:1px solid rgba(110,92,69,0.2); position:relative;">',
                         '    <img src="' + esc(defImg) + '" alt="' + esc(f.title) + ' — ' + esc(cardTpl.label || '') + '" class="mv-fab-photo" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:' + fitMode + '; display:block; background:#111318;">',
+                        '    <div style="display:flex; gap:0.25rem; position:absolute; bottom:6px; right:6px;">',
+                        '      <button type="button" class="mv-fab-scene" data-scene-active="0" style="padding:0.15rem 0.4rem; font-size:0.68rem; font-weight:700; border-radius:3px; border:1px solid #C69B49; background:rgba(17,19,24,0.88); color:#F8F3E8; cursor:pointer;">Room View</button>',
+                        '      <button type="button" class="mv-fab-ruler" style="padding:0.15rem 0.4rem; font-size:0.68rem; font-weight:700; border-radius:3px; border:1px solid #C69B49; background:rgba(17,19,24,0.88); color:#D4AF63; cursor:pointer;">3x3 Ruler</button>',
+                        '    </div>',
                         '  </div>',
                         '  <div style="padding:0.85rem; display:flex; flex-direction:column; flex:1;">',
                         '    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">',
@@ -2007,6 +2138,7 @@
                         '    <p style="font-size:0.8rem; color:#584C3E; margin:0 0 0.6rem; flex:1; line-height:1.4;">' + esc(cardTpl.spec || f.spec || '') + '</p>',
                         sizeOptsHtml,
                         '    <button type="button" class="mv-cart-primary mv-fab-add" style="background:#7A4B16; border-color:#5A350C; padding:0.45rem 0.65rem; font-size:0.8rem;">' + esc(tabCfg.addLabel) + ' &mdash; ' + fmtMoney(defPrice) + '</button>',
+                             swBtnHtml,
                         '  </div>',
                         '</article>'
                     ].join('');
@@ -2421,6 +2553,58 @@
                                 if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                             }, 80);
                         }
+                        var sceneBtn = el.querySelector('.mv-fab-scene');
+                        var rulerBtn = el.querySelector('.mv-fab-ruler');
+                        var swatchBtn = el.querySelector('.mv-fab-swatch');
+                        if (sceneBtn && img) {
+                            sceneBtn.addEventListener('click', function () {
+                                var ch = readChoice();
+                                var cw = currentCw();
+                                var isSc = this.getAttribute('data-scene-active') === '1';
+                                if (isSc) {
+                                    this.setAttribute('data-scene-active', '0');
+                                    this.textContent = 'Room View';
+                                    img.src = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size, activeAtelierLayout);
+                                } else {
+                                    this.setAttribute('data-scene-active', '1');
+                                    this.textContent = 'Studio View';
+                                    img.src = resolveAtelierSceneImage(fObj, ch.vid, cw);
+                                }
+                            });
+                        }
+                        if (rulerBtn) {
+                            rulerBtn.addEventListener('click', function () {
+                                var ch = readChoice();
+                                var cw = currentCw();
+                                var tileImg = (cw && cw.preview_image) || fObj.preview_image || resolveAtelierCardImage(fObj, ch.vid, cw, ch.size, 'repeat');
+                                openPatternRulerModal(tileImg, fObj.title, ch.vid);
+                            });
+                        }
+                        if (swatchBtn) {
+                            swatchBtn.addEventListener('click', function () {
+                                var ch = readChoice();
+                                var cw = currentCw();
+                                var swSku = fObj.sku + '-physical_sample_swatch' + (cw && cw.key ? ('-' + cw.key) : '');
+                                addItem({
+                                    sku: swSku,
+                                    asset_id: fObj.id || fObj.sku,
+                                    folio_key: fObj.folio_key,
+                                    title: fObj.title + ' — $18 Sample Swatch',
+                                    variant_id: 'physical_sample_swatch',
+                                    variant_label: '8x8 in Physical Sample Swatch (Free Ship + $18 Credit)',
+                                    layout_mode: 'repeat',
+                                    ground_color: cw ? cw.key : 'venetian_crimson',
+                                    color_key: cw ? cw.key : '',
+                                    color_label: cw ? cw.label : '',
+                                    size: '8x8 in Archival Sample Swatch (Free Ship + $18 Credit)',
+                                    unit_price_cents: 1800,
+                                    qty: 1,
+                                    preview_image: (cw && cw.preview_image) || fObj.preview_image,
+                                    fulfillment: 'contrado_helix_uk',
+                                    contrado_sku: swSku
+                                });
+                            });
+                        }
                         if (sel) sel.addEventListener('change', refreshCard);
                         if (btn) {
                             btn.addEventListener('click', function () {
@@ -2663,6 +2847,54 @@
                     ev.stopPropagation();
                     var kitKey = String(kitBtn.getAttribute('data-mv-add-kit') || '');
                     if (kitKey) addCuratedKit(kitKey);
+                    return;
+                }
+                var pdpAdd = ev.target && ev.target.closest ? ev.target.closest('[data-mv-pdp-add]') : null;
+                if (pdpAdd) {
+                    ev.preventDefault();
+                    var pdpVid = String(pdpAdd.getAttribute('data-mv-pdp-vid') || 'contrado_fine_art_print');
+                    var pdpGeo = resolveGeoFulfillment(pdpVid, getShipCountry());
+                    addItem({
+                        sku: String(pdpAdd.getAttribute('data-mv-pdp-sku') || ''),
+                        asset_id: String(pdpAdd.getAttribute('data-mv-pdp-asset') || ''),
+                        folio_key: String(pdpAdd.getAttribute('data-mv-pdp-folio') || 'MS 408'),
+                        title: String(pdpAdd.getAttribute('data-mv-pdp-title') || 'Voynich Edition'),
+                        variant_id: pdpVid,
+                        variant_label: String(pdpAdd.getAttribute('data-mv-pdp-label') || 'Atelier Edition'),
+                        layout_mode: 'repeat',
+                        ground_color: String(pdpAdd.getAttribute('data-mv-pdp-color-key') || 'venetian_crimson'),
+                        color_key: String(pdpAdd.getAttribute('data-mv-pdp-color-key') || ''),
+                        color_label: String(pdpAdd.getAttribute('data-mv-pdp-color-label') || ''),
+                        size: String(pdpAdd.getAttribute('data-mv-pdp-size') || ''),
+                        unit_price_cents: Number(pdpAdd.getAttribute('data-mv-pdp-cents')) || 4400,
+                        qty: 1,
+                        preview_image: String(pdpAdd.getAttribute('data-mv-pdp-img') || ''),
+                        fulfillment: pdpGeo.provider
+                    });
+                    openDrawer();
+                    return;
+                }
+                var pdpSw = ev.target && ev.target.closest ? ev.target.closest('[data-mv-pdp-swatch]') : null;
+                if (pdpSw) {
+                    ev.preventDefault();
+                    addItem({
+                        sku: String(pdpSw.getAttribute('data-mv-pdp-sku') || '') + '-swatch',
+                        asset_id: String(pdpSw.getAttribute('data-mv-pdp-asset') || ''),
+                        folio_key: String(pdpSw.getAttribute('data-mv-pdp-folio') || 'MS 408'),
+                        title: String(pdpSw.getAttribute('data-mv-pdp-title') || 'Voynich Edition') + ' — $18 Sample Swatch',
+                        variant_id: 'physical_sample_swatch',
+                        variant_label: '8x8 in Physical Sample Swatch (Free Ship + $18 Credit)',
+                        layout_mode: 'repeat',
+                        ground_color: String(pdpSw.getAttribute('data-mv-pdp-color-key') || 'venetian_crimson'),
+                        color_key: String(pdpSw.getAttribute('data-mv-pdp-color-key') || ''),
+                        color_label: String(pdpSw.getAttribute('data-mv-pdp-color-label') || ''),
+                        size: '8x8 in Archival Sample Swatch (Free Ship + $18 Credit)',
+                        unit_price_cents: 1800,
+                        qty: 1,
+                        preview_image: String(pdpSw.getAttribute('data-mv-pdp-img') || ''),
+                        fulfillment: 'contrado_helix_uk'
+                    });
+                    openDrawer();
                 }
             });
         }
