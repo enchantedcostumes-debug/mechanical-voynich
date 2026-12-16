@@ -75,7 +75,7 @@
         grid.innerHTML = filtered.map(function (r) {
             var herbsHtml = (r.botanical_candidates || []).map(function (h) {
                 var link = h.slug
-                    ? '<a href="dossier.html?slug=' + encodeURIComponent(h.slug) + '&v=20261215j" style="color:var(--azurite); text-decoration:none; font-weight:600;">' + esc(h.common_name) + " (<em>" + esc(h.scientific_name) + "</em>)</a>"
+                    ? '<a href="dossier.html?slug=' + encodeURIComponent(h.slug) + '&v=20261215k" style="color:var(--azurite); text-decoration:none; font-weight:600;">' + esc(h.common_name) + " (<em>" + esc(h.scientific_name) + "</em>)</a>"
                     : esc(h.common_name);
                 var toks = (h.shared_rare_tokens || []).join(", ");
                 return '<li style="padding:0.35rem 0; border-bottom:1px solid var(--vellum-border); font-size:0.88rem; color:var(--ink);">' +

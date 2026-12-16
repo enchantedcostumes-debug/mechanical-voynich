@@ -27,7 +27,7 @@
         { key: 'forensics', href: 'forensics.html', label: 'XVI. Multispectral &amp; RTI Imaging Lab' }
     ];
 
-    var CURRENT_MV_VER = '20261215j';
+    var CURRENT_MV_VER = '20261215k';
     function withNavVer(href) {
         if (!href || /^(https?:|mailto:|tel:|#)/i.test(href)) return href || '';
         return href + (href.indexOf('?') === -1 ? '?v=' : '&v=') + CURRENT_MV_VER;

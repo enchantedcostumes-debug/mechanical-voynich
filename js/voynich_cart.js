@@ -5,8 +5,8 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215j';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215j';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215k';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215k';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;
@@ -26,6 +26,9 @@
     var NORTH_AMERICA_COUNTRIES = { US: 1, CA: 1, MX: 1 };
     var CONTRADO_GLOBAL_MODES = {
         contrado_flax_linen_banner: 1,
+        jacquard_woven_throw: 1,
+        woven_area_rug: 1,
+        custom_wallpaper: 1,
         contrado_silk_scarf: 1,
         contrado_silk_pocket_square: 1,
         contrado_silk_necktie: 1,
@@ -33,6 +36,12 @@
         contrado_journal_pouch: 1,
         contrado_desk_mat: 1,
         contrado_fine_art_print: 1
+    };
+    var DUAL_LAYOUT_MODES = {
+        contrado_flax_linen_banner: 1,
+        jacquard_woven_throw: 1,
+        woven_area_rug: 1,
+        custom_wallpaper: 1
     };
     var SHIP_COUNTRIES = [
         { code: 'US', label: 'United States (US)' },
@@ -748,10 +757,11 @@
         var items = loadCartItems();
         var sizeStr = String(entry.size || '');
         var colorKey = String(entry.color_key || '');
+        var layoutMode = String(entry.layout_mode || 'repeat');
         var variantId = String(entry.variant_id || 'default');
         var matched = false;
         for (var i = 0; i < items.length; i++) {
-            if (items[i].sku === entry.sku && String(items[i].variant_id || 'default') === variantId && String(items[i].color_key || '') === colorKey && String(items[i].size || '') === sizeStr) {
+            if (items[i].sku === entry.sku && String(items[i].variant_id || 'default') === variantId && String(items[i].color_key || '') === colorKey && String(items[i].size || '') === sizeStr && String(items[i].layout_mode || 'repeat') === layoutMode) {
                 items[i].qty = Math.max(1, Number(items[i].qty) || 1) + Math.max(1, Number(entry.qty) || 1);
                 matched = true;
                 break;
@@ -768,6 +778,8 @@
                 format: String(entry.format || ''),
                 variant_id: variantId,
                 variant_label: String(entry.variant_label || ''),
+                layout_mode: layoutMode,
+                ground_color: String(entry.ground_color || 'venetian_crimson'),
                 color_key: colorKey,
                 color_label: String(entry.color_label || ''),
                 size: sizeStr,
@@ -902,7 +914,12 @@
             var waitlistEndpoint = String(cfg.waitlist_endpoint || '/api/checkout/voynich/waitlist').trim();
             var routedItems = items.map(function (it) {
                 var geo = resolveGeoFulfillment(it.variant_id, shipCountry);
-                return Object.assign({}, it, { resolved_provider: geo.provider, shipping_country: shipCountry });
+                return Object.assign({}, it, {
+                    layout_mode: it.layout_mode || 'repeat',
+                    ground_color: it.ground_color || it.color_key || 'venetian_crimson',
+                    resolved_provider: geo.provider,
+                    shipping_country: shipCountry
+                });
             });
 
             if (items.length === 1 && items[0].stripe_payment_link) {
@@ -1193,8 +1210,25 @@
         return cwMap[lookupMode] || cwMap[mode] || skuMap[lookupMode] || skuMap[mode] || '';
     }
 
-    function buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette, activeAtelierCwIdx) {
+    function buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette, activeAtelierCwIdx, activeLayoutMode) {
         var artSrc = item.idle_image || item.preview_image || item.anim_gif || '';
+        var layMode = activeLayoutMode === 'single' ? 'single' : 'repeat';
+        if (DUAL_LAYOUT_MODES[mode] && layMode === 'single') {
+            var singleStaticFallback = {
+                jacquard_woven_throw: 'assets/fabrics/single_devil_throw.webp',
+                woven_area_rug: 'assets/fabrics/single_devil_rug.webp',
+                contrado_flax_linen_banner: 'assets/fabrics/single_devil_hanging.webp',
+                custom_wallpaper: 'assets/fabrics/single_rosettes_f85v_wallpaper.webp'
+            }[mode] || '';
+            var livePlateUrl = 'https://ozark-oracle.com/api/checkout/interior/print-plate?site=voynich&art_id=' + encodeURIComponent(item.id) + '&format=' + encodeURIComponent(mode) + '&layout=single&ground=venetian_crimson&preview=1';
+            var dispSingle = artSrc;
+            if (mode === 'contrado_flax_linen_banner') {
+                return '<div class="mv-cntr-linen" style="background:#111318;"><div class="mv-cntr-dowel"></div><img src="' + esc(dispSingle) + '" alt="' + esc(item.title) + ' Single Hero Plate" style="max-width:86%; max-height:84%; object-fit:contain; display:block;" onerror="this.onerror=null; this.src=\'' + esc(singleStaticFallback) + '\';"></div>';
+            }
+            if (singleStaticFallback) {
+                return '<img src="' + esc(singleStaticFallback) + '" data-live-plate="' + esc(livePlateUrl) + '" alt="' + esc(item.title) + ' Single Hero Image" style="width:100%; height:100%; object-fit:contain; display:block; background:#111318;">';
+            }
+        }
         if (CONTRADO_GLOBAL_MODES[mode]) {
             var studioUrl = resolveAtelierModalImage(item, mode, activeOptSize, activeAtelierCwIdx || 0);
             if (studioUrl) {
@@ -1340,13 +1374,17 @@
                 'contrado_silk_necktie',
                 'contrado_silk_scarf',
                 'contrado_silk_pocket_square',
+                'jacquard_woven_throw',
                 'contrado_flax_linen_banner',
+                'woven_area_rug',
+                'custom_wallpaper',
                 'contrado_journal_pouch',
                 'contrado_desk_mat',
                 'contrado_fabric_yardage'
             ];
             var availableModes = standardModes.concat(contradoModes);
             var mode = (preferredMode && availableModes.indexOf(preferredMode) !== -1) ? preferredMode : 'pod_tee';
+            var activeLayoutMode = 'repeat';
             var teeColors = (mks.tee_colors && mks.tee_colors.length)
                 ? mks.tee_colors
                 : (Object.keys(mks.tee_mockups || {}).length ? Object.keys(mks.tee_mockups || {}) : ['cream', 'black', 'forest', 'burgundy']);
@@ -1401,7 +1439,19 @@
 
                 var atelierCws = item.atelier_colorways || [];
                 var colorBlock = '';
+                var layoutBlock = '';
                 var sizeBlock = '';
+                if (DUAL_LAYOUT_MODES[mode]) {
+                    layoutBlock = [
+                        '<div style="margin-bottom:0.7rem;">',
+                        '  <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.3rem;">Artwork Layout: <span style="color:#8B261D;">' + esc(activeLayoutMode === 'single' ? 'Single Hero Image / Plate' : 'Seamless Pattern Repeat') + '</span></div>',
+                        '  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">',
+                        '    <button type="button" class="mv-mode-btn' + (activeLayoutMode === 'repeat' ? ' active' : '') + '" data-qp-layout="repeat">Seamless Pattern Repeat</button>',
+                        '    <button type="button" class="mv-mode-btn' + (activeLayoutMode === 'single' ? ' active' : '') + '" data-qp-layout="single">Single Hero Image / Plate</button>',
+                        '  </div>',
+                        '</div>'
+                    ].join('');
+                }
                 if (CONTRADO_GLOBAL_MODES[mode] && atelierCws.length > 1) {
                     var activeCwObj = atelierCws[activeAtelierCwIdx] || atelierCws[0];
                     var cwSwatches = atelierCws.map(function (cw, cwi) {
@@ -1461,14 +1511,15 @@
                     '  <button type="button" class="mv-cart-close" id="mvQpClose">&times;</button>',
                     '</div>',
                     '<div class="mv-qp-grid">',
-                    '  <div class="mv-qp-stage-box">' + buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette, activeAtelierCwIdx) + '</div>',
+                    '  <div class="mv-qp-stage-box">' + buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette, activeAtelierCwIdx, activeLayoutMode) + '</div>',
                     '  <div>',
                     '    <div class="mv-mode-group-lbl">Apparel, Mugs, Stickers &amp; 300-DPI Digital</div>',
                     '    <div class="mv-mode-tabs">' + standardTabsHtml + '</div>',
-                    '    <div class="mv-mode-group-lbl">Atelier Prints, 45&deg; Bias Silk Neckties, Hangings &amp; Goods</div>',
+                    '    <div class="mv-mode-group-lbl">Loom Throws, Rugs, Wallpaper, Hangings &amp; Silk Atelier</div>',
                     '    <div class="mv-mode-tabs">' + contradoTabsHtml + '</div>',
                     '    <div style="font-family:Cinzel,serif; font-size:1.35rem; font-weight:700; color:#2B5942; margin-bottom:0.35rem;">' + fmtMoney(unitPriceCents) + ' USD</div>',
                     '    <p style="font-size:0.88rem; color:#584C3E; margin:0 0 0.75rem; line-height:1.45;">' + esc(tpl.spec || '') + '</p>',
+                         layoutBlock,
                          colorBlock,
                          sizeBlock,
                     '    <button type="button" class="mv-cart-primary" id="mvQpAddBtn">Add to Cart &mdash; ' + fmtMoney(unitPriceCents) + '</button>',
@@ -1517,6 +1568,13 @@
                         renderModal();
                     });
                 }
+                var lBtns = card.querySelectorAll('[data-qp-layout]');
+                for (var li2 = 0; li2 < lBtns.length; li2++) {
+                    lBtns[li2].addEventListener('click', function () {
+                        activeLayoutMode = this.getAttribute('data-qp-layout') || 'repeat';
+                        renderModal();
+                    });
+                }
                 document.getElementById('mvQpAddBtn').addEventListener('click', function () {
                     var atCw = (CONTRADO_GLOBAL_MODES[mode] && atelierCws.length) ? (atelierCws[activeAtelierCwIdx] || atelierCws[0]) : null;
                     var colLbl = (mode === 'pod_tee' && palette[activeColor]) ? palette[activeColor].label : (atCw ? atCw.label : '');
@@ -1534,7 +1592,9 @@
                         folio_key: item.folio_key,
                         title: (CONTRADO_GLOBAL_MODES[mode] && item.atelier_title) ? item.atelier_title : item.title,
                         variant_id: tpl.variant_id,
-                        variant_label: tpl.label,
+                        variant_label: tpl.label + (DUAL_LAYOUT_MODES[tpl.variant_id] ? (' · ' + (activeLayoutMode === 'single' ? 'Single Hero' : 'Repeat')) : ''),
+                        layout_mode: DUAL_LAYOUT_MODES[tpl.variant_id] ? activeLayoutMode : 'repeat',
+                        ground_color: chosenColor || 'venetian_crimson',
                         color_key: chosenColor,
                         color_label: colLbl,
                         size: chosenSize,
@@ -1587,6 +1647,7 @@
             var activeProductTab = params.get('tab') || 'prints';
             if (params.get('q') && !params.get('tab')) activeProductTab = 'digital';
             var activeDigitalCat = 'all';
+            var activeAtelierLayout = 'repeat';
             var searchQuery = params.get('q') || '';
             var statusMsg = params.get('status') === 'success'
                 ? '<div style="background:#ECF7F0; border:1px solid #2B5942; color:#2B5942; border-radius:4px; padding:0.8rem 1rem; margin-bottom:1rem; font-weight:600;">Checkout complete. Your Stripe receipt, digital download link, and shipment tracking details will arrive by email.</div>'
@@ -1596,13 +1657,23 @@
                 prints: { variantId: 'contrado_fine_art_print', addLabel: 'Add Framed Print', extraSkus: [] },
                 ties: { variantId: 'contrado_silk_necktie', addLabel: 'Add Silk Tie', extraSkus: [] },
                 scarves: { variantId: 'contrado_silk_scarf', addLabel: 'Add Silk Scarf', extraSkus: ['mv-gift-f25v-silk-pocket-square'] },
+                throws: { variantId: 'jacquard_woven_throw', addLabel: 'Add Jacquard Throw', extraSkus: [] },
                 hangings: { variantId: 'contrado_flax_linen_banner', addLabel: 'Add Wall Hanging', extraSkus: ['mv-banner-rosettes-gatefold-linen'] },
+                rugs: { variantId: 'woven_area_rug', addLabel: 'Add Area Rug', extraSkus: [] },
+                wallpaper: { variantId: 'custom_wallpaper', addLabel: 'Add Wallpaper', extraSkus: [] },
                 pouches: { variantId: 'contrado_journal_pouch', addLabel: 'Add Edition', extraSkus: ['mv-gift-f49v-cipher-journal'] },
                 fabrics: { variantId: 'contrado_fabric_yardage', addLabel: 'Add Fabric Bolt', extraSkus: [] },
                 deskmats: { variantId: 'contrado_desk_mat', addLabel: 'Add Desk Blotter', extraSkus: ['mv-gift-f85v-rosette-desk-mat', 'mv-gift-f67r-solar-desk-mat'] }
             };
 
-            function resolveAtelierCardImage(rec, vid, cw, chosenSize) {
+            var SINGLE_SHOP_FALLBACK = {
+                jacquard_woven_throw: 'assets/fabrics/single_devil_throw.webp',
+                woven_area_rug: 'assets/fabrics/single_devil_rug.webp',
+                contrado_flax_linen_banner: 'assets/fabrics/single_devil_hanging.webp',
+                custom_wallpaper: 'assets/fabrics/single_rosettes_f85v_wallpaper.webp'
+            };
+
+            function resolveAtelierCardImage(rec, vid, cw, chosenSize, layMode) {
                 var lookupKey = vid;
                 if (vid === 'contrado_journal_pouch') {
                     var lowSz = String(chosenSize || '').toLowerCase();
@@ -1612,6 +1683,9 @@
                 }
                 var cwMap = (cw && cw.product_images) || {};
                 var recMap = rec.product_images || {};
+                if (DUAL_LAYOUT_MODES[vid] && layMode === 'single') {
+                    return cwMap[vid + '_single'] || recMap[vid + '_single'] || SINGLE_SHOP_FALLBACK[vid] || cwMap[vid] || rec.preview_image;
+                }
                 var fallback = (vid === 'contrado_silk_necktie' && ((cw && cw.tie_preview_image) || rec.tie_preview_image))
                     ? ((cw && cw.tie_preview_image) || rec.tie_preview_image)
                     : ((cw && cw.preview_image) || rec.preview_image);
@@ -1630,7 +1704,15 @@
                 window._mvActiveAtelierCards = cardsList;
                 var szList = tpl.sizes || [];
                 var szPrices = tpl.size_prices_cents || {};
-                return '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem;">' + cardsList.map(function (f, cIdx) {
+                var dualBarHtml = DUAL_LAYOUT_MODES[vid]
+                    ? ('<div id="mvShopLayoutWrap" style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; background:var(--vellum-inset,#EFE6D4); border:1px solid rgba(110,92,69,0.28); border-radius:4px; padding:0.55rem 0.75rem; margin-bottom:1rem;">' +
+                        '<span style="font-size:0.78rem; font-weight:700; color:#7A4B16;">Composition Mode:</span>' +
+                        '<button type="button" class="mv-shop-tab' + (activeAtelierLayout === 'repeat' ? ' active' : '') + '" data-shop-layout="repeat" style="padding:0.28rem 0.65rem; font-size:0.75rem;">Seamless Pattern Repeat</button>' +
+                        '<button type="button" class="mv-shop-tab' + (activeAtelierLayout === 'single' ? ' active' : '') + '" data-shop-layout="single" style="padding:0.28rem 0.65rem; font-size:0.75rem;">Single Hero Image / Plate</button>' +
+                        '<span style="font-family:JetBrains Mono,monospace; font-size:0.72rem; color:#584C3E;">Switch between edge-to-edge repeating tile &amp; centerpiece hero placement</span>' +
+                        '</div>')
+                    : '';
+                return dualBarHtml + '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem;">' + cardsList.map(function (f, cIdx) {
                     var isFab = Boolean(f.is_atelier_fabric);
                     var cardVid = isFab ? vid : f.variant_id;
                     var cardTpl = tplById[cardVid] || tpl;
@@ -1640,7 +1722,7 @@
                     var defPrice = isFab ? (cardSzPrices[defSize] || cardTpl.price_cents || f.price_cents || 4400) : (f.price_cents || cardTpl.price_cents || 4400);
                     var cws = f.colorways || [];
                     var defCw = cws.length ? cws[0] : null;
-                    var defImg = resolveAtelierCardImage(f, cardVid, defCw, defSize);
+                    var defImg = resolveAtelierCardImage(f, cardVid, defCw, defSize, activeAtelierLayout);
                     var cwBlock = cws.length > 1
                         ? ('<div style="margin-bottom:0.5rem;"><div style="font-size:0.74rem; font-weight:700; margin-bottom:0.25rem;">Ground: <span class="mv-fab-cw-lbl" style="color:#8B261D;">' + esc(defCw.label) + '</span></div><div class="mv-swatch-row">' +
                             cws.map(function (cw, cwi) {
@@ -1683,7 +1765,10 @@
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'prints' ? ' active' : '') + '" data-prod-tab="prints">Framed Fine-Art Prints (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'ties' ? ' active' : '') + '" data-prod-tab="ties">100% Silk Neckties (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'scarves' ? ' active' : '') + '" data-prod-tab="scarves">100% Silk Scarves (' + (atelierFabrics.length + 1) + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'throws' ? ' active' : '') + '" data-prod-tab="throws">Yarn-Dyed Throws (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'hangings' ? ' active' : '') + '" data-prod-tab="hangings">Woven Wall Hangings (' + (atelierFabrics.length + 1) + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'rugs' ? ' active' : '') + '" data-prod-tab="rugs">Woven Area Rugs (' + atelierFabrics.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'wallpaper' ? ' active' : '') + '" data-prod-tab="wallpaper">Wallpaper &amp; Murals (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'pouches' ? ' active' : '') + '" data-prod-tab="pouches">Velvet Pouches &amp; Journals (' + (atelierFabrics.length + 1) + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'fabrics' ? ' active' : '') + '" data-prod-tab="fabrics">Printed Fabric Bolts (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'deskmats' ? ' active' : '') + '" data-prod-tab="deskmats">Study Desk Blotters (' + (atelierFabrics.length + 2) + ')</button>',
@@ -1840,6 +1925,15 @@
                         renderShop();
                     });
                 }
+                var shopLayoutWrap = document.getElementById('mvShopLayoutWrap');
+                if (shopLayoutWrap) {
+                    shopLayoutWrap.addEventListener('click', function (ev) {
+                        var lb = ev.target && ev.target.closest ? ev.target.closest('[data-shop-layout]') : null;
+                        if (!lb) return;
+                        activeAtelierLayout = lb.getAttribute('data-shop-layout') === 'single' ? 'single' : 'repeat';
+                        renderShop();
+                    });
+                }
 
                 // Bind Tee cards
                 var teeCards = root.querySelectorAll('[data-tee-card]');
@@ -1920,7 +2014,7 @@
                             var ch = readChoice();
                             var cw = currentCw();
                             if (img) {
-                                img.src = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size);
+                                img.src = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size, activeAtelierLayout);
                                 img.style.objectFit = ch.vid === 'contrado_fabric_yardage' ? 'cover' : 'contain';
                             }
                             if (cwLbl && cw) cwLbl.textContent = cw.label;
@@ -1941,16 +2035,21 @@
                             btn.addEventListener('click', function () {
                                 var ch = readChoice();
                                 var cw = currentCw();
-                                var chosenImg = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size);
+                                var layUse = DUAL_LAYOUT_MODES[ch.vid] ? activeAtelierLayout : 'repeat';
+                                var chosenImg = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size, layUse);
                                 var skuKey = ch.vid === fObj.variant_id ? fObj.sku : (fObj.sku + '-' + ch.vid);
                                 if (cw && cw.key) skuKey = skuKey + '-' + cw.key;
+                                if (DUAL_LAYOUT_MODES[ch.vid]) skuKey = skuKey + '-' + layUse;
                                 var tplUse = tplById[ch.vid] || {};
                                 addItem({
                                     sku: skuKey,
+                                    asset_id: fObj.id || fObj.sku,
                                     folio_key: fObj.folio_key,
                                     title: fObj.title,
                                     variant_id: ch.vid,
-                                    variant_label: tplUse.label || 'Atelier Edition',
+                                    variant_label: (tplUse.label || 'Atelier Edition') + (DUAL_LAYOUT_MODES[ch.vid] ? (' · ' + (layUse === 'single' ? 'Single Hero Image' : 'Seamless Pattern Repeat')) : ''),
+                                    layout_mode: layUse,
+                                    ground_color: cw ? cw.key : 'venetian_crimson',
                                     color_key: cw ? cw.key : '',
                                     color_label: cw ? cw.label : '',
                                     size: ch.size,

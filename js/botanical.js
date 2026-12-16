@@ -3,7 +3,7 @@
  * Independent Researcher: Tammy Lou Casey
  */
 let currentBotanicalFilter = 'all';
-const BOTANICAL_ASSET_VER = '20261215j';
+const BOTANICAL_ASSET_VER = '20261215k';
 function withBotanicalVer(u) {
     if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || '';
     return u.indexOf('?') === -1 ? (u + '?v=' + BOTANICAL_ASSET_VER) : u;

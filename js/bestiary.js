@@ -129,9 +129,17 @@
         bundles: [],
         contradoSkus: [],
         atelierColorIdx: {},
+        atelierLayoutMode: 'repeat',
         activeStudioId: 'f25v',
         modalPlate: null,
         modalMode: 'facsimile'
+    };
+
+    var DUAL_LAYOUT_MODES = {
+        contrado_flax_linen_banner: 1,
+        jacquard_woven_throw: 1,
+        woven_area_rug: 1,
+        custom_wallpaper: 1
     };
 
     function esc(s) {
@@ -230,6 +238,9 @@
         };
         var contradoGlobal = {
             contrado_flax_linen_banner: 1,
+            jacquard_woven_throw: 1,
+            woven_area_rug: 1,
+            custom_wallpaper: 1,
             contrado_silk_scarf: 1,
             contrado_silk_pocket_square: 1,
             contrado_silk_necktie: 1,
@@ -240,6 +251,10 @@
         };
         if (vid === 'digital_single') {
             out.textContent = 'Shipping (' + cc + '): Delivered online after checkout (no physical shipment).';
+            return;
+        }
+        if ((vid === 'jacquard_woven_throw' || vid === 'woven_area_rug' || vid === 'custom_wallpaper') && (cc === 'US' || cc === 'CA' || cc === 'MX')) {
+            out.textContent = 'Shipping (' + cc + '): Woven / printed to order in US mill & studio hubs · Tracked North American courier.';
             return;
         }
         if (contradoGlobal[vid]) {
@@ -300,10 +315,28 @@
             contrado_silk_necktie: 1,
             contrado_silk_scarf: 1,
             contrado_silk_pocket_square: 1,
+            jacquard_woven_throw: 1,
             contrado_flax_linen_banner: 1,
+            woven_area_rug: 1,
+            custom_wallpaper: 1,
             contrado_journal_pouch: 1,
             contrado_desk_mat: 1,
             contrado_fine_art_print: 1
+        };
+        var isDualFormat = Boolean(DUAL_LAYOUT_MODES[checkoutVid]);
+        var layoutWrap = document.getElementById('mvBestiaryLayoutWrap');
+        if (layoutWrap) {
+            layoutWrap.style.display = isDualFormat ? 'inline-flex' : 'none';
+            var lBtns = layoutWrap.querySelectorAll('[data-atelier-layout]');
+            for (var li = 0; li < lBtns.length; li++) {
+                lBtns[li].classList.toggle('active', lBtns[li].getAttribute('data-atelier-layout') === state.atelierLayoutMode);
+            }
+        }
+        var singleFallbackByVid = {
+            jacquard_woven_throw: 'assets/fabrics/single_devil_throw.webp',
+            woven_area_rug: 'assets/fabrics/single_devil_rug.webp',
+            contrado_flax_linen_banner: 'assets/fabrics/single_devil_hanging.webp',
+            custom_wallpaper: 'assets/fabrics/single_rosettes_f85v_wallpaper.webp'
         };
 
         grid.innerHTML = state.contradoSkus.map(function (cSku, idx) {
@@ -335,15 +368,20 @@
             var skuProdMap = cSku.product_images || {};
             var basePreview = activeCw ? activeCw.preview_image : cSku.preview_image;
             var baseTiePreview = activeCw ? activeCw.tie_preview_image : cSku.tie_preview_image;
-            var activePreview = cwProdMap[imgLookupKey]
-                || cwProdMap[activeVid]
-                || skuProdMap[imgLookupKey]
-                || skuProdMap[activeVid]
-                || ((activeVid === 'contrado_silk_necktie' && baseTiePreview) ? baseTiePreview : basePreview);
+            var isSingleHero = Boolean(DUAL_LAYOUT_MODES[activeVid] && state.atelierLayoutMode === 'single');
+            var activePreview = isSingleHero
+                ? (cwProdMap[activeVid + '_single'] || skuProdMap[activeVid + '_single'] || singleFallbackByVid[activeVid] || basePreview)
+                : (cwProdMap[imgLookupKey]
+                    || cwProdMap[activeVid]
+                    || skuProdMap[imgLookupKey]
+                    || skuProdMap[activeVid]
+                    || ((activeVid === 'contrado_silk_necktie' && baseTiePreview) ? baseTiePreview : basePreview));
             var imgStyle = (activeVid === 'contrado_fabric_yardage')
                 ? 'width:100%; height:245px; object-fit:cover; background:#111318; border-radius:4px; display:block;'
                 : 'width:100%; height:245px; object-fit:contain; background:#111318; border-radius:4px; display:block;';
-            var metaLine = cSku.repeat_note || cSku.substrates || '';
+            var metaLine = DUAL_LAYOUT_MODES[activeVid]
+                ? ((isSingleHero ? 'Single Hero Image / Plate' : 'Seamless Pattern Repeat') + ' · ' + (cSku.repeat_note || cSku.substrates || ''))
+                : (cSku.repeat_note || cSku.substrates || '');
             var swatchRowHtml = cws.length > 1
                 ? ('<div style="margin-bottom:0.45rem;"><div style="font-size:0.74rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">Ground Colorway: <span style="color:#8B261D;">' + esc(activeCw.label) + '</span></div><div class="mv-swatch-row">' +
                     cws.map(function (cw, cwi) {
@@ -418,14 +456,19 @@
                     || skuMap[imgKey]
                     || skuMap[useVid]
                     || ((useVid === 'contrado_silk_necktie' && baseTie) ? baseTie : baseImg);
+                var useLayMode = DUAL_LAYOUT_MODES[useVid] ? state.atelierLayoutMode : 'repeat';
                 var itemSku = useVid === sObj.variant_id ? sObj.sku : (sObj.sku + '-' + useVid);
                 if (cw && cw.key) itemSku = itemSku + '-' + cw.key;
+                if (DUAL_LAYOUT_MODES[useVid]) itemSku = itemSku + '-' + useLayMode;
                 window.MV_CART.addItem({
                     sku: itemSku,
+                    asset_id: sObj.id || sObj.sku,
                     folio_key: sObj.folio_key,
                     title: sObj.title,
                     variant_id: useVid,
-                    variant_label: useTpl.label || 'Atelier Edition',
+                    variant_label: (useTpl.label || 'Atelier Edition') + (DUAL_LAYOUT_MODES[useVid] ? (' · ' + (useLayMode === 'single' ? 'Single Hero Image' : 'Seamless Pattern Repeat')) : ''),
+                    layout_mode: useLayMode,
+                    ground_color: cw ? cw.key : 'venetian_crimson',
                     color_key: cw ? cw.key : '',
                     color_label: cw ? cw.label : '',
                     size: useSize,
@@ -993,6 +1036,15 @@
             if (geoVarSel) {
                 geoVarSel.addEventListener('change', function () {
                     updateBestiaryGeoReadout();
+                    renderContradoAtelier();
+                });
+            }
+            var layoutWrap = document.getElementById('mvBestiaryLayoutWrap');
+            if (layoutWrap) {
+                layoutWrap.addEventListener('click', function (ev) {
+                    var b = ev.target && ev.target.closest ? ev.target.closest('[data-atelier-layout]') : null;
+                    if (!b) return;
+                    state.atelierLayoutMode = b.getAttribute('data-atelier-layout') === 'single' ? 'single' : 'repeat';
                     renderContradoAtelier();
                 });
             }
