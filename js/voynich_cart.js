@@ -1317,6 +1317,10 @@
             var cat = await getCatalog();
             var item = findCatalogItem(cat, assetIdOrFolio);
             if (!item) {
+                var sharePageUrl = (typeof window !== 'undefined' && window.location) ? String(window.location.href || '') : 'https://voynich.ozark-oracle.com/shop.html';
+                var pinImgAbs = toAbsoluteAssetUrl(cartThumbSrc, cat);
+                var pinShareUrl = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(sharePageUrl) + '&media=' + encodeURIComponent(pinImgAbs) + '&description=' + encodeURIComponent(item.title + ' — ' + (tpl.label || 'Atelier Edition'));
+                var fbShareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(sharePageUrl);
                 card.innerHTML = [
                     '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">',
                     '  <strong style="color:#8B261D;">Product Catalog</strong>',
@@ -1471,6 +1475,10 @@
                     return '<option value="' + esc(c.code) + '"' + (c.code === shipCountry ? ' selected' : '') + '>' + esc(c.label) + '</option>';
                 }).join('');
 
+                var sharePageUrl = (typeof window !== 'undefined' && window.location) ? String(window.location.href || '') : 'https://voynich.ozark-oracle.com/shop.html';
+                var pinImgAbs = toAbsoluteAssetUrl(cartThumbSrc, cat);
+                var pinShareUrl = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(sharePageUrl) + '&media=' + encodeURIComponent(pinImgAbs) + '&description=' + encodeURIComponent(item.title + ' — ' + (tpl.label || 'Atelier Edition'));
+                var fbShareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(sharePageUrl);
                 card.innerHTML = [
                     '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.8rem; border-bottom:1px solid rgba(110,92,69,0.25); padding-bottom:0.5rem;">',
                     '  <div>',
@@ -1495,6 +1503,8 @@
                     '    <div style="margin-top:0.55rem; display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap; font-size:0.76rem; color:#584C3E;">',
                     '      <span style="font-family:JetBrains Mono,monospace; color:' + esc(geo.color) + '; font-weight:700;">' + esc(geo.badge) + '</span>',
                     '      <label style="display:inline-flex; align-items:center; gap:0.3rem;">Ship to: <select id="mvQpCountrySel" class="mv-country-sel">' + countryOptsHtml + '</select></label>',
+                    '      <a href="' + esc(pinShareUrl) + '" target="_blank" rel="noopener" style="color:#8B261D; font-weight:700; text-decoration:none;">Pin It &#8599;</a>',
+                    '      <a href="' + esc(fbShareUrl) + '" target="_blank" rel="noopener" style="color:#24476B; font-weight:700; text-decoration:none;">Share on Facebook &#8599;</a>',
                     '      <a href="bestiary.html" style="color:#24476B; font-weight:700; text-decoration:none;">All 84 Editions &rarr;</a>',
                     '    </div>',
                     '  </div>',
@@ -1752,7 +1762,7 @@
             '      <div style="font-family:JetBrains Mono,monospace; font-size:0.7rem; color:#7A4B16; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">Curated Collector Editions &middot; Flagship Selection (' + featured.length + ')</div>',
             '      <h2 style="font-family:Cinzel,serif; color:#8B261D; font-size:1.24rem; margin:0.15rem 0 0;">Featured Flagship Editions</h2>',
             '    </div>',
-            '    <div style="font-size:0.79rem; color:#584C3E;">Ready-to-ship archival silks, brocade throws, rugs, wall hangings, and framed MS 408 gallery prints</div>',
+            '    <div style="font-size:0.79rem; color:#584C3E; display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;"><span>Ready-to-ship archival silks, brocade throws, rugs, wall hangings, and framed MS 408 gallery prints</span><a href="feed/google-merchant.xml" target="_blank" rel="noopener" style="color:#24476B; font-weight:700; text-decoration:none;">Google &#8599;</a><a href="feed/meta-catalog.xml" target="_blank" rel="noopener" style="color:#24476B; font-weight:700; text-decoration:none;">Meta Shop &#8599;</a><a href="feed/pinterest-catalog.xml" target="_blank" rel="noopener" style="color:#8B261D; font-weight:700; text-decoration:none;">Pinterest &#8599;</a></div>',
             '  </div>',
             '  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:0.9rem;">' + cardsHtml + '</div>',
             '</section>'
