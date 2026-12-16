@@ -5,8 +5,8 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215f';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215f';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215g';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215g';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;
@@ -353,8 +353,6 @@
             '.mv-cntr-pouch { width:76%; height:58%; background:linear-gradient(160deg, #4B1D24, #2E1015); border:2px solid #C69B49; border-radius:8px; box-shadow:0 12px 24px rgba(20,16,12,0.34); display:flex; align-items:center; justify-content:center; padding:8%; box-sizing:border-box; position:relative; }',
             '.mv-cntr-frame { width:78%; height:86%; background:#2C2017; padding:12px; box-sizing:border-box; box-shadow:0 14px 28px rgba(20,16,12,0.36); display:flex; }',
             '.mv-cntr-mat { flex:1; background:#FAF5EA; border:1px solid #CBB99B; padding:12%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }',
-            '.mv-cntr-pocket-sq { width:66%; height:66%; background:radial-gradient(circle at 30% 25%, #FFFDF8, #F4EBDC 74%, #E6D7BE 100%); border:4px solid #8B261D; outline:1.5px solid #C69B49; outline-offset:-8px; border-radius:4px; box-shadow:0 10px 22px rgba(20,16,12,0.28); transform:rotate(-4deg); display:flex; align-items:center; justify-content:center; padding:10%; box-sizing:border-box; position:relative; }',
-            '.mv-cntr-desk-mat { width:88%; height:58%; background:linear-gradient(135deg, #251C16 0%, #372A20 100%); border:3px solid #A69170; border-radius:10px; box-shadow:0 14px 26px rgba(20,16,12,0.34); display:flex; align-items:center; justify-content:center; padding:6%; box-sizing:border-box; position:relative; }',
             '.mv-germplasm-box { background:#EFE6D4; border:1px solid rgba(43,89,66,0.42); border-left:3px solid #2B5942; border-radius:4px; padding:0.55rem 0.65rem; margin-bottom:0.65rem; }',
             '.mv-germplasm-hdr { display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.38rem; }',
             '.mv-germplasm-tag { font-family:"JetBrains Mono", monospace; font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#2B5942; }',
@@ -1180,8 +1178,29 @@
         return String(item.gelato_product_uids[variantId] || '');
     }
 
-    function buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette) {
+    function resolveAtelierModalImage(item, mode, activeOptSize, activeAtelierCwIdx) {
+        var cws = item.atelier_colorways || [];
+        var cw = (cws.length && cws[activeAtelierCwIdx]) ? cws[activeAtelierCwIdx] : (cws[0] || null);
+        var lookupMode = mode;
+        if (mode === 'contrado_journal_pouch') {
+            var lowSz = String(activeOptSize || '').toLowerCase();
+            lookupMode = (lowSz.indexOf('pouch') !== -1 && lowSz.indexOf('set') === -1)
+                ? 'contrado_journal_pouch_pouch'
+                : 'contrado_journal_pouch_journal';
+        }
+        var cwMap = (cw && cw.product_images) || {};
+        var skuMap = item.atelier_product_images || {};
+        return cwMap[lookupMode] || cwMap[mode] || skuMap[lookupMode] || skuMap[mode] || '';
+    }
+
+    function buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette, activeAtelierCwIdx) {
         var artSrc = item.idle_image || item.preview_image || item.anim_gif || '';
+        if (CONTRADO_GLOBAL_MODES[mode]) {
+            var studioUrl = resolveAtelierModalImage(item, mode, activeOptSize, activeAtelierCwIdx || 0);
+            if (studioUrl) {
+                return '<img src="' + esc(studioUrl) + '" alt="' + esc(item.atelier_title || item.title) + '" style="width:100%; height:100%; object-fit:contain; display:block; background:#EBE4D6;">';
+            }
+        }
         if (mode === 'pod_tee') {
             if (mks.tee_mockups && mks.tee_mockups[activeColor]) {
                 return '<img src="' + esc(mks.tee_mockups[activeColor]) + '" alt="' + esc(item.title) + ' Tee" style="width:100%; height:100%; object-fit:contain; display:block;">';
@@ -1228,20 +1247,6 @@
             return [
                 '<div class="mv-cntr-silk">',
                 '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Silk Scarf" style="max-width:84%; max-height:84%; object-fit:contain; display:block;">',
-                '</div>'
-            ].join('');
-        }
-        if (mode === 'contrado_silk_pocket_square') {
-            return [
-                '<div class="mv-cntr-pocket-sq">',
-                '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Silk Pocket Square" style="max-width:82%; max-height:82%; object-fit:contain; display:block;">',
-                '</div>'
-            ].join('');
-        }
-        if (mode === 'contrado_desk_mat') {
-            return [
-                '<div class="mv-cntr-desk-mat">',
-                '  <img src="' + esc(artSrc) + '" alt="' + esc(item.title) + ' Study Desk Mat" style="max-width:92%; max-height:88%; object-fit:contain; display:block;">',
                 '</div>'
             ].join('');
         }
@@ -1330,14 +1335,14 @@
             var mks = item.mockups || {};
             var standardModes = ['pod_tee', 'pod_mug', 'pod_sticker', 'digital_single'];
             var contradoModes = [
-                'contrado_flax_linen_banner',
+                'contrado_fine_art_print',
+                'contrado_silk_necktie',
                 'contrado_silk_scarf',
                 'contrado_silk_pocket_square',
-                'contrado_silk_necktie',
-                'contrado_fabric_yardage',
+                'contrado_flax_linen_banner',
                 'contrado_journal_pouch',
                 'contrado_desk_mat',
-                'contrado_fine_art_print'
+                'contrado_fabric_yardage'
             ];
             var availableModes = standardModes.concat(contradoModes);
             var mode = (preferredMode && availableModes.indexOf(preferredMode) !== -1) ? preferredMode : 'pod_tee';
@@ -1345,6 +1350,7 @@
                 ? mks.tee_colors
                 : (Object.keys(mks.tee_mockups || {}).length ? Object.keys(mks.tee_mockups || {}) : ['cream', 'black', 'forest', 'burgundy']);
             var activeColor = teeColors[0] || 'cream';
+            var activeAtelierCwIdx = 0;
             var activeOptSizeByMode = { pod_tee: 'M' };
             (cat.variant_templates || []).forEach(function (vt) {
                 if (vt && vt.sizes && vt.sizes.length) {
@@ -1370,14 +1376,15 @@
                     : tpl.price_cents;
 
                 var cartThumbSrc = item.idle_image || item.preview_image || item.anim_gif || '';
-                if (mode === 'pod_tee' && mks.tee_mockups && mks.tee_mockups[activeColor]) {
+                if (CONTRADO_GLOBAL_MODES[mode]) {
+                    var atImg = resolveAtelierModalImage(item, mode, activeOptSize, activeAtelierCwIdx);
+                    if (atImg) cartThumbSrc = atImg;
+                } else if (mode === 'pod_tee' && mks.tee_mockups && mks.tee_mockups[activeColor]) {
                     cartThumbSrc = mks.tee_mockups[activeColor];
                 } else if (mode === 'pod_mug' && mks.mug_mockup) {
                     cartThumbSrc = mks.mug_mockup;
                 } else if (mode === 'pod_sticker' && mks.sticker_mockup) {
                     cartThumbSrc = mks.sticker_mockup;
-                } else if (mode === 'contrado_silk_necktie' && mks.necktie_mockup) {
-                    cartThumbSrc = mks.necktie_mockup;
                 } else if (mode === 'digital_single') {
                     cartThumbSrc = item.idle_image || item.preview_image || '';
                 }
@@ -1391,9 +1398,21 @@
                 var standardTabsHtml = standardModes.map(buildModeBtn).join('');
                 var contradoTabsHtml = contradoModes.map(buildModeBtn).join('');
 
+                var atelierCws = item.atelier_colorways || [];
                 var colorBlock = '';
                 var sizeBlock = '';
-                if (mode === 'pod_tee' && teeColors.length) {
+                if (CONTRADO_GLOBAL_MODES[mode] && atelierCws.length > 1) {
+                    var activeCwObj = atelierCws[activeAtelierCwIdx] || atelierCws[0];
+                    var cwSwatches = atelierCws.map(function (cw, cwi) {
+                        return '<button type="button" class="mv-swatch' + (cwi === activeAtelierCwIdx ? ' active' : '') + '" data-qp-atelier-cw="' + cwi + '" title="' + esc(cw.label) + '" style="background:' + esc(cw.hex) + ';"></button>';
+                    }).join('');
+                    colorBlock = [
+                        '<div style="margin-bottom:0.7rem;">',
+                        '  <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.3rem;">Ground Colorway: <span style="color:#8B261D;">' + esc(activeCwObj.label) + '</span></div>',
+                        '  <div class="mv-swatch-row">' + cwSwatches + '</div>',
+                        '</div>'
+                    ].join('');
+                } else if (mode === 'pod_tee' && teeColors.length) {
                     var swatches = teeColors.map(function (ck) {
                         var pInfo = palette[ck] || { label: ck, hex: '#EFE6D4' };
                         return '<button type="button" class="mv-swatch' + (ck === activeColor ? ' active' : '') + '" data-qp-color="' + esc(ck) + '" title="' + esc(pInfo.label) + '" style="background:' + esc(pInfo.hex) + ';"></button>';
@@ -1441,11 +1460,11 @@
                     '  <button type="button" class="mv-cart-close" id="mvQpClose">&times;</button>',
                     '</div>',
                     '<div class="mv-qp-grid">',
-                    '  <div class="mv-qp-stage-box">' + buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette) + '</div>',
+                    '  <div class="mv-qp-stage-box">' + buildModalPreviewHtml(item, mks, mode, activeColor, activeOptSize, palette, activeAtelierCwIdx) + '</div>',
                     '  <div>',
                     '    <div class="mv-mode-group-lbl">Apparel, Mugs, Stickers &amp; 300-DPI Digital</div>',
                     '    <div class="mv-mode-tabs">' + standardTabsHtml + '</div>',
-                    '    <div class="mv-mode-group-lbl">Custom Textiles, Real Silk, Wall Hangings &amp; Fine-Art Paper</div>',
+                    '    <div class="mv-mode-group-lbl">Atelier Prints, 45&deg; Bias Silk Neckties, Hangings &amp; Goods</div>',
                     '    <div class="mv-mode-tabs">' + contradoTabsHtml + '</div>',
                     '    <div style="font-family:Cinzel,serif; font-size:1.35rem; font-weight:700; color:#2B5942; margin-bottom:0.35rem;">' + fmtMoney(unitPriceCents) + ' USD</div>',
                     '    <p style="font-size:0.88rem; color:#584C3E; margin:0 0 0.75rem; line-height:1.45;">' + esc(tpl.spec || '') + '</p>',
@@ -1483,6 +1502,13 @@
                         renderModal();
                     });
                 }
+                var acwBtns = card.querySelectorAll('[data-qp-atelier-cw]');
+                for (var aci = 0; aci < acwBtns.length; aci++) {
+                    acwBtns[aci].addEventListener('click', function () {
+                        activeAtelierCwIdx = Number(this.getAttribute('data-qp-atelier-cw')) || 0;
+                        renderModal();
+                    });
+                }
                 var sBtns = card.querySelectorAll('[data-qp-size]');
                 for (var si = 0; si < sBtns.length; si++) {
                     sBtns[si].addEventListener('click', function () {
@@ -1491,19 +1517,21 @@
                     });
                 }
                 document.getElementById('mvQpAddBtn').addEventListener('click', function () {
-                    var colLbl = (mode === 'pod_tee' && palette[activeColor]) ? palette[activeColor].label : '';
-                    var chosenColor = mode === 'pod_tee' ? activeColor : '';
+                    var atCw = (CONTRADO_GLOBAL_MODES[mode] && atelierCws.length) ? (atelierCws[activeAtelierCwIdx] || atelierCws[0]) : null;
+                    var colLbl = (mode === 'pod_tee' && palette[activeColor]) ? palette[activeColor].label : (atCw ? atCw.label : '');
+                    var chosenColor = mode === 'pod_tee' ? activeColor : (atCw ? atCw.key : '');
                     var chosenSize = optSizes.length ? activeOptSize : '';
                     var sizeSlug = chosenSize ? chosenSize.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
-                    var skuParts = [item.sku_prefix, tpl.variant_id];
+                    var baseUseSku = (CONTRADO_GLOBAL_MODES[mode] && item.atelier_sku) ? item.atelier_sku : item.sku_prefix;
+                    var skuParts = [baseUseSku, tpl.variant_id];
                     if (chosenColor) skuParts.push(chosenColor);
-                    if (sizeSlug) skuParts.push(sizeSlug);
+                    if (sizeSlug && !CONTRADO_GLOBAL_MODES[mode]) skuParts.push(sizeSlug);
                     var geoNow = resolveGeoFulfillment(tpl.variant_id, getShipCountry());
                     addItem({
                         sku: skuParts.join('-'),
                         asset_id: item.id,
                         folio_key: item.folio_key,
-                        title: item.title,
+                        title: (CONTRADO_GLOBAL_MODES[mode] && item.atelier_title) ? item.atelier_title : item.title,
                         variant_id: tpl.variant_id,
                         variant_label: tpl.label,
                         color_key: chosenColor,
@@ -1514,7 +1542,7 @@
                         preview_image: cartThumbSrc,
                         fulfillment: geoNow.provider,
                         product_uid: getProductUidForVariant(item, tpl.variant_id),
-                        contrado_sku: CONTRADO_GLOBAL_MODES[tpl.variant_id] ? ((item.contrado_sku_prefix || '') + '-' + tpl.variant_id) : '',
+                        contrado_sku: CONTRADO_GLOBAL_MODES[tpl.variant_id] ? skuParts.join('-') : '',
                         stripe_payment_link: (item.stripe_payment_links && item.stripe_payment_links[tpl.variant_id]) || ''
                     });
                     overlay.classList.remove('open');
@@ -1536,34 +1564,170 @@
             var cat = await getCatalog();
             var bundles = cat.bundles || [];
             var curated = cat.curated_merch || [];
-            var atelierFabrics = (cat.contrado_atelier_skus || []).filter(function (x) { return Boolean(x.is_atelier_fabric); });
+            var atelierAll = cat.contrado_atelier_skus || [];
+            var atelierFabrics = atelierAll.filter(function (x) { return Boolean(x.is_atelier_fabric); });
+            var specialtyBySku = {};
+            for (var asIdx = 0; asIdx < atelierAll.length; asIdx++) {
+                if (!atelierAll[asIdx].is_atelier_fabric && atelierAll[asIdx].sku) {
+                    specialtyBySku[atelierAll[asIdx].sku] = atelierAll[asIdx];
+                }
+            }
+            var giftGuides = cat.academic_gift_guides || {};
+            var tplById = {};
+            var tplList = cat.variant_templates || [];
+            for (var tIdx = 0; tIdx < tplList.length; tIdx++) {
+                if (tplList[tIdx] && tplList[tIdx].variant_id) {
+                    tplById[tplList[tIdx].variant_id] = tplList[tIdx];
+                }
+            }
             var allItems = cat.items || [];
             var palette = cat.tee_palette || {};
             var params = new URLSearchParams(window.location.search);
-            var activeProductTab = params.get('tab') || 'tees'; // tees | gifts | fabrics | ties | mugs | stickers | digital
+            var activeProductTab = params.get('tab') || 'prints';
             if (params.get('q') && !params.get('tab')) activeProductTab = 'digital';
             var activeDigitalCat = 'all';
-            var activeGiftDept = params.get('dept') || 'all';
             var searchQuery = params.get('q') || '';
-            var giftGuides = cat.academic_gift_guides || {};
-            var allAtelierSkus = cat.contrado_atelier_skus || [];
             var statusMsg = params.get('status') === 'success'
                 ? '<div style="background:#ECF7F0; border:1px solid #2B5942; color:#2B5942; border-radius:4px; padding:0.8rem 1rem; margin-bottom:1rem; font-weight:600;">Checkout complete. Your Stripe receipt, digital download link, and shipment tracking details will arrive by email.</div>'
                 : '';
 
+            var ATELIER_TAB_CONFIG = {
+                prints: { variantId: 'contrado_fine_art_print', addLabel: 'Add Framed Print', extraSkus: [] },
+                ties: { variantId: 'contrado_silk_necktie', addLabel: 'Add Silk Tie', extraSkus: [] },
+                scarves: { variantId: 'contrado_silk_scarf', addLabel: 'Add Silk Scarf', extraSkus: ['mv-gift-f25v-silk-pocket-square'] },
+                hangings: { variantId: 'contrado_flax_linen_banner', addLabel: 'Add Wall Hanging', extraSkus: ['mv-banner-rosettes-gatefold-linen'] },
+                pouches: { variantId: 'contrado_journal_pouch', addLabel: 'Add Edition', extraSkus: ['mv-gift-f49v-cipher-journal'] },
+                fabrics: { variantId: 'contrado_fabric_yardage', addLabel: 'Add Fabric Bolt', extraSkus: [] },
+                deskmats: { variantId: 'contrado_desk_mat', addLabel: 'Add Desk Blotter', extraSkus: ['mv-gift-f85v-rosette-desk-mat', 'mv-gift-f67r-solar-desk-mat'] }
+            };
+
+            function resolveAtelierCardImage(rec, vid, cw, chosenSize) {
+                var lookupKey = vid;
+                if (vid === 'contrado_journal_pouch') {
+                    var lowSz = String(chosenSize || '').toLowerCase();
+                    lookupKey = (lowSz.indexOf('pouch') !== -1 && lowSz.indexOf('set') === -1)
+                        ? 'contrado_journal_pouch_pouch'
+                        : 'contrado_journal_pouch_journal';
+                }
+                var cwMap = (cw && cw.product_images) || {};
+                var recMap = rec.product_images || {};
+                var fallback = (vid === 'contrado_silk_necktie' && ((cw && cw.tie_preview_image) || rec.tie_preview_image))
+                    ? ((cw && cw.tie_preview_image) || rec.tie_preview_image)
+                    : ((cw && cw.preview_image) || rec.preview_image);
+                return cwMap[lookupKey] || cwMap[vid] || recMap[lookupKey] || recMap[vid] || fallback;
+            }
+
+            function buildAtelierProductCardsHtml(tabCfg) {
+                var vid = tabCfg.variantId;
+                var tpl = tplById[vid] || {};
+                var cardsList = atelierFabrics.slice();
+                for (var ei = 0; ei < tabCfg.extraSkus.length; ei++) {
+                    if (specialtyBySku[tabCfg.extraSkus[ei]]) {
+                        cardsList.push(specialtyBySku[tabCfg.extraSkus[ei]]);
+                    }
+                }
+                window._mvActiveAtelierCards = cardsList;
+                var szList = tpl.sizes || [];
+                var szPrices = tpl.size_prices_cents || {};
+                return '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem;">' + cardsList.map(function (f, cIdx) {
+                    var isFab = Boolean(f.is_atelier_fabric);
+                    var cardVid = isFab ? vid : f.variant_id;
+                    var cardTpl = tplById[cardVid] || tpl;
+                    var cardSizes = isFab ? szList : (cardTpl.sizes || []);
+                    var cardSzPrices = cardTpl.size_prices_cents || szPrices;
+                    var defSize = isFab ? (cardVid === 'contrado_fabric_yardage' ? (f.size || cardTpl.default_size || '') : (cardTpl.default_size || cardSizes[0] || '')) : (f.size || cardTpl.default_size || '');
+                    var defPrice = isFab ? (cardSzPrices[defSize] || cardTpl.price_cents || f.price_cents || 4400) : (f.price_cents || cardTpl.price_cents || 4400);
+                    var cws = f.colorways || [];
+                    var defCw = cws.length ? cws[0] : null;
+                    var defImg = resolveAtelierCardImage(f, cardVid, defCw, defSize);
+                    var cwBlock = cws.length > 1
+                        ? ('<div style="margin-bottom:0.5rem;"><div style="font-size:0.74rem; font-weight:700; margin-bottom:0.25rem;">Ground: <span class="mv-fab-cw-lbl" style="color:#8B261D;">' + esc(defCw.label) + '</span></div><div class="mv-swatch-row">' +
+                            cws.map(function (cw, cwi) {
+                                return '<button type="button" class="mv-swatch' + (cwi === 0 ? ' active' : '') + '" data-fab-cw="' + cwi + '" title="' + esc(cw.label) + '" style="background:' + esc(cw.hex) + ';"></button>';
+                            }).join('') + '</div></div>')
+                        : '';
+                    var sizeOptsHtml = cardSizes.length
+                        ? ('<select class="mv-fab-fmt-sel" style="width:100%; padding:0.4rem; margin-bottom:0.45rem; border:1px solid rgba(110,92,69,0.42); border-radius:3px; background:#FFFDF9; font-family:JetBrains Mono,monospace; font-size:0.73rem; font-weight:700;">' +
+                            cardSizes.map(function (sz) {
+                                var cents = cardSzPrices[sz] || cardTpl.price_cents || f.price_cents || 4400;
+                                return '<option value="' + esc(cardVid + '|' + sz + '|' + cents) + '"' + (sz === defSize ? ' selected' : '') + '>' + esc(sz) + ' (' + fmtMoney(cents) + ')</option>';
+                            }).join('') + '</select>')
+                        : '';
+                    return [
+                        '<article data-atelier-card="' + cIdx + '" style="background:var(--vellum-plate,#F8F3E8); border:1px solid var(--vellum-border-strong,rgba(110,92,69,0.38)); border-top:3px solid #7A4B16; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
+                        '  <div style="background:#EBE4D6; border-bottom:1px solid rgba(110,92,69,0.2);">',
+                        '    <img src="' + esc(defImg) + '" alt="' + esc(f.title) + ' — ' + esc(cardTpl.label || '') + '" class="mv-fab-photo" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:contain; display:block; background:#EBE4D6;">',
+                        '  </div>',
+                        '  <div style="padding:0.85rem; display:flex; flex-direction:column; flex:1;">',
+                        '    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">',
+                        '      <span style="font-family:JetBrains Mono,monospace; font-size:0.67rem; color:#7A4B16; font-weight:700; text-transform:uppercase;">' + esc(cardTpl.short_tab_label || cardTpl.label || 'Atelier Edition') + '</span>',
+                        '      <span style="font-family:JetBrains Mono,monospace; font-size:0.66rem; background:#EFE6D4; color:#24476B; border:1px solid rgba(36,71,107,0.3); padding:0.06rem 0.34rem; border-radius:3px; font-weight:700;">' + esc(f.folio_key) + '</span>',
+                        '    </div>',
+                        '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.95rem; margin-bottom:0.25rem;">' + esc(f.title) + '</div>',
+                        cwBlock,
+                        '    <div style="font-family:JetBrains Mono,monospace; font-size:0.71rem; color:#24476B; margin-bottom:0.3rem;">' + esc(f.repeat_note || f.substrates || '') + '</div>',
+                        '    <p style="font-size:0.8rem; color:#584C3E; margin:0 0 0.6rem; flex:1; line-height:1.4;">' + esc(cardTpl.spec || f.spec || '') + '</p>',
+                        sizeOptsHtml,
+                        '    <button type="button" class="mv-cart-primary mv-fab-add" style="background:#7A4B16; border-color:#5A350C; padding:0.45rem 0.65rem; font-size:0.8rem;">' + esc(tabCfg.addLabel) + ' &mdash; ' + fmtMoney(defPrice) + '</button>',
+                        '  </div>',
+                        '</article>'
+                    ].join('');
+                }).join('') + '</div>';
+            }
+
             function renderShop() {
+                var guideKeys = Object.keys(giftGuides);
                 var tabsHtml = [
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'prints' ? ' active' : '') + '" data-prod-tab="prints">Framed Fine-Art Prints (' + atelierFabrics.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'ties' ? ' active' : '') + '" data-prod-tab="ties">100% Silk Neckties (' + atelierFabrics.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'scarves' ? ' active' : '') + '" data-prod-tab="scarves">100% Silk Scarves (' + (atelierFabrics.length + 1) + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'hangings' ? ' active' : '') + '" data-prod-tab="hangings">Woven Wall Hangings (' + (atelierFabrics.length + 1) + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'pouches' ? ' active' : '') + '" data-prod-tab="pouches">Velvet Pouches &amp; Journals (' + (atelierFabrics.length + 1) + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'fabrics' ? ' active' : '') + '" data-prod-tab="fabrics">Printed Fabric Bolts (' + atelierFabrics.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'deskmats' ? ' active' : '') + '" data-prod-tab="deskmats">Study Desk Blotters (' + (atelierFabrics.length + 2) + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'gifts' ? ' active' : '') + '" data-prod-tab="gifts">Academic Gifts (' + guideKeys.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'tees' ? ' active' : '') + '" data-prod-tab="tees">Unisex T-Shirts (' + curated.length + ')</button>',
-                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'gifts' ? ' active' : '') + '" data-prod-tab="gifts">Academic &amp; Faculty Gifts</button>',
-                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'fabrics' ? ' active' : '') + '" data-prod-tab="fabrics">Custom Fabrics, Silks &amp; Prints (' + atelierFabrics.length + ')</button>',
-                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'ties' ? ' active' : '') + '" data-prod-tab="ties">100% Silk Neckties (' + curated.length + ')</button>',
-                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'mugs' ? ' active' : '') + '" data-prod-tab="mugs">11oz Animated-Wrap Mugs (' + curated.length + ')</button>',
-                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'stickers' ? ' active' : '') + '" data-prod-tab="stickers">Die-Cut Vinyl Stickers (' + curated.length + ')</button>',
-                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'digital' ? ' active' : '') + '" data-prod-tab="digital">Digital Bundles &amp; All ' + allItems.length + ' Folios</button>'
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'mugs' ? ' active' : '') + '" data-prod-tab="mugs">11oz Ceramic Mugs (' + curated.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'stickers' ? ' active' : '') + '" data-prod-tab="stickers">Vinyl Stickers (' + curated.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'digital' ? ' active' : '') + '" data-prod-tab="digital">300-DPI Archive (' + allItems.length + ')</button>'
                 ].join('');
 
                 var bodyHtml = '';
-                if (activeProductTab === 'tees') {
+                var activeAtelierTabCfg = ATELIER_TAB_CONFIG[activeProductTab] || null;
+                if (activeAtelierTabCfg) {
+                    bodyHtml = buildAtelierProductCardsHtml(activeAtelierTabCfg);
+                } else if (activeProductTab === 'gifts') {
+                    var skuLookup = {};
+                    for (var sbi = 0; sbi < atelierAll.length; sbi++) skuLookup[atelierAll[sbi].sku] = atelierAll[sbi];
+                    for (var bi2 = 0; bi2 < bundles.length; bi2++) skuLookup[bundles[bi2].sku] = bundles[bi2];
+                    bodyHtml = guideKeys.map(function (gk) {
+                        var g = giftGuides[gk];
+                        var gCards = (g.recommended_skus || []).map(function (rk) {
+                            var rec = skuLookup[rk];
+                            if (!rec) return '';
+                            var gImg = (rec.product_images && rec.product_images[rec.variant_id || 'contrado_fine_art_print']) || rec.preview_image;
+                            var gPrice = rec.price_cents || 3900;
+                            var gVid = rec.variant_id || (rec.asset_count ? 'bundle' : 'contrado_fine_art_print');
+                            return [
+                                '<article style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(110,92,69,0.38); border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
+                                '  <img src="' + esc(gImg) + '" alt="' + esc(rec.title) + '" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#EBE4D6; display:block;">',
+                                '  <div style="padding:0.8rem; display:flex; flex-direction:column; flex:1;">',
+                                '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.9rem; margin-bottom:0.2rem;">' + esc(rec.title) + '</div>',
+                                '    <div style="font-size:0.78rem; color:#2B5942; font-weight:700; margin-bottom:0.55rem;">' + fmtMoney(gPrice) + '</div>',
+                                '    <button type="button" class="mv-cart-primary mv-gift-rec-add" data-gift-sku="' + esc(rec.sku) + '" data-gift-vid="' + esc(gVid) + '" style="margin-top:auto; padding:0.42rem 0.65rem; font-size:0.78rem;">Add to Cart &mdash; ' + fmtMoney(gPrice) + '</button>',
+                                '  </div>',
+                                '</article>'
+                            ].join('');
+                        }).join('');
+                        return [
+                            '<section style="margin-bottom:1.5rem;">',
+                            '  <h2 style="font-family:Cinzel,serif; color:#8B261D; font-size:1.08rem; margin:0 0 0.25rem;">' + esc(g.label) + '</h2>',
+                            '  <p style="font-size:0.86rem; color:#584C3E; margin:0 0 0.75rem;">' + esc(g.tagline) + '</p>',
+                            '  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(235px, 1fr)); gap:0.9rem;">' + gCards + '</div>',
+                            '</section>'
+                        ].join('');
+                    }).join('');
+                } else if (activeProductTab === 'tees') {
                     bodyHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:1rem;">' + curated.map(function (m) {
                         var cols = m.tee_colors || ['cream'];
                         var defCol = cols[0];
@@ -1589,116 +1753,6 @@
                             '      <button type="button" class="mv-cart-primary mv-tee-add" style="padding:0.42rem 0.65rem; font-size:0.78rem;">Add Shirt</button>',
                             '    </div>',
                             '    <button type="button" class="mv-cart-secondary mv-open-detail" style="width:100%; margin-top:0.4rem; font-size:0.76rem;">Size Chart &amp; Options</button>',
-                            '  </div>',
-                            '</article>'
-                        ].join('');
-                    }).join('') + '</div>';
-                } else if (activeProductTab === 'gifts') {
-                    var deptKeys = ['all', 'crypto_math', 'botany_med', 'history_classics', 'astro_physics', 'under_40'];
-                    var deptPillsHtml = deptKeys.map(function (dk) {
-                        var lbl = dk === 'all' ? 'All Academic Disciplines' : ((giftGuides[dk] && giftGuides[dk].label) || dk);
-                        return '<button type="button" class="btn-filter' + (activeGiftDept === dk ? ' active' : '') + '" data-shop-gift-dept="' + esc(dk) + '" style="padding:0.35rem 0.72rem; border-radius:4px; border:1px solid rgba(110,92,69,0.4); background:' + (activeGiftDept === dk ? '#8B261D' : '#EFE6D4') + '; color:' + (activeGiftDept === dk ? '#FFFDF9' : '#261F18') + '; font-weight:700; cursor:pointer; font-size:0.8rem;">' + esc(lbl) + '</button>';
-                    }).join('');
-                    var gSpec = giftGuides[activeGiftDept] || null;
-                    var skuMap = {};
-                    allAtelierSkus.forEach(function (s) { skuMap[s.sku] = s; });
-                    bundles.forEach(function (b) { skuMap[b.sku] = b; });
-                    var pickSkus = gSpec
-                        ? (gSpec.recommended_skus || [])
-                        : ['mv-gift-f25v-silk-pocket-square', 'mv-gift-f49v-cipher-journal', 'mv-gift-f85v-rosette-desk-mat', 'mv-gift-f67r-solar-desk-mat', 'mv-bundle-scholar-gift-edition', 'mv-banner-rosettes-gatefold-linen'];
-                    var cardsHtml = pickSkus.map(function (sk) {
-                        var obj = skuMap[sk];
-                        if (!obj) return '';
-                        var isBdl = Boolean(obj.formats);
-                        return [
-                            '<article style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(110,92,69,0.42); border-top:3px solid ' + (isBdl ? '#8B261D' : '#7A4B16') + '; border-radius:4px; padding:0.95rem; display:flex; flex-direction:column;">',
-                            '  <div style="background:#14171F; border-radius:4px; height:170px; display:flex; align-items:center; justify-content:center; margin-bottom:0.65rem; overflow:hidden; position:relative;">',
-                            '    <img src="' + esc(obj.preview_image) + '" alt="' + esc(obj.title) + '" loading="lazy" style="max-width:90%; max-height:156px; object-fit:contain;">',
-                            (obj.folio_key ? '<span style="position:absolute; top:7px; left:7px; background:rgba(248,243,232,0.92); color:#8B261D; padding:0.1rem 0.4rem; border-radius:3px; font-family:JetBrains Mono,monospace; font-size:0.68rem; font-weight:700;">' + esc(obj.folio_key) + '</span>' : ''),
-                            '  </div>',
-                            '  <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.96rem; margin-bottom:0.2rem;">' + esc(obj.title) + '</div>',
-                            '  <div style="font-size:1.05rem; font-weight:700; color:#2B5942; margin-bottom:0.35rem;">' + fmtMoney(obj.price_cents) + (obj.size ? (' <span style="font-size:0.78rem; color:#584C3E; font-weight:500;">&middot; ' + esc(obj.size) + '</span>') : '') + '</div>',
-                            '  <p style="font-size:0.84rem; color:#584C3E; margin:0 0 0.75rem; flex:1; line-height:1.45;">' + esc(obj.spec || obj.subtitle || '') + '</p>',
-                            '  <button type="button" class="mv-cart-primary mv-gift-direct-add" data-gift-sku="' + esc(obj.sku) + '" style="padding:0.48rem 0.75rem; font-size:0.8rem;">Add Gift to Cart &mdash; ' + fmtMoney(obj.price_cents) + '</button>',
-                            '</article>'
-                        ].join('');
-                    }).join('');
-                    var seedHtml = '';
-                    if (gSpec && gSpec.seed_kits && gSpec.seed_kits.length) {
-                        seedHtml = '<div style="margin-top:1rem; padding:0.85rem 1rem; background:#EFE6D4; border:1px solid rgba(43,89,66,0.42); border-left:3px solid #2B5942; border-radius:4px;">' +
-                            '<div style="font-family:JetBrains Mono,monospace; font-size:0.74rem; font-weight:700; color:#2B5942; text-transform:uppercase; margin-bottom:0.45rem;">Living Botany &amp; Pharmacy Partner Seed Kits (External Partner List &middot; Zero PII):</div>' +
-                            '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
-                            gSpec.seed_kits.map(function (kk) {
-                                return '<button type="button" data-mv-add-kit="' + esc(kk) + '" style="background:#FFFDF9; color:#2B5942; border:1px solid #2B5942; border-radius:4px; padding:0.38rem 0.75rem; font-weight:700; font-size:0.78rem; cursor:pointer;">+ Load ' + esc(kk.replace(/_/g, ' ')) + ' Kit</button>';
-                            }).join('') +
-                            '</div></div>';
-                    }
-                    bodyHtml = [
-                        '<div style="background:#EFE6D4; border:1px solid rgba(110,92,69,0.35); border-left:4px solid #8B261D; border-radius:4px; padding:0.95rem 1.1rem; margin-bottom:1rem;">',
-                        '  <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:1.05rem; margin-bottom:0.25rem;">Year-Round Gifts for Professors, Advisors &amp; Rare-Book Scholars</div>',
-                        '  <p style="margin:0 0 0.7rem; font-size:0.88rem; color:#584C3E; line-height:1.5;">' + esc(gSpec ? gSpec.tagline : 'Browse zero-inventory printed silk pocket squares ($34), seminar desk blotter mats ($44), handbound satin journals ($36), woven wall hangings ($94), 100% silk neckties ($128), and printable gift certificate packs ($39) curated for faculty offices, dissertation defenses, birthdays, and sabbaticals.') + '</p>',
-                        '  <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' + deptPillsHtml + '</div>',
-                        '</div>',
-                        '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:1rem;">' + cardsHtml + '</div>',
-                        seedHtml
-                    ].join('');
-                } else if (activeProductTab === 'fabrics') {
-                    bodyHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem;">' + atelierFabrics.map(function (f, fIdx) {
-                        var isLinenDefault = (f.size || '').indexOf('100% Linen') !== -1;
-                        var cws = f.colorways || [];
-                        var cwBlock = cws.length > 1
-                            ? ('<div style="margin-bottom:0.55rem;"><div style="font-size:0.74rem; font-weight:700; margin-bottom:0.25rem;">Ground: <span class="mv-fab-cw-lbl" style="color:#8B261D;">' + esc(cws[0].label) + '</span></div><div class="mv-swatch-row">' +
-                                cws.map(function (cw, cwi) {
-                                    return '<button type="button" class="mv-swatch' + (cwi === 0 ? ' active' : '') + '" data-fab-cw="' + cwi + '" title="' + esc(cw.label) + '" style="background:' + esc(cw.hex) + ';"></button>';
-                                }).join('') + '</div></div>')
-                            : '';
-                        return [
-                            '<article data-fabric-card="' + fIdx + '" style="background:var(--vellum-plate,#F8F3E8); border:1px solid var(--vellum-border-strong,rgba(110,92,69,0.38)); border-top:3px solid #7A4B16; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
-                            '  <div style="background:#14171F; position:relative;">',
-                            '    <img src="' + esc(f.preview_image) + '" alt="' + esc(f.title) + '" class="mv-fab-photo" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;">',
-                            '    <span style="position:absolute; top:8px; left:8px; background:rgba(20,23,31,0.88); color:#F8F3E8; border:1px solid #C69B49; border-radius:3px; padding:0.15rem 0.45rem; font-family:JetBrains Mono,monospace; font-size:0.68rem; font-weight:700;">' + esc(f.folio_key) + '</span>',
-                            '  </div>',
-                            '  <div style="padding:0.85rem; display:flex; flex-direction:column; flex:1;">',
-                            '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.95rem; margin-bottom:0.18rem;">' + esc(f.title) + '</div>',
-                            cwBlock,
-                            '    <div style="font-family:JetBrains Mono,monospace; font-size:0.71rem; color:#24476B; margin-bottom:0.35rem;">' + esc(f.repeat_note || '') + '</div>',
-                            '    <p style="font-size:0.8rem; color:#584C3E; margin:0 0 0.65rem; flex:1; line-height:1.4;">' + esc(f.spec || '') + '</p>',
-                            '    <select class="mv-fab-fmt-sel" style="width:100%; padding:0.4rem; margin-bottom:0.45rem; border:1px solid rgba(110,92,69,0.42); border-radius:3px; background:#FFFDF9; font-family:JetBrains Mono,monospace; font-size:0.73rem; font-weight:700;">',
-                            '      <option value="contrado_fabric_yardage|1m Cotton-Linen (228gsm)|5400"' + (!isLinenDefault ? ' selected' : '') + '>1m Cotton-Linen Bolt ($54)</option>',
-                            '      <option value="contrado_fabric_yardage|1m 100% Linen (143gsm)|6800"' + (isLinenDefault ? ' selected' : '') + '>1m 100% Linen Bolt ($68)</option>',
-                            '      <option value="contrado_fine_art_print|8x10 in (300 DPI)|4400">Archival Fine-Art Paper 8x10 ($44)</option>',
-                            '      <option value="contrado_fine_art_print|12x16 in (Matte Bordered)|6400">Archival Fine-Art Paper 12x16 ($64)</option>',
-                            '      <option value="contrado_silk_scarf|50x50cm Kerchief|5800">100% Real Silk Scarf ($58)</option>',
-                            '      <option value="contrado_silk_pocket_square|33x33cm Silk Satin|3400">100% Real Silk Pocket Square ($34)</option>',
-                            '      <option value="contrado_silk_necktie|Standard Single-Side (58.5x3.7 in)|12800">100% Real Silk Necktie ($128)</option>',
-                            '      <option value="contrado_desk_mat|60x35cm Study Blotter|4400">Archival Study Desk Mat ($44)</option>',
-                            '      <option value="contrado_journal_pouch|Soft Velvet Zip Pouch|3200">Soft Velvet Zip Pouch ($32)</option>',
-                            '      <option value="contrado_flax_linen_banner|50x70cm|6800">Woven Wall Hanging ($68)</option>',
-                            '    </select>',
-                            '    <button type="button" class="mv-cart-primary mv-fab-add" style="background:#7A4B16; border-color:#5A350C; padding:0.45rem 0.65rem; font-size:0.8rem;">Add Edition &mdash; ' + fmtMoney(f.price_cents) + '</button>',
-                            '  </div>',
-                            '</article>'
-                        ].join('');
-                    }).join('') + '</div>';
-                } else if (activeProductTab === 'ties') {
-                    bodyHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:1rem;">' + curated.map(function (m) {
-                        var tiePrice = m.necktie_price_cents || 12800;
-                        return [
-                            '<article data-tie-card="' + esc(m.id) + '" style="background:var(--vellum-plate,#F8F3E8); border:1px solid var(--vellum-border-strong,rgba(110,92,69,0.38)); border-top:3px solid #7A4B16; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
-                            '  <div style="background:#EAE2D3; cursor:pointer;" class="mv-tie-img-wrap">',
-                            '    <img src="' + esc(m.necktie_mockup || m.preview_image) + '" alt="' + esc(m.title) + ' 100% Silk Satin Necktie" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;">',
-                            '  </div>',
-                            '  <div style="padding:0.85rem; display:flex; flex-direction:column; flex:1;">',
-                            '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.95rem; margin-bottom:0.15rem;">' + esc(m.title) + ' Silk Tie</div>',
-                            '    <div style="font-size:0.78rem; color:#584C3E; margin-bottom:0.45rem;">100% Real Silk Satin (58.5x3.7 in) &middot; <strong style="color:#2B5942;">' + fmtMoney(tiePrice) + '+</strong></div>',
-                            '    <div style="display:flex; gap:0.4rem; margin-top:auto;">',
-                            '      <select class="mv-tie-side-sel" style="padding:0.4rem; border:1px solid rgba(110,92,69,0.42); border-radius:3px; background:#FFFDF9; font-family:JetBrains Mono,monospace; font-size:0.72rem; font-weight:700;">',
-                            '        <option value="Standard Single-Side (58.5x3.7 in)" data-cents="12800">Single-Side ($128)</option>',
-                            '        <option value="Dual-Sided Print (58.5x3.7 in)" data-cents="14800">Dual-Sided ($148)</option>',
-                            '      </select>',
-                            '      <button type="button" class="mv-cart-primary mv-tie-add" style="background:#7A4B16; border-color:#5A350C; padding:0.42rem 0.65rem; font-size:0.78rem;">Add Silk Tie</button>',
-                            '    </div>',
-                            '    <button type="button" class="mv-cart-secondary mv-open-detail" style="width:100%; margin-top:0.4rem; font-size:0.76rem;">London UK Dispatch &amp; Options</button>',
                             '  </div>',
                             '</article>'
                         ].join('');
@@ -1785,50 +1839,6 @@
                     });
                 }
 
-                var giftDeptBtns = document.querySelectorAll('[data-shop-gift-dept]');
-                for (var gdi = 0; gdi < giftDeptBtns.length; gdi++) {
-                    giftDeptBtns[gdi].addEventListener('click', function () {
-                        activeGiftDept = this.getAttribute('data-shop-gift-dept') || 'all';
-                        renderShop();
-                    });
-                }
-                var giftAddBtns = document.querySelectorAll('.mv-gift-direct-add');
-                for (var gai = 0; gai < giftAddBtns.length; gai++) {
-                    giftAddBtns[gai].addEventListener('click', function () {
-                        var gSku = this.getAttribute('data-gift-sku') || '';
-                        var bObj = bundles.filter(function (x) { return x.sku === gSku; })[0];
-                        if (bObj) {
-                            addItem({
-                                sku: bObj.sku,
-                                title: bObj.title,
-                                variant_id: 'bundle',
-                                variant_label: bObj.asset_count + '-Plate Scholarly Gift Bundle',
-                                unit_price_cents: bObj.price_cents,
-                                qty: 1,
-                                preview_image: bObj.preview_image,
-                                fulfillment: bObj.fulfillment || 'digital_r2'
-                            });
-                            return;
-                        }
-                        var sObj = allAtelierSkus.filter(function (x) { return x.sku === gSku; })[0];
-                        if (sObj) {
-                            addItem({
-                                sku: sObj.sku,
-                                folio_key: sObj.folio_key,
-                                title: sObj.title,
-                                variant_id: sObj.variant_id,
-                                variant_label: 'Scholarly Edition',
-                                size: sObj.size || '',
-                                unit_price_cents: sObj.price_cents,
-                                qty: 1,
-                                preview_image: sObj.preview_image,
-                                fulfillment: 'contrado_helix_uk',
-                                contrado_sku: sObj.sku
-                            });
-                        }
-                    });
-                }
-
                 // Bind Tee cards
                 var teeCards = root.querySelectorAll('[data-tee-card]');
                 for (var k = 0; k < teeCards.length; k++) {
@@ -1875,12 +1885,15 @@
                     })(teeCards[k]);
                 }
 
-                // Bind Custom Atelier Fabrics, Silks & Prints cards
-                var fabCards = root.querySelectorAll('[data-fabric-card]');
-                for (var fk = 0; fk < fabCards.length; fk++) {
+                // Bind Studio Atelier Product Cards across prints, ties, scarves, hangings, pouches, fabrics, deskmats
+                var atCards = root.querySelectorAll('[data-atelier-card]');
+                var activeCardsArr = window._mvActiveAtelierCards || atelierFabrics;
+                var tabAddLbl = (activeAtelierTabCfg && activeAtelierTabCfg.addLabel) || 'Add Edition';
+                for (var fk = 0; fk < atCards.length; fk++) {
                     (function (el) {
-                        var fObj = atelierFabrics[Number(el.getAttribute('data-fabric-card'))];
+                        var fObj = activeCardsArr[Number(el.getAttribute('data-atelier-card'))];
                         if (!fObj) return;
+                        var baseVid = (activeAtelierTabCfg && fObj.is_atelier_fabric) ? activeAtelierTabCfg.variantId : fObj.variant_id;
                         var sel = el.querySelector('.mv-fab-fmt-sel');
                         var img = el.querySelector('.mv-fab-photo');
                         var btn = el.querySelector('.mv-fab-add');
@@ -1891,25 +1904,24 @@
                             return cws.length ? (cws[selectedCwIdx] || cws[0]) : null;
                         }
                         function readChoice() {
-                            var parts = String((sel && sel.value) || '').split('|');
-                            return {
-                                vid: parts[0] || 'contrado_fabric_yardage',
-                                size: parts[1] || fObj.size || '',
-                                cents: Number(parts[2]) || fObj.price_cents || 5400
-                            };
+                            if (sel && sel.value) {
+                                var parts = String(sel.value).split('|');
+                                return {
+                                    vid: parts[0] || baseVid,
+                                    size: parts[1] || fObj.size || '',
+                                    cents: Number(parts[2]) || fObj.price_cents || 4400
+                                };
+                            }
+                            return { vid: baseVid, size: fObj.size || '', cents: fObj.price_cents || 4400 };
                         }
                         function refreshCard() {
                             var ch = readChoice();
                             var cw = currentCw();
-                            var basePrev = cw ? cw.preview_image : fObj.preview_image;
-                            var baseTie = cw ? cw.tie_preview_image : fObj.tie_preview_image;
                             if (img) {
-                                var isTie = ch.vid === 'contrado_silk_necktie' && baseTie;
-                                img.src = isTie ? baseTie : basePrev;
-                                img.style.objectFit = isTie ? 'contain' : 'cover';
+                                img.src = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size);
                             }
                             if (cwLbl && cw) cwLbl.textContent = cw.label;
-                            if (btn) btn.textContent = 'Add Edition \u2014 ' + fmtMoney(ch.cents);
+                            if (btn) btn.textContent = tabAddLbl + ' \u2014 ' + fmtMoney(ch.cents);
                         }
                         var cwBtns = el.querySelectorAll('[data-fab-cw]');
                         for (var cwi = 0; cwi < cwBtns.length; cwi++) {
@@ -1921,68 +1933,59 @@
                                 refreshCard();
                             });
                         }
-                        if (sel) {
-                            sel.addEventListener('change', refreshCard);
-                        }
+                        if (sel) sel.addEventListener('change', refreshCard);
                         if (btn) {
                             btn.addEventListener('click', function () {
                                 var ch = readChoice();
                                 var cw = currentCw();
-                                var basePrev = cw ? cw.preview_image : fObj.preview_image;
-                                var baseTie = cw ? cw.tie_preview_image : fObj.tie_preview_image;
-                                var isTie = ch.vid === 'contrado_silk_necktie' && baseTie;
+                                var chosenImg = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size);
                                 var skuKey = ch.vid === fObj.variant_id ? fObj.sku : (fObj.sku + '-' + ch.vid);
                                 if (cw && cw.key) skuKey = skuKey + '-' + cw.key;
+                                var tplUse = tplById[ch.vid] || {};
                                 addItem({
                                     sku: skuKey,
                                     folio_key: fObj.folio_key,
                                     title: fObj.title,
                                     variant_id: ch.vid,
-                                    variant_label: 'Artisan Textile Edition',
+                                    variant_label: tplUse.label || 'Atelier Edition',
                                     color_key: cw ? cw.key : '',
                                     color_label: cw ? cw.label : '',
                                     size: ch.size,
                                     unit_price_cents: ch.cents,
                                     qty: 1,
-                                    preview_image: isTie ? baseTie : basePrev,
+                                    preview_image: chosenImg,
                                     fulfillment: 'contrado_helix_uk',
                                     contrado_sku: skuKey
                                 });
                             });
                         }
-                    })(fabCards[fk]);
+                    })(atCards[fk]);
                 }
 
-                // Bind Silk Necktie cards
-                var tieCards = root.querySelectorAll('[data-tie-card]');
-                for (var tk = 0; tk < tieCards.length; tk++) {
-                    (function (el) {
-                        var id = el.getAttribute('data-tie-card');
-                        var mObj = curated.filter(function (x) { return x.id === id; })[0];
-                        var itemObj = findCatalogItem(cat, id);
-                        el.querySelector('.mv-tie-img-wrap').addEventListener('click', function () { openProductModal(id, 'contrado_silk_necktie'); });
-                        el.querySelector('.mv-open-detail').addEventListener('click', function () { openProductModal(id, 'contrado_silk_necktie'); });
-                        el.querySelector('.mv-tie-add').addEventListener('click', function () {
-                            var sel = el.querySelector('.mv-tie-side-sel');
-                            var opt = sel && sel.options[sel.selectedIndex];
-                            var sz = sel ? sel.value : 'Standard Single-Side (58.5x3.7 in)';
-                            var cents = (opt && Number(opt.getAttribute('data-cents'))) || 12800;
-                            addItem({
-                                sku: mObj.sku_prefix + '-contrado_silk_necktie',
-                                asset_id: mObj.id,
-                                folio_key: mObj.folio_key,
-                                title: mObj.title + ' 100% Silk Satin Necktie',
-                                variant_id: 'contrado_silk_necktie',
-                                variant_label: '100% Real Silk Satin Necktie',
-                                size: sz,
-                                unit_price_cents: cents,
-                                qty: 1,
-                                preview_image: mObj.necktie_mockup || mObj.preview_image,
-                                fulfillment: 'contrado_helix_uk',
-                                contrado_sku: ((itemObj && itemObj.contrado_sku_prefix) || 'MV-CNTR') + '-contrado_silk_necktie'
-                            });
+                // Bind Academic Gift guide buttons
+                var giftBtns = root.querySelectorAll('.mv-gift-rec-add');
+                for (var gi = 0; gi < giftBtns.length; gi++) {
+                    giftBtns[gi].addEventListener('click', function () {
+                        var gSku = this.getAttribute('data-gift-sku');
+                        var gVid = this.getAttribute('data-gift-vid');
+                        var rec = null;
+                        for (var ai = 0; ai < atelierAll.length; ai++) if (atelierAll[ai].sku === gSku) { rec = atelierAll[ai]; break; }
+                        if (!rec) for (var bi3 = 0; bi3 < bundles.length; bi3++) if (bundles[bi3].sku === gSku) { rec = bundles[bi3]; break; }
+                        if (!rec) return;
+                        var gImg = (rec.product_images && rec.product_images[rec.variant_id || gVid]) || rec.preview_image;
+                        addItem({
+                            sku: rec.sku,
+                            folio_key: rec.folio_key || '',
+                            title: rec.title,
+                            variant_id: gVid,
+                            variant_label: (tplById[gVid] && tplById[gVid].label) || 'Academic Gift Edition',
+                            unit_price_cents: rec.price_cents || 3900,
+                            qty: 1,
+                            preview_image: gImg,
+                            fulfillment: rec.fulfillment || 'contrado_helix_uk',
+                            contrado_sku: rec.asset_count ? '' : rec.sku
                         });
-                    })(tieCards[tk]);
+                    });
                 }
 
                 // Bind Mug cards

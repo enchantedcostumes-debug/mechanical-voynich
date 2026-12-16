@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/atlas.css?v=20261215f">
-    <link rel="stylesheet" href="css/codex_theme.css?v=20261215f">
+    <link rel="stylesheet" href="css/atlas.css?v=20261215g">
+    <link rel="stylesheet" href="css/codex_theme.css?v=20261215g">
 </head>
 <body>
-    <div id="mvHeaderMount" data-active-nav="bestiary" data-mv-ver="20261215f"></div>
+    <div id="mvHeaderMount" data-active-nav="bestiary" data-mv-ver="20261215g"></div>
 
     <main class="standalone-page-container">
         <div class="standalone-hero">
@@ -90,6 +90,55 @@
             </div>
         </section>
 
+        <section id="bestiaryContradoSection" style="margin:1.1rem 0 1.4rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:clamp(1rem, 2vw, 1.5rem); box-shadow:var(--shadow-subtle);" aria-label="Finished Atelier Products: Framed Prints, 45-Degree Bias Silk Neckties, Scarves, Wall Hangings, Pouches, Journals, Fabric Bolts and Desk Mats">
+            <h2 style="margin:0 0 0.35rem; font-size:1.26rem; color:#7A4B16;">Finished Atelier Products &mdash; Prints, 45&deg; Bias Silk Neckties, Scarves, Hangings &amp; Goods</h2>
+            <p style="margin:0 0 0.8rem; color:var(--ink-muted); font-size:0.95rem;">
+                Every Devil-Dragon, Codex Gigas Horned-Devil, and Voynich repeat pattern finished across archival walnut-framed matte prints (310/189 gsm), 100% real silk satin neckties cut on the 45&deg; bias, silk scarves &amp; pocket squares, walnut-dowel woven wall hangings, brass-zippered velvet pouches, handbound A5 satin journals, custom fabric bolts, and stitched desk blotter mats &mdash; printed to order in London, UK.
+            </p>
+            <div class="mv-shop-tabs" id="mvBestiaryProductTabs" style="margin-bottom:0.85rem;">
+                <button type="button" class="mv-shop-tab active" data-atelier-fmt="contrado_fine_art_print">Framed Fine-Art Prints</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_silk_necktie">100% Silk Neckties</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_silk_scarf">100% Silk Scarves &amp; Squares</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_flax_linen_banner">Woven Wall Hangings</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_journal_pouch_pouch">Velvet Zip Pouches</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_journal_pouch_journal">Hardbound A5 Journals</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_fabric_yardage">Printed Fabric Bolts</button>
+                <button type="button" class="mv-shop-tab" data-atelier-fmt="contrado_desk_mat">Study Desk Blotters</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.75rem 0.9rem; margin-bottom:1rem;">
+                <label style="font-size:0.84rem; font-weight:700; color:var(--ink);">Destination:
+                    <select id="mvBestiaryCountrySelect" style="margin-left:0.3rem; padding:0.32rem 0.5rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
+                        <option value="US">United States (US)</option>
+                        <option value="CA">Canada (CA)</option>
+                        <option value="GB">United Kingdom (GB)</option>
+                        <option value="FR">France (FR)</option>
+                        <option value="DE">Germany (DE)</option>
+                        <option value="NL">Netherlands (NL)</option>
+                        <option value="IT">Italy (IT)</option>
+                        <option value="AU">Australia (AU)</option>
+                    </select>
+                </label>
+                <label style="font-size:0.84rem; font-weight:700; color:var(--ink);">Product Format:
+                    <select id="mvBestiaryVariantSelect" style="margin-left:0.3rem; padding:0.32rem 0.5rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
+                        <option value="contrado_fine_art_print" selected>Archival Framed Matte Fine-Art Print ($44+)</option>
+                        <option value="contrado_silk_necktie">100% Real Silk Satin Necktie (45&deg; Bias Cut) ($128+)</option>
+                        <option value="contrado_silk_scarf">100% Real Silk Square Scarf ($58+)</option>
+                        <option value="contrado_silk_pocket_square">100% Real Silk Pocket Square ($34)</option>
+                        <option value="contrado_flax_linen_banner">Woven Linen Wall Hanging ($68+)</option>
+                        <option value="contrado_journal_pouch_pouch">Soft Velvet Zip Pouch ($32)</option>
+                        <option value="contrado_journal_pouch_journal">Handbound Satin A5 Journal ($36)</option>
+                        <option value="contrado_fabric_yardage">Custom Fabric Bolt (Cotton-Linen / 100% Linen) ($54+)</option>
+                        <option value="contrado_desk_mat">Archival Study Desk Blotter Mat ($44+)</option>
+                        <option value="pod_tee">Unisex Softstyle Tee ($26)</option>
+                        <option value="pod_mug">4-Frame 11oz Ceramic Mug ($18)</option>
+                        <option value="digital_single">Digital 300-DPI Pack ($4.50)</option>
+                    </select>
+                </label>
+                <span id="mvBestiaryGeoReadout" style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--verdigris); font-weight:700;"></span>
+            </div>
+            <div id="bestiaryContradoGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:1rem;"></div>
+        </section>
+
         <section class="bestiary-toolbar" aria-label="Bestiary filters and animation controls">
             <div class="bestiary-filter-group">
                 <button type="button" class="btn-filter active" data-bestiary-cat="all">All 84 Editions (84)</button>
@@ -126,44 +175,6 @@
         </section>
 
         <section class="bestiary-grid" id="bestiaryGrid" aria-label="Voynich 84 painted editions and bestiary plates"></section>
-
-        <section id="bestiaryContradoSection" style="margin-top:2rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:clamp(1rem, 2vw, 1.5rem); box-shadow:var(--shadow-subtle);" aria-label="Custom Textile Bolts, Woven Wall Hangings and Fine-Art Editions">
-            <h2 style="margin:0 0 0.4rem; font-size:1.22rem; color:#7A4B16;">Custom Textile Bolts, Woven Hangings &amp; Fine-Art Editions</h2>
-            <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.96rem;">
-                Printed to order via London, UK specialty textile fulfillment on Cotton-Linen Union (95% cotton / 5% linen, 228 gsm, 138 cm wide), Lino 100% Linen (143 gsm, 136 cm wide), natural silk satin/twill, woven Panama/Dorchester wall hangings, handbound 80-page A5 satin journals, and acid-free matte fine-art papers. Listed prices are pre-launch estimates; shipping and destination import taxes are calculated at checkout.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; background:var(--vellum-inset); border:1px solid var(--vellum-border); border-radius:4px; padding:0.75rem 0.9rem; margin-bottom:1rem;">
-                <label style="font-size:0.84rem; font-weight:700; color:var(--ink);">Destination:
-                    <select id="mvBestiaryCountrySelect" style="margin-left:0.3rem; padding:0.32rem 0.5rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
-                        <option value="US">United States (US)</option>
-                        <option value="CA">Canada (CA)</option>
-                        <option value="GB">United Kingdom (GB)</option>
-                        <option value="FR">France (FR)</option>
-                        <option value="DE">Germany (DE)</option>
-                        <option value="NL">Netherlands (NL)</option>
-                        <option value="IT">Italy (IT)</option>
-                        <option value="AU">Australia (AU)</option>
-                    </select>
-                </label>
-                <label style="font-size:0.84rem; font-weight:700; color:var(--ink);">Product Format:
-                    <select id="mvBestiaryVariantSelect" style="margin-left:0.3rem; padding:0.32rem 0.5rem; border:1px solid var(--vellum-border-strong); border-radius:3px; background:var(--vellum-plate); font-family:'JetBrains Mono', monospace; font-size:0.78rem;">
-                        <option value="contrado_fabric_yardage" selected>Custom Fabric Bolt (Cotton-Linen / 100% Linen) ($54+)</option>
-                        <option value="contrado_silk_necktie">100% Real Silk Satin Necktie ($128+)</option>
-                        <option value="contrado_silk_scarf">100% Real Silk Square Scarf ($58+)</option>
-                        <option value="contrado_silk_pocket_square">100% Real Silk Pocket Square ($34)</option>
-                        <option value="contrado_desk_mat">Archival Study Desk Blotter Mat ($44+)</option>
-                        <option value="contrado_flax_linen_banner">Woven Fabric Wall Hanging ($68+)</option>
-                        <option value="contrado_journal_pouch">Handbound Satin Journal / Soft Velvet Pouch ($32+)</option>
-                        <option value="contrado_fine_art_print">Archival Matte Fine-Art Paper Print ($44+)</option>
-                        <option value="pod_tee">Unisex Softstyle Tee ($26)</option>
-                        <option value="pod_mug">4-Frame 11oz Ceramic Mug ($18)</option>
-                        <option value="digital_single">Digital 300-DPI Pack ($4.50)</option>
-                    </select>
-                </label>
-                <span id="mvBestiaryGeoReadout" style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--verdigris); font-weight:700;"></span>
-            </div>
-            <div id="bestiaryContradoGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:1rem;"></div>
-        </section>
 
         <section id="bestiaryBundlesSection" style="margin-top:2rem; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid var(--rubric); border-radius:4px; padding:clamp(1rem, 2vw, 1.5rem); box-shadow:var(--shadow-subtle);" aria-label="Master 300-DPI Digital Archive Bundles">
             <h2 style="margin:0 0 0.45rem; font-size:1.22rem; color:var(--rubric);">Complete 300-DPI Digital Archive &amp; Print Master Bundles</h2>
@@ -230,10 +241,10 @@
         </div>
     </div>
 
-    <script src="data/folio_images.js?v=20261215f"></script>
-    <script src="js/voynich_header.js?v=20261215f"></script>
-    <script src="js/voynich_marginalia_stage.js?v=20261215f"></script>
-    <script src="js/voynich_cart.js?v=20261215f"></script>
-    <script src="js/bestiary.js?v=20261215f"></script>
+    <script src="data/folio_images.js?v=20261215g"></script>
+    <script src="js/voynich_header.js?v=20261215g"></script>
+    <script src="js/voynich_marginalia_stage.js?v=20261215g"></script>
+    <script src="js/voynich_cart.js?v=20261215g"></script>
+    <script src="js/bestiary.js?v=20261215g"></script>
 </body>
 </html>

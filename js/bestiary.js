@@ -269,11 +269,27 @@
         out.textContent = 'Shipping (' + cc + '): Routed to regional print fulfillment (shipping & destination taxes calculated at checkout).';
     }
 
+    function syncBestiaryProductTabs(selectedVal) {
+        var tabBar = document.getElementById('mvBestiaryProductTabs');
+        if (!tabBar) return;
+        var norm = (selectedVal === 'contrado_silk_pocket_square') ? 'contrado_silk_scarf'
+            : (selectedVal === 'contrado_journal_pouch') ? 'contrado_journal_pouch_journal'
+            : selectedVal;
+        var btns = tabBar.querySelectorAll('[data-atelier-fmt]');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle('active', btns[i].getAttribute('data-atelier-fmt') === norm);
+        }
+    }
+
     function renderContradoAtelier() {
         var grid = document.getElementById('bestiaryContradoGrid');
         if (!grid || !state.contradoSkus.length) return;
         var vSel = document.getElementById('mvBestiaryVariantSelect');
-        var selectedVid = (vSel && vSel.value) ? vSel.value : 'contrado_fabric_yardage';
+        var selectedVid = (vSel && vSel.value) ? vSel.value : 'contrado_fine_art_print';
+        syncBestiaryProductTabs(selectedVid);
+        var checkoutVid = (selectedVid === 'contrado_journal_pouch_pouch' || selectedVid === 'contrado_journal_pouch_journal')
+            ? 'contrado_journal_pouch'
+            : selectedVid;
         var templates = (state.catalog && state.catalog.variant_templates) || [];
         var tplMap = {};
         for (var t = 0; t < templates.length; t++) {
@@ -292,7 +308,8 @@
 
         grid.innerHTML = state.contradoSkus.map(function (cSku, idx) {
             var isFabric = Boolean(cSku.is_atelier_fabric);
-            var activeVid = (isFabric && fabricCompatibleModes[selectedVid]) ? selectedVid : cSku.variant_id;
+            var activeVid = (isFabric && fabricCompatibleModes[checkoutVid]) ? checkoutVid : cSku.variant_id;
+            var imgLookupKey = isFabric ? selectedVid : cSku.variant_id;
             var vTpl = tplMap[activeVid] || {};
             var activePriceCents = (activeVid === cSku.variant_id || !isFabric)
                 ? cSku.price_cents
@@ -300,22 +317,33 @@
             var activeSize = (activeVid === cSku.variant_id || !isFabric)
                 ? (cSku.size || vTpl.default_size || '')
                 : (vTpl.default_size || '');
-            var activeLabel = isFabric ? (vTpl.label || 'Artisan Textile Edition') : (cSku.title || 'Artisan Textile Edition');
+            var activeLabel = isFabric ? (vTpl.label || 'Atelier Edition') : (cSku.title || 'Atelier Edition');
+            if (isFabric && selectedVid === 'contrado_journal_pouch_pouch') {
+                activeSize = 'Soft Velvet Zip Pouch';
+                activePriceCents = 3200;
+                activeLabel = 'Soft Velvet Zip Pouch';
+            } else if (isFabric && selectedVid === 'contrado_journal_pouch_journal') {
+                activeSize = 'A5 Hardcover Journal (80pp)';
+                activePriceCents = 3600;
+                activeLabel = 'Handbound A5 Satin Journal';
+            }
             var cws = cSku.colorways || [];
             var cwIdx = state.atelierColorIdx[cSku.sku] || 0;
             if (cwIdx < 0 || cwIdx >= cws.length) cwIdx = 0;
             var activeCw = cws.length ? cws[cwIdx] : null;
+            var cwProdMap = (activeCw && activeCw.product_images) || {};
+            var skuProdMap = cSku.product_images || {};
             var basePreview = activeCw ? activeCw.preview_image : cSku.preview_image;
             var baseTiePreview = activeCw ? activeCw.tie_preview_image : cSku.tie_preview_image;
-            var activePreview = (activeVid === 'contrado_silk_necktie' && baseTiePreview)
-                ? baseTiePreview
-                : basePreview;
-            var imgStyle = (activeVid === 'contrado_silk_necktie' || !isFabric)
-                ? 'width:100%; height:210px; object-fit:contain; background:#14171F; border-radius:4px; display:block;'
-                : 'width:100%; height:210px; object-fit:cover; background:#14171F; border-radius:4px; display:block;';
+            var activePreview = cwProdMap[imgLookupKey]
+                || cwProdMap[activeVid]
+                || skuProdMap[imgLookupKey]
+                || skuProdMap[activeVid]
+                || ((activeVid === 'contrado_silk_necktie' && baseTiePreview) ? baseTiePreview : basePreview);
+            var imgStyle = 'width:100%; height:245px; object-fit:contain; background:#EBE4D6; border-radius:4px; display:block;';
             var metaLine = cSku.repeat_note || cSku.substrates || '';
             var swatchRowHtml = cws.length > 1
-                ? ('<div style="margin-bottom:0.45rem;"><div style="font-size:0.74rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">Ground: <span style="color:#8B261D;">' + esc(activeCw.label) + '</span></div><div class="mv-swatch-row">' +
+                ? ('<div style="margin-bottom:0.45rem;"><div style="font-size:0.74rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">Ground Colorway: <span style="color:#8B261D;">' + esc(activeCw.label) + '</span></div><div class="mv-swatch-row">' +
                     cws.map(function (cw, cwi) {
                         return '<button type="button" class="mv-swatch' + (cwi === cwIdx ? ' active' : '') + '" data-atelier-cw="' + idx + '|' + cwi + '" title="' + esc(cw.label) + '" style="background:' + esc(cw.hex) + ';"></button>';
                     }).join('') + '</div></div>')
@@ -323,11 +351,13 @@
 
             return [
                 '<article style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:0.95rem; display:flex; flex-direction:column;">',
-                '  <div style="margin-bottom:0.7rem; position:relative; border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden;">',
-                '    <img src="' + esc(activePreview) + '" alt="' + esc(cSku.title) + '" loading="lazy" style="' + imgStyle + '">',
-                '    <span style="position:absolute; top:8px; left:8px; background:rgba(20,23,31,0.88); color:#F8F3E8; border:1px solid #C69B49; border-radius:3px; padding:0.15rem 0.45rem; font-family:JetBrains Mono,monospace; font-size:0.68rem; font-weight:700;">' + esc(cSku.folio_key) + '</span>',
+                '  <div style="margin-bottom:0.7rem; border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden; background:#EBE4D6;">',
+                '    <img src="' + esc(activePreview) + '" alt="' + esc(cSku.title) + ' — ' + esc(activeLabel) + '" loading="lazy" style="' + imgStyle + '">',
                 '  </div>',
-                '  <div style="font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#7A4B16; font-weight:700; text-transform:uppercase; margin-bottom:0.2rem;">' + esc(activeLabel) + '</div>',
+                '  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.22rem;">',
+                '    <span style="font-family:JetBrains Mono,monospace; font-size:0.68rem; color:#7A4B16; font-weight:700; text-transform:uppercase;">' + esc(activeLabel) + '</span>',
+                '    <span style="font-family:JetBrains Mono,monospace; font-size:0.66rem; background:var(--vellum-inset); color:#24476B; border:1px solid rgba(36,71,107,0.3); border-radius:3px; padding:0.08rem 0.36rem; font-weight:700;">' + esc(cSku.folio_key) + '</span>',
+                '  </div>',
                 '  <div style="font-family:Cinzel,serif; font-weight:700; color:var(--rubric); font-size:0.98rem; line-height:1.3;">' + esc(cSku.title) + '</div>',
                 '  <div style="font-size:1.05rem; font-weight:700; color:var(--verdigris); margin:0.25rem 0 0.35rem;">' + fmtMoney(activePriceCents) + (activeSize ? (' <span style="font-size:0.78rem; color:var(--ink-muted); font-weight:500;">&middot; ' + esc(activeSize) + '</span>') : '') + '</div>',
                 swatchRowHtml,
@@ -357,18 +387,35 @@
                 var sObj = state.contradoSkus[Number(this.getAttribute('data-contrado-sku-idx'))];
                 if (!sObj || !window.MV_CART) return;
                 var curSel = document.getElementById('mvBestiaryVariantSelect');
-                var curVid = (curSel && curSel.value) ? curSel.value : 'contrado_fabric_yardage';
+                var curRawVid = (curSel && curSel.value) ? curSel.value : 'contrado_fine_art_print';
+                var curVid = (curRawVid === 'contrado_journal_pouch_pouch' || curRawVid === 'contrado_journal_pouch_journal')
+                    ? 'contrado_journal_pouch'
+                    : curRawVid;
                 var isFab = Boolean(sObj.is_atelier_fabric);
                 var useVid = (isFab && fabricCompatibleModes[curVid]) ? curVid : sObj.variant_id;
+                var imgKey = isFab ? curRawVid : sObj.variant_id;
                 var useTpl = tplMap[useVid] || {};
                 var usePrice = (useVid === sObj.variant_id || !isFab) ? sObj.price_cents : (useTpl.price_cents || sObj.price_cents);
                 var useSize = (useVid === sObj.variant_id || !isFab) ? (sObj.size || useTpl.default_size || '') : (useTpl.default_size || '');
+                if (isFab && curRawVid === 'contrado_journal_pouch_pouch') {
+                    useSize = 'Soft Velvet Zip Pouch';
+                    usePrice = 3200;
+                } else if (isFab && curRawVid === 'contrado_journal_pouch_journal') {
+                    useSize = 'A5 Hardcover Journal (80pp)';
+                    usePrice = 3600;
+                }
                 var cws = sObj.colorways || [];
                 var cwIdx = state.atelierColorIdx[sObj.sku] || 0;
                 var cw = cws.length ? (cws[cwIdx] || cws[0]) : null;
+                var cwMap = (cw && cw.product_images) || {};
+                var skuMap = sObj.product_images || {};
                 var baseImg = cw ? cw.preview_image : sObj.preview_image;
                 var baseTie = cw ? cw.tie_preview_image : sObj.tie_preview_image;
-                var useImg = (useVid === 'contrado_silk_necktie' && baseTie) ? baseTie : baseImg;
+                var useImg = cwMap[imgKey]
+                    || cwMap[useVid]
+                    || skuMap[imgKey]
+                    || skuMap[useVid]
+                    || ((useVid === 'contrado_silk_necktie' && baseTie) ? baseTie : baseImg);
                 var itemSku = useVid === sObj.variant_id ? sObj.sku : (sObj.sku + '-' + useVid);
                 if (cw && cw.key) itemSku = itemSku + '-' + cw.key;
                 window.MV_CART.addItem({
@@ -376,7 +423,7 @@
                     folio_key: sObj.folio_key,
                     title: sObj.title,
                     variant_id: useVid,
-                    variant_label: useTpl.label || 'Artisan Textile Edition',
+                    variant_label: useTpl.label || 'Atelier Edition',
                     color_key: cw ? cw.key : '',
                     color_label: cw ? cw.label : '',
                     size: useSize,
@@ -929,6 +976,16 @@
                         window.MV_CART.setShipCountry(this.value);
                     }
                     updateBestiaryGeoReadout();
+                });
+            }
+            var productTabBar = document.getElementById('mvBestiaryProductTabs');
+            if (productTabBar && geoVarSel) {
+                productTabBar.addEventListener('click', function (ev) {
+                    var b = ev.target && ev.target.closest ? ev.target.closest('[data-atelier-fmt]') : null;
+                    if (!b) return;
+                    geoVarSel.value = b.getAttribute('data-atelier-fmt');
+                    updateBestiaryGeoReadout();
+                    renderContradoAtelier();
                 });
             }
             if (geoVarSel) {
