@@ -340,7 +340,9 @@
                 || skuProdMap[imgLookupKey]
                 || skuProdMap[activeVid]
                 || ((activeVid === 'contrado_silk_necktie' && baseTiePreview) ? baseTiePreview : basePreview);
-            var imgStyle = 'width:100%; height:245px; object-fit:contain; background:#EBE4D6; border-radius:4px; display:block;';
+            var imgStyle = (activeVid === 'contrado_fabric_yardage')
+                ? 'width:100%; height:245px; object-fit:cover; background:#111318; border-radius:4px; display:block;'
+                : 'width:100%; height:245px; object-fit:contain; background:#111318; border-radius:4px; display:block;';
             var metaLine = cSku.repeat_note || cSku.substrates || '';
             var swatchRowHtml = cws.length > 1
                 ? ('<div style="margin-bottom:0.45rem;"><div style="font-size:0.74rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem;">Ground Colorway: <span style="color:#8B261D;">' + esc(activeCw.label) + '</span></div><div class="mv-swatch-row">' +
@@ -351,7 +353,7 @@
 
             return [
                 '<article style="background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-top:3px solid #7A4B16; border-radius:4px; padding:0.95rem; display:flex; flex-direction:column;">',
-                '  <div style="margin-bottom:0.7rem; border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden; background:#EBE4D6;">',
+                '  <div style="margin-bottom:0.7rem; border:1px solid var(--vellum-border-strong); border-radius:4px; overflow:hidden; background:#111318;">',
                 '    <img src="' + esc(activePreview) + '" alt="' + esc(cSku.title) + ' — ' + esc(activeLabel) + '" loading="lazy" style="' + imgStyle + '">',
                 '  </div>',
                 '  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.22rem;">',

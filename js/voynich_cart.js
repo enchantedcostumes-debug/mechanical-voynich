@@ -5,8 +5,8 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215g';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215g';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215h';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215h';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;
@@ -1198,7 +1198,8 @@
         if (CONTRADO_GLOBAL_MODES[mode]) {
             var studioUrl = resolveAtelierModalImage(item, mode, activeOptSize, activeAtelierCwIdx || 0);
             if (studioUrl) {
-                return '<img src="' + esc(studioUrl) + '" alt="' + esc(item.atelier_title || item.title) + '" style="width:100%; height:100%; object-fit:contain; display:block; background:#EBE4D6;">';
+                var fitCss = mode === 'contrado_fabric_yardage' ? 'cover' : 'contain';
+                return '<img src="' + esc(studioUrl) + '" alt="' + esc(item.atelier_title || item.title) + '" style="width:100%; height:100%; object-fit:' + fitCss + '; display:block; background:#111318;">';
             }
         }
         if (mode === 'pod_tee') {
@@ -1653,10 +1654,11 @@
                                 return '<option value="' + esc(cardVid + '|' + sz + '|' + cents) + '"' + (sz === defSize ? ' selected' : '') + '>' + esc(sz) + ' (' + fmtMoney(cents) + ')</option>';
                             }).join('') + '</select>')
                         : '';
+                    var fitMode = cardVid === 'contrado_fabric_yardage' ? 'cover' : 'contain';
                     return [
                         '<article data-atelier-card="' + cIdx + '" style="background:var(--vellum-plate,#F8F3E8); border:1px solid var(--vellum-border-strong,rgba(110,92,69,0.38)); border-top:3px solid #7A4B16; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
-                        '  <div style="background:#EBE4D6; border-bottom:1px solid rgba(110,92,69,0.2);">',
-                        '    <img src="' + esc(defImg) + '" alt="' + esc(f.title) + ' — ' + esc(cardTpl.label || '') + '" class="mv-fab-photo" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:contain; display:block; background:#EBE4D6;">',
+                        '  <div style="background:#111318; border-bottom:1px solid rgba(110,92,69,0.2);">',
+                        '    <img src="' + esc(defImg) + '" alt="' + esc(f.title) + ' — ' + esc(cardTpl.label || '') + '" class="mv-fab-photo" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:' + fitMode + '; display:block; background:#111318;">',
                         '  </div>',
                         '  <div style="padding:0.85rem; display:flex; flex-direction:column; flex:1;">',
                         '    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">',
@@ -1919,6 +1921,7 @@
                             var cw = currentCw();
                             if (img) {
                                 img.src = resolveAtelierCardImage(fObj, ch.vid, cw, ch.size);
+                                img.style.objectFit = ch.vid === 'contrado_fabric_yardage' ? 'cover' : 'contain';
                             }
                             if (cwLbl && cw) cwLbl.textContent = cw.label;
                             if (btn) btn.textContent = tabAddLbl + ' \u2014 ' + fmtMoney(ch.cents);
