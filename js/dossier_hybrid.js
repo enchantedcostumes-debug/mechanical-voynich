@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
-    var ASSET_VER = "20261215h";
+    var ASSET_VER = "20261215i";
     function withVer(u) {
         if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || "";
         return u.indexOf("?") === -1 ? (u + "?v=" + ASSET_VER) : u;

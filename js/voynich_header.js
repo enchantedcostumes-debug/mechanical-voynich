@@ -34,9 +34,9 @@
             var p = (window.location.pathname || '').split('/').pop().toLowerCase();
             if (p !== 'dossier.html' && p !== 'bestiary.html' && p !== 'shop.html') return;
             var mountEl = document.getElementById('mvHeaderMount');
-            if (mountEl && mountEl.getAttribute('data-mv-ver') === '20261215h') return;
-            if (!window.sessionStorage.getItem('mv_reloaded_20261215h')) {
-                window.sessionStorage.setItem('mv_reloaded_20261215h', '1');
+            if (mountEl && mountEl.getAttribute('data-mv-ver') === '20261215i') return;
+            if (!window.sessionStorage.getItem('mv_reloaded_20261215i')) {
+                window.sessionStorage.setItem('mv_reloaded_20261215i', '1');
                 window.location.reload();
             }
         } catch (e) {}
@@ -48,7 +48,7 @@
         if (!document.querySelector('link[href*="css/codex_theme.css"]')) {
             var codexLink = document.createElement('link');
             codexLink.rel = 'stylesheet';
-            codexLink.href = 'css/codex_theme.css?v=20261215h';
+            codexLink.href = 'css/codex_theme.css?v=20261215i';
             head.appendChild(codexLink);
         }
         if (!document.querySelector('link[href*="EB+Garamond"]')) {
@@ -249,7 +249,7 @@
 
         if (!window.MV_CART && !document.querySelector('script[src*="js/voynich_cart.js"]')) {
             var cartScript = document.createElement('script');
-            cartScript.src = 'js/voynich_cart.js' + '?v=20261215h';
+            cartScript.src = 'js/voynich_cart.js' + '?v=20261215i';
             document.body.appendChild(cartScript);
         }
 
