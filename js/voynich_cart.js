@@ -5,8 +5,8 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215i';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215i';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215j';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215j';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;

@@ -2,7 +2,7 @@
 (function () {
     "use strict";
     var API_BASE = "https://ozark-oracle.com";
-    var ASSET_VER = "20261215i";
+    var ASSET_VER = "20261215j";
     function withVer(u) {
         if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || "";
         return u.indexOf("?") === -1 ? (u + "?v=" + ASSET_VER) : u;
@@ -47,7 +47,9 @@
     }
 
     async function fetchHybrid(livePath, staticPath) {
-        if (API_BASE && !isLocalPreviewHost()) {
+        var h = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : "";
+        var useDirectStatic = isLocalPreviewHost() || h === "voynich.ozark-oracle.com";
+        if (API_BASE && !useDirectStatic) {
             var ctrl = new AbortController();
             var timer = setTimeout(function () { ctrl.abort(); }, 2500);
             try {
@@ -119,10 +121,10 @@
             var href = t.slice(mid + 2, rb);
             if (href.indexOf("/static/publications/") === 0 && href.endsWith(".html")) {
                 var slug = href.split("/").pop().replace(".html", "").replace("-spagyric-dossier", "").replace("-monograph", "");
-                href = "dossier.html?slug=" + encodeURIComponent(slug);
+                href = "dossier.html?slug=" + encodeURIComponent(slug) + "&v=" + ASSET_VER;
             } else if (href.endsWith(".md") && href.indexOf("://") === -1) {
                 var mslug = href.split("/").pop().replace(".md", "").replace("-spagyric-dossier", "").replace("-monograph", "");
-                href = "dossier.html?slug=" + encodeURIComponent(mslug);
+                href = "dossier.html?slug=" + encodeURIComponent(mslug) + "&v=" + ASSET_VER;
             }
             var safeLink = (href.indexOf("http://") === 0 || href.indexOf("https://") === 0 || href.indexOf("dossier.html") === 0 || href.indexOf("/") === 0)
                 ? '<a href="' + esc(href) + '" style="color:var(--azurite); font-weight:600;">' + label + "</a>"
@@ -174,7 +176,7 @@
             var s = line.trim();
             var upper = s.toUpperCase();
             if (s.indexOf("<!-- GOAL:") === 0 && s.endsWith("-->")) continue;
-            if (s === "> **Substack Standfirst:**" || s === ">**Substack Standfirst:**" || s === ">") continue;
+            if (s === "> **Substack Standfirst:**" || s === ">**Substack Standfirst:**" || s === ">" || (s.charAt(0) === ">" && s.replace(/[>\s]/g, "") === "")) continue;
             if (s.indexOf("> **Substack Standfirst:**") === 0) {
                 line = "> " + s.slice(26).trim();
                 s = line.trim();
@@ -188,7 +190,7 @@
             }
             var isStart = (
                 upper.indexOf("PREMIUM MOLECULAR ALCHEMY") !== -1 ||
-                upper.indexOf("[ SUBSTACK PAYWALL BREAK ]") !== -1 ||
+                upper.indexOf("SUBSTACK PAYWALL") !== -1 ||
                 s.indexOf("## 5.") === 0 ||
                 s.indexOf("## 5 ") === 0
             );
@@ -358,7 +360,7 @@
                     "Tier: <strong>" + esc(d.safety_tier) + "</strong>" +
                 "</div>" +
                 gHtml +
-                '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '" class="btn-action btn-highlight" style="display:inline-flex; justify-content:center; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none; background:var(--rubric,#8B261D); color:#FFFDF9; border:1px solid #6E1C15; border-radius:4px; font-weight:700;">Open Full Dossier &rarr;</a>' +
+                '<a href="dossier.html?slug=' + encodeURIComponent(d.slug) + '&v=' + ASSET_VER + '" class="btn-action btn-highlight" style="display:inline-flex; justify-content:center; padding:0.45rem 0.9rem; font-size:0.82rem; text-decoration:none; background:var(--rubric,#8B261D); color:#FFFDF9; border:1px solid #6E1C15; border-radius:4px; font-weight:700;">Open Full Dossier &rarr;</a>' +
             "</div>";
         }).join("") + "</div>";
     }
@@ -422,7 +424,7 @@
                     ? window.MV_CART.renderGermplasmPanel({ folioKey: m.folioKey, slug: slug, scientificName: herb.scientific_name, safetyTier: herb.safety_tier, compact: false })
                     : "";
                 root.innerHTML =
-                    '<div style="margin-bottom:1rem; font-size:0.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;"><a href="dossier.html" style="color:var(--rubric); text-decoration:none; font-weight:700;">&larr; All Spagyric Dossiers</a> &middot; <a href="recipes.html" style="color:var(--azurite); text-decoration:none; font-weight:600;">223 Recipes &amp; Efficacy</a>' + orderBtnHtml + "</div>" +
+                    '<div style="margin-bottom:1rem; font-size:0.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;"><a href="dossier.html?v=' + ASSET_VER + '" style="color:var(--rubric); text-decoration:none; font-weight:700;">&larr; All Spagyric Dossiers</a> &middot; <a href="recipes.html?v=' + ASSET_VER + '" style="color:var(--azurite); text-decoration:none; font-weight:600;">223 Recipes &amp; Efficacy</a>' + orderBtnHtml + "</div>" +
                     detailGermplasmHtml +
                     '<div style="position:relative; background:var(--vellum-plate); border:1px solid var(--vellum-border-strong); border-radius:4px; padding:2rem; line-height:1.7; color:var(--ink);">' +
                     cornerMedallionHtml +
@@ -436,7 +438,7 @@
                         if (window.MV_CART && window.MV_CART.quickPick) {
                             window.MV_CART.quickPick(fk);
                         } else {
-                            window.location.href = "bestiary.html?q=" + encodeURIComponent(fk);
+                            window.location.href = "bestiary.html?q=" + encodeURIComponent(fk) + "&v=" + ASSET_VER;
                         }
                     });
                 }

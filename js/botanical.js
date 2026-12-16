@@ -3,7 +3,7 @@
  * Independent Researcher: Tammy Lou Casey
  */
 let currentBotanicalFilter = 'all';
-const BOTANICAL_ASSET_VER = '20261215i';
+const BOTANICAL_ASSET_VER = '20261215j';
 function withBotanicalVer(u) {
     if (!u || /^(https?:|data:|blob:)/i.test(u)) return u || '';
     return u.indexOf('?') === -1 ? (u + '?v=' + BOTANICAL_ASSET_VER) : u;
@@ -334,7 +334,7 @@ function openBotanicalDossier(folio, focusZone) {
         const bKey = String(entry.binomial || '').toLowerCase().trim().split(' ').filter(Boolean).slice(0, 2).join(' ');
         const dossierRef = dossierMap[fKey] || dossierMap[cleanFolio] || dossierMap[bKey] || null;
         const dossierBtnHtml = dossierRef
-            ? `<div style="margin-top:1rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;"><a href="dossier.html?slug=${encodeURIComponent(dossierRef.slug)}" class="btn-action btn-highlight" style="display:inline-block; padding:0.65rem 1.2rem; text-decoration:none;">⚗️ Open Full 10-Section Spagyric Dossier &rarr;</a><button type="button" onclick="if(window.MV_CART){window.MV_CART.quickPick('${fKey}');}" class="btn-action" style="padding:0.65rem 1rem; border-color:var(--rubric); color:var(--rubric); font-weight:700;">Order Print / 2D Cel (${fKey})</button></div>`
+            ? `<div style="margin-top:1rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;"><a href="dossier.html?slug=${encodeURIComponent(dossierRef.slug)}&v=${BOTANICAL_ASSET_VER}" class="btn-action btn-highlight" style="display:inline-block; padding:0.65rem 1.2rem; text-decoration:none;">⚗️ Open Full 10-Section Spagyric Dossier &rarr;</a><button type="button" onclick="if(window.MV_CART){window.MV_CART.quickPick('${fKey}');}" class="btn-action" style="padding:0.65rem 1rem; border-color:var(--rubric); color:var(--rubric); font-weight:700;">Order Print / 2D Cel (${fKey})</button></div>`
             : `<div style="margin-top:1rem;"><button type="button" onclick="if(window.MV_CART){window.MV_CART.quickPick('${fKey}');}" class="btn-action" style="padding:0.6rem 1rem; border-color:var(--rubric); color:var(--rubric); font-weight:700;">Order Print / 2D Cel (${fKey})</button></div>`;
 
         const dossierVoteBlock = !isPending ? '' : `

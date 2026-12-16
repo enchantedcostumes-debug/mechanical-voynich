@@ -27,16 +27,31 @@
         { key: 'forensics', href: 'forensics.html', label: 'XVI. Multispectral &amp; RTI Imaging Lab' }
     ];
 
+    var CURRENT_MV_VER = '20261215j';
+    function withNavVer(href) {
+        if (!href || /^(https?:|mailto:|tel:|#)/i.test(href)) return href || '';
+        return href + (href.indexOf('?') === -1 ? '?v=' : '&v=') + CURRENT_MV_VER;
+    }
+
     var ALL_ARCHIVE_NAV_GROUPS = [{"group": "Core Sections &amp; Navigation", "items": [{"href": "index.html", "label": "Introduction & Architecture Overview"}, {"href": "atlas.html", "label": "I. Interactive SVG Concordance Atlas"}, {"href": "botanical.html", "label": "II. Botanical Index & 131-Folio Photos"}, {"href": "page-map.html", "label": "III. 131-Folio Interactive Map"}, {"href": "lexicon.html", "label": "IV. Corpus EVA Lexicon"}, {"href": "monograph.html", "label": "V. Monograph Reader (19 Compiled Papers)"}, {"href": "recipes.html", "label": "VI. 223 Starred Recipes & Posology"}, {"href": "dossier.html", "label": "VII. Materia Medica & Spagyric Dossiers"}, {"href": "bestiary.html", "label": "VIII. 84-Edition Bestiary & Marginalia"}, {"href": "debates.html", "label": "IX. Scholarly Debates & Open Datasets"}, {"href": "shop.html", "label": "Merchandise Storefront & Digital Editions"}, {"href": "sitemap.html", "label": "Complete Research Archive & Site Map"}]}, {"group": "X&ndash;XVI. Empirical Research Labs", "items": [{"href": "scribes.html", "label": "X. Paleography & 5-Scribe Workbench"}, {"href": "statistics.html", "label": "XI. Statistical & Cryptanalytic Lab"}, {"href": "codicology.html", "label": "XII. Quire Structure & Bifolio Reconstruction"}, {"href": "comparanda.html", "label": "XIII. Comparative 15th-C. Herbals & Bath Codices"}, {"href": "search.html", "label": "XIV. KWIC Concordance Search & Bibliography"}, {"href": "transcriptions.html", "label": "XV. Multi-Transcription Comparator & Glyph Picker"}, {"href": "forensics.html", "label": "XVI. Multispectral NASA D-Stretch & RTI Lab"}]}, {"group": "Provenance, Architecture &amp; Cracking", "items": [{"href": "VOYNICH_DISCOVERY_TIMELINE_AND_ARCHITECTURAL_MONOGRAPH.html", "label": "Chronological Steps of Discovery & Architectural Monograph"}, {"href": "VOYNICH_TWO_LAYER_MECHANICAL_GRAMMAR_MONOGRAPH.html", "label": "The Two-Layer Mechanical Grammar of Beinecke MS 408: Shared Affix Scaffold, Recursive Core-Chain Syntax, Balneological vs. Apothecary Bifurcation, and Dual Null-Calibrated Falsifications (AX-08–AX-12)"}, {"href": "VOYNICH_EPISTEMOLOGICAL_AXIOMS_AND_THEORIES.html", "label": "THE VOYNICH EPISTEMOLOGICAL AXIOMS & HYPOTHESES MATRIX"}, {"href": "VOYNICH_MEDIEVAL_FINDING_AIDS_REPORT.html", "label": "THE 15TH-CENTURY PHYSICAL FINDING AIDS IN BEINECKE MS 408"}, {"href": "VOYNICH_SCRIBAL_HANDS_AND_TWO_AUTHORS_ANALYSIS.html", "label": "THE TWO SCRIBES OF BEINECKE MS 408: HERBALIST VS. APOTHECARY"}, {"href": "VOYNICH_MECHANISM_CRACKING_REPORT.html", "label": "Voynich MS 408 Mechanism-Cracking Report (Tests A-D)"}, {"href": "VOYNICH_DEEP_CORE_CRACKING_REPORT.html", "label": "Voynich MS 408: Deep Core-Cracking Follow-Up Report (Tests 1–3)"}, {"href": "VOYNICH_LEN_AND_CLUSTER_CRACKING_REPORT.html", "label": "Voynich MS 408 Length-Momentum & Currier A Cluster Bridge Report"}, {"href": "VOYNICH_ORACLE_FULL_RESCAN_REPORT.html", "label": "Voynich MS 408: Oracle Full-Corpus Re-Scan Report"}, {"href": "VOYNICH_LINE_BY_LINE_DECODING_GOAL.html", "label": "VOYNICH MS 408: LINE-BY-LINE STRUCTURAL DECODING GOAL & ROADMAP"}, {"href": "VOYNICH_SYSTEM_USER_MANUAL_AND_DICTIONARY_GUIDE.html", "label": "The Mechanical Voynich: System User Manual, Dictionary, and Codicological Handbook"}, {"href": "VOYNICH_UNTESTED_SIGNALS_MASTER_INVENTORY.html", "label": "Master Inventory of Remaining Untested Physical, Visual & Textual Signals in Beinecke MS 408"}]}, {"group": "Translations, Concordances &amp; Grammar", "items": [{"href": "VOYNICH_PAGE_BY_PAGE_TRANSLATION_AND_STRUCTURAL_EXEGESIS.html", "label": "The Decoded Codex: Master Page-by-Page Structural Translation and Clinical Exegesis of Yale Beinecke MS 408"}, {"href": "VOYNICH_GLOBAL_CONCORDANCE.html", "label": "Master Voynich Concordance - Complete Label-to-Corpus Cross Reference"}, {"href": "VOYNICH_HYPERLINK_CONCORDANCE_ATLAS.html", "label": "Hyperlink Concordance Atlas (Legacy Full Edition)"}, {"href": "VOYNICH_TOP50_CORE_CONJUGATION_ATLAS.html", "label": "Voynich MS 408: Top-50 Core Conjugation Atlas (Deliverable 2)"}, {"href": "VOYNICH_UNIFIED_SLOT_GRAMMAR_REPORT.html", "label": "Voynich MS 408: Unified 225-Folio Currier A/B Interlinear Slot Grammar Report (Deliverable 4)"}, {"href": "VOYNICH_FSG_SPACE_MERGE_REPORT.html", "label": "Voynich MS 408: FSG Comma Space-Merge & Re-Tokenization Report (Deliverable 1)"}, {"href": "VOYNICH_GLOBAL_PATTERNS_REPORT.html", "label": "Master Global Pattern Analysis Across All 225 Folios"}, {"href": "VOYNICH_NAIBBE_CIPHER_EVALUATION.html", "label": "Independent Empirical Evaluation: The \"Naibbe Cipher\" Voynich Claim"}, {"href": "VOYNICH_TEXT_DECODING_EXPERIMENTS_REPORT.html", "label": "Voynich MS 408: Four-Experiment Deterministic Text-Decoding Report"}, {"href": "VOYNICH_CROSS_REFERENCE_ANOMALY_INVESTIGATION.html", "label": "THE VOYNICH CROSS-REFERENCE ANOMALY INVESTIGATION"}]}, {"group": "Empirical Test Batches (1&ndash;5C)", "items": [{"href": "VOYNICH_BATCH1_NEGLECTED_TESTS_REPORT.html", "label": "Voynich MS 408: Batch 1 Verification of Neglected Visual, Positional & Melothesia Hypotheses"}, {"href": "VOYNICH_BATCH2_NEGLECTED_TESTS_REPORT.html", "label": "Beinecke MS 408: Batch 2 Neglected Hypotheses Verification Suite (AX-23–AX-26)"}, {"href": "VOYNICH_BATCH3A_STRUCTURAL_AND_INK_REPORT.html", "label": "Beinecke MS 408: Batch 3A Physical Ink & Pure Structural Suite (AX-27–AX-31)"}, {"href": "VOYNICH_BATCH3B_VISUAL_CENSUSES_REPORT.html", "label": "Beinecke MS 408: Batch 3B Remaining Local-SVG Visual Censuses (AX-32–AX-35)"}, {"href": "VOYNICH_BATCH4_INTERNAL_DECODING_REPORT.html", "label": "Beinecke MS 408: Batch 4 Internal Decoding, Bridge Grammar & X-Gap Audit (AX-36–AX-40)"}, {"href": "VOYNICH_BATCH5A_OVERPAINTING_AUDIT_REPORT.html", "label": "Beinecke MS 408: Batch 5A Physical Overpainting & Paint Chronology Audit (AX-41–AX-43)"}, {"href": "VOYNICH_BATCH5B_DEEP_MECHANISMS_REPORT.html", "label": "Beinecke MS 408: Batch 5B Deep Mechanism Decoupling, Obstacle Reflexes & Quire Reconstruction (AX-44–AX-48)"}, {"href": "VOYNICH_BATCH5C_COMPLETE_VISUAL_INDEX_REPORT.html", "label": "Beinecke MS 408: Batch 5C Complete Visual Geometry, Q13 Micro-Pose & 100% Yale IIIF Gatefold Closure (AX-49–AX-51)"}, {"href": "VOYNICH_CURRIER_A_BOTANICAL_CORE_TEST_REPORT.html", "label": "Voynich MS 408: Currier A Botanical Morphology vs. Core Permutation Test (Deliverable 3)"}, {"href": "VOYNICH_Q13_VISUAL_CORRELATION_REPORT.html", "label": "Voynich MS 408 Quire 13 Direct Visual & Pigment Correlation Report (f75r-f84v)"}]}, {"group": "Botanical, Recipes, Trade &amp; Zodiac", "items": [{"href": "VOYNICH_MASTER_BOTANICAL_INDEX_AND_PHARMACOPEIA.html", "label": "The Master Botanical Index and Pharmacopeia of Yale Beinecke MS 408"}, {"href": "VOYNICH_BOTANICAL_CRIB_EVALUATION.html", "label": "Voynich Botanical-Crib Thesis: Formal Evaluation Report"}, {"href": "VOYNICH_GARDEN_SOURCING_AND_HERBAL_CROSSREF.html", "label": "Voynich Botanical Garden Sourcing & 15th-Century Herbal Cross-Reference"}, {"href": "VOYNICH_PALEOBOTANY_AND_FORGOTTEN_CROPS_REPORT.html", "label": "Paleobotanical Diagnostic Monograph: Obsolete Medieval Crops, Extinct Taxa, and the Resolution of Unidentified Voynich Folios"}, {"href": "VOYNICH_MORPHOLOGICAL_GROWTH_PATTERNS_MONOGRAPH.html", "label": "Morphological Kinematics, Phyllotaxy, and Heterophylly: Resolving the Unidentified Botanical Folios of Beinecke MS 408"}, {"href": "VOYNICH_IMPORTED_EXOTIC_PHARMACOGNOSY_REPORT.html", "label": "The Levantine Trade and Dried Materia Medica in Beinecke MS 408: Resolving the Unidentified Flora Through 15th-Century Imported Oriental Pharmacognosy"}, {"href": "VOYNICH_VENETIAN_IMPORT_TRADE_REPORT.html", "label": "The Merchants of Materia Medica: Archival Trade Records, Venetian State Galleys (Le Mude), and the Commercial Supply Chains of Yale Beinecke MS 408 (1404-1438)"}, {"href": "VOYNICH_PROCEDURAL_RECIPE_FORMULARY_PAPER.html", "label": "The Universal Procedural Formulary of Yale Beinecke MS 408: Empirical Proof of Five-Stage Compounding Architecture and Galenic Posology Across 223 Recipe Units"}, {"href": "VOYNICH_RECIPE_POSOLOGY_AND_BOTANICAL_RESOLUTION.html", "label": "THE VOYNICH RECIPE POSOLOGY & BOTANICAL RESOLUTION REPORT"}, {"href": "VOYNICH_RECIPE_INTERLINEAR_REPORT.html", "label": "Voynich Recipe Section Interlinear Slot-by-Slot Parse (Folios 103r–116v)"}, {"href": "VOYNICH_RECIPE_BEHAVIORAL_CLUSTERS.html", "label": "Voynich Recipe Section Behavioral Clustering of UNRESOLVED_CORE (Milestone 3)"}, {"href": "VOYNICH_IATROMATHEMATICAL_CONCORDANCE_HYPOTHESIS.html", "label": "THE IATROMATHEMATICAL CONCORDANCE HYPOTHESIS"}, {"href": "OOCEPHALUS_PUBLICATION_PAPER.html", "label": "The Oocephalus Invariant: Key-Free Empirical Evaluation of the Botanical-Crib Decipherment Hypothesis in the Voynich Manuscript"}, {"href": "OOCEPHALUS_TEST_PROOF.html", "label": "Mathematical and Empirical Falsification Proof of the Voynich Botanical-Crib Paradigm (The Formalized Oocephalus Invariant)"}, {"href": "ORGAN_LABEL_HYPOTHESIS_REPORT.html", "label": "Formal Evaluation of the Organ and Preparation Label Hypothesis (Hypothesis 2)"}, {"href": "ZODIAC_STAR_CONCORDANCE_REPORT.html", "label": "THE VOYNICH ZODIAC STAR CONCORDANCE & ASTRONOMICAL GROUND-TRUTH"}]}];
 
     (function checkStaleShell() {
         try {
-            var p = (window.location.pathname || '').split('/').pop().toLowerCase();
-            if (p !== 'dossier.html' && p !== 'bestiary.html' && p !== 'shop.html') return;
             var mountEl = document.getElementById('mvHeaderMount');
-            if (mountEl && mountEl.getAttribute('data-mv-ver') === '20261215i') return;
-            if (!window.sessionStorage.getItem('mv_reloaded_20261215i')) {
-                window.sessionStorage.setItem('mv_reloaded_20261215i', '1');
+            var urlObj = new URL(window.location.href);
+            var urlVer = urlObj.searchParams.get('v') || '';
+            var mountVer = mountEl ? (mountEl.getAttribute('data-mv-ver') || '') : '';
+            var isStaleShell = Boolean(mountEl && mountVer !== CURRENT_MV_VER);
+            var isStaleQuery = Boolean(urlVer && urlVer !== CURRENT_MV_VER);
+            if (!isStaleShell && !isStaleQuery) return;
+            var guardKey = 'mv_reloaded_' + CURRENT_MV_VER;
+            if (!window.sessionStorage.getItem(guardKey)) {
+                window.sessionStorage.setItem(guardKey, '1');
+                if (urlObj.searchParams.get('v') !== CURRENT_MV_VER) {
+                    urlObj.searchParams.set('v', CURRENT_MV_VER);
+                    window.location.replace(urlObj.toString());
+                    return;
+                }
                 window.location.reload();
             }
         } catch (e) {}
@@ -48,7 +63,7 @@
         if (!document.querySelector('link[href*="css/codex_theme.css"]')) {
             var codexLink = document.createElement('link');
             codexLink.rel = 'stylesheet';
-            codexLink.href = 'css/codex_theme.css?v=20261215i';
+            codexLink.href = 'css/codex_theme.css?v=' + CURRENT_MV_VER;
             head.appendChild(codexLink);
         }
         if (!document.querySelector('link[href*="EB+Garamond"]')) {
@@ -117,19 +132,19 @@
 
     var navHtml = NAV_ITEMS.map(function (item) {
         var cls = item.key === activeNav ? 'mv-hdr-link active' : 'mv-hdr-link';
-        return '<a href="' + item.href + '" class="' + cls + '">' + item.label + '</a>';
+        return '<a href="' + withNavVer(item.href) + '" class="' + cls + '">' + item.label + '</a>';
     }).join('');
 
     var isLabActive = LAB_NAV_ITEMS.some(function (item) { return item.key === activeNav; });
     var labsNavHtml = LAB_NAV_ITEMS.map(function (item) {
         var cls = item.key === activeNav ? 'mv-hdr-drop-item active' : 'mv-hdr-drop-item';
-        return '<a href="' + item.href + '" class="' + cls + '" role="menuitem">' + item.label + '</a>';
+        return '<a href="' + withNavVer(item.href) + '" class="' + cls + '" role="menuitem">' + item.label + '</a>';
     }).join('');
     var currentPageFile = (window.location.pathname || '').split('/').pop().toLowerCase() || 'index.html';
     var archiveMenuHtml = (ALL_ARCHIVE_NAV_GROUPS || []).map(function (grp) {
         var rows = (grp.items || []).map(function (it) {
             var isCur = it.href.toLowerCase() === currentPageFile;
-            return '<a href="' + it.href + '" class="mv-hdr-drop-item' + (isCur ? ' active' : '') + '" role="menuitem">' + it.label + '</a>';
+            return '<a href="' + withNavVer(it.href) + '" class="mv-hdr-drop-item' + (isCur ? ' active' : '') + '" role="menuitem">' + it.label + '</a>';
         }).join('');
         return '<div class="mv-hdr-drop-group">' + grp.group + '</div>' + rows;
     }).join('');
@@ -144,7 +159,7 @@
     headerEl.innerHTML = [
         '<div class="mv-hdr-masthead">',
         '  <div class="mv-hdr-banner-bg" aria-hidden="true"></div>',
-        '  <a href="index.html" class="mv-hdr-banner-media mv-hdr-banner-static" aria-label="The Mechanical Voynich - Balneological Header">',
+        '  <a href="' + withNavVer('index.html') + '" class="mv-hdr-banner-media mv-hdr-banner-static" aria-label="The Mechanical Voynich - Balneological Header">',
         '    <img src="assets/voynich_substack_banner_1100x220.png" alt="Voynich MS 408 Balneological Bathing Ladies Header" class="mv-hdr-banner-img">',
         '  </a>',
         '  <div class="mv-hdr-scene" aria-hidden="true">',
@@ -167,7 +182,7 @@
         '  </div>',
         '  <div class="mv-hdr-brand">',
         '    <div class="mv-hdr-eyebrow">Beinecke MS 408 &middot; Digital Critical Edition</div>',
-        '    <h1 class="mv-hdr-title"><a href="index.html">The Mechanical Voynich</a></h1>',
+        '    <h1 class="mv-hdr-title"><a href="' + withNavVer('index.html') + '">The Mechanical Voynich</a></h1>',
         '    <div class="mv-hdr-sub">Independent Researcher: <b>Tammy Lou Casey</b></div>',
         '  </div>',
         '</div>',
@@ -249,7 +264,7 @@
 
         if (!window.MV_CART && !document.querySelector('script[src*="js/voynich_cart.js"]')) {
             var cartScript = document.createElement('script');
-            cartScript.src = 'js/voynich_cart.js' + '?v=20261215i';
+            cartScript.src = 'js/voynich_cart.js' + '?v=' + CURRENT_MV_VER;
             document.body.appendChild(cartScript);
         }
 
