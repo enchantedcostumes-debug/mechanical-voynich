@@ -27,7 +27,7 @@
         { key: 'forensics', href: 'forensics.html', label: 'XVI. Multispectral &amp; RTI Imaging Lab' }
     ];
 
-    var CURRENT_MV_VER = '20261215k';
+    var CURRENT_MV_VER = '20261215l';
     function withNavVer(href) {
         if (!href || /^(https?:|mailto:|tel:|#)/i.test(href)) return href || '';
         return href + (href.indexOf('?') === -1 ? '?v=' : '&v=') + CURRENT_MV_VER;
@@ -63,7 +63,7 @@
         if (!document.querySelector('link[href*="css/codex_theme.css"]')) {
             var codexLink = document.createElement('link');
             codexLink.rel = 'stylesheet';
-            codexLink.href = 'css/codex_theme.css?v=' + CURRENT_MV_VER;
+            codexLink.href = withNavVer('css/codex_theme.css');
             head.appendChild(codexLink);
         }
         if (!document.querySelector('link[href*="EB+Garamond"]')) {
@@ -198,6 +198,7 @@
         '      <button type="button" class="mv-hdr-labs-btn' + (currentPageFile === 'sitemap.html' ? ' active' : '') + '" id="mvArchiveMenuBtn" aria-expanded="false" aria-haspopup="true">All Pages (' + totalArchiveCount + ') &#9662;</button>',
         '      <div id="mvArchiveDropdownMenu" role="menu">' + archiveMenuHtml + '</div>',
         '    </div>',
+        '    <a href="' + withNavVer('shop.html') + '" class="mv-hdr-shop-link' + (currentPageFile === 'shop.html' ? ' active' : '') + '" id="mvHeaderShopLink">Shop</a>',
         '    <button type="button" class="mv-hdr-cart-btn" id="mvHeaderCartBtn">Cart (0)</button>',
         '    <button type="button" id="mvSceneToggleBtn" aria-pressed="' + (isScenePaused ? 'false' : 'true') + '">' + sceneToggleLabel + '</button>',
         '    <div class="mv-hdr-dropdown-wrap">',

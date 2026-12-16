@@ -5,8 +5,8 @@
 
     var STORAGE_KEY = 'mv_shop_cart_v1';
     var SHIP_COUNTRY_KEY = 'mv_ship_country_v1';
-    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215k';
-    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215k';
+    var CATALOG_URL = 'data/shop_catalog.json' + '?v=20261215l';
+    var GERMPLASM_URL = 'data/voynich_germplasm_links.json' + '?v=20261215l';
     var catalogPromise = null;
     var catalogCache = null;
     var germplasmPromise = null;
@@ -547,16 +547,9 @@
 
                 var customsHtml = '';
                 if (shipCountry !== 'US' && pm.us_only_shipping) {
-                    var etsyFallbackUrl = wrapAffiliateUrl(
-                        String(grp[0].etsy_search_url || ('https://www.etsy.com/search?q=' + encodeURIComponent(grp[0].scientific_name || grp[0].title))),
-                        partnersMeta.etsy || { key: 'etsy', is_affiliate: true, network: 'awin', awinmid: '6220' },
-                        cfgAff,
-                        grp[0].folio_key || 'intl'
-                    );
                     customsHtml = [
                         '<div style="background:#FFF8E7; border:1px solid #C69B49; border-radius:3px; padding:0.42rem 0.55rem; font-size:0.73rem; color:#584C3E; line-height:1.35;">',
-                        '  <strong>' + esc(shipCountry) + ' Customs Notice:</strong> US seed/live-plant nurseries rarely ship across international borders. ',
-                        '  <a href="' + esc(etsyFallbackUrl) + '" target="_blank" rel="sponsored noopener" style="color:#8B261D; font-weight:700;">Search regional growers on Etsy (' + esc(shipCountry) + ') &#8599;</a>',
+                        '  <strong>' + esc(shipCountry) + ' Customs Notice:</strong> US seed and live-plant nurseries ship primarily within the United States; verify phytosanitary import rules in ' + esc(shipCountry) + ' before ordering.',
                         '</div>'
                     ].join('');
                 }
@@ -791,7 +784,6 @@
                 partner_name: String(entry.partner_name || ''),
                 is_affiliate: entry.is_affiliate !== false,
                 external_url: String(entry.external_url || ''),
-                etsy_search_url: String(entry.etsy_search_url || ''),
                 shopify_variant_id: Number(entry.shopify_variant_id) || 0,
                 sku_label: String(entry.sku_label || ''),
                 opened: Boolean(entry.opened),
@@ -910,8 +902,11 @@
         try {
             var cat = await getCatalog();
             var cfg = (cat && cat.checkout_config) || {};
+            var apiOrigin = String(cfg.api_origin || 'https://ozark-oracle.com').replace(/\/+$/, '');
             var endpoint = String(cfg.stripe_checkout_endpoint || '/api/checkout').trim();
             var waitlistEndpoint = String(cfg.waitlist_endpoint || '/api/checkout/voynich/waitlist').trim();
+            var endpointList = buildApiEndpointCandidates(endpoint, apiOrigin);
+            var waitlistList = buildApiEndpointCandidates(waitlistEndpoint, apiOrigin);
             var routedItems = items.map(function (it) {
                 var geo = resolveGeoFulfillment(it.variant_id, shipCountry);
                 return Object.assign({}, it, {
@@ -928,37 +923,21 @@
             }
 
             var errDetail = '';
-            if (endpoint) {
+            if (endpointList.length) {
                 btn.disabled = true;
                 btn.textContent = 'Preparing Checkout...';
-                try {
-                    var res = await fetch(endpoint, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            items: routedItems,
-                            shipping_country: shipCountry,
-                            currency: cfg.currency || 'USD',
-                            success_url: window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'bestiary.html?status=success',
-                            cancel_url: window.location.href
-                        })
-                    });
-                    var ct = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
-                    if (ct.indexOf('application/json') !== -1) {
-                        var payload = await res.json();
-                        if (res.ok && payload && payload.checkout_url) {
-                            window.location.href = payload.checkout_url;
-                            return;
-                        }
-                        if (payload && payload.error) {
-                            errDetail = String(payload.error);
-                        }
-                    } else if (!res.ok) {
-                        errDetail = 'Checkout service returned HTTP ' + res.status + '.';
-                    }
-                } catch (_err) {
-                    errDetail = 'Checkout API unreachable from this origin.';
+                var ckRes = await postJsonWithFallback(endpointList, {
+                    items: routedItems,
+                    shipping_country: shipCountry,
+                    currency: cfg.currency || 'USD',
+                    success_url: window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'bestiary.html?status=success',
+                    cancel_url: window.location.href
+                });
+                if (ckRes.ok && ckRes.payload && ckRes.payload.checkout_url) {
+                    window.location.href = ckRes.payload.checkout_url;
+                    return;
                 }
+                errDetail = ckRes.error || 'Checkout API unreachable from this origin.';
             }
 
             if (notice) {
@@ -985,22 +964,13 @@
                         var stEl = document.getElementById('mvCartWaitlistStatus');
                         var emailVal = emEl ? String(emEl.value || '').trim() : '';
                         if (!emailVal) return;
-                        try {
-                            var wr = await fetch(waitlistEndpoint, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ email: emailVal, source_page: 'cart_drawer' })
-                            });
-                            var wj = await wr.json();
-                            if (wr.ok && wj && wj.ok) {
-                                stEl.textContent = 'Saved ' + emailVal + ' for direct checkout launch notice.';
-                            } else {
-                                stEl.style.color = '#8B261D';
-                                stEl.textContent = (wj && wj.error) || 'Could not save email right now.';
-                            }
-                        } catch (wErr) {
+                        var wOut = await postJsonWithFallback(waitlistList, { email: emailVal, source_page: 'cart_drawer' });
+                        if (wOut.ok && wOut.payload && wOut.payload.ok) {
+                            stEl.style.color = '#2B5942';
+                            stEl.textContent = 'Saved ' + emailVal + ' for direct checkout launch notice.';
+                        } else {
                             stEl.style.color = '#8B261D';
-                            stEl.textContent = 'Notification endpoint offline right now.';
+                            stEl.textContent = wOut.error || 'Notification endpoint offline right now.';
                         }
                     });
                 }
@@ -1049,7 +1019,6 @@
                 partner_name: pm.name || offer.partner_key,
                 is_affiliate: pm.is_affiliate !== false,
                 external_url: offer.external_url,
-                etsy_search_url: t.etsy_search_url || '',
                 shopify_variant_id: Number(offer.shopify_variant_id) || 0,
                 sku_label: String(offer.sku_label || ''),
                 silent: Boolean(o.silent)
@@ -1617,12 +1586,261 @@
         }
     }
 
+    function buildApiEndpointCandidates(rawPath, apiOrigin) {
+        var cleanPath = String(rawPath || '').trim();
+        if (!cleanPath) return [];
+        if (/^https?:\/\//i.test(cleanPath)) return [cleanPath];
+        var originClean = String(apiOrigin || 'https://ozark-oracle.com').replace(/\/+$/, '');
+        var host = String((typeof window !== 'undefined' && window.location && window.location.hostname) || '').toLowerCase();
+        var proto = String((typeof window !== 'undefined' && window.location && window.location.protocol) || '').toLowerCase();
+        var isStaticRemote = proto === 'file:' || host === 'voynich.ozark-oracle.com' || host.indexOf('github.io') !== -1;
+        var primary = isStaticRemote ? (originClean + cleanPath) : cleanPath;
+        var secondary = isStaticRemote ? cleanPath : (originClean + cleanPath);
+        return primary === secondary ? [primary] : [primary, secondary];
+    }
+
+    async function postJsonWithFallback(urls, bodyObj) {
+        var lastErr = '';
+        for (var i = 0; i < urls.length; i++) {
+            try {
+                var res = await fetch(urls[i], {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bodyObj || {})
+                });
+                var ct = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
+                if (ct.indexOf('application/json') !== -1) {
+                    var payload = await res.json();
+                    if (res.ok && payload) return { ok: true, payload: payload, error: '' };
+                    if (payload && payload.error) lastErr = String(payload.error);
+                    else if (!res.ok) lastErr = 'HTTP ' + res.status;
+                } else if (!res.ok) {
+                    lastErr = 'HTTP ' + res.status;
+                }
+            } catch (_e) {
+                lastErr = 'API endpoint unreachable from this origin.';
+            }
+        }
+        return { ok: false, payload: null, error: lastErr };
+    }
+
+    function toAbsoluteAssetUrl(relOrAbs, cat) {
+        var s = String(relOrAbs || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        var cfg = (cat && cat.checkout_config) || {};
+        var origin = String(cfg.public_origin || ((typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.indexOf('http') === 0) ? window.location.origin : 'https://voynich.ozark-oracle.com')).replace(/\/+$/, '');
+        return origin + '/' + s.replace(/^\/+/, '');
+    }
+
+    function formatPriceDollars(cents) {
+        var n = Math.max(0, Math.round(Number(cents) || 0));
+        return Math.floor(n / 100) + '.' + String(n % 100).padStart(2, '0');
+    }
+
+    function updateGoogleMerchantJsonLd(cat, focusSku, focusFeed) {
+        try {
+            var oldTag = document.getElementById('mvGoogleMerchantJsonLd');
+            if (oldTag && oldTag.parentNode) oldTag.parentNode.removeChild(oldTag);
+            var tag = document.createElement('script');
+            tag.type = 'application/ld+json';
+            tag.id = 'mvGoogleMerchantJsonLd';
+            var payload = null;
+            if (focusFeed && focusFeed.title) {
+                payload = {
+                    '@context': 'https://schema.org',
+                    '@type': 'Product',
+                    sku: String(focusSku || focusFeed.catalog_sku || ''),
+                    name: String(focusFeed.title),
+                    image: toAbsoluteAssetUrl(focusFeed.image_link, cat),
+                    brand: { '@type': 'Brand', name: 'The Mechanical Voynich' },
+                    offers: {
+                        '@type': 'Offer',
+                        priceCurrency: 'USD',
+                        price: formatPriceDollars(focusFeed.price_cents || 3900),
+                        availability: 'https://schema.org/InStock',
+                        url: String(window.location.href || '')
+                    }
+                };
+            } else {
+                var feats = (cat && cat.featured_products) || [];
+                var listEls = feats.map(function (fp, idx) {
+                    var cws = fp.colorways || [];
+                    var defCw = cws.length ? cws[0] : null;
+                    var imgRel = (defCw && defCw.product_images && defCw.product_images[fp.variant_id]) || fp.preview_image;
+                    return {
+                        '@type': 'ListItem',
+                        position: idx + 1,
+                        item: {
+                            '@type': 'Product',
+                            sku: String(fp.sku || fp.featured_id || ''),
+                            name: String(fp.title + ' — ' + (fp.variant_label || 'Atelier Edition')),
+                            image: toAbsoluteAssetUrl(imgRel, cat),
+                            brand: { '@type': 'Brand', name: 'The Mechanical Voynich' },
+                            offers: {
+                                '@type': 'Offer',
+                                priceCurrency: 'USD',
+                                price: formatPriceDollars(fp.price_cents || 4400),
+                                availability: 'https://schema.org/InStock',
+                                url: toAbsoluteAssetUrl('shop.html?tab=' + encodeURIComponent(fp.tab_key || 'prints') + '&sku=' + encodeURIComponent(fp.sku || ''), cat)
+                            }
+                        }
+                    };
+                });
+                payload = {
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    name: 'The Mechanical Voynich Flagship Editions',
+                    numberOfItems: listEls.length,
+                    itemListElement: listEls
+                };
+            }
+            tag.textContent = JSON.stringify(payload);
+            (document.head || document.documentElement).appendChild(tag);
+        } catch (_err) {}
+    }
+
+    function resolveFeaturedImg(fp, cw) {
+        var vid = fp.variant_id || 'contrado_fine_art_print';
+        var cwImgs = (cw && cw.product_images) || {};
+        var fpImgs = fp.product_images || {};
+        return cwImgs[vid] || fpImgs[vid] || (cw && cw.preview_image) || fp.preview_image || '';
+    }
+
+    function buildFeaturedShowcaseHtml(cat, opts) {
+        var o = opts || {};
+        var featured = (cat && cat.featured_products) || [];
+        if (!featured.length) return '';
+        var inlineMode = Boolean(o.inlineShop);
+        var cardsHtml = featured.map(function (fp, idx) {
+            var cws = fp.colorways || [];
+            var defCw = cws.length ? cws[0] : null;
+            var defImg = resolveFeaturedImg(fp, defCw);
+            var cwRow = cws.length > 1
+                ? ('<div class="mv-swatch-row" style="margin-bottom:0.45rem;">' + cws.map(function (cw, cwi) {
+                    return '<button type="button" class="mv-swatch' + (cwi === 0 ? ' active' : '') + '" data-feat-cw="' + cwi + '" title="' + esc(cw.label) + '" style="background:' + esc(cw.hex) + ';"></button>';
+                }).join('') + '</div>')
+                : '';
+            var browseAction = inlineMode
+                ? '<button type="button" class="mv-cart-secondary" data-feat-tab="' + esc(fp.tab_key || 'prints') + '" style="font-size:0.74rem; white-space:nowrap;">Collection &rarr;</button>'
+                : '<a href="shop.html?tab=' + encodeURIComponent(fp.tab_key || 'prints') + '&amp;sku=' + encodeURIComponent(fp.sku || '') + '&amp;v=20261215l" class="mv-cart-secondary" style="font-size:0.74rem; text-decoration:none; display:inline-flex; align-items:center; white-space:nowrap;">Options &rarr;</a>';
+            return [
+                '<article data-featured-card="' + idx + '" style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(110,92,69,0.42); border-top:3px solid #8B261D; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
+                '  <div style="background:#111318; position:relative; border-bottom:1px solid rgba(110,92,69,0.22);">',
+                '    <img src="' + esc(defImg) + '" alt="' + esc(fp.title) + '" class="mv-feat-photo" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:contain; display:block; background:#111318;">',
+                '    <span style="position:absolute; top:7px; left:7px; font-family:JetBrains Mono,monospace; font-size:0.65rem; background:rgba(139,38,29,0.92); color:#FFF8EC; padding:0.12rem 0.42rem; border-radius:3px; font-weight:700; text-transform:uppercase;">' + esc(fp.badge || 'Flagship') + '</span>',
+                '    <span style="position:absolute; top:7px; right:7px; font-family:JetBrains Mono,monospace; font-size:0.65rem; background:rgba(248,243,232,0.92); color:#24476B; padding:0.12rem 0.38rem; border-radius:3px; font-weight:700;">' + esc(fp.folio_key || 'MS 408') + '</span>',
+                '  </div>',
+                '  <div style="padding:0.82rem; display:flex; flex-direction:column; flex:1;">',
+                '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.92rem; line-height:1.28; margin-bottom:0.2rem;">' + esc(fp.title) + '</div>',
+                '    <div style="font-family:JetBrains Mono,monospace; font-size:0.71rem; color:#2B5942; font-weight:700; margin-bottom:0.42rem;">' + esc(fp.variant_label || '') + ' &middot; ' + fmtMoney(fp.price_cents || 4400) + '</div>',
+                     cwRow,
+                '    <p style="font-size:0.78rem; color:#584C3E; margin:0 0 0.65rem; line-height:1.38; flex:1;">' + esc(fp.subtitle || '') + '</p>',
+                '    <div style="display:flex; gap:0.4rem; margin-top:auto;">',
+                '      <button type="button" class="mv-cart-primary mv-feat-add" style="flex:1; padding:0.42rem 0.55rem; font-size:0.77rem;">Add to Cart &mdash; ' + fmtMoney(fp.price_cents || 4400) + '</button>',
+                       browseAction,
+                '    </div>',
+                '  </div>',
+                '</article>'
+            ].join('');
+        }).join('');
+        if (!inlineMode) return cardsHtml;
+        return [
+            '<section id="mvFeaturedProductsSection" style="background:linear-gradient(180deg, rgba(248,243,232,0.96), rgba(239,230,212,0.85)); border:1px solid rgba(110,92,69,0.4); border-left:4px solid #8B261D; border-radius:4px; padding:1.15rem 1.2rem; margin-bottom:1.45rem;">',
+            '  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.85rem;">',
+            '    <div>',
+            '      <div style="font-family:JetBrains Mono,monospace; font-size:0.7rem; color:#7A4B16; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">Curated Collector Editions &middot; Flagship Selection (' + featured.length + ')</div>',
+            '      <h2 style="font-family:Cinzel,serif; color:#8B261D; font-size:1.24rem; margin:0.15rem 0 0;">Featured Flagship Editions</h2>',
+            '    </div>',
+            '    <div style="font-size:0.79rem; color:#584C3E;">Ready-to-ship archival silks, brocade throws, rugs, wall hangings, and framed MS 408 gallery prints</div>',
+            '  </div>',
+            '  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:0.9rem;">' + cardsHtml + '</div>',
+            '</section>'
+        ].join('');
+    }
+
+    function bindFeaturedContainer(containerEl, cat, onSwitchTab) {
+        if (!containerEl) return;
+        var featured = (cat && cat.featured_products) || [];
+        var cards = containerEl.querySelectorAll('[data-featured-card]');
+        for (var i = 0; i < cards.length; i++) {
+            (function (el) {
+                var idx = Number(el.getAttribute('data-featured-card'));
+                var fp = featured[idx];
+                if (!fp) return;
+                var cws = fp.colorways || [];
+                var selCwIdx = 0;
+                var photo = el.querySelector('.mv-feat-photo');
+                var cwBtns = el.querySelectorAll('[data-feat-cw]');
+                for (var ci = 0; ci < cwBtns.length; ci++) {
+                    cwBtns[ci].addEventListener('click', function () {
+                        selCwIdx = Number(this.getAttribute('data-feat-cw')) || 0;
+                        for (var cj = 0; cj < cwBtns.length; cj++) {
+                            cwBtns[cj].classList.toggle('active', cwBtns[cj] === this);
+                        }
+                        if (photo) photo.src = resolveFeaturedImg(fp, cws[selCwIdx] || null);
+                    });
+                }
+                var addBtn = el.querySelector('.mv-feat-add');
+                if (addBtn) {
+                    addBtn.addEventListener('click', function () {
+                        var cw = cws.length ? (cws[selCwIdx] || cws[0]) : null;
+                        var lay = fp.layout_mode || 'repeat';
+                        var skuOut = fp.sku + '-' + fp.variant_id + (cw && cw.key ? ('-' + cw.key) : '') + (DUAL_LAYOUT_MODES[fp.variant_id] ? ('-' + lay) : '');
+                        addItem({
+                            sku: skuOut,
+                            asset_id: fp.stem || fp.sku,
+                            folio_key: fp.folio_key || 'MS 408',
+                            title: fp.title,
+                            variant_id: fp.variant_id,
+                            variant_label: fp.variant_label || 'Atelier Flagship',
+                            layout_mode: lay,
+                            ground_color: (cw && cw.key) || 'venetian_crimson',
+                            color_key: (cw && cw.key) || '',
+                            color_label: (cw && cw.label) || '',
+                            size: fp.default_size || '',
+                            unit_price_cents: fp.price_cents || 4400,
+                            qty: 1,
+                            preview_image: resolveFeaturedImg(fp, cw),
+                            fulfillment: fp.fulfillment || 'contrado_helix_uk',
+                            contrado_sku: skuOut
+                        });
+                    });
+                }
+                var tabBtn = el.querySelector('[data-feat-tab]');
+                if (tabBtn && typeof onSwitchTab === 'function') {
+                    tabBtn.addEventListener('click', function () {
+                        onSwitchTab(this.getAttribute('data-feat-tab') || 'prints');
+                    });
+                }
+            })(cards[i]);
+        }
+    }
+
+    async function mountHomeFeaturedSection() {
+        var grid = document.getElementById('mvHomeFeaturedGrid');
+        if (!grid) return;
+        try {
+            var cat = await getCatalog();
+            var html = buildFeaturedShowcaseHtml(cat, { inlineShop: false });
+            if (html) {
+                grid.innerHTML = html;
+                bindFeaturedContainer(grid, cat, null);
+            }
+        } catch (_err) {}
+    }
+
     async function mountShopPage() {
         var root = document.getElementById('mvShopRoot');
         if (!root) return;
         root.innerHTML = '<div style="padding:2rem; text-align:center;">Loading curated merch &amp; 84-asset digital archive...</div>';
         try {
-            var cat = await getCatalog();
+            var loaded = await Promise.all([
+                getCatalog(),
+                getGermplasmCatalog().catch(function () { return null; })
+            ]);
+            var cat = loaded[0];
+            var gcat = loaded[1];
             var bundles = cat.bundles || [];
             var curated = cat.curated_merch || [];
             var atelierAll = cat.contrado_atelier_skus || [];
@@ -1641,14 +1859,40 @@
                     tplById[tplList[tIdx].variant_id] = tplList[tIdx];
                 }
             }
+            var safeTaxaList = [];
+            if (gcat && gcat.taxa) {
+                var tKeys = Object.keys(gcat.taxa);
+                for (var tk = 0; tk < tKeys.length; tk++) {
+                    var tx = gcat.taxa[tKeys[tk]];
+                    if (tx && tx.safety_tier === 'STANDARD_MEDICINAL') safeTaxaList.push(tx);
+                }
+                safeTaxaList.sort(function (a, b) {
+                    return String(a.common_name || '').localeCompare(String(b.common_name || ''));
+                });
+            }
+            var kitByKey = {};
+            if (gcat && gcat.curated_kits) {
+                for (var cki = 0; cki < gcat.curated_kits.length; cki++) {
+                    kitByKey[gcat.curated_kits[cki].key] = gcat.curated_kits[cki];
+                }
+            }
             var allItems = cat.items || [];
             var palette = cat.tee_palette || {};
             var params = new URLSearchParams(window.location.search);
             var activeProductTab = params.get('tab') || 'prints';
             if (params.get('q') && !params.get('tab')) activeProductTab = 'digital';
+            var focusSku = String(params.get('sku') || '').trim();
+            var feedBySku = (cat && cat.google_feed_index) || {};
+            var focusFeed = focusSku ? (feedBySku[focusSku] || null) : null;
+            if (!params.get('tab') && focusFeed && focusFeed.tab) {
+                activeProductTab = String(focusFeed.tab);
+            }
             var activeDigitalCat = 'all';
             var activeAtelierLayout = 'repeat';
+            var activeHerbFormat = 'all';
+            var herbsSearchQuery = '';
             var searchQuery = params.get('q') || '';
+            updateGoogleMerchantJsonLd(cat, focusSku, focusFeed);
             var statusMsg = params.get('status') === 'success'
                 ? '<div style="background:#ECF7F0; border:1px solid #2B5942; color:#2B5942; border-radius:4px; padding:0.8rem 1rem; margin-bottom:1rem; font-weight:600;">Checkout complete. Your Stripe receipt, digital download link, and shipment tracking details will arrive by email.</div>'
                 : '';
@@ -1773,6 +2017,7 @@
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'fabrics' ? ' active' : '') + '" data-prod-tab="fabrics">Printed Fabric Bolts (' + atelierFabrics.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'deskmats' ? ' active' : '') + '" data-prod-tab="deskmats">Study Desk Blotters (' + (atelierFabrics.length + 2) + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'gifts' ? ' active' : '') + '" data-prod-tab="gifts">Academic Gifts (' + guideKeys.length + ')</button>',
+                    '<button type="button" class="mv-shop-tab' + (activeProductTab === 'herbs' ? ' active' : '') + '" data-prod-tab="herbs">Herbs &amp; Seeds (' + safeTaxaList.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'tees' ? ' active' : '') + '" data-prod-tab="tees">Unisex T-Shirts (' + curated.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'mugs' ? ' active' : '') + '" data-prod-tab="mugs">11oz Ceramic Mugs (' + curated.length + ')</button>',
                     '<button type="button" class="mv-shop-tab' + (activeProductTab === 'stickers' ? ' active' : '') + '" data-prod-tab="stickers">Vinyl Stickers (' + curated.length + ')</button>',
@@ -1797,7 +2042,7 @@
                             var gVid = rec.variant_id || (rec.asset_count ? 'bundle' : 'contrado_fine_art_print');
                             return [
                                 '<article style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(110,92,69,0.38); border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
-                                '  <img src="' + esc(gImg) + '" alt="' + esc(rec.title) + '" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#EBE4D6; display:block;">',
+                                '  <img src="' + esc(gImg) + '" alt="' + esc(rec.title) + '" loading="lazy" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#111318; display:block;">',
                                 '  <div style="padding:0.8rem; display:flex; flex-direction:column; flex:1;">',
                                 '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.9rem; margin-bottom:0.2rem;">' + esc(rec.title) + '</div>',
                                 '    <div style="font-size:0.78rem; color:#2B5942; font-weight:700; margin-bottom:0.55rem;">' + fmtMoney(gPrice) + '</div>',
@@ -1806,14 +2051,56 @@
                                 '</article>'
                             ].join('');
                         }).join('');
+                        var gSeedBtns = (g.seed_kits || []).map(function (skKey) {
+                            var ko = kitByKey[skKey];
+                            if (!ko) return '';
+                            return '<button type="button" class="mv-cart-secondary" data-mv-add-kit="' + esc(ko.key) + '" style="font-size:0.76rem; border-color:#2B5942; color:#2B5942; font-weight:700;">+ Nursery Kit: ' + esc(ko.title) + ' (' + ((ko.items && ko.items.length) || 0) + ' taxa)</button>';
+                        }).join('');
+                        var gKitBar = gSeedBtns
+                            ? '<div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.7rem;">' + gSeedBtns + '</div>'
+                            : '';
                         return [
                             '<section style="margin-bottom:1.5rem;">',
                             '  <h2 style="font-family:Cinzel,serif; color:#8B261D; font-size:1.08rem; margin:0 0 0.25rem;">' + esc(g.label) + '</h2>',
                             '  <p style="font-size:0.86rem; color:#584C3E; margin:0 0 0.75rem;">' + esc(g.tagline) + '</p>',
                             '  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(235px, 1fr)); gap:0.9rem;">' + gCards + '</div>',
+                               gKitBar,
                             '</section>'
                         ].join('');
                     }).join('');
+                } else if (activeProductTab === 'herbs') {
+                    var kitsList = (gcat && gcat.curated_kits) || [];
+                    var kitsHtml = kitsList.map(function (ko) {
+                        var estCents = Number(ko.estimated_total_cents) || 0;
+                        return [
+                            '<article style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(43,89,66,0.38); border-top:3px solid #2B5942; border-radius:4px; padding:0.9rem; display:flex; flex-direction:column;">',
+                            '  <div style="font-family:Cinzel,serif; font-weight:700; color:#2B5942; font-size:0.96rem; margin-bottom:0.2rem;">' + esc(ko.title) + '</div>',
+                            '  <p style="font-size:0.8rem; color:#584C3E; margin:0 0 0.6rem; flex:1; line-height:1.4;">' + esc(ko.subtitle || '') + '</p>',
+                            '  <button type="button" class="mv-cart-primary" data-mv-add-kit="' + esc(ko.key) + '" style="background:#2B5942; border-color:#1E4230; padding:0.42rem 0.65rem; font-size:0.78rem;">Add Kit to Partner List &mdash; ' + ((ko.items && ko.items.length) || 0) + ' Taxa' + (estCents ? (' (~' + fmtMoney(estCents) + ')') : '') + '</button>',
+                            '</article>'
+                        ].join('');
+                    }).join('');
+                    bodyHtml = [
+                        '<div style="background:#ECF7F0; border:1px solid #2B5942; border-left:4px solid #2B5942; border-radius:4px; padding:0.85rem 1rem; margin-bottom:1.1rem; font-size:0.84rem; color:#1E2A22; line-height:1.45;">',
+                        '  <strong>Live Botanical Seed &amp; Medicinal Apothecary Split-Cart (' + safeTaxaList.length + ' Safe Standard-Medicinal Taxa):</strong> ',
+                        '  Curated partner nursery &amp; seed-bank selections excluded from toxic/restricted folios. Items below save directly into your <strong>Partner Nurseries List</strong> in the drawer for 1-click nursery handoff (never billed by Voynich Studio; partner affiliate links may earn a small research commission).',
+                        '</div>',
+                        (kitsHtml ? '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.9rem; margin-bottom:1.2rem;">' + kitsHtml + '</div>' : ''),
+                        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem;">',
+                        '  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;" id="mvHerbFmtBar">',
+                        '    <button type="button" class="btn-filter' + (activeHerbFormat === 'all' ? ' active' : '') + '" data-herb-fmt="all">All Formats (' + safeTaxaList.length + ')</button>',
+                        '    <button type="button" class="btn-filter' + (activeHerbFormat === 'seed' ? ' active' : '') + '" data-herb-fmt="seed">Seeds</button>',
+                        '    <button type="button" class="btn-filter' + (activeHerbFormat === 'plant' ? ' active' : '') + '" data-herb-fmt="plant">Live Plants</button>',
+                        '    <button type="button" class="btn-filter' + (activeHerbFormat === 'dried' ? ' active' : '') + '" data-herb-fmt="dried">Dried Herb / Root</button>',
+                        '    <button type="button" class="btn-filter' + (activeHerbFormat === 'tincture' ? ' active' : '') + '" data-herb-fmt="tincture">Liquid Extracts</button>',
+                        '  </div>',
+                        '  <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">',
+                        '    <input type="text" id="mvHerbsSearch" value="' + esc(herbsSearchQuery) + '" placeholder="Search binomial, common name, or folio..." style="min-width:225px; padding:0.42rem 0.7rem; border:1px solid rgba(110,92,69,0.45); border-radius:4px; background:#FFFDF9;">',
+                        '    <button type="button" class="mv-cart-secondary" id="mvOpenPartnerDrawerBtn" style="font-size:0.78rem; border-color:#2B5942; color:#2B5942; font-weight:700;">Open Partner Drawer</button>',
+                        '  </div>',
+                        '</div>',
+                        '<div id="mvHerbsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:1rem;"></div>'
+                    ].join('');
                 } else if (activeProductTab === 'tees') {
                     bodyHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:1rem;">' + curated.map(function (m) {
                         var cols = m.tee_colors || ['cream'];
@@ -1916,7 +2203,83 @@
                     ].join('');
                 }
 
-                root.innerHTML = statusMsg + '<div class="mv-shop-tabs" id="mvShopTabs">' + tabsHtml + '</div>' + bodyHtml;
+                var featuredSectionHtml = buildFeaturedShowcaseHtml(cat, { inlineShop: true });
+                root.innerHTML = statusMsg + featuredSectionHtml + '<div class="mv-shop-tabs" id="mvShopTabs">' + tabsHtml + '</div>' + bodyHtml;
+
+                var featSectionEl = document.getElementById('mvFeaturedProductsSection');
+                if (featSectionEl) {
+                    bindFeaturedContainer(featSectionEl, cat, function (nextTab) {
+                        activeProductTab = nextTab;
+                        renderShop();
+                        var tabsEl = document.getElementById('mvShopTabs');
+                        if (tabsEl && tabsEl.scrollIntoView) tabsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                }
+
+                var herbsGrid = document.getElementById('mvHerbsGrid');
+                if (herbsGrid) {
+                    var herbFmtBar = document.getElementById('mvHerbFmtBar');
+                    var herbSearchEl = document.getElementById('mvHerbsSearch');
+                    var openPartnerBtn = document.getElementById('mvOpenPartnerDrawerBtn');
+                    if (openPartnerBtn) {
+                        openPartnerBtn.addEventListener('click', openDrawer);
+                    }
+                    function renderHerbsGrid() {
+                        var hq = (herbSearchEl && herbSearchEl.value ? herbSearchEl.value : herbsSearchQuery).trim().toLowerCase();
+                        var filteredHerbs = safeTaxaList.filter(function (tx) {
+                            var offs = tx.offers || {};
+                            if (activeHerbFormat !== 'all' && !offs[activeHerbFormat]) return false;
+                            if (hq) {
+                                var hay = [tx.key, tx.common_name, tx.scientific_name, tx.folio_key].join(' ').toLowerCase();
+                                if (hay.indexOf(hq) === -1) return false;
+                            }
+                            return true;
+                        });
+                        herbsGrid.innerHTML = filteredHerbs.map(function (tx) {
+                            var fk = String(tx.folio_key || '').toLowerCase();
+                            var cleanF = fk.replace(/^f/, '');
+                            var thumb = fk ? ('assets/botanical/' + fk + '_plant.jpg') : (cleanF ? ('assets/images/' + cleanF + '.svg') : 'assets/images/85v_and_86r_(foldout).svg');
+                            var panel = renderGermplasmPanel({
+                                folioKey: fk,
+                                taxonKey: tx.key,
+                                commonName: tx.common_name,
+                                scientificName: tx.scientific_name,
+                                safetyTier: tx.safety_tier
+                            });
+                            return [
+                                '<article style="background:var(--vellum-plate,#F8F3E8); border:1px solid rgba(110,92,69,0.38); border-top:3px solid #2B5942; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">',
+                                '  <div style="background:#111318; height:175px; display:flex; align-items:center; justify-content:center; position:relative; border-bottom:1px solid rgba(110,92,69,0.2);">',
+                                '    <img src="' + esc(thumb) + '" alt="' + esc(tx.common_name) + '" loading="lazy" style="max-width:94%; max-height:165px; object-fit:contain;">',
+                                (fk ? '    <span style="position:absolute; top:6px; left:6px; font-family:JetBrains Mono,monospace; font-size:0.66rem; background:rgba(248,243,232,0.92); color:#24476B; padding:0.08rem 0.34rem; border-radius:3px; font-weight:700;">' + esc(fk) + '</span>' : ''),
+                                '    <span style="position:absolute; top:6px; right:6px; font-family:JetBrains Mono,monospace; font-size:0.64rem; background:rgba(43,89,66,0.92); color:#FFF; padding:0.08rem 0.34rem; border-radius:3px; font-weight:700;">STANDARD MEDICINAL</span>',
+                                '  </div>',
+                                '  <div style="padding:0.8rem; display:flex; flex-direction:column; flex:1;">',
+                                '    <div style="font-family:Cinzel,serif; font-weight:700; color:#8B261D; font-size:0.92rem; margin-bottom:0.15rem;">' + esc(tx.common_name) + '</div>',
+                                '    <div style="font-style:italic; font-size:0.78rem; color:#584C3E; margin-bottom:0.45rem;">' + esc(tx.scientific_name) + '</div>',
+                                     panel,
+                                '  </div>',
+                                '</article>'
+                            ].join('');
+                        }).join('') || '<div style="grid-column:1/-1; padding:1.5rem; text-align:center;">No matching medicinal herb specimens.</div>';
+                    }
+                    if (herbFmtBar) {
+                        herbFmtBar.addEventListener('click', function (ev) {
+                            var hb = ev.target && ev.target.closest ? ev.target.closest('[data-herb-fmt]') : null;
+                            if (!hb) return;
+                            activeHerbFormat = hb.getAttribute('data-herb-fmt') || 'all';
+                            var allHb = herbFmtBar.querySelectorAll('[data-herb-fmt]');
+                            for (var x = 0; x < allHb.length; x++) allHb[x].classList.toggle('active', allHb[x] === hb);
+                            renderHerbsGrid();
+                        });
+                    }
+                    if (herbSearchEl) {
+                        herbSearchEl.addEventListener('input', function () {
+                            herbsSearchQuery = herbSearchEl.value;
+                            renderHerbsGrid();
+                        });
+                    }
+                    renderHerbsGrid();
+                }
 
                 var tabBtns = document.querySelectorAll('[data-prod-tab]');
                 for (var ti = 0; ti < tabBtns.length; ti++) {
@@ -2029,6 +2392,24 @@
                                 }
                                 refreshCard();
                             });
+                        }
+                        if (focusFeed && fObj.sku === focusFeed.catalog_sku) {
+                            if (focusFeed.color_key && cws.length) {
+                                for (var fci = 0; fci < cws.length; fci++) {
+                                    if (cws[fci].key === focusFeed.color_key) {
+                                        selectedCwIdx = fci;
+                                        break;
+                                    }
+                                }
+                                for (var k3 = 0; k3 < cwBtns.length; k3++) {
+                                    cwBtns[k3].classList.toggle('active', k3 === selectedCwIdx);
+                                }
+                                refreshCard();
+                            }
+                            el.style.boxShadow = '0 0 0 3px #C69B49';
+                            setTimeout(function () {
+                                if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }, 80);
                         }
                         if (sel) sel.addEventListener('change', refreshCard);
                         if (btn) {
@@ -2276,6 +2657,7 @@
             });
         }
         hydratePartnerListFromUrl();
+        mountHomeFeaturedSection();
         mountShopPage();
     }
 
